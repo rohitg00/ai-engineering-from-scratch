@@ -1,6 +1,6 @@
 # ReWOO và kế hoạch và thực hiện: Kế hoạch tách rời
 
-> ReAct kết hợp suy nghĩ và hành động trong một dòng chảy. ReWOO tách chúng ra: một kế hoạch lớn trước, sau đó thực hiện. 5 lần ít hơn các token, độ chính xác +4% trên HotpotQA, và bạn có thể chưng cất kế hoạch thành một mô hình 7B. Plan-and-Execute tổng quát nó; Plan-and-Act quy mô nó đến định hướng web.
+> Trưởng của ông báo cáo dân số 503 triệu người, tìm kiếm thất bại, và công cụ tiếp theo đã tròn mã lỗi.
 
 **Type:** Build
 **Languages:** Python (stdlib), TypeScript
@@ -9,62 +9,84 @@
 
 ## Mục tiêu học tập
 
-- Giải thích tại sao chia kế hoạch / công nhân / giải pháp của ReWOO tiết kiệm token và cải thiện độ bền hơn vòng lặp liên kết của ReAct.
-- Thực hiện một kế hoạch DAG, một trình thực hiện theo lệnh phụ thuộc, và một giải pháp tạo ra các sản xuất nhân viên  tất cả stdlib.
-- Quyết định khi nào một nhiệm vụ nên chạy như kế hoạch sau đó thực hiện vs ReAct liên kết, sử dụng khung năm 2026 "lên tục luồng công việc" (Anthropic).
-- Nhận ra khi nào dữ liệu kế hoạch tổng hợp của Plan-and-Act cần thiết cho các công việc web hoặc di động dài hạn.
+- Giải thích khi một lập kế hoạch riêng biệt làm giảm số lượng token nhập.
+- Xây dựng một kế hoạch và thực hiện các bước của nó theo thứ tự phụ thuộc.
+- Blok các tính toán phụ thuộc vào một tìm kiếm thất bại và giữ kết quả độc lập.
+- Quyết định khi nào một quan sát mới đòi hỏi một kế hoạch khác.
+- Giải thích vai trò của kế hoạch tổng hợp trong đào tạo các đại lý web.
 
 ## Vấn đề
 
-Loop suy nghĩ-cách-bản lý quan sát của ReAct là đơn giản và linh hoạt, nhưng mỗi cuộc gọi công cụ phải mang theo toàn bộ bối cảnh trước đó bao gồm cả mọi suy nghĩ trước đó. Việc sử dụng token tăng lên theo hình vuông với độ sâu.
+Bạn cần dân số đô thị của thủ đô Pháp, tròn xuống còn gần nhất triệu. Bạn có thể xác định tính toán trước khi bạn biết tên của thành phố.
 
-ReWOO (Xu et al., arXiv:2305.18323, tháng 5 năm 2023) nhận thấy điều này và đặt cược: lên kế hoạch toàn bộ việc trước, lấy bằng chứng song song, soạn câu trả lời ở cuối. Một LLM gọi để lập kế hoạch, N công cụ gọi cho bằng chứng (có thể song song), một LLM gọi để giải quyết. Thương mại là ít linh hoạt hơn (kế hoạch là tĩnh) cho hiệu quả mã thông báo tốt hơn nhiều và các chế độ thất bại rõ ràng hơn.
+Viết câu hỏi thứ hai như `population of #E1`Nếu cuộc tìm kiếm đầu tiên đưa về Paris, người hành quyết có thể lấp đầy thành phố mà không yêu cầu người mẫu lập kế hoạch lại.
+
+Bây giờ giả sử tìm kiếm thứ hai trở lại`error: 503 unavailable`Một hàm lấy số đầu tiên sẽ xoay quanh 503.`503 million`, tính toán trông giống như thành công.
+
+Người thực thi biết chính xác kết quả nào cần tính toán. Sử dụng thông tin đó để ngăn chặn cuộc gọi.
 
 ## Khái niệm
 
 ### Ba vai diễn
 
-```
-Planner:  user_question -> [plan_dag]
-Workers:  [plan_dag]     -> [evidence]        (tool calls, possibly parallel)
-Solver:   user_question, plan_dag, evidence -> final_answer
-```
+Một lập kế hoạch ReWOO chọn các công cụ trước khi nó thấy bất kỳ quan sát nào. Nó tạo ra một biểu đồ đường trục trục hướng (DAG).
 
-Planner tạo ra một DAG. Mỗi nút đặt tên cho một công cụ, các lập luận của nó và các nút trước đó nó phụ thuộc vào (thông tin như `#E1`- `#E2`Người lao động thực hiện các nút theo thứ tự topological.
+| Role | Input | Output |
+|------|-------|--------|
+| Planner | User question | Plan with references such as `#E1` |
+| Workers | Tool arguments with resolved references | Evidence or a failure for each step |
+| Solver | Question, plan and worker results | Answer with any missing facts marked unavailable |
 
-### Tại sao 5x ít hơn các token
+Các bước độc lập có thể chạy song song. Demo chạy chúng theo trình tự để bạn có thể kiểm tra từng quyết định.
 
-ReAct tăng chiều dài nhanh theo đường thẳng với số bước. Ở bước 10, prompt chứa suy nghĩ 1 cộng với hành động 1 cộng với quan sát 1 cộng với suy nghĩ 2 cộng với hành động 2 cộng với quan sát 2, v.v. Mỗi bước trung gian cũng có chứa prompt ban đầu.
+### Chi phí token
 
-ReWOO trả một đơn giản lập kế hoạch (rất lớn), N đơn giản công nhân nhỏ (mỗi đơn giản là gọi công cụ, không có chuỗi), và một đơn giản giải quyết.
+Trong vòng lặp ReAct giữ toàn bộ lịch sử, mô hình đọc lại từng quan sát ở mỗi lượt sau. Nếu mỗi bước thêm cùng một lượng văn bản, tổng số đầu vào trên tất cả các lượt tăng gấp đôi.
 
-### Tại sao nó mạnh hơn
+ReWOO có thể sử dụng một cuộc gọi mô hình để lập kế hoạch và một để giải quyết.
 
-Nếu worker 3 thất bại trong ReAct, vòng lặp phải lý luận ra khỏi lỗi giữa dòng. Trong ReWOO, worker 3 trả lại một chuỗi lỗi; người giải quyết thấy nó trong bối cảnh với kế hoạch ban đầu và có thể hạ thấp một cách đẹp trai.
+[Table 2 of the ReWOO paper](https://arxiv.org/pdf/2305.18323#page=7)báo cáo các kết quả sau trên HotpotQA.
+
+| Method | Average tokens | Accuracy |
+|--------|---------------:|---------:|
+| ReAct | 9,795.1 | 40.8% |
+| ReWOO | 1,986.2 | 42.4% |
+
+ReWOO đã sử dụng khoảng một phần năm của các token trong thí nghiệm này. Độ chính xác tăng 1,6 điểm phần trăm. Chia lợi nhuận đó bằng 40,8% ban đầu để có được sự cải thiện tương đối khoảng 3,9%.
+
+### Một bước thất bại và một bước bị chặn cần sửa chữa khác nhau
+
+Nếu tìm kiếm dân số thất bại, hãy điều tra dịch vụ tìm kiếm. Nếu vòng không bao giờ chạy vì đầu vào của nó bị thiếu, việc thử lại chức năng vòng không thể giúp đỡ.
+
+Đặt từng kết quả trong `results`. Tác giả chỉ có các giá trị thành công vào `evidence`Một bước chỉ có thể chạy khi mọi tham chiếu nó sử dụng xuất hiện trong bản đồ đó.
+
+Một thông tin nhập khẩu thiếu cũng ngăn chặn người tiêu dùng gián tiếp. Nếu một báo cáo cần cả dân số tròn và một thành phố thứ hai, việc tìm thấy thành phố thứ hai một mình không thể hoàn thành báo cáo.
 
 ### Phân lọc máy kế hoạch
 
-Kết quả thứ hai của bài báo: vì người lập kế hoạch không thấy quan sát, bạn có thể tinh chỉnh mô hình 7B trên các sản phẩm lập kế hoạch từ một giáo viên 175B. mô hình nhỏ xử lý lập kế hoạch; mô hình lớn không cần thiết khi suy luận.
+Người lập kế hoạch thấy câu hỏi trước khi bất kỳ công cụ nào chạy. Do đó bạn có thể đào tạo một mô hình nhỏ hơn về câu hỏi và lập kế hoạch cặp từ mô hình lớn hơn.
 
-### Kế hoạch và thực hiện (2023)
+### Kế hoạch và thực hiện
 
-Bài đăng tháng 8 năm 2023 của nhóm LangChain đã tổng quát ReWOO thành một tên mẫu: Plan-and-Execute. Planner phía trước phát hành danh sách bước, trình thực hiện chạy mỗi bước, một nhà lập kế hoạch lại tùy chọn có thể sửa đổi sau khi quan sát kết quả. Điều này gần hơn với ReAct hơn ReWOO (những lập kế hoạch lại đưa quan sát trở lại kế hoạch) nhưng vẫn giữ lại tiết kiệm token.
+Một kế hoạch cố định hoạt động khi một kết quả mới chỉ thay đổi một lập luận. Một người lập kế hoạch lại có thể thay đổi các bước tự khi một kết quả thay đổi nhiệm vụ.
 
-### Kế hoạch và Đạo luật (Erdogan et al., arXiv:2503.09572, ICML 2025)
+Giả sử bạn cần dân số trong giới hạn thành phố và tìm kiếm trả lại một ước tính khu vực đô thị cuộc gọi thành công và các đơn vị phù hợp.
 
-Plan-and-Act quy mô mô cho các đại lý web và di động tầm xa. Sự đóng góp chính là dữ liệu kế hoạch tổng hợp: một máy phát hành quỹ đạo có nhãn sản xuất dữ liệu đào tạo khi kế hoạch rõ ràng. Được sử dụng để điều chỉnh các mô hình lập kế hoạch tiếp tục làm việc sau 3050 bước trên các nhiệm vụ giống như WebArena nơi một quỹ đạo ReAct duy nhất mất tính nhất quán.
+### Kế hoạch và hành động
+
+Plan-and-Act đào tạo một lập kế hoạch cho các nhiệm vụ dài hơn như điều hướng web. Nó tạo ra các kế hoạch từ các chuỗi hành động ví dụ.
 
 ### Khi nào để chọn
 
 | Pattern | When |
 |---------|------|
-| ReAct | Short tasks, unknown environment, need reactive exception handling |
-| ReWOO | Structured tasks with known tools, token-sensitive, parallelizable evidence |
-| Plan-and-Execute | Like ReWOO but with replanning after partial execution |
-| Plan-and-Act | Long-horizon (>30 steps), web/mobile/computer-use |
-| Tree of Thoughts | Search is worth paying for (Lesson 04) |
+| ReAct | You need each observation to choose the next action |
+| ReWOO | You know the dependencies before the first tool call |
+| Plan-and-Execute | Some results require a change to the remaining steps |
+| Plan-and-Act | You can train on long web or mobile action sequences |
+| Tree of Thoughts | You can compare several candidate paths before choosing one (Lesson 04) |
 
-Chỉ dẫn của Anthropic tháng 12 năm 2024: bắt đầu với đơn giản nhất. Nếu nhiệm vụ là một cuộc gọi công cụ cộng với một bản tóm tắt, đừng xây dựng ReWOO. Nếu nhiệm vụ là một nhiệm vụ nghiên cứu 40 bước, đừng làm ReAct một mình.
+Để tìm kiếm và tổng kết một lần, hãy gọi trực tiếp cho công cụ.
 
 ```figure
 rewoo-plan
@@ -72,55 +94,74 @@ rewoo-plan
 
 ## Hãy xây dựng nó
 
-`code/main.py`thực hiện một đồ chơi ReWOO:
+Thả cả hai thực hiện từ thư mục bài học.
 
-- `Planner` một chính sách kịch bản phát hành một kế hoạch DAG từ một lời nhắc.
-- `Worker` gửi các nút của các công cụ gọi qua registry.
-- `Solver` thành phần kịch bản đọc bằng chứng và tạo ra câu trả lời cuối cùng.
-- Giải quyết phụ thuộc  tham chiếu như `#E1`được thay thế bằng sản lượng lao động trước đó.
-
-Phản ứng biểu diễn là "Thế số dân số của thủ đô Pháp là bao nhiêu, được tròn xuống hàng triệu?" bằng cách sử dụng một kế hoạch hai bước: (1) tìm ra thủ đô, (2) tìm kiếm dân số, sau đó giải quyết.
-
-Đi đi.
-
-```
+```bash
 python3 code/main.py
 npx tsx code/main.ts
 ```
 
-Các dấu vết cho thấy toàn bộ kế hoạch trước, sau đó kết quả công nhân, sau đó thành phần giải pháp. So sánh số lượng mã thông báo (chúng tôi in một số chữ xấp xỉ) với một kiểu ReAct chạy được giao nhau  ReWOO thắng trên loại nhiệm vụ có cấu trúc này.
+Cuộc chạy đầu tiên sử dụng một số lượng dân số metro mô phỏng của `11.2 million`E1 tìm thấy Paris, E2 tìm kiếm dân số của nó, và E3 vòng kết quả đến `11 million`. Demo so sánh tính toán nhân vật cho hai chiến lược thực hiện.
+
+Lần thứ hai giới thiệu một lỗi tìm kiếm và thêm một tìm kiếm độc lập cho thủ đô của Đức.
+
+```text
+FAILED LOOKUP
+  E1 -> Paris
+  E2 -> error: 503 unavailable
+  E3 -> blocked: E2
+  E4 -> Berlin
+```
+
+Người giải quyết báo cáo Paris và đánh dấu dân số không sẵn sàng.
+
+Dòng demo dành cho tiền tố`error:`trong các công cụ của bạn, trả lại một trường trạng thái riêng biệt để văn bản thông thường không thể thay đổi trạng thái thực hiện.
+
+Chức năng tròn cũng kiểm tra các đơn vị. Thay đổi tìm kiếm thất bại để trả lại `HTTP 503`E2 bây giờ trả lại một chuỗi mà registry chấp nhận. E3 chạy và từ chối đầu vào sai.
+
+### Kiểm tra các cuộc gọi
+
+Thực hiện các bài kiểm tra cho việc thực hiện của bạn.
+
+```bash
+python3 -m unittest discover -s code/tests -v
+npx tsx --test code/tests/evidence.test.ts
+```
+
+Cả hai trường hợp thất bại đều tạo ra câu trả lời cuối cùng tương tự. Các thử nghiệm kiểm tra rằng E3 đã nhận được không gọi trong trường hợp đầu tiên và một trong trường hợp thứ hai. Một thử nghiệm chỉ đọc câu trả lời cuối cùng sẽ bỏ lỡ một cuộc gọi công cụ không cần thiết.
 
 ## Sử dụng nó
 
-LangGraph tàu kế hoạch và thực hiện như một công thức (`create_react_agent`cho ReAct, đồ thị tùy chỉnh cho thực hiện kế hoạch). dòng chảy của CrewAI mã hóa mô hình trực tiếp: bạn xác định các nhiệm vụ trước và Flow DAG thực hiện chúng. Phương pháp dữ liệu tổng hợp của Plan-and-Act vẫn chủ yếu là nghiên cứu; mô hình thời gian chạy (plan DAG rõ ràng) được sản xuất thông qua LangGraph và CrewAI Flow.
+Giữ ID và sửa đổi của mỗi đầu vào được sử dụng trong một phép tính. Nếu một nguồn sửa đổi E2, đánh dấu E3 và bất kỳ kết quả nào được dẫn xuất từ E3 như lỗi thời. Giữ E1 và E4 nếu đầu vào của họ vẫn còn hợp lệ.
+
+Bạn có thể lặp lại một tính toán về giá trị đã sửa đổi. Nếu một bước sau đã cố gắng gửi email báo cáo, hãy kiểm tra hồ sơ giao hàng trước.
 
 ## Chuyển nó
 
-`outputs/skill-rewoo-planner.md`tạo ra một kế hoạch ReWOO DAG từ yêu cầu của người dùng, được cung cấp một danh mục công cụ. Nó xác nhận kế hoạch (acyclic, mọi tham chiếu được giải quyết, mọi công cụ tồn tại) trước khi giao cho một người thực thi.
+Sử dụng `outputs/skill-rewoo-planner.md`để biến một yêu cầu và một danh mục công cụ thành một kế hoạch được xác nhận. Kiểm tra các bước vẫn có thể chạy nếu tìm kiếm thất bại.
 
 ## Các bài tập
 
-1. Lấy các nút kế hoạch độc lập để thực hiện công việc song song.
-2. Thêm một nút tái lập kế hoạch sẽ khởi động nếu bất kỳ công nhân nào trả về một lỗi.
-3. Thay thế `Planner`với mô hình nhỏ (tầng 7B) và giữ `Solver`So sánh chất lượng đầu đến cuối  nơi phân chia thất bại?
-4. Đọc phần 4 của bài báo của ReWOO về chưng cất kế hoạch.
-5. Đưa đồ chơi vào hình dạng quỹ đạo của Plan-and-Act: kế hoạch là một chuỗi, không phải là DAG. Những sự đổi thay nào?
+1. Thêm E5 để kết hợp kết quả của E3 và E4. Kiểm tra xem một E2 thất bại chặn E3 và E5 trong khi E4 vẫn chạy.
+2. Bắt đầu với một kế hoạch thành công bốn bước.`11.2 million metro`đến`11.8 million metro`- Tái tính E3 và xác minh rằng không có tìm kiếm vốn được chạy lại.
+3. Xác định những gì người tái lập kế hoạch phải thay đổi khi nguồn trả lại khu vực địa lý sai.
+4. Thực hiện tìm kiếm độc lập song song. So sánh thời gian qua và số cuộc gọi với phiên bản theo trình tự.
+5. So sánh kế hoạch của một mô hình nhỏ hơn và một giáo viên lớn hơn.
 
 ## Các điều khoản chính
 
-| Term | What people say | What it actually means |
-|------|----------------|------------------------|
-| ReWOO | "Reasoning without observations" | Plan, then fetch evidence in parallel, then solve — no observations in the planning prompt |
-| Plan-and-Execute | "LangChain's plan-execute pattern" | ReWOO with an optional replanner node after execution |
-| Plan-and-Act | "Scaled plan-execute" | Explicit planner/executor split with synthetic plan training data for long-horizon tasks |
-| Evidence reference | "#E1, #E2, ..." | Plan-node placeholder substituted with prior worker output at dispatch time |
-| Planner distillation | "Small planner, big executor" | Fine-tune a small model on planner traces from a large teacher |
-| Token efficiency | "Fewer round trips" | 5x fewer tokens on HotpotQA vs ReAct in the paper |
-| DAG executor | "Topological dispatcher" | Runs plan nodes in dependency order; parallel at each level |
+| Term | Meaning |
+|------|---------|
+| ReWOO | Reasoning Without Observation. The planner specifies calls before workers collect results. |
+| Plan-and-Execute | An executor runs planned steps and can request a revised plan. |
+| Plan-and-Act | A planner trained on synthetic plans guides the actions of an executor. |
+| Evidence reference | A placeholder such as `#E1` for the successful result of a named step. |
+| Planner distillation | Training a smaller planner on plans produced by a larger model. |
+| Blocked step | A step the executor skips because a required input is unavailable. |
 
 ## Đọc thêm
 
-- [Xu et al., ReWOO: Decoupling Reasoning from Observations (arXiv:2305.18323)](https://arxiv.org/abs/2305.18323) giấy phép
-- [Erdogan et al., Plan-and-Act (arXiv:2503.09572)](https://arxiv.org/abs/2503.09572) Kiểu kế hoạch-hành động viên có kế hoạch tổng hợp
-- [LangGraph Plan-and-Execute tutorial](https://docs.langchain.com/oss/python/langgraph/overview) Công thức khung
-- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) chọn mô hình đơn giản nhất có hiệu quả
+- [Xu et al., ReWOO: Decoupling Reasoning from Observations (arXiv:2305.18323)](https://arxiv.org/abs/2305.18323)
+- [Erdogan et al., Plan-and-Act (arXiv:2503.09572)](https://arxiv.org/abs/2503.09572)
+- [LangGraph Plan-and-Execute tutorial](https://docs.langchain.com/oss/python/langgraph/overview)
+- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)

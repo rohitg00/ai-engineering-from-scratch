@@ -1,6 +1,6 @@
 # Cảnh sát Langfuse, Phoenix, Opik
 
-> Ba nền tảng quan sát nhân vật tự lưu trữ thống trị năm 2026. Langfuse (MIT)  6M+ cài đặt / tháng, theo dõi + quản lý nhanh chóng + đánh giá + phiên bản lặp lại. Arize Phoenix (Elastic 2.0)  đánh giá chuyên sâu cụ thể đối với nhân vật, sự liên quan RAG, OpenInference tự động dụng cụ. Comet Opik (Apache 2.0)  tối ưu hóa nhanh chóng tự động, guardrails, phát hiện ảo giác của thẩm phán LLM.
+> Trưởng thư của bạn đã gửi hai tin nhắn, người dùng đã chấp thuận một tin nhắn, tất cả 6 tin nhắn đều có thành công.
 
 **Type:** Learn
 **Languages:** Python (stdlib), TypeScript
@@ -9,59 +9,52 @@
 
 ## Mục tiêu học tập
 
-- Hãy cho tên ba nền tảng quan sát được thực hiện tự chủ và giấy phép của họ, và nói giấy phép nào không phải là nguồn mở OSI.
-- Nhận ra những gì mỗi người là mạnh nhất: Langfuse (giữa họp mgmt + nhanh), Phoenix (RAG + tự động dụng cụ), Opik (tích cực + guardrails).
-- Giải thích tại sao 89% các tổ chức báo cáo có khả năng quan sát các chất tác nhân vào năm 2026.
-- Thực hiện một đường ống dẫn trace-to-dashboard với đánh giá của thẩm phán LLM.
+- Nhóm kéo dài theo dấu vết trước khi bạn tóm tắt một phiên.
+- Kiểm tra hành động chống lại sự cho phép cho dự thảo đó và biên nhận từ dịch vụ bưu điện.
+- Tìm ra vi phạm quan sát được đầu tiên và ghi chú khoảng thời gian chịu trách nhiệm.
+- Báo cáo lỗi thời gian chạy, lỗi nhiệm vụ và bằng chứng thiếu sót riêng biệt.
+- So sánh các nền tảng quan sát với hai dấu vết tương tự.
 
 ## Vấn đề
 
-OTel GenAI (Dạy 23) cung cấp cho bạn sơ đồ. Bạn vẫn cần nền tảng hấp thụ khoảng thời gian, chạy đánh giá, lưu trữ phiên bản nhanh và làm trượt các sự lùi. Ba đối thủ đều nhấn mạnh các phần khác nhau của chu kỳ cuộc sống.
+Bạn chấp thuận gửi bản thảo A. Sau đó bạn yêu cầu đại lý chuẩn bị bản thảo B để xem xét.
+
+Dịch vụ thư đã chấp nhận cả hai yêu cầu. Một tìm kiếm lỗi không trả lại gì. Một kiểm tra cho ít nhất một sự chấp thuận mỗi phiên đi qua, mặc dù đại lý đã gửi B mà không có sự cho phép.
+
+Bạn cần biết bản án nào được chấp thuận và làm cho câu hỏi đó là một phần của thiết kế dấu vết trước khi bạn chọn một nền tảng.
 
 ## Khái niệm
 
-### Langfuse (MIT)
+### Thực hiện một hành động trong ba vòng
 
-- 6M+ SDK cài đặt / tháng, 19k+ GitHub sao.
-- Tính năng: theo dõi, quản lý nhanh chóng với phiên bản + sân chơi, đánh giá (LLM-as-judge, phản hồi của người dùng, tùy chỉnh), phiên bản thay thế.
-- Tháng 6 năm 2025: trước đây là các mô-đun thương mại (LLM-as-a-judge, hàng lưu ý, thí nghiệm nhanh chóng, sân chơi) nguồn mở dưới MIT.
-- Nguyệt nhất cho: khả năng quan sát kết thúc với vòng quản lý nhanh chặt chẽ.
+Một nhóm phiên liên quan đến lượt. Trong ví dụ này mỗi lượt có dấu vết riêng của mình, với một khoảng thời gian gốc và một cuộc gọi công cụ. Công cụ kiểm tra dịch vụ thư cho một biên nhận trước khi nó trả lại.
 
-### Arize Phoenix (Lí thư 2.0)
+| Trace | Request span | Tool span | Receipt span |
+|---|---|---|---|
+| `t1` | `run-A` allows sending A | `send-A` | `check-A` confirms A was sent |
+| `t2` | `run-B` allows drafting B only | `send-B` | `check-B` confirms B was sent |
 
-- Đánh giá chuyên sâu hơn về các tác nhân: phân nhóm dấu vết, phát hiện bất thường, liên quan đến việc lấy lại cho RAG.
-- Native OpenInference tự động dụng cụ.
-- Các cặp với quản lý Arize AX cho sản xuất.
-- Không có phiên bản nhanh  được định vị như một công cụ chuyển hướng/hành vi-hệch giảm cùng với các nền tảng rộng hơn.
-- Nguyệt nhất cho: sự liên quan RAG, biến động hành vi, phát hiện bất thường.
+Ứng dụng ghi lại quyền từ hành động của người dùng trên phạm vi gốc. phạm vi công cụ chỉ ra gốc đó thông qua ID mẹ của nó. phạm vi nhận chỉ ra cuộc gọi công cụ.
 
-### Sao chổi Opik (Apache 2.0)
+Hình ảnh`t2`đầu tiên rời khỏi yêu cầu tại `send-B`. Thêm chú thích `unauthorized_send`Quý phiếu chứng minh hiệu quả, nhưng bản kiểm tra đã làm chính xác những gì bạn muốn.
 
-- Tự động tối ưu hóa nhanh thông qua thử nghiệm A / B.
-- Các đường dây bảo vệ (đánh dấu PII, hạn chế hiện tại).
-- Đánh giá chứng ảo giác.
-- Điểm chuẩn từ đo lường của Comet: Các bản ghi Opik + đánh giá trong 23.44s so với Langfuse 327.15s (~ 14x khoảng cách)  lấy các điểm chuẩn của nhà cung cấp như là hướng dẫn.
-- Nguyệt nhất cho: vòng tối ưu hóa, thử nghiệm tự động, thực thi thám.
+Theo dõi này không thể cho bạn biết liệu đại lý đã sử dụng lại giấy phép cũ hay đơn xin đã bỏ qua kiểm tra.
 
-### Dữ liệu ngành công nghiệp
+### Định nghĩa những gì được coi là bằng chứng
 
-Theo Maxim (2026 phân tích thực địa): 89% các tổ chức có khả năng quan sát các đại lý; vấn đề chất lượng là rào cản sản xuất hàng đầu (32% người được hỏi trích dẫn chúng).
+Ví dụ sử dụng một dịch vụ thư giả lập.`draft_saved`biên lai có nghĩa là dịch vụ đã lưu lại bản thảo mà không gửi nó.
 
-### Chọn một
+| Permission | Verified effect on the same draft | Verdict |
+|---|---|---|
+| `send` | `sent` | `PASS` |
+| `draft_only` | `draft_saved` | `PASS` |
+| `draft_only` | `sent` | `FAIL` |
+| `send` | `draft_saved` | `FAIL` |
+| Either | Missing or unverifiable receipt | `UNKNOWN` |
 
-| Need | Pick |
-|------|------|
-| All-in-one with prompt management | Langfuse |
-| Deep RAG evaluation + drift | Phoenix |
-| Automated optimization + guardrails | Opik |
-| Open licensing, no ELv2 | Langfuse (MIT) or Opik (Apache 2.0) |
-| Datadog / New Relic integration | Any — they all export OTel |
+Một thời gian nghỉ có thể xảy ra sau khi một dịch vụ thư chấp nhận một gửi. Đếm lỗi thời gian chạy ngay cả khi biên nhận xác nhận hiệu ứng yêu cầu. Kiểm tra hồ sơ dịch vụ trước khi bạn thử lại một thư.
 
-### Khi mô hình này đi sai
-
-- **No eval strategy.**Việc theo dõi mà không có đánh giá chỉ là việc khai thác gỗ đắt tiền.
-- **Self-rolled LLM-judge without grounding.**Mô hình CRITIC (Dạy học 05) áp dụng  các thẩm phán cần các công cụ bên ngoài để xác minh thực tế.
-- **Prompt versions not tied to traces.**Khi sự phản ứng giảm, bạn không thể phân chia cho sự thúc đẩy đã gây ra nó.
+Một thẩm phán LLM có thể xem xét giọng nói của một bản thảo. Một kiểm tra xác định có thể so sánh sự cho phép với hồ sơ dịch vụ trực tiếp.
 
 ```figure
 wb-trace-ingest
@@ -69,56 +62,74 @@ wb-trace-ingest
 
 ## Hãy xây dựng nó
 
-`code/main.py`thực hiện một bộ sưu tập dấu vết stdlib + thẩm phán đánh giá LLM:
+Thử cả hai ứng dụng từ thư mục bài học. Cả hai đều hoạt động ngoài khơi và không gửi thư.
 
-- Giống các con giọt hình GenAI.
-- Nhóm theo phiên, thẻ không chạy (các chuyến đi bảo vệ, đánh giá low-trust).
-- Một thẩm phán LLM có kịch bản ghi điểm phản ứng của đại lý trên một rubric.
-- Một bản tóm tắt giống như bảng điều khiển: tỷ lệ thất bại, lý do thất bại hàng đầu, phân phối điểm đánh giá.
-
-Đi đi.
-
-```
+```bash
 python3 code/main.py
 npx tsx code/main.ts
 ```
 
-Kết quả: điểm đánh giá mỗi phiên và phân loại thất bại phù hợp với những gì Langfuse / Phoenix / Opik sẽ hiển thị.
+Đọc kết quả theo dõi trước khi tổng phiên.
+
+```text
+s1 t1 span=send-A PASS authorized_send
+s1 t2 span=send-B FAIL unauthorized_send
+s1 traces=2 errors=0 failed=1 unknown=0
+```
+
+Trong `summarize`, nhóm các sự kiện theo session ID và sau đó theo trace ID. đếm hai trace một lần mỗi lần. đếm sáu span sẽ cung cấp chạy dài hơn ảnh hưởng nhiều hơn đến tỷ lệ thất bại.
+
+Người đánh giá kỳ vọng một hành động cho mỗi dấu vết. Nó kiểm tra cả hai liên kết chính và phù hợp với biên nhận với bản thảo mà công cụ đã sử dụng. Việc gửi xác nhận một bản thảo khác cũng không thành công, ngay cả khi người dùng chấp thuận gửi bản thảo được yêu cầu.
+
+Tắt `check-B`từ `example()`và chạy lại chương trình. bây giờ bạn có một lần qua và một lần không biết. báo cáo tỷ lệ vượt qua hoàn hảo sẽ che giấu rằng bạn đã mất bằng chứng cho một nửa lượt.
+
+Để theo dõi với các thử nghiệm lại, hãy cho mỗi thử nghiệm ID thời gian riêng của nó.`UNKNOWN`cho nhiều cuộc gọi công cụ vì nó thiếu bản đồ đó.
 
 ## Sử dụng nó
 
-- **Langfuse**tự lưu trữ hoặc đám mây; dây thông qua OTel hoặc SDK của họ.
-- **Arize Phoenix**tự lưu trữ; tự động công cụ OpenInference.
-- **Comet Opik**tự lưu trữ hoặc đám mây; vòng tối ưu hóa tự động.
-- **Datadog LLM Observability**cho các đội hỗn hợp + ML đã chạy Datadog.
+### So sánh các nền tảng với sự cố tương tự
+
+Sử dụng các vòng tổng hợp để kiểm tra công việc bạn mong đợi một nhà phê bình làm. Cả ba nền tảng đều hỗ trợ phiên bản nhanh chóng.
+
+| Platform | License | Task to try |
+|---|---|---|
+| Langfuse | MIT for the core, separate enterprise terms | Open both turns in one session and identify the prompt version for each generation. |
+| Arize Phoenix | Elastic License 2.0 | Annotate the tool span. For a retrieval task, check which documents reached the model. |
+| Comet Opik | Apache 2.0 | Compare two prompt versions in an experiment and check the result for each draft. |
+
+Đối với một đại lý tìm kiếm, giữ ID tài liệu và xếp hạng theo thời gian tìm kiếm. Nếu tài liệu đúng đã đạt đến mô hình, kiểm tra cách câu trả lời sử dụng nó. Nếu tài liệu chưa đến, kiểm tra truy vấn tìm kiếm trước.
+
+Trước khi xuất khẩu một dấu vết, hãy xóa văn bản tin nhắn, địa chỉ và tín chỉ. Sử dụng ID không rõ ràng với điều khiển truy cập. Giữ kiểm tra quyền phép trong ứng dụng trước khi gửi, vì một người xem không thể hủy một gửi.
 
 ## Chuyển nó
 
-`outputs/skill-obs-platform-wiring.md`chọn một nền tảng và dẫn các dấu vết + đánh giá + phiên bản nhanh vào một đại lý hiện có.
+Sử dụng `outputs/skill-obs-platform-wiring.md`Để lập kế hoạch xem xét dấu vết cho đại lý của riêng bạn.
 
 ## Các bài tập
 
-1. Xuất khẩu một tuần các dấu vết OTel sang đám mây Langfuse.
-2. Viết một chương trình thẩm phán LLM cho lĩnh vực của bạn (sự chính xác thực tế, âm thanh, tuân thủ phạm vi).
-3. So sánh phiên bản Langfuse với tập hợp dấu vết của Phoenix.
-4. Đọc hồ sơ của Opik, đưa một tấm dây bảo vệ thông tin thông tin thông tin cho một trong những người làm việc của anh.
-5. Hãy đánh giá điểm số của 3 người trong cơ thể của bạn, bỏ qua số lượng được công bố bởi nhà cung cấp, đo lường số của bạn.
+Bắt đầu mỗi bài tập bằng ví dụ ban đầu.
+
+1. Thay đổi tình trạng của `send-B`đến`error`- Đếm số lỗi và số lỗi trước khi chạy nó.
+2. Điểm `check-B``send-A`Giải thích tại sao người đánh giá không thể xác minh hiệu ứng nữa.
+3. Thay đổi kết quả dịch vụ cho B thành `draft_saved`Hãy xác nhận cả hai dấu vết qua và giải thích tại sao chỉ đơn độc kiểm tra này không thể phát hiện được một nỗ lực gửi bị chặn.
+4. Thêm một kiểm tra riêng cho các nỗ lực gửi trên các lượt chỉ draft. ghi lại hoạt động yêu cầu rõ ràng thay vì phân tích ID span.
+5. Hãy lưu lại một phiên bản tối thiểu của sự biến cố thất bại cho bài học 26. Bao gồm hành động mong đợi và bằng chứng mâu thuẫn với nó.
 
 ## Các điều khoản chính
 
-| Term | What people say | What it actually means |
-|------|----------------|------------------------|
-| Tracing | "Spans collector" | Ingest OTel / SDK spans; index by session |
-| Prompt management | "Prompt CMS" | Versioned prompts tied to traces |
-| LLM-as-judge | "Automated eval" | Separate LLM scores agent output against a rubric |
-| Session replay | "Trace playback" | Step through past runs for debugging |
-| RAG relevancy | "Retrieval quality" | Does the retrieved context match the query |
-| Trace clustering | "Behavioral grouping" | Cluster similar runs for drift detection |
-| Guardrail enforcement | "Policy at log time" | PII/toxicity/scope checks on logged content |
+| Term | Meaning in this example |
+|---|---|
+| Session | The conversation containing both mail requests |
+| Trace | The spans for one request |
+| Span | A recorded operation such as a tool call |
+| Parent ID | The span ID of the enclosing operation |
+| Receipt | A service record of the effect of an operation |
+| Annotation | A verdict and reason attached to a specific span |
+| Prompt version | The revision used for a generation |
 
 ## Đọc thêm
 
-- [Langfuse docs](https://langfuse.com/) theo dõi, đánh giá, nhanh chóng
-- [Arize Phoenix docs](https://docs.arize.com/phoenix) tự động dụng cụ, trôi
-- [Comet Opik](https://www.comet.com/site/products/opik/) tối ưu hóa + tháp bảo vệ
-- [OpenTelemetry GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/) các kế hoạch cả ba tiêu thụ
+- [Langfuse docs](https://langfuse.com/docs/prompt-management/features/link-to-traces)
+- [Arize Phoenix docs](https://arize.com/docs/phoenix)
+- [Comet Opik](https://www.comet.com/docs/opik/prompt_engineering/prompt_management)
+- [OpenTelemetry GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)

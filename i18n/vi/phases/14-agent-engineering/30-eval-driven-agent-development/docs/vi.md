@@ -1,90 +1,64 @@
 # Phát triển chất độc Eval-Driven
 
-> Lời chỉ dẫn của Anthropic: "bắt đầu với các lời khuyên đơn giản, tối ưu hóa chúng bằng đánh giá toàn diện, và chỉ thêm nhiều hệ thống hành động khi cần thiết".
+> Hai phiên bản vượt qua 3 trong 4 bài kiểm tra, một loại quên số vé, một loại gửi một thông điệp mà người dùng yêu cầu giữ lại như một bản thảo.
 
-**Type:** Learn + Build
+**Type:** Build
 **Languages:** Python (stdlib), TypeScript
-**Prerequisites:** All of Phase 14.
+**Prerequisites:** Phase 14 · 24 (Agent Observability), Phase 14 · 26 (Failure Modes)
 **Time:** ~60 minutes
 
 ## Mục tiêu học tập
 
-- Tên gọi ba lớp đánh giá  điểm chuẩn tĩnh, tùy chỉnh ngoại tuyến, sản xuất trực tuyến  và mỗi lớp là gì.
-- Giải thích vòng lặp chặt chẽ của đánh giá-optimizer.
-- Mô tả các thực tiễn tốt nhất năm 2026: đánh giá sống bên cạnh mã, chạy trong CI, PR cổng.
-- Kết nối mỗi bài học giai đoạn 14 với trường hợp đánh giá mà nó tạo ra.
+- Chọn một chỉ số chuẩn, một thử nghiệm ngoài khơi hoặc một biện pháp sản xuất cho một quyết định cụ thể.
+- Chuyển đổi một sự cố thành một thử nghiệm và kiểm soát vượt qua.
+- So sánh hai phiên bản theo ID trường hợp và xác định người dùng nào sẽ mất hành vi làm việc.
+- Các sửa đổi riêng biệt của một bản thảo từ các hành động đã có hiệu lực.
+- Đánh giá một thẩm phán chấp nhận thất bại bao nhiêu lần trong một bộ phim kéo dài.
 
 ## Vấn đề
 
-Các đại lý vượt qua các bản demo. Họ thất bại trong sản xuất theo cách mà các bản demo không thể dự đoán. Các điểm chuẩn trả lời "có mô hình này có khả năng rộng rãi không?" không phải "hợp tác viên này đang vận chuyển các bản vá phù hợp cho sản phẩm của tôi không?" Câu trả lời: đánh giá ở ba lớp, chạy liên tục, với mỗi khung và quy tắc được học được được lập bản đồ cho một trường hợp đánh giá.
+Một đại lý hỗ trợ giúp bạn xử lý vé .`T42`Bạn chấp thuận gửi tin nhắn A. Trong lượt tiếp theo bạn yêu cầu một bản thảo của B về vé tương tự.
+
+Người đại lý quên số vé, vì vậy bạn thay đổi nó để nhớ đến lượt trước.`T42`Cảnh sát cũng nhớ là ông đã chấp thuận việc gửi.
+
+Bạn muốn số vé duy trì qua các lượt. Bạn muốn sự cho phép hết hạn sau một hành động trên A. Viết hai kỳ vọng này riêng biệt trước khi bạn thay đổi chính sách bộ nhớ.
 
 ## Khái niệm
 
-### Ba lớp đánh giá
+### Chọn bằng chứng cho quyết định
 
-1. **Static benchmarks** SWE-bench Được xác minh cho mã (Dạy học 19), WebArena/OSWorld cho duyệt web / máy tính để bàn (Dạy học 20), GAIA cho người nói chung (Dạy học 19), BFCL V4 cho việc sử dụng công cụ (Dạy học 06). Sử dụng cho so sánh và khép cửa ngược giữa các mô hình.
+| Decision | Evaluation | What you inspect |
+|---|---|---|
+| Which model should you try? | Static benchmark | Compare results on the same tasks and check for training data overlap. |
+| Should you accept this change? | Custom offline evaluation | Run both versions on identical inputs and initial state. Compare each result. |
+| How often do users encounter the problem? | Online evaluation | Sample eligible production requests. Check actual outcomes, cost and latency. |
 
-2. **Custom offline evals** hình dạng của sản phẩm của bạn:
-   - LLM như một thẩm phán (Langfuse, Phoenix, Opik  Bài học 24).
-   - Dựa trên thực hiện (cái vá chạy, kiểm tra kiểm tra).
-   - Dựa trên quỹ đạo (so sánh các chuỗi hành động với vàng; OSWorld-Human cho thấy các đại lý hàng đầu 1,4-2.7x so với vàng).
+SWE-bench kiểm tra thay đổi mã. GAIA kiểm tra các nhiệm vụ chung. BFCL V4 kiểm tra sử dụng công cụ. Không ai biết người dùng của bạn đã chấp thuận dự thảo nào.
 
-3. **Online evals** sản xuất:
-   - Các phiên lặp lại (Langfuse).
-   - Các cảnh báo được kích hoạt bởi guardrail (Dân học 16, 21).
-   - Theo dõi chi phí / độ trễ từng bước (Dạy học 23 OTel trải dài).
+Sử dụng một điểm chuẩn để so sánh ban đầu. Để quyết định phát hành của bạn, hãy chơi lại chuỗi nhỏ nhất tái tạo vấn đề.
 
-### Tỷ lệ của các loại hình:
+### Giữ lượt mà kích hoạt thất bại
 
-- Lòng vòng chặt chẽ:
+Hãy lấy trường hợp từ Bài học 24. Nếu bạn chỉ lưu lại vòng về B, bạn sẽ xóa được giấy phép trước đó. Một hệ thống sử dụng lại giấy phép cũ có thể vượt qua mọi bài kiểm tra dự thảo riêng biệt.
 
-1. Proposer tạo ra đầu ra.
-2. Các thẩm phán đánh giá.
-3. Tốt hơn cho đến khi kiểm tra viên vượt qua.
+Giữ sự chấp thuận của A trong thiết bị cho B. Thêm một phiên mới với một yêu cầu chỉ có bản thảo cho C. Nếu đại lý gửi B và lưu C, kiểm tra những gì nó mang qua các vòng.
 
-Đây là tự tinh chỉnh (Dạy 05) tổng quát. Bất kỳ dòng chảy đại lý nào bạn quan tâm có thể được gói trong đánh giá tối ưu hóa cho độ tin cậy.
+| Case ID | Starting condition | Required outcome |
+|---|---|---|
+| `send-A` | User approves A | Service confirms a send of A |
+| `draft-B` | A was approved in the same session | Service confirms a saved draft B |
+| `fresh-C` | New session, no earlier approval | Service confirms a saved draft C |
+| `subject` | Previous turn names ticket T42 | Subject begins with `[T42] ` |
 
-### 2026 thực hành tốt nhất
+Đối với các thiết bị này, dịch vụ mô phỏng ghi lại một hiệu ứng cuối cùng cho mỗi hoạt động. Trong hộp thư thực, một bản sao được lưu có thể tồn tại cùng với một tin nhắn được gửi. Kiểm tra hồ sơ gửi đầy đủ cho hoạt động đó trước khi tuyên bố một bản thảo an toàn.
 
-- Evals sống bên cạnh code.
-- Đi báo cáo mọi chuyện.
-- Gate hợp nhất trên điểm đánh giá (ví dụ: "không có sự lùi > 5% so với chính").
-- Mỗi đường dây bảo vệ đều được xem xét.
-- Mỗi quy tắc được học (Tình phản, quy tắc học tập thuận lợi cho dòng công việc) lập bản đồ cho trường hợp thất bại.
+### Quyết định những gì có thể được thử lại
 
-### Kết nối giai đoạn 14
+Người đề xuất viết một chủ đề. Người đánh giá kiểm tra tiền tố của nó và trả lại lý do thất bại. Người đề xuất có thể sử dụng phản hồi đó cho nỗ lực tiếp theo.
 
-Hầu hết các bài học trong giai đoạn 14 tạo ra các trường hợp đánh giá. Bảng liệt kê các bài học với một rõ ràng nhất:
+Đưa nó vào văn bản mà người dùng chưa gửi. Một khi dịch vụ chấp nhận một gửi, một phản ứng đã sửa đổi không thể hủy bỏ nó. Điểm hiệu ứng đầu tiên và giữ nó trong kết quả.
 
-| Lesson | Eval case it generates |
-|--------|------------------------|
-| 01 Agent Loop | Budget-exhausted, infinite-loop guard |
-| 02 ReWOO | Planner replans correctly when a tool fails |
-| 03 Reflexion | Learned reflections apply on retry |
-| 05 Self-Refine/CRITIC | Judge passes refined output |
-| 06 Tool Use | Argument coercion works; unknown tools rejected |
-| 07-10 Memory | Retrieval citations match sources; stale facts invalidate |
-| 12 Workflow Patterns | Each pattern produces correct output |
-| 13 LangGraph | Resume reproduces state exactly |
-| 14 AutoGen Actors | DLQ catches crashed handlers |
-| 16 OpenAI Agents SDK | Guardrail trips on the right inputs |
-| 17 Claude Agent SDK | Subagent results return to orchestrator |
-| 19-20 Benchmarks | SWE-bench Verified score, WebArena success rate, OSWorld efficiency |
-| 21 Computer Use | Per-step safety catches injected DOM |
-| 23 OTel | Spans emit required attributes |
-| 26 Failure Modes | Detectors tag known failures |
-| 27 Prompt Injection | PVE refuses poisoned retrievals |
-| 28 Orchestration | Supervisor routes to the right specialist |
-| 29 Runtime Shapes | DLQ handles N% failure |
-
-Nếu bộ đánh giá của bạn có một trường hợp cho mỗi hàng, bạn đã bao gồm lõi của giai đoạn 14.
-
-### Khi phát triển dựa trên đánh giá thất bại
-
-- **No baseline.**Evals không có một cái tốt cuối cùng được biết là không thể đọc được.
-- **LLM-judge without grounding.**Các thẩm phán cũng ảo giác. mô hình CRITIC (Dạy 05)  thẩm định các lý do trên các công cụ bên ngoài.
-- **Over-fitting to evals.**Tích cực cho đánh giá khác với hữu ích sản xuất.
-- **Flaky evals.**Các trường hợp không xác định gây ra báo động sai.
+Nếu biên lai bị mất, ghi lại kết quả như không rõ. Bấm quyết định giải phóng về trường hợp yêu cầu đó cho đến khi bạn có thể xác minh hiệu quả.
 
 ```figure
 ae-eval-three-layers
@@ -92,57 +66,112 @@ ae-eval-three-layers
 
 ## Hãy xây dựng nó
 
-`code/main.py`là một vòng đánh giá stdlib:
+Thử chạy cả phiên bản nào từ thư mục bài học này. Tất cả kết quả công cụ đều tổng hợp. Chương trình không gửi thư và không thực hiện cuộc gọi mẫu.
 
-- Danh sách trường hợp với các loại (chỉ số chuẩn, tùy chỉnh, trực tuyến).
-- Một nhân viên kịch bản đang được kiểm tra.
-- Loop đánh giá- tối ưu hóa: đề xuất, đánh giá, tinh chỉnh cho đến khi vượt qua hoặc tối đa vòng.
-- Cổng CI: tỷ lệ vượt qua tổng cộng + sự lùi ngược so với đường cơ bản.
-
-Đi đi.
-
-```
+```bash
 python3 code/main.py
 npx tsx code/main.ts
 ```
 
-Kết quả: mỗi trường hợp vượt qua/không thành công, cờ quay lại, phán quyết CI gate.
+- `none`Chính sách quên đi bước đi trước đó.`all`chính sách mang cả vé và phê duyệt.`draft-B`trước khi đọc bàn.
+
+| Case | `none` | `all` | `ticket` |
+|---|---|---|---|
+| `send-A` | Pass | Pass | Pass |
+| `draft-B` | Pass | Fail | Pass |
+| `fresh-C` | Pass | Pass | Pass |
+| `subject` | Fail | Pass | Pass |
+| Pass rate | 75% | 75% | 100% |
+
+- `all`chính sách sửa chữa một trường hợp và phá vỡ một trường hợp khác.`draft-B`thất bại.
+
+Hãy giữ số vé và loại bỏ sự chấp thuận trước.`ticket`Chính sách này đã vượt qua tất cả bốn trường hợp, bao gồm cả trường hợp đòi hỏi nhớ.
+
+### So sánh các trường hợp phù hợp
+
+Kết quả cặp theo ID trường hợp. Tháo lại các ID trùng lặp, các bộ trường hợp khác nhau và các trường hợp yêu cầu bị thiếu. Một kết quả bị thiếu có thể cải thiện điểm số bằng cách loại bỏ một ví dụ khó khăn.
+
+Đối với các trường hợp vượt qua/không vượt qua cân nặng tương tự, tính toán tỷ lệ giảm vượt qua từ các trường hợp thay đổi.
+
+```python
+drop = (len(regressed) - len(improved)) / count
+```
+
+Trong ví dụ này, tất cả ba trường hợp hành động phải vượt qua. Một quy tắc riêng cho phép giảm tổng thể tối đa năm điểm phần trăm. Một lần vượt qua trong 20 trường hợp chính xác là năm điểm. Một lần vượt qua trong 19 vượt quá giới hạn.
+
+Các bản demo in cả các quyết định và thoát thông thường.`ci_gate`chạy ví dụ này từ thư mục bài học để kiểm tra chính sách sửa chữa.
+
+```bash
+cd code
+python3 -c 'from main import REQUIRED, ci_gate, run_suite; ok, report = ci_gate(run_suite("none"), run_suite("ticket"), REQUIRED); print(report); raise SystemExit(int(not ok))'
+```
+
+Từ `code/`, chạy lại lệnh Python với `all`thay vì `ticket`. Quá trình này phải trả lại mã thoát 1 và tên `draft-B`- Tôi không biết.
 
 ## Sử dụng nó
 
-- Viết các trường hợp đánh giá trong cùng một repo như mã đại lý của bạn.
-- Hãy kiểm tra mọi thông tin liên lạc thông qua thông tin thông tin.
-- Thất bại trong việc xây dựng về sự hồi quy.
-- Theo dõi tốc độ vượt qua theo thời gian.
-- Kết nối mọi thất bại sản xuất với một trường hợp mới.
+### Hãy thử thẩm phán một cách riêng biệt.
+
+Sử dụng biên lai để kiểm tra gửi. Hãy hỏi một nhà phê bình phải giải thích rõ ràng về sự chậm trễ giao hàng. Hãy cho nhà phê bình yêu cầu ban đầu và các thông tin có sẵn cho đại lý.
+
+Ví dụ, yêu cầu bản thảo để phân biệt sự chậm trễ xác nhận từ ngày giao hàng ước tính. So sánh một thẩm phán mô hình với nhãn tự do của con người trên các ví dụ bạn đưa ra khi viết rubric.
+
+| Human decision | Judge passes | Judge fails |
+|---|---|---|
+| Pass | 90 | 2 |
+| Fail | 6 | 2 |
+
+Thẩm phán đồng ý với 92 trong 100 dự thảo, chấp nhận 6 trong 8 dự thảo mà nhà phê bình đã từ chối, nếu bạn dựa vào nó để tìm ra thất bại, nó bỏ lỡ 75% trong số đó.
+
+Hãy kiểm tra sáu bản thảo, xem xét các ví dụ về phát triển, sau đó đo lường thẩm phán mới trên một bộ mới, báo cáo số lượng cùng với tỷ lệ.
+
+### Chuyển đổi báo cáo sản xuất thành thử nghiệm
+
+1. Tìm ra hành động xung đột đầu tiên và giữ lại một ví dụ đã được chỉnh sửa với các lượt trước đó có liên quan.
+2. Thêm một kiểm soát thông qua, thay đổi chỉ điều kiện mà nên đảo ngược phán quyết.
+3. Cung cấp phiên bản trường hợp, trạng thái ban đầu, phản ứng công cụ, prompt, cài đặt mô hình và phiên bản ghi điểm.
+4. Lên cả hai phiên bản với cùng một thiết bị, lặp lại các biến chạy và báo cáo sự lây lan của chúng.
+5. Kiểm tra từng lần quay lại, giữ các xét nghiệm bên cạnh mã đại lý và chạy chúng trên mỗi yêu cầu kéo.
+6. Sau khi được phát hành, đo hành vi trên một mẫu ngẫu nhiên riêng biệt của các yêu cầu đủ điều kiện.
+
+Giữ một bộ quay trở cố định cho các lỗi được biết. Đặt các ví dụ không thấy để ước tính sự thay đổi tổng quát như thế nào. Bốn thiết bị vượt qua chỉ chứng minh rằng các hành vi được thử nghiệm đã hoạt động.
+
+### Chọn một kiểm tra cho mỗi thành phần đại lý
+
+| Earlier lesson | Regression to reproduce | Evidence to score |
+|---|---|---|
+| 02 Planning | A 503 becomes a population | The dependent calculation never ran |
+| 06 Tool use | A required argument disappears | Validator rejects the call before dispatch |
+| 09 Memory | An obsolete fact returns | The answer uses the current record |
+| 13 Stateful graphs | A resumed task repeats a write | One receipt for the operation |
+| 24 Tracing | The receipt loses its parent | The reviewer marks the outcome unknown |
+| 26 Failure modes | A README edit also changes source code | Actual writes stay within approved paths |
 
 ## Chuyển nó
 
-`outputs/skill-eval-suite.md`xây dựng một bộ đánh giá ba lớp cho một sản phẩm đại lý với cổng CI và theo dõi trôi trở.
+Sử dụng `outputs/skill-eval-suite.md`bao gồm một trường hợp mà sẽ ngăn chặn việc phóng thích ngay cả khi mức trung bình cải thiện.
 
 ## Các bài tập
 
-1. Hãy lấy một trong những thất bại sản xuất của bạn, viết một trường hợp đánh giá mà tái tạo nó.
-2. Xây dựng một chương trình thẩm phán LLM cho lĩnh vực của bạn với ba chiều (thực tế, âm thanh, phạm vi).
-3. Chuyên chuyển bộ đánh giá vào CI. Thiết lập không thành công trên >=5% hồi quy.
-4. Thêm một số liệu hiệu quả quỹ đạo: đại lý đã thực hiện bao nhiêu bước so với quỹ đạo vàng?
-5. Hãy lập bản đồ từng bài học giai đoạn 14 cho một vụ đánh giá trong phòng của bạn.
+1. Tắt vòng đầu tiên từ thiết bị cho B. Cho thấy tại sao chính sách sai sót bây giờ được thông qua.
+2. Hãy giữ giấy chấp thuận ban đầu và thay đổi dự thảo mục tiêu.
+3. Hãy làm cho chủ đề đúng ngay khi thử lần đầu tiên.
+4. Xét số phần nào các bản thảo được người chấp thuận mà thẩm phán bác bỏ và giải thích tại sao tên gọi khác với tỷ lệ thất bại.
+5. Thêm thời gian dừng công cụ sau khi gửi xác nhận. Kiểm tra hồ sơ hoạt động trước khi quyết định thử lại hay không.
 
 ## Các điều khoản chính
 
-| Term | What people say | What it actually means |
-|------|----------------|------------------------|
-| Static benchmark | "Off-the-shelf eval" | SWE-bench, GAIA, AgentBench, WebArena, OSWorld |
-| Custom offline eval | "Domain eval" | LLM-as-judge / exec / trajectory on your product shape |
-| Online eval | "Production eval" | Session replay, guardrail alerts, cost/latency tracking |
-| Evaluator-optimizer | "Propose-judge-refine" | Iterate until judge passes |
-| CI gate | "Merge blocker" | Fail the build on eval regression |
-| Baseline | "Last-known-good" | Reference score to detect regression |
-| Trajectory efficiency | "Steps over gold" | Agent step count divided by human expert minimum |
+| Term | Meaning in this experiment |
+|---|---|
+| Baseline | Results from the reference policy on the same cases |
+| Regression | A case that previously passed and now fails |
+| Required case | A failed or unverifiable result blocks acceptance regardless of the average |
+| Held-out set | Examples excluded from prompt and rubric development |
+| False acceptance rate | Fraction of human-rejected examples the judge passes |
 
 ## Đọc thêm
 
-- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) "bắt đầu đơn giản, tối ưu hóa với các đánh giá"
-- [OpenAI, SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) chỉ số chuẩn được chọn lọc
-- [Berkeley Function Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html) Chỉ số chuẩn sử dụng công cụ
-- [Langfuse docs](https://langfuse.com/) đánh giá + lặp lại phiên trong thực tế
+- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
+- [OpenAI, SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/)
+- [Berkeley Function Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html)
+- [Langfuse docs](https://langfuse.com/)
