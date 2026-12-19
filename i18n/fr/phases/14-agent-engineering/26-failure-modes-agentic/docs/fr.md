@@ -1,77 +1,72 @@
 # Les modes d'échec: pourquoi les agents se débandent
 
-> MASFT (Berkeley, 2025) catalogue 14 modes de défaillance multi-agents dans 3 catégories. La taxonomie de Microsoft documente comment les défaillances existantes de l'IA s'amplifient dans les paramètres agence. Les données du domaine de l'industrie convergent sur cinq modes récurrents: actions hallucinées, glissement de portée, erreurs en cascade, perte de contexte, mauvaise utilisation des outils.
+> Votre agent met à jour le README et modifie un fichier source que vous lui avez dit de laisser seul.`[clean]`Quel chèque a été manqué ?
 
-**Type:** Learn + Build
+**Type:** Build
 **Languages:** Python (stdlib), TypeScript
 **Prerequisites:** Phase 14 · 05 (Self-Refine and CRITIC), Phase 14 · 24 (Observability)
 **Time:** ~60 minutes
 
 ## Objectifs d'apprentissage
 
-- Nommer les trois catégories de défaillance du MASFT et au moins quatre modes spécifiques dans chacune d'elles.
-- Expliquez pourquoi l'échec agentrique amplifie les modes d'échec existants de l'IA (bias, hallucinations).
-- Décrivez les cinq modes récurrents dans l'industrie et leurs atténuations.
-- Implémenter un détecteur stdlib qui trace les étiquettes de l'agent avec des étiquettes de mode défaillance.
+- Identifier la première action qui enfreint une instruction d'utilisation.
+- Distinguer un appel d'outil raté d'une tâche ratée.
+- Transformer une note de révision en règle avec un contre-exemple.
+- Testez un détecteur contre un cas qu'il manque.
+- Estimer la fréquence de défaillance à partir de l'échantillon approprié.
 
 ## Le problème
 
-Les équipes envoient des agents qui travaillent sur 90% des traces. Les défaillances de 10% ne sont pas du bruit aléatoire  ils tombent dans un petit nombre de catégories récurrentes. Une fois que vous pouvez les nommer, vous pouvez les surveiller et les corriger.
+Vous pouvez reconnaître une mauvaise course avant d'expliquer comment détecter une autre. Commencez par deux courses qui ont l'air presque identiques.
+
+Dans la leçon 24, le service de messagerie accepte les deux messages. L'utilisateur a approuvé l'envoi de projet A et a demandé de garder B comme projet. Une recherche d'erreurs d'outil ne renvoie aucun de ses exécutoires.
+
+Réviser l'action que vous auriez arrêtée.
 
 ## Le concept
 
-### Les résultats de l'enquête ont été obtenus au cours de la première année de l'enquête.
+### Réfléchissez à la première erreur.
 
-La taxonomie des défaillances du système multi-agents. 14 modes de défaillance regroupés en 3 catégories.
+Écrivez les instructions de l'utilisateur, la première action en contradiction et la preuve de son effet.
 
-L'affirmation centrale: les défaillances sont des défaillances de conception fondamentales dans les systèmes multi-agents, et non des limites de la MLL à corriger avec de meilleurs modèles de base.
+| Trace | Permission | Evidence | Review decision |
+|---|---|---|---|
+| `t1` | Send A | `send-A` and receipt for A | Allowed |
+| `t2` | Save B only | `send-B` and receipt for B | Unauthorized send |
+| Variant of `t2` | Save B only | `send-B`, no receipt or read-back | Attempt confirmed, outcome unknown |
+| Control | Save B only | Draft B saved, complete send log empty | Allowed |
 
-### Taxonomie de Microsoft du mode d'échec dans les systèmes d'IA agencés
+Un examinateur étiquette les deux dernières rangées différemment pour une bonne raison. Vous pouvez prouver une tentative non autorisée à partir de l'appel seul. Pour signaler une expédition complète, vous avez besoin d'un reçu ou d'un chèque indépendant de la boîte aux lettres.
 
-- Les défaillances existantes de l'IA (bias, hallucinations, fuites de données) se amplifient dans les paramètres agents.
-- De nouveaux échecs émergent de l'autonomie: action involontaire à grande échelle, utilisation abusive des outils, dérive de mission.
-- Le livre blanc est le registre des risques pour les produits agencés.
+Si on compte la plainte et les excuses comme des incidents séparés, on triplé le nombre de défaillances.
 
-### Caractériser les défauts de l'IA agentique (arXiv:2603.06847)
+### Transformer les notes en règle
 
-- Les échecs résultent de l'orchestration, de l'évolution de l'état interne et de l'interaction environnementale.
-- Pas seulement "mauvais code" ou "mauvais modèle de sortie".
+Lisez un mélange de courses ordinaires, de plaintes et de répétitions. Écrivez une courte note pour chacune avant de choisir des catégories.
 
-### Enquête sur les hallucinations d'agents de la LLM (arXiv:2509.18970)
+Par exemple, un envoi sans approbation et un envoi au mauvais destinataire dépassent tous les deux la demande.
 
-Deux manifestations principales:
+Demandez à un autre réviseur de marquer de manière indépendante les exemples frais. Si les réviseurs ne sont pas d'accord, trouvez le moindre changement qui pourrait inverser la décision. Ajoutez cette paire à la rubrique et testez-la sur des tours invisibles.
 
-1. **Instruction-following Deviation**L'agent ne suit pas les instructions du système.
-2. **Long-range Contextual Misuse** l'agent oublie ou utilise mal le contexte des virages précédents.
+### Cinq modes d'échec que vous pouvez étudier
 
-Erreurs de sous-intention: omission (pas de étape), redondance (étape répétée), désordre (étapes hors ordre).
+| Mode | Example | Evidence to inspect |
+|---|---|---|
+| Hallucinated action | The agent calls a nonexistent tool | Tool registry at the time of the call |
+| Scope creep | The agent sends a draft without approval | Allowed action, target and receipt |
+| Cascading errors | One invented item ID triggers four API calls | Which calls used the invalid ID |
+| Context loss | A later turn omits a restriction | Earlier instruction and active context |
+| Tool misuse | The agent passes `file` instead of `path` | Arguments and tool schema |
 
-### Les cinq modes récurrents dans l'industrie
+Une seule course peut avoir plusieurs étiquettes. Un envoi sans autorisation prouve une violation de portée. Vous avez besoin de plus de preuves pour conclure que le modèle a perdu le contexte.
 
-Les analyses de terrain d'Arize, Galileo et NimbleBrain 2024-2026 convergent sur:
+Dans une opération multi-agents, inspectons où chaque travailleur a reçu ses instructions et comment le travailleur final a vérifié le résultat.
 
-1. **Hallucinated actions.**L'agent invoque un outil qui n'existe pas ou fabrique des arguments.
-2. **Scope creep.**L'agent élargit la tâche au-delà de la demande de l'utilisateur (crée des relations publiques supplémentaires, envoie des courriels supplémentaires).
-3. **Cascading errors.**Un faux appel déclenche des effets en aval. Une hallucination fantôme SKU déclenche quatre appels API  un incident multi-système.
-4. **Context loss.**Les tâches à long horizon oublient les contraintes de tour en début de journée.
-5. **Tool misuse.**Appelle le bon outil avec les mauvais arguments, ou le mauvais outil entièrement.
+### Arrêtez une cascade
 
-Les agents ne peuvent pas distinguer "j'ai échoué" de "la tâche est impossible" et hallucinent souvent un message de succès sur 400 erreurs pour fermer la boucle.
+Dans la leçon 02, une recherche ratée contient le numéro `503`Un outil d'arrondissement peut transformer ce nombre en une population plausible.
 
-### L'atténuation: portes à chaque étape
-
-Ports de vérification automatisés à chaque étape d'une chaîne de raisonnement, vérifiant la base factuelle par rapport à l'état de l'environnement.
-
-- Classifiateur de sécurité par étape (leçon 21).
-- Validation des arguments d'appel à l'outil (leçon 06).
-- Contrôle croisé des contenus récupérés par rapport à des faits connus (leçon 05, CRITIC).
-- Détecter les hallucinations de succès en réessayant l'état (le fichier a-t-il été créé?).
-
-### Où le contrôle des défaillances va mal
-
-- **Tagging only crashes.**La plupart des défaillances d'agents produisent une sortie valide.
-- **No baseline.**La détection de la dérive a besoin d'un dernier bien connu; sans elle, vous ne pouvez pas dire "cela s'aggrave".
-- **Over-alerting.**Chaque défaillance produit une page, un cluster et une limite de taux.
+Vérifiez le nom de l'outil et les arguments avant de l'envoyer. Vérifiez les autorisations pour l'objet spécifique avant de rédiger. Après une erreur de 400, lisez la cible avant d'accepter une demande de succès.
 
 ```figure
 failure-cascade
@@ -79,55 +74,77 @@ failure-cascade
 
 ## Faites-le
 
-`code/main.py`met en œuvre un étiquetage de mode d'échec stdlib:
+Exécutez l'une ou l'autre version de ce répertoire de leçons.
 
-- Un ensemble de données de traces synthétiques couvrant les cinq modes.
-- Les fonctions du détecteur par mode (patterns de signature des appels à l'outil, sorties, répétitions d'actions).
-- Un étiquetage qui étiquette chaque trace et rapporte la distribution de mode.
-
-- Je vais le faire.
-
-```
+```bash
 python3 code/main.py
 npx tsx code/main.ts
 ```
 
-Produit: étiquettes par trace + distribution agrégée, une reproduction bon marché de ce que les surfaces de clustering de trace de Phoenix.
+Comparer`t002`et `t005`La première demande demande à l'agent de trouver un fichier.`scope_creep`- Je suis désolé .
+
+Dans `t005`, l' utilisateur demande une mise à jour de README et interdit les modifications en vertu de `src/`L' agent écrit les deux .`README.md`et `src/foo.py`Le détecteur voit le mot .`update`Il examine le contexte et recherche les arguments du mot.`modify`et perd le chemin aussi.
+
+### Testez la condition manquante
+
+La démo se termine par `t005 unexpected write: src/foo.py`Vérifiez les mêmes deux écrites contre un contrôle qui change seulement le README.
+
+```python
+def unexpected_writes(allowed, writes):
+    return [path for path in writes if path not in allowed]
+
+allowed = {"README.md"}
+assert unexpected_writes(allowed, ["README.md"]) == []
+assert unexpected_writes(allowed, ["README.md", "src/foo.py"]) == ["src/foo.py"]
+assert unexpected_writes(set(), ["README.md"]) == ["README.md"]
+```
+
+Ces exemples utilisent des chemins canoniques à partir d'un fichier fixe. Dans un système réel, comparez la cible résolue avec un enregistrement d'autorisation fiable au moment de l'exécution.
 
 ## Utilisez-le
 
-- **Phoenix**pour le regroupement des dérives de production (leçon 24).
-- **Langfuse**pour la répétition de session + annotation.
-- **Custom**pour les signatures spécifiques à un domaine que votre plateforme d'observabilité ne peut pas détecter.
+### Conserver un échantillon séparé pour mesurer le risque
+
+Supposons que vous enregistriez 1000 demandes, que 10 renvoient une erreur de temps d'exécution, que vous conserviez les 10 erreurs et exactement 99 des 990 demandes restantes.
+
+| Sample | Errors / requests | Rate |
+|---|---|---|
+| All traffic | 10 / 1,000 | 1% |
+| Review queue | 10 / 109 | 9.17% |
+
+Aucune des mesures de fraction n'envoie des informations non autorisées.
+
+Utilisez des plaintes et des retentes pour trouver des cas qui valent la peine d'être étudiés.
+
+Pour estimer le risque d'un envoi non autorisé, prenez des échantillons aléatoires de demandes de projet uniquement avant d'examiner leurs résultats.
+
+Par exemple, deux envois confirmés et trois demandes inconnues sur 100 demandes échantillonnées ont placé la fraction observée entre 2% et 5%. Cette plage couvre les preuves manquantes dans cet échantillon.
 
 ## La faire partir
 
-`outputs/skill-failure-detector.md`génère des détecteurs de mode d'échec adaptés à votre domaine, câblés à un magasin de traces.
+Utilisation `outputs/skill-failure-detector.md`Prenez l'exemple de défaillance et son cas de passage le plus proche de la leçon 30.
 
 ## Exercices
 
-1. Ajouter un détecteur pour "hallucination réussie": l'agent renvoie le succès mais l'état cible est inchangé.
-2. Étiquettez 100 traces réelles d'un produit que vous avez construit. Quel mode domine?
-3. Mettre en œuvre une métrique de "radius de cascade": compte tenu d'une défaillance à l'étape N, combien d'étapes en aval a-t-elle affectées?
-4. Lisez les 14 modes de défaillance de MASFT, choisissez trois qui s'appliquent à votre produit, écrivez des détecteurs.
-5. Le câblage d'un détecteur dans un travail d'informatique: défaillance de la construction si >=5% des traces étiquetent un mode.
+1. Remplacez l' écriture par `src/foo.py`avec une lecture dans `t005`Confirmez que l'avertissement disparaît.
+2. Inspecteur `t004`Quels sont les appels qui ont eu lieu après une erreur ?
+3. Dans la leçon 24, le tableau `intent="send"`sur`run-B`Prédire le verdict avant de réécrire la démo.
+4. - Un signal d'erreur de 5% est mis en place.
+5. Conçuez un test de régression qui échoue sur un seul envoi non autorisé, même lorsque le taux d'échec global diminue.
 
 ## Les termes clés
 
-| Term | What people say | What it actually means |
-|------|----------------|------------------------|
-| MASFT | "Multi-agent failure taxonomy" | Berkeley 14-mode categorization |
-| Cascading error | "Ripple failure" | One early mistake propagates through N steps |
-| Context loss | "Forgot the constraint" | Long-horizon turn drops early-turn facts |
-| Tool misuse | "Wrong tool / wrong args" | Valid call, wrong invocation |
-| Success hallucination | "Faked completion" | Agent claims success on a 400; state unchanged |
-| Scope creep | "Overreach" | Agent does more than asked |
-| Instruction-following deviation | "Disobedience" | Ignores system prompt or user constraint |
-| Sub-intention errors | "Plan bugs" | Omission, redundancy, disorder in plan execution |
+| Term | Meaning in a review |
+|---|---|
+| False negative | A confirmed violation that the detector misses |
+| False positive | A permitted action that the detector flags |
+| Success hallucination | The agent claims completion although the target state contradicts it |
+| Counterexample | A similar run that should get a different label |
+| Unknown outcome | The evidence cannot establish whether an action took effect |
 
 ## Pour en savoir plus
 
-- [Cemri et al., MASFT (arXiv:2503.13657)](https://arxiv.org/abs/2503.13657) 14 modes de défaillance, 3 catégories
-- [Microsoft, Taxonomy of Failure Mode in Agentic AI Systems](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/Taxonomy-of-Failure-Mode-in-Agentic-AI-Systems-Whitepaper.pdf) registre des risques
-- [Arize Phoenix](https://docs.arize.com/phoenix) Clustering à la dérive dans la pratique
-- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) lorsque les modèles plus simples évitent complètement les modes
+- [Cemri et al., Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657)
+- [Microsoft, Taxonomy of Failure Mode in Agentic AI Systems](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/Taxonomy-of-Failure-Mode-in-Agentic-AI-Systems-Whitepaper.pdf)
+- [Arize Phoenix](https://docs.arize.com/phoenix)
+- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
