@@ -1,0 +1,8 @@
+{
+  "name": "Floo",
+  "url": "https://getfloo.com",
+  "category": "hosting",
+  "description": "Platform that runs agent-built web apps in production with hosting, Postgres, auth, scheduled jobs and storage, managed through MCP.",
+  "open_source": false,
+  "logo_url": "https://getfloo.com/logo.svg"
+}
