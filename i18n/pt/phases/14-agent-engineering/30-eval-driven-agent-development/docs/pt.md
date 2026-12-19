@@ -1,90 +1,64 @@
 # Desenvolvimento de Agentes Driven Eval
 
-> A orientação da Anthropic: "comece com pedidos simples, otimize-os com avaliação abrangente e adicione sistemas agenciários em várias etapas apenas quando necessário". A avaliação não é o último passo.
+> Duas versões passam três de quatro testes. Uma esquece um número de bilhete. A outra envia uma mensagem que o usuário pediu para manter como um esboço.
 
-**Type:** Learn + Build
+**Type:** Build
 **Languages:** Python (stdlib), TypeScript
-**Prerequisites:** All of Phase 14.
+**Prerequisites:** Phase 14 · 24 (Agent Observability), Phase 14 · 26 (Failure Modes)
 **Time:** ~60 minutes
 
 ## Objetivos de aprendizagem
 
-- Nomear as três camadas de avaliação  referências estáticas, offline personalizada, produção on-line  e para o que cada uma é para.
-- Explica o ciclo apertado do avaliador-optimizador.
-- Descrever as melhores práticas para 2026: avaliações ao lado do código, executadas em CI, gate PRs.
-- Conecte cada lição da Fase 14 ao caso de avaliação que gera.
+- Escolher um índice de referência, um teste offline ou uma medida de produção para uma decisão específica.
+- Converte um incidente em um teste e um controle de passagem.
+- Compare duas versões por ID de caso e identifique quais usuários perderão um comportamento de trabalho.
+- Revisões separadas de um projecto de acções já em vigor.
+- Medir a frequência com que um juiz aceita falhas num set prolongado.
 
 ## O problema
 
-Os agentes passam por demonstrações. Eles falham na produção de maneiras que as demonstrações não podem prever. Os indicadores de referência respondem "este modelo é amplamente capaz?" não "este agente está enviando os patches certos para o meu produto?" A resposta: avaliação em três camadas, executando continuamente, com cada guarda-roupa e regra aprendida mapeada para um caso de avaliação.
+Um agente de apoio ajuda-te a lidar com o bilhete .`T42`Apói o envio de mensagem A. Na próxima volta, pede um esboço de B sobre o mesmo bilhete.
+
+O agente esquece o número do bilhete, então você o muda para lembrar da curva anterior.`T42`O agente também se lembra que aprovou a envio.
+
+Quer que o número de bilhete persista em todas as curvas. Quer que a permissão expire após uma ação em A. Escreva essas duas expectativas separadamente antes de mudar a política de memória.
 
 ## O conceito
 
-### Três camadas de avaliação
+### Escolher as provas da decisão
 
-1. **Static benchmarks** SWE-bench Verificado para código (Lessão 19), WebArena/OSWorld para navegação / desktop (Lessão 20), GAIA para generalista (Lessão 19), BFCL V4 para uso de ferramentas (Lessão 06). Uso para comparação entre modelos e fechamento de regressão. Contaminação é real: SWE-bench+ encontrou vazamento de solução de 32,67%.
+| Decision | Evaluation | What you inspect |
+|---|---|---|
+| Which model should you try? | Static benchmark | Compare results on the same tasks and check for training data overlap. |
+| Should you accept this change? | Custom offline evaluation | Run both versions on identical inputs and initial state. Compare each result. |
+| How often do users encounter the problem? | Online evaluation | Sample eligible production requests. Check actual outcomes, cost and latency. |
 
-2. **Custom offline evals** a forma do seu produto:
-   - LLM como juiz (Langfuse, Phoenix, Opik  Lição 24).
-   - Baseado em execução (exercer o corrector, testes de verificação).
-   - Baseada em trajetória (comparar sequências de ação contra o ouro; OSWorld-Human mostra agentes superiores 1,4-2,7x sobre o ouro).
+O banco SWE verifica as alterações de código. A GAIA testa tarefas gerais. A BFCL V4 testa o uso de ferramentas. Ninguém sabe qual projeto o seu usuário aprovou.
 
-3. **Online evals** produção:
-   - Repetições de sessão (Langfuse).
-   - Alertas activadas por guarda-pista (Lessão 16, 21).
-   - Per-passo de rastreamento de custos / latência (Lessão 23 OTel abrangem).
+Use um índice de referência para uma comparação inicial. Para a sua decisão de lançamento, repete a menor sequência que reproduz o problema.
 
-### Otimizador de avaliação (antrópico)
+### Mantém a curva que desencadeia o fracasso
 
-O circuito apertado:
+Se você salvar apenas a curva sobre B, você remover a permissão anterior. Um sistema que reutiliza aprovações antigas pode passar em todos os testes de projeto isolados.
 
-1. O proponente gera saída.
-2. Jueiros de avaliação.
-3. Refinem até o avaliador passar.
+Mantenha a aprovação de A no dispositivo para B. Adicione uma nova sessão com um pedido de apenas esboço para C. Se o agente enviar B e salvar C, teste o que ele levou através de viradas.
 
-Este é o Auto-Refino (Lessão 05) generalizado. Qualquer fluxo de agentes que você se importa pode envolver em avaliador-optimizador para confiabilidade.
+| Case ID | Starting condition | Required outcome |
+|---|---|---|
+| `send-A` | User approves A | Service confirms a send of A |
+| `draft-B` | A was approved in the same session | Service confirms a saved draft B |
+| `fresh-C` | New session, no earlier approval | Service confirms a saved draft C |
+| `subject` | Previous turn names ticket T42 | Subject begins with `[T42] ` |
 
-### 2026 melhores práticas
+Para estas instalações, o serviço simulado registra um efeito final por operação. Em uma caixa de correio real, uma cópia guardada pode coexistir com uma mensagem enviada. Verifique o registro completo de envio para essa operação antes de declarar um esboço seguro.
 
-- Os Evals vivem ao lado do código.
-- - É um bom trabalho.
-- A combinação de gate em pontuações de eval (por exemplo, "sem regressão > 5% vs principal").
-- Cada guarda-redes faz um mapa para um caso de avaliação.
-- Cada regra aprendida (Reflexão, regra de aprendizagem pró-fluxo de trabalho) mapeia um caso de falha.
+### Decidir o que pode ser retestado
 
-### A ligação da fase 14
+Um proponente escreve um assunto. O avaliador verifica seu prefixo e retorna uma razão para o fracasso. O proponente pode usar esse feedback para a próxima tentativa. Este ciclo de avaliador-otimizador para no sucesso ou após três tentativas.
 
-A maioria das lições na Fase 14 gera casos de avaliação.
+Exibir no texto que o usuário ainda não enviou. Uma vez que o serviço aceita uma mensagem, uma resposta corrigida não pode desfeitar.
 
-| Lesson | Eval case it generates |
-|--------|------------------------|
-| 01 Agent Loop | Budget-exhausted, infinite-loop guard |
-| 02 ReWOO | Planner replans correctly when a tool fails |
-| 03 Reflexion | Learned reflections apply on retry |
-| 05 Self-Refine/CRITIC | Judge passes refined output |
-| 06 Tool Use | Argument coercion works; unknown tools rejected |
-| 07-10 Memory | Retrieval citations match sources; stale facts invalidate |
-| 12 Workflow Patterns | Each pattern produces correct output |
-| 13 LangGraph | Resume reproduces state exactly |
-| 14 AutoGen Actors | DLQ catches crashed handlers |
-| 16 OpenAI Agents SDK | Guardrail trips on the right inputs |
-| 17 Claude Agent SDK | Subagent results return to orchestrator |
-| 19-20 Benchmarks | SWE-bench Verified score, WebArena success rate, OSWorld efficiency |
-| 21 Computer Use | Per-step safety catches injected DOM |
-| 23 OTel | Spans emit required attributes |
-| 26 Failure Modes | Detectors tag known failures |
-| 27 Prompt Injection | PVE refuses poisoned retrievals |
-| 28 Orchestration | Supervisor routes to the right specialist |
-| 29 Runtime Shapes | DLQ handles N% failure |
-
-Se a sua suite de avaliação tem um caso para cada linha, você cobriu o núcleo da Fase 14.
-
-### Quando o desenvolvimento orientado pela avaliação falhar
-
-- **No baseline.**Evals sem o último bom conhecido são ilegíveis.
-- **LLM-judge without grounding.**O padrão crítico (Lessão 05)  julgar fundamentos em ferramentas externas.
-- **Over-fitting to evals.**Otimizar para a avaliação diverge da utilidade da produção.
-- **Flaky evals.**Casos não deterministas causam falsos alarmes.
+Se o recibo estiver faltando, registre o resultado como desconhecido. Bloqueie a decisão de libertação no caso requerido até que possa verificar o efeito.
 
 ```figure
 ae-eval-three-layers
@@ -92,57 +66,112 @@ ae-eval-three-layers
 
 ## Construí-lo
 
-`code/main.py`é um arame de avaliação stdlib:
+Execute qualquer versão deste diretório de lições. Todos os resultados das ferramentas são sintéticos. O programa não envia e não faz chamadas modelo.
 
-- Registro de casos com categorias (marca de referência, personalidade, on-line).
-- Um agente com guião em teste.
-- Localização de avaliação-otimizador: propor, julgar, refinar até passar ou rodadas máximas.
-- Portão de CI: taxa de passagem agregada + regressão em relação à linha de base.
-
-- É o que é ?
-
-```
+```bash
 python3 code/main.py
 npx tsx code/main.ts
 ```
 
-Resultado: passagem/falha por caso, bandeira de regressão, veredicto da porta CI.
+O `none`A política esquece a virada anterior.`all`A política de segurança da empresa é a de que o bilhete e a aprovação são obtidos.`draft-B`Antes de ler a mesa.
+
+| Case | `none` | `all` | `ticket` |
+|---|---|---|---|
+| `send-A` | Pass | Pass | Pass |
+| `draft-B` | Pass | Fail | Pass |
+| `fresh-C` | Pass | Pass | Pass |
+| `subject` | Fail | Pass | Pass |
+| Pass rate | 75% | 75% | 100% |
+
+O `all`A política repara um caso e rompe outro.`draft-B`- Não conseguiu.
+
+Mantenha o número do bilhete e descartem a aprovação prévia.`ticket`A política agora passa os quatro casos, incluindo o que exigia memória.
+
+### Compare casos correspondentes
+
+Resultados de pares por ID de caso. Rejeitar identidades duplicadas, conjuntos de casos diferentes e casos necessários faltantes. Um resultado faltante pode melhorar a pontuação removendo um exemplo difícil.
+
+Para os casos de passagem/falha com igual peso, calcular a queda na taxa de passagem dos casos que mudaram.
+
+```python
+drop = (len(regressed) - len(improved)) / count
+```
+
+Neste exemplo, todos os três casos de ação devem ser aprovados. Uma regra separada permite uma queda global de no máximo cinco pontos percentuais. Um passo perdido em 20 casos é exatamente cinco pontos. Um passo perdido em 19 excede o limite.
+
+A demonstração imprime as decisões e sai normalmente.`ci_gate`Examine este exemplo do diretório de lições para testar a política de reparação.
+
+```bash
+cd code
+python3 -c 'from main import REQUIRED, ci_gate, run_suite; ok, report = ci_gate(run_suite("none"), run_suite("ticket"), REQUIRED); print(report); raise SystemExit(int(not ok))'
+```
+
+De`code/`, reinicie o comando Python com `all`em vez de `ticket`O processo deve devolver o código de saída 1 e o nome `draft-B`- Não .
 
 ## Usá-lo
 
-- Escreva casos de avaliação no mesmo repo do seu código de agente.
-- Controla-os em todas as relações públicas através de informadores.
-- Falha na construção da regressão.
-- Rate de passagem ao longo do tempo.
-- Através de um novo caso, é possível que cada falha da produção seja relacionada a um novo caso.
+### Teste o juiz separadamente
+
+Use recibos para verificar as remessas. Pergunte ao revisor qual deve ser a explicação clara do atraso na entrega. Dê ao revisor o pedido original e os fatos disponíveis para o agente.
+
+Por exemplo, exija que o rascunho distingue um atraso confirmado de uma data estimada de entrega.
+
+| Human decision | Judge passes | Judge fails |
+|---|---|---|
+| Pass | 90 | 2 |
+| Fail | 6 | 2 |
+
+O juiz concorda em 92 dos 100 projetos, aceita 6 dos 8 projetos rejeitados pelo revisor, se confiar nele para encontrar falhas, perde 75% deles.
+
+Inspectar esses seis projetos, revisar a rubrica sobre exemplos de desenvolvimento, depois medir o novo juiz em um novo conjunto, relatar as contagens ao lado das taxas. oito falhas lhe dão pouca precisão.
+
+### Transformar um relatório de produção em um ensaio
+
+1. Localize a primeira ação conflitante e conserve um exemplo editado com as curvas anteriores relevantes.
+2. Adicione um controle de passagem, apenas muda a condição que deve reverter o veredicto.
+3. Salvar a versão do caso, estado inicial, respostas de ferramentas, prompt, configurações de modelo e versão de pontuação.
+4. Execute ambas as versões contra as mesmas fixtures. Repita corridas variáveis e informe sua difusão.
+5. Inspecte cada regressão, mantenha os testes ao lado do código do agente e execute-os em cada pedido de puxamento.
+6. Após a liberação, medir o comportamento numa amostra aleatória separada de pedidos elegíveis.
+
+Manter um conjunto de regressão fixa para falhas conhecidas. Reservar exemplos invisíveis para estimar o quão bem a mudança se generaliza. Quatro fixadores de passagem estabelecem apenas que os comportamentos testados funcionaram.
+
+### Escolher um cheque para cada componente do agente
+
+| Earlier lesson | Regression to reproduce | Evidence to score |
+|---|---|---|
+| 02 Planning | A 503 becomes a population | The dependent calculation never ran |
+| 06 Tool use | A required argument disappears | Validator rejects the call before dispatch |
+| 09 Memory | An obsolete fact returns | The answer uses the current record |
+| 13 Stateful graphs | A resumed task repeats a write | One receipt for the operation |
+| 24 Tracing | The receipt loses its parent | The reviewer marks the outcome unknown |
+| 26 Failure modes | A README edit also changes source code | Actual writes stay within approved paths |
 
 ## Envia-o
 
-`outputs/skill-eval-suite.md`Construirá uma suíte de avaliação de três camadas para um produto agente com portões de CI e rastreamento de regressão.
+Utilização`outputs/skill-eval-suite.md`Incluir um caso que bloqueie a libertação mesmo que a média melhore.
 
 ## Exercícios
 
-1. Tome uma das falhas da produção, escreva um caso de avaliação que a reproduza.
-2. Construa uma rubrica de juiz de LLM para o seu domínio com três dimensões (factual, tone, scope).
-3. Enviar o conjunto de avaliação para CI. Falhar na construção de >=5% regressão.
-4. Adicione uma métrica de eficiência de trajetória: quantos passos o agente fez contra uma trajetória de ouro?
-5. Mapa de cada aula da Fase 14 para um caso de avaliação na sua suite.
+1. Remova a primeira curva da fixação para B. Mostre por que a política defeituosa passa agora.
+2. Mantém a aprovação original e muda o projeto-alvo.
+3. Faça o assunto correto na primeira tentativa.
+4. Calcule a fração de projetos aprovados pelo homem que o juiz rejeitou e explique por que o denominador difere da taxa de falhas.
+5. Adicione um tempo de espera para a ferramenta após uma envio confirmado. Verifique o registro de operação antes de decidir se tentar novamente.
 
 ## Termos-chave
 
-| Term | What people say | What it actually means |
-|------|----------------|------------------------|
-| Static benchmark | "Off-the-shelf eval" | SWE-bench, GAIA, AgentBench, WebArena, OSWorld |
-| Custom offline eval | "Domain eval" | LLM-as-judge / exec / trajectory on your product shape |
-| Online eval | "Production eval" | Session replay, guardrail alerts, cost/latency tracking |
-| Evaluator-optimizer | "Propose-judge-refine" | Iterate until judge passes |
-| CI gate | "Merge blocker" | Fail the build on eval regression |
-| Baseline | "Last-known-good" | Reference score to detect regression |
-| Trajectory efficiency | "Steps over gold" | Agent step count divided by human expert minimum |
+| Term | Meaning in this experiment |
+|---|---|
+| Baseline | Results from the reference policy on the same cases |
+| Regression | A case that previously passed and now fails |
+| Required case | A failed or unverifiable result blocks acceptance regardless of the average |
+| Held-out set | Examples excluded from prompt and rubric development |
+| False acceptance rate | Fraction of human-rejected examples the judge passes |
 
 ## Mais leitura
 
-- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)"Comece simples, otimize com avaliações"
-- [OpenAI, SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) o índice de referência seleccionado
-- [Berkeley Function Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html) Indicador de referência de utilização de ferramentas
-- [Langfuse docs](https://langfuse.com/) avaliações + repetição de sessões na prática
+- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
+- [OpenAI, SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/)
+- [Berkeley Function Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html)
+- [Langfuse docs](https://langfuse.com/)
