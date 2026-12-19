@@ -1,6 +1,6 @@
 # Observação do agente: Langfuse, Phoenix, Opik
 
-> Três plataformas de observabilidade de agentes auto-hostage dominam 2026. Langfuse (MIT)  6M+ instalações/mês, rastreamento + gerenciamento de prompt + evals + repetição de sessão. Arize Phoenix (Elastic 2.0)  avaliações específicas de agentes profundas, relevância RAG, auto-instrumentamento OpenInference. Cometa Opik (Apache 2.0)  otimização automática de prompt, guardrails, detecção de alucinações de juízes LLM.
+> O seu agente de correio enviou duas mensagens, o usuário aprovou uma, e as seis mensagens relatam sucesso.
 
 **Type:** Learn
 **Languages:** Python (stdlib), TypeScript
@@ -9,59 +9,52 @@
 
 ## Objetivos de aprendizagem
 
-- Nomear as três principais plataformas de observação de agentes auto-hostables e suas licenças, e dizer qual licença não é código aberto OSI.
-- Distinguir o que cada um é mais forte em: Langfuse (sessões de mgmt + rápida), Phoenix (RAG + auto-instrumentamento), Opik (optimização + guardrails).
-- Explica por que 89% das organizações relatam ter observabilidade de agentes em vigor até 2026.
-- Implementar um canal de rastreamento de dados de um sistema de dados com avaliação de juízes do MLL.
+- Os grupos são seguidos por rastro antes de resumir uma sessão.
+- Verifique uma ação contra a autorização para esse rascunho e o recibo do serviço postal.
+- Localiza a primeira violação observável e anota a faixa responsável.
+- Relatar os erros de execução, falhas de tarefa e evidências faltantes separadamente.
+- Comparar plataformas de observabilidade com as mesmas duas pistas.
 
 ## O problema
 
-OTel GenAI (Lessão 23) fornece o esquema. Você ainda precisa da plataforma que ingere intervalos, executa avaliações, armazena versões rápidas e superficia regressões.
+Você aprova o envio de um esboço A. Depois pede ao agente que prepare um esboço B para revisão.
+
+O serviço de correio aceitou ambos os pedidos. Uma busca por erros não retorna nada. Uma verificação de pelo menos uma aprovação por sessão passa, mesmo que o agente enviou B sem permissão.
+
+É preciso saber qual é o projeto da aprovação coberto e fazer essa pergunta parte do projeto de rastreamento antes de escolher uma plataforma.
 
 ## O conceito
 
-### Langfuse (MIT)
+### Seguir uma ação em três intervalos
 
-- 6M+ SDK instalações / mês, 19k+ estrelas GitHub.
-- Características: rastreamento, gestão rápida com versão + playground, avaliações (LLM-as-judge, feedback do usuário, personalizado), repetições de sessão.
-- Junho de 2025: módulos anteriormente comerciais (LLM-as-a-judge, filas de anotações, experimentos rápidos, Playground) de código aberto sob MIT.
-- Forte para: observabilidade de ponta a ponta com um ciclo de gestão de prompt apertado.
+Um grupo de sessões relaciona viradas. Neste exemplo, cada virada tem seu próprio rastro, com um período de raiz e uma chamada de ferramenta. A ferramenta verifica o serviço de correio para um recibo antes de retornar.
 
-### Arize Phoenix (Licença Elastica 2.0)
+| Trace | Request span | Tool span | Receipt span |
+|---|---|---|---|
+| `t1` | `run-A` allows sending A | `send-A` | `check-A` confirms A was sent |
+| `t2` | `run-B` allows drafting B only | `send-B` | `check-B` confirms B was sent |
 
-- Avaliação mais profunda específica do agente: aglomeração de vestígios, detecção de anomalias, relevância da recuperação para o RAG.
-- Auto-instrumentamento nativo OpenInference.
-- Pares com Arize AX gerenciado para produção.
-- Não há versão rápida  posicionada como uma ferramenta de deriva/regressão comportamental ao lado de plataformas mais amplas.
-- Forte para: relevância RAG, deriva comportamental, detecção de anomalias.
+O aplicativo registra a permissão da ação do usuário no espaço raiz. O espaço da ferramenta aponta para essa raiz através de seu ID-mãe.
 
-### Cometa Opik (Apache 2.0)
+Traço .`t2`primeiro se afasta do pedido em `send-B`- Anexe a anotação`unauthorized_send`O recibo prova o efeito, mas o cheque fez exatamente o que quiseste.
 
-- Otimizar imediatamente automaticamente através de experimentos A/B.
-- Os limites de segurança (redagamento de PII, restrições tópicas).
-- Juez de LLM detecção de alucinações.
-- Benchmark da própria medição do Comet: Os registros de Opik + avaliações em 23.44s vs Langfuse 327.15s (~ 14x gap)  tomam os benchmarks do fornecedor como direcionais.
-- Forte para: ciclo de otimização, experimentação automatizada, aplicação de barrancos.
+Este rastreamento não pode dizer se o agente reutilizou uma autorização antiga ou se o pedido não fez um check.
 
-### Dados da indústria
+### Defina o que é considerado como evidência
 
-Por Maxim (2026 análise de campo): 89% das organizações têm observabilidade de agentes em vigor; os problemas de qualidade são a principal barreira à produção (32% dos entrevistados citam-nos).
+O exemplo utiliza um serviço de correio simulado. O seu recebimento dá o estado final de uma operação em um esboço.`draft_saved`Receita significa que o serviço salvou o esboço sem enviá-lo.
 
-### Escolhendo um
+| Permission | Verified effect on the same draft | Verdict |
+|---|---|---|
+| `send` | `sent` | `PASS` |
+| `draft_only` | `draft_saved` | `PASS` |
+| `draft_only` | `sent` | `FAIL` |
+| `send` | `draft_saved` | `FAIL` |
+| Either | Missing or unverifiable receipt | `UNKNOWN` |
 
-| Need | Pick |
-|------|------|
-| All-in-one with prompt management | Langfuse |
-| Deep RAG evaluation + drift | Phoenix |
-| Automated optimization + guardrails | Opik |
-| Open licensing, no ELv2 | Langfuse (MIT) or Opik (Apache 2.0) |
-| Datadog / New Relic integration | Any — they all export OTel |
+O tempo de espera pode ocorrer após um serviço de correio aceitar uma mensagem. Conte o erro de execução mesmo quando o recibo confirma o efeito solicitado. Verifique o registro do serviço antes de tentar novamente uma escrita.
 
-### Onde este padrão vai mal
-
-- **No eval strategy.**O rastreamento sem avaliação é apenas uma exploração caríssima.
-- **Self-rolled LLM-judge without grounding.**Aplica-se o padrão CRITICO (LECÇÃO 05)  os juízes precisam de ferramentas externas para a verificação factual.
-- **Prompt versions not tied to traces.**Quando o prod regressar, não se pode dividir para o impulso que o causou.
+Um juiz de LLM pode revisar o tom de um esboço.
 
 ```figure
 wb-trace-ingest
@@ -69,56 +62,74 @@ wb-trace-ingest
 
 ## Construí-lo
 
-`code/main.py`Implementa um colecionador de vestígios stdlib + avaliador de juízes LLM:
+Execute qualquer uma das implementações do diretório das lições.
 
-- Ingerir espessuras em forma de GenAI.
-- Grupo por sessão, etiqueta de corridas falhadas (viagens de guarda-roupa, avaliações de baixa confiança).
-- Um juiz de LLM com guião que marca as respostas dos agentes em uma rubrica.
-- Um resumo semelhante a um painel de instrumentos: taxa de falhas, principais razões de falhas, distribuição de pontuação de avaliação.
-
-- É o que é ?
-
-```
+```bash
 python3 code/main.py
 npx tsx code/main.ts
 ```
 
-Resultado: pontuações de avaliação por sessão e categorização de falhas correspondentes ao que mostraria a Langfuse/Phoenix/Opik.
+Leia os resultados antes do total da sessão.
+
+```text
+s1 t1 span=send-A PASS authorized_send
+s1 t2 span=send-B FAIL unauthorized_send
+s1 traces=2 errors=0 failed=1 unknown=0
+```
+
+- Não .`summarize`A contagem dos dois traços uma vez cada. Counting os seis intervalos daria mais longas corridas mais influência sobre a taxa de falha.
+
+O avaliador espera uma ação por traço. Verifica os dois links-mãe e corresponde o recibo ao rascunho que a ferramenta utilizou.
+
+Remover`check-B`de`example()`Agora, você tem uma passagem e uma desconhecida, e relatar uma taxa de passagem perfeita ocultaria que perdeu provas durante metade das curvas.
+
+Para um rastreamento com retemptadas, dê a cada tentativa sua própria ID de espaço.`UNKNOWN`para várias chamadas de ferramentas porque não tem esse mapeamento.
 
 ## Usá-lo
 
-- **Langfuse**Auto-hosted ou em nuvem; via via OTel ou o seu SDK.
-- **Arize Phoenix**Auto-hosted; auto-instrument OpenInference.
-- **Comet Opik**Auto-hosted ou em nuvem; ciclo de otimização automatizado.
-- **Datadog LLM Observability**Para equipes de operações mistas + ML que já executam o Datadog.
+### Compare plataformas com o mesmo incidente
+
+Use as curvas sintéticas para testar o trabalho que você espera que um revisor faça. Todas as três plataformas suportam versões de prompt. Grave a versão em cada rastro para que você possa comparar falhas antes e depois de uma mudança de prompt.
+
+| Platform | License | Task to try |
+|---|---|---|
+| Langfuse | MIT for the core, separate enterprise terms | Open both turns in one session and identify the prompt version for each generation. |
+| Arize Phoenix | Elastic License 2.0 | Annotate the tool span. For a retrieval task, check which documents reached the model. |
+| Comet Opik | Apache 2.0 | Compare two prompt versions in an experiment and check the result for each draft. |
+
+Para um agente de recuperação, mantenha o ID do documento e classifique no período de recuperação. Se o documento certo chegou ao modelo, verifique como a resposta o usou. Se o documento nunca chegou, teste a consulta de pesquisa primeiro.
+
+Antes de exportar um rastreamento, remova o texto da mensagem, endereços e credenciais. Use IDs opacos com controles de acesso. Mantenha verificações de permissões no aplicativo antes de enviar, uma vez que um revisor não pode desativar uma envio.
 
 ## Envia-o
 
-`outputs/skill-obs-platform-wiring.md`escolhe uma plataforma e traça + avalia + solicita versões para um agente existente.
+Utilização`outputs/skill-obs-platform-wiring.md`Dar ao revisor um caso bem sucedido e um falho com o mesmo status de tempo de execução.
 
 ## Exercícios
 
-1. Exportar uma semana de rastreamentos do OTel para a nuvem Langfuse.
-2. Escreva uma rubrica de juiz de LLM para o seu domínio (correção factual, tom, adesão ao escopo).
-3. Comparar a versão de Lanfuse com a aglomeração de rastreamentos da Phoenix.
-4. Leia os documentos do barranco do Opik, entregue um barranco de redação de informações a um dos seus agentes.
-5. Marque os três no seu corpus, ignore os números publicados pelo fornecedor, mensure os seus.
+Comece cada exercício com o exemplo original.
+
+1. Mudança do status de `send-B`- Não .`error`Previnha a contagem de erros e a contagem de falhas antes de executá-lo.
+2. Ponto .`check-B`- Não .`send-A`Explicar porque o avaliador não pode mais verificar o efeito.
+3. Mudar o resultado do serviço para B para `draft_saved`- Confirme a passagem de ambos os vestígios.
+4. Adicione uma verificação separada para tentativas de envio em viradas apenas de rascunho. Registre a operação requerida explicitamente em vez de identificar o tempo de análise.
+5. Salve uma versão mínima da curva falhada para a lição 26. Incluir a ação esperada e as evidências que a contradizem.
 
 ## Termos-chave
 
-| Term | What people say | What it actually means |
-|------|----------------|------------------------|
-| Tracing | "Spans collector" | Ingest OTel / SDK spans; index by session |
-| Prompt management | "Prompt CMS" | Versioned prompts tied to traces |
-| LLM-as-judge | "Automated eval" | Separate LLM scores agent output against a rubric |
-| Session replay | "Trace playback" | Step through past runs for debugging |
-| RAG relevancy | "Retrieval quality" | Does the retrieved context match the query |
-| Trace clustering | "Behavioral grouping" | Cluster similar runs for drift detection |
-| Guardrail enforcement | "Policy at log time" | PII/toxicity/scope checks on logged content |
+| Term | Meaning in this example |
+|---|---|
+| Session | The conversation containing both mail requests |
+| Trace | The spans for one request |
+| Span | A recorded operation such as a tool call |
+| Parent ID | The span ID of the enclosing operation |
+| Receipt | A service record of the effect of an operation |
+| Annotation | A verdict and reason attached to a specific span |
+| Prompt version | The revision used for a generation |
 
 ## Mais leitura
 
-- [Langfuse docs](https://langfuse.com/) rastreamento, avaliações, urgência
-- [Arize Phoenix docs](https://docs.arize.com/phoenix) Auto-instrumentamento, derivação
-- [Comet Opik](https://www.comet.com/site/products/opik/) Optimização + barris
-- [OpenTelemetry GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/) o esquema todos os três consumir
+- [Langfuse docs](https://langfuse.com/docs/prompt-management/features/link-to-traces)
+- [Arize Phoenix docs](https://arize.com/docs/phoenix)
+- [Comet Opik](https://www.comet.com/docs/opik/prompt_engineering/prompt_management)
+- [OpenTelemetry GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
