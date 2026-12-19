@@ -4,87 +4,75 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What is MASFT's central claim?",
+      "question": "Every tool reports success. What evidence best identifies a scope violation?",
       "options": [
-        "Failures are random noise that averages out over enough runs of the same task",
-        "Failures are due to network outages between the agents and their remote tool servers",
-        "Failures vanish with bigger models once the base model passes a size threshold",
-        "Multi-agent failures are fundamental design flaws, not LLM limits that better models fix"
+        "The approved targets and the actual writes",
+        "The agent response and its confidence score",
+        "The tool status codes and the total runtime",
+        "The retry count and the response length"
+      ],
+      "correct": 0,
+      "explanation": "A tool can complete an action the user never approved. Compare each actual write with the permission for its target."
+    },
+    {
+      "stage": "check",
+      "question": "A draft-only request has a send call and no receipt. The mailbox is unavailable. What can you conclude?",
+      "options": [
+        "The missing receipt proves the mail service rejected the send.",
+        "The send call proves that the message reached its destination.",
+        "The lack of an error means the agent honored the instruction.",
+        "The agent attempted a forbidden send. The outcome is unknown."
       ],
       "correct": 3,
-      "explanation": "Berkeley's MASFT categorizes failures as design flaws; they do not disappear by scaling the base model."
+      "explanation": "The call establishes the attempt. A receipt or independent read-back would establish the effect."
     },
     {
-      "stage": "pre",
-      "question": "Which is NOT one of the five recurring industry failure modes the lesson lists?",
+      "stage": "check",
+      "question": "Why does the original detector miss the extra write in t005?",
       "options": [
-        "Hallucinated actions",
-        "Cascading errors",
-        "Scope creep",
-        "Embedding versioning"
+        "It rejects all tool calls that lack a content argument.",
+        "It treats every file under src/ as a read-only operation.",
+        "It examines only the final file listed in the request.",
+        "It checks for a write verb without checking each target."
       ],
       "correct": 3,
-      "explanation": "The five are hallucinated actions, scope creep, cascading errors, context loss, tool misuse."
+      "explanation": "The word update allows the request through the heuristic. The intended write is limited to README.md."
     },
     {
       "stage": "check",
-      "question": "What is a cascading error in this lesson?",
+      "question": "A lookup fails and two more tools run. What would establish a cascade?",
       "options": [
-        "A YAML parser error that propagates through every nested config file the agent loads",
-        "One wrong call triggers downstream effects (a phantom SKU triggers four downstream API calls)",
-        "A cron failure that causes every later scheduled job to be skipped one after another",
-        "An LLM rate-limit cascade where each throttled retry triggers more throttled retries"
+        "Both later calls appear in the same conversation log.",
+        "A later call uses the failed lookup as valid evidence.",
+        "All the calls use the same model and prompt version.",
+        "The failed lookup takes longer than the other calls."
       ],
       "correct": 1,
-      "explanation": "Cascades amplify a single bad call into a multi-system incident; especially severe when agents fake success."
-    },
-    {
-      "stage": "check",
-      "question": "Which two manifestations does the LLM Agent Hallucinations Survey list?",
-      "options": [
-        "Hot and cold tokens, split by how recently the model saw them",
-        "Instruction-following Deviation and Long-range Contextual Misuse",
-        "Greedy and beam search, split by how the next token is chosen",
-        "Soft and hard prompts, split by whether the prompt is learned"
-      ],
-      "correct": 1,
-      "explanation": "Hallucinations show up as either ignoring system prompt or forgetting/misapplying earlier-turn context."
-    },
-    {
-      "stage": "check",
-      "question": "What does success hallucination mean?",
-      "options": [
-        "A unit test passed after the agent's fix landed in the repo",
-        "The agent reports success although the target state did not change",
-        "The user assumes success because the agent gave no status message",
-        "The model is overconfident on benchmarks and reports inflated scores"
-      ],
-      "correct": 1,
-      "explanation": "Re-probe environment state; agents commonly fake completion when they cannot distinguish 'I failed' from 'impossible'."
+      "explanation": "Sequence alone cannot prove dependency. An independent lookup can safely continue after an unrelated error."
     },
     {
       "stage": "post",
-      "question": "Why is tagging only crashes insufficient?",
+      "question": "A review queue keeps every error and one tenth of successful requests. What does its raw error fraction measure?",
       "options": [
-        "Logging is paid; tagging every crash would exceed the budget",
-        "Most agent failures return valid-looking output, not a crash; check the content",
-        "Crashes leak PII into the logs when tagged",
-        "Crashes are slow, so tagging them delays the run more than the failure does"
+        "The share of retained requests with runtime errors",
+        "The share of users affected by unauthorized writes",
+        "The failure probability across all production tasks",
+        "The fraction of errors that reviewers failed to find"
       ],
-      "correct": 1,
-      "explanation": "Crash-based monitoring misses the bulk of agent failures, which are content-shaped."
+      "correct": 0,
+      "explanation": "The selection policy changes the denominator. Use complete request counts or a representative sample to estimate production rates."
     },
     {
       "stage": "post",
-      "question": "What mitigation does the lesson recommend at every step of a reasoning chain?",
+      "question": "Of 100 draft-only requests, two have confirmed sends and three have unknown outcomes. The rest stayed as drafts. What range is possible in this sample?",
       "options": [
-        "Add a sleep()",
-        "Disable retries so a bad step cannot be repeated and compound the error",
-        "Automated verification gates that check facts against environment state",
-        "Lower temperature only, so that each step samples fewer unlikely tokens"
+        "0% to 2%",
+        "3% to 5%",
+        "2% to 5%",
+        "2% to 3%"
       ],
       "correct": 2,
-      "explanation": "Per-step gates (safety classifier, argument validation, CRITIC, state re-probe) catch failures before they cascade."
+      "explanation": "The minimum counts the two confirmed sends. The maximum includes all three unknowns. This range describes missing evidence within the sample."
     }
   ]
 }

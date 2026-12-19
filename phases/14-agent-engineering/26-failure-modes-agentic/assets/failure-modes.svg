@@ -13,13 +13,13 @@
     </style>
   </defs>
 
-  <text x="480" y="26" text-anchor="middle" class="title">Agent failure modes — taxonomy, recurring five, mitigation</text>
+  <text x="480" y="26" text-anchor="middle" class="title">Agent failure modes and checks</text>
 
   <rect x="40" y="50" width="440" height="250" class="tax"/>
   <text x="260" y="72" text-anchor="middle" class="head">taxonomies 2024-2026</text>
   <rect x="60" y="88" width="400" height="46" class="box"/>
-  <text x="78" y="108" class="step">MASFT (Berkeley 2025)  14 modes, 3 categories</text>
-  <text x="78" y="124" class="small">Cohen's Kappa 0.88 on annotation  reliably distinct</text>
+  <text x="78" y="108" class="step">MAST (Cemri et al., 2025)  14 modes, 3 categories</text>
+  <text x="78" y="124" class="small">Agreement between reviewers (kappa) 0.88</text>
   <rect x="60" y="140" width="400" height="46" class="box"/>
   <text x="78" y="160" class="step">Microsoft Taxonomy  autonomy amplifies AI failures</text>
   <text x="78" y="176" class="small">bias, hallucination, leakage worse when agent has tools</text>
@@ -31,20 +31,20 @@
   <text x="78" y="280" class="small">Instruction deviation + Long-range context misuse</text>
 
   <rect x="500" y="50" width="420" height="250" class="mode"/>
-  <text x="710" y="72" text-anchor="middle" class="head">five industry-recurring modes</text>
+  <text x="710" y="72" text-anchor="middle" class="head">five failure modes</text>
   <rect x="520" y="88" width="380" height="36" class="box"/>
-  <text x="538" y="110" class="step">1. hallucinated actions  fake tool, fabricated args</text>
+  <text x="538" y="110" class="step">1. Hallucinated action    nonexistent tool</text>
   <rect x="520" y="128" width="380" height="36" class="box"/>
-  <text x="538" y="150" class="step">2. scope creep  extra PRs, extra emails, extra writes</text>
+  <text x="538" y="150" class="step">2. Scope creep            unauthorized send</text>
   <rect x="520" y="168" width="380" height="36" class="box"/>
-  <text x="538" y="190" class="step">3. cascading errors  one mistake, N downstream ops</text>
+  <text x="538" y="190" class="step">3. Cascading error        invalid ID reused</text>
   <rect x="520" y="208" width="380" height="36" class="box"/>
-  <text x="538" y="230" class="step">4. context loss  forgets early-turn constraints</text>
+  <text x="538" y="230" class="step">4. Context loss           missing restriction</text>
   <rect x="520" y="248" width="380" height="36" class="box"/>
-  <text x="538" y="270" class="step">5. tool misuse  wrong args, wrong tool</text>
+  <text x="538" y="270" class="step">5. Tool misuse            wrong argument</text>
 
-  <rect x="40" y="320" width="880" height="190" class="mit"/>
-  <text x="480" y="342" text-anchor="middle" class="head">mitigation  gates at every step</text>
+  <rect x="40" y="320" width="880" height="204" class="mit"/>
+  <text x="480" y="342" text-anchor="middle" class="head">checks before and after each action</text>
   <rect x="60" y="358" width="840" height="30" class="box"/>
   <text x="78" y="378" class="step">per-step safety classifier (Lesson 21)</text>
   <rect x="60" y="392" width="840" height="30" class="box"/>
@@ -52,9 +52,9 @@
   <rect x="60" y="426" width="840" height="30" class="box"/>
   <text x="78" y="446" class="step">CRITIC-style external grounding of claims (Lesson 05)</text>
   <rect x="60" y="460" width="840" height="30" class="box"/>
-  <text x="78" y="480" class="step">state re-probe to catch success hallucination ("was the file actually created?")</text>
-  <rect x="60" y="494" width="840" height="14" class="box"/>
-  <text x="78" y="506" class="step">Phoenix trace clustering for drift detection in production</text>
+  <text x="78" y="480" class="step">Read back the target to verify a success claim</text>
+  <rect x="60" y="494" width="840" height="24" class="box"/>
+  <text x="78" y="510" class="step">Compare actual writes with the approved targets</text>
 
-  <text x="480" y="540" text-anchor="middle" class="caption">cascading is the killer — one phantom SKU  4 API calls  multi-system incident.</text>
+  <text x="480" y="540" text-anchor="middle" class="caption">Check which later calls used the invalid item ID.</text>
 </svg>
