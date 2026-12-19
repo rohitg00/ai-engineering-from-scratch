@@ -1,0 +1,20 @@
+{
+  "name": "ai-engineering-from-scratch",
+  "interface": {
+    "displayName": "AI Engineering from Scratch"
+  },
+  "plugins": [
+    {
+      "name": "ai-engineering-from-scratch",
+      "source": {
+        "source": "local",
+        "path": "./skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education"
+    }
+  ]
+}

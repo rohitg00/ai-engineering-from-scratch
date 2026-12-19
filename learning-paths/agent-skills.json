@@ -47,8 +47,8 @@
     }
   ],
   "invocation": {
-    "codex": "learn-agent-skills, or choose it from /skills",
-    "claudeCode": "/learn-agent-skills",
+    "codex": "$learn-agent-skills (standalone); $ai-engineering-from-scratch:learn-agent-skills (plugin); or choose it from /skills",
+    "claudeCode": "/learn-agent-skills; /ai-engineering-from-scratch:learn-agent-skills",
     "portableFallback": "Use learn-agent-skills to start or resume the Agent Skills Engineering path."
   },
   "conceptualFallback": "Read the website or each lesson's docs/en.md manually. Mark real-host discovery, invocation, script, update, and uninstall evidence pending until Node.js, npx, Python 3, a compatible host, and a writable install scope are available.",
