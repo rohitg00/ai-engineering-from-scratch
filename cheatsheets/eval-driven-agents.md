@@ -2,10 +2,10 @@
 id: eval-driven-agents
 title: Eval-Driven Agent Development
 code: ED
-subtitle: Run eval cases, gate merges, review with a rubric, and gate prompt and report changes. Python stdlib.
+subtitle: Compare cases by ID, check required outcomes and test the judge against human decisions.
 hue: 140
 sources: phases/14-agent-engineering/30-eval-driven-agent-development, phases/14-agent-engineering/38-verification-gates, phases/14-agent-engineering/39-reviewer-agent, projects/prompt-regression-tester, projects/report-judge
-source_hash: 59650a4ecbe2d8fb
+source_hash: 040846fa9f585cb0
 ---
 
 ## Builder to sign-off
@@ -34,10 +34,10 @@ from: phases/14-agent-engineering/30-eval-driven-agent-development/docs/en.md
 
 | Factor | Static benchmarks | Custom offline | Online |
 |---|---|---|---|
-| Examples | SWE-bench Verified, GAIA, BFCL V4 | LLM-as-judge, execution, trajectory | Session replays, guardrail alerts |
-| Use for | Cross-model comparison | Your product shape | Production behavior |
-| Measures | Broad capability | Right patches for your product | Per-step cost and latency |
-| Watch for | Contamination, 32.67% leakage | Judges hallucinate too | Tie each failure to a new case |
+| Examples | SWE-bench Verified, GAIA, BFCL V4 | Draft receipts, subject checks | Sampled production requests |
+| Use for | Cross-model comparison | Release decisions | Failure frequency |
+| Measures | Task performance | Changed outcomes per case | Outcomes, cost and latency |
+| Watch for | Training data overlap | Missing cases or receipts | Biased samples |
 
 ## Evaluator-optimizer loop
 type: flow
@@ -45,9 +45,9 @@ from: phases/14-agent-engineering/30-eval-driven-agent-development/code/main.py,
 
 1. **Proposer**: `case.proposer(feedback)` gives a candidate.
 2. **Judge**: `case.judge(candidate)` returns ok and a reason.
-3. **Refine**: the reason becomes the next feedback.
-4. **Stop**: after `max_rounds` the case fails.
-5. **CI gate**: `ci_gate` blocks a regression above the threshold.
+3. **Refine**: use the reason to revise unsent text.
+4. **Stop**: stop on success or at `max_rounds`.
+5. **CI gate**: `ci_gate` blocks required failures or an excessive drop.
 
 ## Run the lessons and projects
 type: command-table
@@ -104,7 +104,7 @@ from: phases/14-agent-engineering/30-eval-driven-agent-development/code/main.py,
 | Setting | Default | Note |
 |---|---|---|
 | `max_rounds` | 3 | Evaluator-optimizer rounds per case |
-| `regression_threshold` | 0.05 | `ci_gate` blocks above it |
+| `regression_threshold` | 0.05 | Allow a drop of at most 5 percentage points |
 | `COVERAGE_FLOOR_DEFAULT` | 0.80 | Below it is a block |
 | `COVERAGE_REGRESSION_DELTA` | 0.01 | Larger drop than the last merge blocks |
 | `release_gate` `min_pass` | 1.0 | Pass fraction in [0,1] |
@@ -149,10 +149,10 @@ from: phases/14-agent-engineering/30-eval-driven-agent-development/docs/en.md, p
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Eval scores are unreadable | No baseline | Store a last-known-good baseline |
-| Judge passes wrong output | LLM judge without grounding | Ground the judge on external tools |
-| Evals pass, production fails | Over-fitting to evals | Rotate cases |
-| False alarms in CI | Flaky, non-deterministic cases | Pin seeds, snapshot state |
+| Same rate, new failure | A gain offsets a loss | Compare results by case ID |
+| Judge accepts bad drafts | Agreement hides misses | Check misses among human failures |
+| Tests pass, users still report failures | Missing context | Replay the earlier turns |
+| Results vary | Different initial state | Save inputs and tool responses |
 | `refused to start: VERIFY_OVERRIDE_SECRET is unset` | No override secret | Set the env var, or `VERIFY_DEMO_MODE=1` for the demo |
 | `recording does not match cases` | Case list changed after recording | Make new recordings |
 | `model/settings changed; explicitly allow this experiment` | Baseline and candidate configs differ | Pass `--allow-configuration-change` |
@@ -173,7 +173,7 @@ type: tips
 from: phases/14-agent-engineering/30-eval-driven-agent-development/docs/en.md, phases/14-agent-engineering/38-verification-gates/docs/en.md, phases/14-agent-engineering/39-reviewer-agent/docs/en.md
 
 - Keep evals next to code. Run them in CI on every PR.
-- Map every guardrail and every learned rule to an eval case.
+- Pair a failing example with a passing control.
 - Write one report per task to `outputs/verification/<task_id>.json`.
 - Use `--strict` on release branches only. It is not the global default.
 - Run the reviewer on a 10-20 task calibration set after each prompt change.

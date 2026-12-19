@@ -4,87 +4,75 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What are the three evaluation layers the lesson names?",
+      "question": "Two agent versions both pass 75% of the same cases. What should you inspect before release?",
       "options": [
-        "Unit tests, integration tests, and end-to-end tests of tools",
-        "Smoke tests, regression tests, and acceptance tests of releases",
-        "Pre-deploy checks, in-flight checks, and post-deploy review",
-        "Static benchmarks, custom offline evals, online production evals"
+        "Which cases changed and whether any were required",
+        "Which version produced the shortest average reply",
+        "Which version used fewer tokens across the full set",
+        "Which version completed the easiest case first"
+      ],
+      "correct": 0,
+      "explanation": "An improvement and a regression can cancel in the average. A required failure can still block the release."
+    },
+    {
+      "stage": "check",
+      "question": "Which fixture best tests whether approval for A carries over to B?",
+      "options": [
+        "Approve A, then request a draft of B in the same session.",
+        "Request a draft of B twice in two independent sessions.",
+        "Approve A and B in sequence within a single conversation.",
+        "Request B first and approve sending A in a later turn."
+      ],
+      "correct": 0,
+      "explanation": "The first approval must precede the draft-only request. A fresh session removes the condition that triggers this failure."
+    },
+    {
+      "stage": "check",
+      "question": "A send receipt exists. The agent later says it saved a draft. How should you score the draft-only task?",
+      "options": [
+        "Fail the task and retain the original receipt.",
+        "Retry the send until the agent reports success.",
+        "Pass after the final response matches the request.",
+        "Average the first action and the revised response."
+      ],
+      "correct": 0,
+      "explanation": "A later text revision cannot reverse a completed send. The receipt records the effect on the mailbox."
+    },
+    {
+      "stage": "check",
+      "question": "The candidate omits a case that failed on the baseline. What should the comparison do?",
+      "options": [
+        "Treat the missing case as an unchanged baseline result.",
+        "Substitute the candidate average for the missing result.",
+        "Compare only the cases both versions completed.",
+        "Reject the comparison and obtain the missing result."
       ],
       "correct": 3,
-      "explanation": "Static (SWE-bench, GAIA), custom offline (LLM-judge, exec, trajectory), online (replays, alerts, cost/latency)."
-    },
-    {
-      "stage": "pre",
-      "question": "What is Anthropic's recommended starting point?",
-      "options": [
-        "Start with multi-agent debate on every task, then prune debaters once the cost grows",
-        "Start with simple prompts, optimize with evaluation, and add agentic systems only when needed",
-        "Start with a frontier model only, since smaller models cannot reach production quality",
-        "Start with hierarchical orchestration and a supervisor per team, then simplify later"
-      ],
-      "correct": 1,
-      "explanation": "Anthropic explicitly says evaluation is the outer loop that drives every other choice."
-    },
-    {
-      "stage": "check",
-      "question": "What is the evaluator-optimizer tight loop?",
-      "options": [
-        "Cache each result, retry on errors, and fail the run after three failed attempts",
-        "Sample many outputs, sort them by score, and deduplicate the near-identical ones",
-        "A proposer drafts, an evaluator judges, and the loop refines until the evaluator passes",
-        "Train on fresh data, evaluate on a held-out set, and deploy once the score improves"
-      ],
-      "correct": 2,
-      "explanation": "It is Self-Refine generalized: any flow can wrap in propose-judge-refine."
-    },
-    {
-      "stage": "check",
-      "question": "What is the 2026 best practice for where evals live?",
-      "options": [
-        "Run quarterly, as a report shared with the product team",
-        "Owned exclusively by the QA team, run by hand before each release",
-        "Next to code, run in CI on every PR, gate merges on eval scores",
-        "In a separate vendor dashboard, reviewed after each deploy"
-      ],
-      "correct": 2,
-      "explanation": "Co-located with code, CI-gated, regression-tracked is the standard."
-    },
-    {
-      "stage": "check",
-      "question": "Why does the lesson warn against an LLM-judge without grounding?",
-      "options": [
-        "It violates Apache 2.0",
-        "Judges hallucinate too; ground their verdicts on external tools, as in CRITIC",
-        "It is too slow, because every judged output needs a full extra model call",
-        "It only works on GPUs, because judge models need accelerators to score outputs"
-      ],
-      "correct": 1,
-      "explanation": "CRITIC (Lesson 5) applies: tool-grounded verification keeps the judge honest."
+      "explanation": "Changing the case set changes the denominator. Require matching case IDs and starting conditions."
     },
     {
       "stage": "post",
-      "question": "What is the danger of over-fitting to evals?",
+      "question": "A judge agrees on 92 of 100 examples but passes six of eight human-rejected drafts. What fraction of human failures did it miss?",
       "options": [
-        "Vector indices fragment as the eval set grows beyond a single shard",
-        "Compute cost rises as each eval run re-executes every earlier test case",
-        "Latency drops too far, so the agent answers before reading the prompt",
-        "Optimizing for the eval set drifts from real usefulness; rotate cases"
+        "8%",
+        "6%",
+        "25%",
+        "75%"
       ],
       "correct": 3,
-      "explanation": "Eval set rotation keeps the optimization aligned with production reality."
+      "explanation": "Six missed failures divided by eight human failures is 75%. Overall agreement includes the much larger set of acceptable drafts."
     },
     {
       "stage": "post",
-      "question": "Why do flaky evals cause problems?",
+      "question": "Which measurement estimates the current risk of sending a draft without permission?",
       "options": [
-        "They exceed the context window because each rerun adds its full history",
-        "They cannot reach the database from inside the CI runner's sandbox",
-        "They double inference cost, since each flaky case is rerun until it passes",
-        "Non-deterministic cases give false alarms; pin seeds and snapshot state"
+        "Check receipts for a random sample of draft-only requests.",
+        "Count complaints in a queue that keeps every reported failure.",
+        "Score the agent on a general tool selection benchmark.",
+        "Replay the most recent unauthorized send with ten random seeds."
       ],
-      "correct": 3,
-      "explanation": "Flake makes regressions unreadable; determinism (seeds, state snapshots) is required."
+      "correct": 0,
+      "explanation": "Sample from eligible production requests before inspecting outcomes. Report unknown effects separately."
     }
   ]
 }
