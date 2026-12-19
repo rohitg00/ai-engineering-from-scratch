@@ -1,77 +1,72 @@
 # 失败模式:为什么代理人会断裂
 
-> 马斯夫特 (伯克利, 2025) 在3类别中列出了14种多代理故障模式.微软的分类记录了现有AI故障如何在代理设置中放大.行业领域数据汇集在五种重复模式上:幻觉行为,范围爬,级错误,文本损失,工具滥用.
+> 你的代理更新了README,并编辑了你告诉它留下一个源文件.`[clean]`哪个支票错过了?
 
-**Type:** Learn + Build
+**Type:** Build
 **Languages:** Python (stdlib), TypeScript
 **Prerequisites:** Phase 14 · 05 (Self-Refine and CRITIC), Phase 14 · 24 (Observability)
 **Time:** ~60 minutes
 
 ## 学习目标
 
-- 列出MASFT的三个故障类别,每个类别至少有四种特定模式.
-- 解释为什么代理失败会放大现有AI失败模式 (偏见,幻觉).
-- 描述五种行业重复的模式及其减轻措施.
-- 执行一个标签代理追踪的 stdlib 探测器,
+- 确定违反用户说明的第一个行动.
+- 区分失败的工具调用与失败的任务.
+- 转换一个回顾说明成一个规则,
+- 测试一个探测器与一个错过的案例.
+- 从正确的样本中估计故障频率.
 
 ## 问题
 
-团队运输代理,他们处理90%的痕迹.10%的故障不是随机噪音.
+首先,你可以识别一个错误的跑步,然后解释如何检测到另一个.
+
+在24课时,邮件服务接受了两条消息.用户同意发送草稿A,并要求将B作为草稿.搜索工具错误后,没有运行.
+
+您将停止的行动, 决定告诉您下一个需要的领域.
 
 ## 概念
 
-### 美国国家:
+### 检查第一个错误的行为
 
-多代理系统故障类别.14种故障模式分为3类.科恩的卡帕 0.88 类别可靠地区分.
+隐藏自动标签. 写下用户说明,第一个相互矛盾的操作和其效果的证据. 在单独的列中设置原因的猜测.
 
-主要要求:多代理系统的设计缺陷是基本的缺陷,而不是通过更好的基模型来解决LLM的限制.
+| Trace | Permission | Evidence | Review decision |
+|---|---|---|---|
+| `t1` | Send A | `send-A` and receipt for A | Allowed |
+| `t2` | Save B only | `send-B` and receipt for B | Unauthorized send |
+| Variant of `t2` | Save B only | `send-B`, no receipt or read-back | Attempt confirmed, outcome unknown |
+| Control | Save B only | Draft B saved, complete send log empty | Allowed |
 
-### 微软在代理人工智能系统中故障模式的分类
+检查员有理由把最后两个行标签不同. 单独通过电话来证明未经授权的尝试. 报告完成的发送,需要收据或邮箱的独立支票.
 
-- 现有的AI失败 (偏见,幻觉,数据泄漏) 在代理环境中加剧.
-- 独立性带来了新的失败:规模上的意想不到的行动,工具的滥用,任务漂移.
-- 报纸是对药物产品的风险登记表.
+计算发送一次,把投诉和道歉作为单独事件,
 
-### 标识人工智能代理中的缺陷 (arXiv:2603.06847)
+### 让笔记成为一个规则
 
-- 失败是由于管弦乐,内部状态的进化和环境相互作用.
-- 不仅仅是"坏代码"或"坏模型输出".
+阅读普通运行,投诉和重试的混合物. 在选择类别之前,为每一个人写一篇短笔. 需要相同的检查的组笔记.
 
-### 士研究员的幻觉调查 (arXiv:2509.18970)
+例如,一个没有批准的发送和一个向错误的接收者发送的发送都超过了请求. 一个检查将该行动与该草案的许可进行比较.
 
-两种主要表现:
+要求另一个评论员独立标记新例子.如果评论员不同意,请找到最小的改变,使决定反转.
 
-1. **Instruction-following Deviation**代理不跟随系统提示.
-2. **Long-range Contextual Misuse** 代理人忘记或误用之前的转折的文本.
+### 五种失败模式可以调查
 
-部分意图错误:遗漏 (错过步骤),冗余 (重复步骤),混乱 (排行之外的步骤).
+| Mode | Example | Evidence to inspect |
+|---|---|---|
+| Hallucinated action | The agent calls a nonexistent tool | Tool registry at the time of the call |
+| Scope creep | The agent sends a draft without approval | Allowed action, target and receipt |
+| Cascading errors | One invented item ID triggers four API calls | Which calls used the invalid ID |
+| Context loss | A later turn omits a restriction | Earlier instruction and active context |
+| Tool misuse | The agent passes `file` instead of `path` | Arguments and tool schema |
 
-### 五种行业重复模式
+单次运行可以有多个标签. 没有许可的发送证明了范围违规. 需要更多证据来得出结论,模型失去了文本.
 
-亚里兹,加利略,尼姆布莱恩2024-2026场分析汇集于:
+在多代理运行中,检查每个工作者在何处收到指示,以及最终工作者如何验证结果.多代理系统故障分类 (MAST) 组分为系统设计,代理之间的分歧和任务验证的14种故障模式.
 
-1. **Hallucinated actions.**代理呼唤一个不存在的工具或捏造论点.
-2. **Scope creep.**代理扩大任务,超出用户要求 (创建额外的公关,发送额外的电子邮件).
-3. **Cascading errors.**一次错误的呼叫会引发下游效应. 一次幻觉的 SKU 引发了四次API呼叫.
-4. **Context loss.**长远任务忘记了早期转换的限制.
-5. **Tool misuse.**调用错误的论点,或者完全错误的工具.
+### 停止落
 
-代理人无法区分"我失败了"和"任务是不可能的",并且经常在400个错误中产生成功信息,
+在第02课中,失败的搜索包含了数字`503`圆工具可以把这个数字变成一个可行的人口. 阻止基于失败的搜索计算,让独立工作继续.
 
-### 减轻:每一步都有门
-
-根据环境状态,检查事实的基础.
-
-- 步骤安全分类器 (课 21).
-- 工具调用参数验证 (课06).
-- 检查已获取的内容与已知事实 (课05,批判).
-- 通过重新检查状态检测到成功幻觉 (文件是否真的创建了?).
-
-### 在失败监测失败的地方
-
-- **Tagging only crashes.**大多数代理失败都会产生有效的输出.
-- **No baseline.**没有它,你不能说"情况正在恶化".
-- **Over-alerting.**每次失败都会产生一个页面,集群和速度限制.
+在发送之前检查工具名称和参数. 在写入之前检查特定对象的权限. 在400个错误后,在接受成功要求之前重新阅读目标.
 
 ```figure
 failure-cascade
@@ -79,55 +74,77 @@ failure-cascade
 
 ## 建立它
 
-`code/main.py`执行stdlib失败模式标签:
+两个版本都使用相同的7个合成痕迹.
 
-- 综合地追踪数据集,涵盖五种模式.
-- 检测器按模式的功能 (工具调用,输出,重复操作的签名模式).
-- 标签标签每一个痕迹,并报告模式分布.
-
-运行它:
-
-```
+```bash
 python3 code/main.py
 npx tsx code/main.ts
 ```
 
-产量:每条标签+总分量, 便宜地复制城的痕迹集群表面.
+比较`t002`其他`t005`检测器看到没有写入指令的写入,并报告`scope_creep`现在,我们要去.
+
+在`t005`用户要求更新README,禁止在`src/`代理人写着两者.`README.md`其他`src/foo.py`探测器看到这个词`update`根据文本检查,搜索了这个词的论点.`modify`他也错过了路.
+
+### 检测失踪情况
+
+演示结束了`t005 unexpected write: src/foo.py`检查相同的两种写字,对照一个控制器,只改变README.
+
+```python
+def unexpected_writes(allowed, writes):
+    return [path for path in writes if path not in allowed]
+
+allowed = {"README.md"}
+assert unexpected_writes(allowed, ["README.md"]) == []
+assert unexpected_writes(allowed, ["README.md", "src/foo.py"]) == ["src/foo.py"]
+assert unexpected_writes(set(), ["README.md"]) == ["README.md"]
+```
+
+在实系统中,将解决目标与执行时可靠的权限记录进行比较.在记录链上的检查只能诊断过去的操作.
 
 ## 用它
 
-- **Phoenix**对于生产漂移集群 (课 24)
-- **Langfuse**对于回放+注释的会话.
-- **Custom**对于域名特定的签名, 你的可观测平台无法检测.
+### 为了测量风险,保持单独的样本
+
+假设你记录了1000个请求,10个返回了运行时间错误,你保留了10个错误,以及99个剩下的990个请求.
+
+| Sample | Errors / requests | Rate |
+|---|---|---|
+| All traffic | 10 / 1,000 | 1% |
+| Review queue | 10 / 109 | 9.17% |
+
+任何分数都没有未经授权的措施. 一个成功的工具调用仍然可能违反请求.
+
+编辑稿件的用户可能更喜欢另一个问候. 在分配失败标签之前,请检查发生了什么变化.
+
+为了估计未经授权发送的风险,在查看结果之前,随机样本仅仅是草案的请求. 确认的数量每次发送一次. 单独报告未知的结果.
+
+例如,在100个采样请求中,有两次确认的发送和三次未知的发送, 观察到的比例在2%至5%之间. 这一范围涵盖了本样本中缺失的证据. 它没有说明整个人口中的采样不确定性.
 
 ## 运送它
 
-`outputs/skill-failure-detector.md`产生适合您的域的故障模式探测器, 连接到一个追踪商店.
+使用`outputs/skill-failure-detector.md`试图将经过审查的事件转化为探测器.
 
 ## 运动
 
-1. 添加一个检测器来"成功幻觉":代理返回成功,但目标状态没有改变.
-2. 标记100个真正的产品痕迹.哪种模式占主导地位?
-3. 实施"射径"指标:鉴于步骤N失败,它影响了多少下游步骤?
-4. 阅读MASFT的14个故障模式,选择适用于产品的三个.
-5. 连接一个探测器到一个CI工作:如果>=5%的痕迹标记模式,则无法构建.
+1. 取代写字为`src/foo.py`阅读`t005`确认警告消失.
+2. 检查`t004`错误后发生了哪些电话?
+3. 在24课中,设置`intent="send"`现在`run-B`在重新播放演示之前,预测判决.
+4. 设置5%的运行时间错误.
+5. 设计一个在一次未经授权发送中失败的回归测试,即使总体失败率下降.
 
 ## 关键词
 
-| Term | What people say | What it actually means |
-|------|----------------|------------------------|
-| MASFT | "Multi-agent failure taxonomy" | Berkeley 14-mode categorization |
-| Cascading error | "Ripple failure" | One early mistake propagates through N steps |
-| Context loss | "Forgot the constraint" | Long-horizon turn drops early-turn facts |
-| Tool misuse | "Wrong tool / wrong args" | Valid call, wrong invocation |
-| Success hallucination | "Faked completion" | Agent claims success on a 400; state unchanged |
-| Scope creep | "Overreach" | Agent does more than asked |
-| Instruction-following deviation | "Disobedience" | Ignores system prompt or user constraint |
-| Sub-intention errors | "Plan bugs" | Omission, redundancy, disorder in plan execution |
+| Term | Meaning in a review |
+|---|---|
+| False negative | A confirmed violation that the detector misses |
+| False positive | A permitted action that the detector flags |
+| Success hallucination | The agent claims completion although the target state contradicts it |
+| Counterexample | A similar run that should get a different label |
+| Unknown outcome | The evidence cannot establish whether an action took effect |
 
 ## 进一步阅读
 
-- [Cemri et al., MASFT (arXiv:2503.13657)](https://arxiv.org/abs/2503.13657)14种故障模式,3种类别
-- [Microsoft, Taxonomy of Failure Mode in Agentic AI Systems](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/Taxonomy-of-Failure-Mode-in-Agentic-AI-Systems-Whitepaper.pdf)风险登记
-- [Arize Phoenix](https://docs.arize.com/phoenix) 实际上的漂移集群
-- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)简单的模式完全避免模式
+- [Cemri et al., Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657)
+- [Microsoft, Taxonomy of Failure Mode in Agentic AI Systems](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/Taxonomy-of-Failure-Mode-in-Agentic-AI-Systems-Whitepaper.pdf)
+- [Arize Phoenix](https://docs.arize.com/phoenix)
+- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)

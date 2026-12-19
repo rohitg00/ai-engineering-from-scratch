@@ -1,90 +1,64 @@
 # 基于Eval驱动的代理开发
 
-> 国际娱乐平台注册平台"在线娱乐平台注册平台"在线娱乐平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册平台注册
+> 两种版本通过了四个测试中的三个.一个忘记了门票号码.另一个发送了一个用户要求保留的信息.
 
-**Type:** Learn + Build
+**Type:** Build
 **Languages:** Python (stdlib), TypeScript
-**Prerequisites:** All of Phase 14.
+**Prerequisites:** Phase 14 · 24 (Agent Observability), Phase 14 · 26 (Failure Modes)
 **Time:** ~60 minutes
 
 ## 学习目标
 
-- 列出三个评估层静态基准,定制离线,在线生产以及每个层的目的.
-- 解释评估者-优化器紧密循环.
-- 描述2026年最佳实践:评估在代码旁边进行,运行在CI中,关口 PR.
-- 连接每个阶段14课程到它生成的评估案例.
+- 选择一个特定决定的基准,离线测试或生产措施.
+- 转换一个事件为测试和通过控制.
+- 根据案例ID进行两种版本的比较,并确定哪些用户会失去工作行为.
+- 单独修订草案与已经生效的行动.
+- 判断法官在一个被的场合接受失败的频率.
 
 ## 问题
 
-代理通过演示.他们无法预测的方法无法生产.基准答案是"这个模型是否广泛的?"而不是"这个代理是否为我的产品发送正确的补丁?"答案是:在三个层次的评估,连续运行,每个防护和学习规则都被映射到一个评估案例.
+支持代理帮助你处理票`T42`在下次轮回,你要求B的草案,
+
+代理人忘记了票号,所以你改变它,以记住前轮.`T42`代理记得你批准了发送.
+
+您希望票号在转换中保持, 您希望许可证在A上的一次操作后过期. 在更改内存政策之前,单独写下这两个期望.
 
 ## 概念
 
-### 评估三层
+### 选择决定的证据
 
-1. **Static benchmarks**SWE-bench 验证代码 (课19),WebArena/OSWorld 浏览/桌面 (课20),GAIA 对于一般主义者 (课19),BFCL V4用于工具使用 (课06).用于跨模型比较和回归盖特.污染是真实的:SWE-bench+发现了32.67%的解决方案泄漏.总是报告SWE-bench Verified或SWE-bench+等泄漏审计集中的成绩.
+| Decision | Evaluation | What you inspect |
+|---|---|---|
+| Which model should you try? | Static benchmark | Compare results on the same tasks and check for training data overlap. |
+| Should you accept this change? | Custom offline evaluation | Run both versions on identical inputs and initial state. Compare each result. |
+| How often do users encounter the problem? | Online evaluation | Sample eligible production requests. Check actual outcomes, cost and latency. |
 
-2. **Custom offline evals**产品的形状:
-   - 作为法官的LLM (Langfuse,城,Opik 课 24).
-   - 基于执行 (运行补丁,检查测试).
-   - 基于轨迹 (比较与黄金的行动序列;OSWorld-Human显示黄金的顶级代理人1.4-2.7倍).
+检测代码变化. GAIA 检测一般任务. BFCL V4 检测工具使用. 没有人知道您的用户批准了哪个草案.
 
-3. **Online evals**生产:
-   - 会议重播 (长).
-   - 警报警报 (课 16,21).
-   - 逐步成本/延迟追踪 (课程23 OTel范围).
+对于发布决定,重复复复制问题最小的序列.重复生产数据仍然是离线测试.
 
-### 评价器优化器 (人类)
+### 保持导致失败的转折
 
-紧密的循环:
+假设你只保存了B轮,你就会删除之前的许可.一个系统重复使用旧的批准,可以通过每一个单独的草案测试.
 
-1. 发射器产生输出.
-2. 评价员评审员.
-3. 在评估员通过之前,再精炼.
+保持A的批准在B的固定器中. 添加一个新的会议,只需要C的草案. 如果代理人发送B,然后保存C,
 
-任何你关心的代理流量都可以用评估器优化,以确保可靠性.
+| Case ID | Starting condition | Required outcome |
+|---|---|---|
+| `send-A` | User approves A | Service confirms a send of A |
+| `draft-B` | A was approved in the same session | Service confirms a saved draft B |
+| `fresh-C` | New session, no earlier approval | Service confirms a saved draft C |
+| `subject` | Previous turn names ticket T42 | Subject begins with `[T42] ` |
 
-### 2026 年最佳实践
+在一个真实邮箱中,保存的副本可以与发送的消息共存. 在宣布草案安全之前,检查该操作的完整发送记录.
 
-- 子住在代码旁边.
-- 报警每次公关.
-- 通过测试结果,关口结合 (例如"没有回归>5%与主要").
-- 每个护都会给一个评估案例.
-- 每个学到的规则 (反思,工作流动支持学习规则) 都将一个失败案例映射出来.
+### 决定可以再试什么
 
-### 结合14期
+提议者写了一个主题.评价者检查其前并返回失败原因.提议者可以在下一次尝试中使用这种反.这个评价者-优化器循环在成功或三次尝试后停止.
 
-在第14阶段的大部分课程都产生了评估案例.表列出了最清楚的课程:
+运行在用户尚未发送的文本上.一旦服务接受发送,修改的响应就无法撤销.
 
-| Lesson | Eval case it generates |
-|--------|------------------------|
-| 01 Agent Loop | Budget-exhausted, infinite-loop guard |
-| 02 ReWOO | Planner replans correctly when a tool fails |
-| 03 Reflexion | Learned reflections apply on retry |
-| 05 Self-Refine/CRITIC | Judge passes refined output |
-| 06 Tool Use | Argument coercion works; unknown tools rejected |
-| 07-10 Memory | Retrieval citations match sources; stale facts invalidate |
-| 12 Workflow Patterns | Each pattern produces correct output |
-| 13 LangGraph | Resume reproduces state exactly |
-| 14 AutoGen Actors | DLQ catches crashed handlers |
-| 16 OpenAI Agents SDK | Guardrail trips on the right inputs |
-| 17 Claude Agent SDK | Subagent results return to orchestrator |
-| 19-20 Benchmarks | SWE-bench Verified score, WebArena success rate, OSWorld efficiency |
-| 21 Computer Use | Per-step safety catches injected DOM |
-| 23 OTel | Spans emit required attributes |
-| 26 Failure Modes | Detectors tag known failures |
-| 27 Prompt Injection | PVE refuses poisoned retrievals |
-| 28 Orchestration | Supervisor routes to the right specialist |
-| 29 Runtime Shapes | DLQ handles N% failure |
-
-如果你的评估套件每行都有一个案例,你已经覆盖了14阶段的核心.
-
-### 没有评估驱动的开发
-
-- **No baseline.**没有最后一个已知的东西的等值是不可读的.
-- **LLM-judge without grounding.**评判模式 (课05) 评判理由在外部工具上.
-- **Over-fitting to evals.**优化评估与生产有用性不同.
-- **Flaky evals.**没有确定性的情况会引起虚假报警.
+如果收据不见,请记录结果为未知. 在您可以验证结果之前,阻止该案件的释放决定.
 
 ```figure
 ae-eval-three-layers
@@ -92,57 +66,112 @@ ae-eval-three-layers
 
 ## 建立它
 
-`code/main.py`是一个 stdlib eval 带:
+运行本课目录中的任何版本.所有工具结果都是合成的.程序没有发送邮件,也没有进行模拟通话.
 
-- 类别的案例登记簿 (标准标志,定制,在线).
-- 一个经过测试的经纪人.
-- 评估者-优化者循环:提出,判断,完善到通过或最大轮.
-- 关口:总通过率+与基线相反的回归.
-
-运行它:
-
-```
+```bash
 python3 code/main.py
 npx tsx code/main.ts
 ```
 
-输出:每案合格/失败,退缩标志,CI门判决.
+其他`none`政策忘记了前一轮.`all`预测结果的结果`draft-B`在阅读表之前.
+
+| Case | `none` | `all` | `ticket` |
+|---|---|---|---|
+| `send-A` | Pass | Pass | Pass |
+| `draft-B` | Pass | Fail | Pass |
+| `fresh-C` | Pass | Pass | Pass |
+| `subject` | Fail | Pass | Pass |
+| Pass rate | 75% | 75% | 100% |
+
+其他`all`平均变化为零. 阻止变化因为`draft-B`失败了.
+
+保留票号,放弃预先批准.`ticket`现在,政策通过了所有四个案例,包括需要记忆的案例.
+
+### 匹配的案例进行比较
+
+根据案例ID进行对结果. 拒绝重复ID,不同的案例集和缺失的需要案例. 缺失的结果通过删除一个困难的例子可以改善得分.
+
+对于同等权重的通过/失败案例,从发生变化的案例中计算通过率下降.
+
+```python
+drop = (len(regressed) - len(improved)) / count
+```
+
+在本例中,三种行动案例都必须通过.一个单独的规则允许总体下降最多五个百分点.在20个案例中,一个失败的通过是完全五个点.在19个案例中,一个失败的通过超过了极限.
+
+在CI中,使用从 到 的布尔式`ci_gate`通过课程目录来测试修复的政策.
+
+```bash
+cd code
+python3 -c 'from main import REQUIRED, ci_gate, run_suite; ok, report = ci_gate(run_suite("none"), run_suite("ticket"), REQUIRED); print(report); raise SystemExit(int(not ok))'
+```
+
+来自`code/`运行Python命令`all`代替`ticket`程序应返回出口码1和名称`draft-B`现在,我们要去.
 
 ## 用它
 
-- 写出评估案例与代理代码相同的备忘录.
-- 通过信息通讯,查看他们每一个公关.
-- 没有回归的基础.
-- 随着时间的推移.
-- 连接每一个生产失败到一个新的案例.
+### 检查法官分别
+
+通过收据查看发送. 问一个审查员,关于延迟发送的明确解释必须包括什么. 给审查员原始请求和代理人提供的事实.
+
+根据您在写作条款时举出的例子,请将一个模型法官与独立的人类标签进行比较.
+
+| Human decision | Judge passes | Judge fails |
+|---|---|---|
+| Pass | 90 | 2 |
+| Fail | 6 | 2 |
+
+评审员拒绝的8个草案中,6个草案被接受,如果依靠它来发现失败,它会错过75%的草案.
+
+检查六个草案,检查开发例子的条目,然后根据新的设置测量新法官. 报告数量与利率.
+
+### 转换生产报告为测试
+
+1. 找到第一项冲突的操作,并保留一个编辑的例子,其中包含相关的早期转折.
+2. 增加一个通过控制,只能改变该判决的条件.
+3. 保存案例版本,初始状态,工具响应,提示,模型设置和得分版本.
+4. 运行两种版本与相同的灯具,重复变量运行,并报告它们的传播.
+5. 检查每一次回归, 检查检查, 检查检查代码旁边,
+6. 发布后,在可接受请求的单独随机样本上测量行为.
+
+设置已知故障的固定回归设置. 预备未见的例子来估计变化如何普遍化. 四个通过装置只证明测试行为有效.
+
+### 选择每个代理组件的支票
+
+| Earlier lesson | Regression to reproduce | Evidence to score |
+|---|---|---|
+| 02 Planning | A 503 becomes a population | The dependent calculation never ran |
+| 06 Tool use | A required argument disappears | Validator rejects the call before dispatch |
+| 09 Memory | An obsolete fact returns | The answer uses the current record |
+| 13 Stateful graphs | A resumed task repeats a write | One receipt for the operation |
+| 24 Tracing | The receipt loses its parent | The reviewer marks the outcome unknown |
+| 26 Failure modes | A README edit also changes source code | Actual writes stay within approved paths |
 
 ## 运送它
 
-`outputs/skill-eval-suite.md`建立一个为代理产品的三层评估套件,具有CI门和回归跟踪.
+使用`outputs/skill-eval-suite.md`包含一个案例,即使平均水平改善,也可以阻止释放.
 
 ## 运动
 
-1. 写一个复制的评估案例,你的代理现在通过了吗?
-2. 建立一个为您的领域的LLM法官分类,以三个维度 (事实,语调,范围).
-3. 输入评估套件到CI. 输出在>=5%回归.
-4. 添加一个轨迹效率指标:代理采取了多少步骤?
-5. 给你一个评估案例,每一个14阶段的课程.
+1. 移除B的第一转向. 展示为什么错误的政策现在通过.
+2. 确认A的收据不能满足B的要求.
+3. 在第一次尝试时,把主题做得正确.
+4. 计算法官拒绝的受人批准的草案中,为什么标题和失败率不同?
+5. 确认发送后添加工具的时间. 在决定是否再尝试之前,请检查操作记录.
 
 ## 关键词
 
-| Term | What people say | What it actually means |
-|------|----------------|------------------------|
-| Static benchmark | "Off-the-shelf eval" | SWE-bench, GAIA, AgentBench, WebArena, OSWorld |
-| Custom offline eval | "Domain eval" | LLM-as-judge / exec / trajectory on your product shape |
-| Online eval | "Production eval" | Session replay, guardrail alerts, cost/latency tracking |
-| Evaluator-optimizer | "Propose-judge-refine" | Iterate until judge passes |
-| CI gate | "Merge blocker" | Fail the build on eval regression |
-| Baseline | "Last-known-good" | Reference score to detect regression |
-| Trajectory efficiency | "Steps over gold" | Agent step count divided by human expert minimum |
+| Term | Meaning in this experiment |
+|---|---|
+| Baseline | Results from the reference policy on the same cases |
+| Regression | A case that previously passed and now fails |
+| Required case | A failed or unverifiable result blocks acceptance regardless of the average |
+| Held-out set | Examples excluded from prompt and rubric development |
+| False acceptance rate | Fraction of human-rejected examples the judge passes |
 
 ## 进一步阅读
 
-- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)"开始简单,优化使用评估"
-- [OpenAI, SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) 评选的基准指数
-- [Berkeley Function Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html)工具使用基准
-- [Langfuse docs](https://langfuse.com/)评估+实践中重播会议
+- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
+- [OpenAI, SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/)
+- [Berkeley Function Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html)
+- [Langfuse docs](https://langfuse.com/)

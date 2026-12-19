@@ -1,6 +1,6 @@
 # 监测人员:兰格斯,城,奥皮克
 
-> 龙 (MIT)  6M+安装/月,追踪+提示管理+评估+会议重播.阿里兹 (Elastic 2.0)  深度特异性代理评估,RAG相关性,开放式自动仪器化.彗星Opik (Apache 2.0) 自动提示优化,护,LLM法官幻觉检测.
+> 你的邮件代理发送了两个消息,用户批准了一个.所有六个传递都报告成功.
 
 **Type:** Learn
 **Languages:** Python (stdlib), TypeScript
@@ -9,59 +9,52 @@
 
 ## 学习目标
 
-- 举个三个顶级的自主主机器人可观测平台及其许可证,
-- 区分每个人都最强大的:Langfuse (即时mgmt + 会议),Phoenix (RAG + 自动仪器),Opik (优化 + 护).
-- 解释为什么89%的组织报告到2026年将有代理可观察性.
-- 实施一个由线路到仪表板的线路,包括法师评审.
+- 在你总结一个会议之前,
+- 检查该草案的许可和邮政服务的收据.
+- 查找第一个可观察的违规行为,并注释负责的跨度.
+- 单独报告运行时间错误,任务失败和缺失证据.
+- 比较可观测平台的两个痕迹.
 
 ## 问题
 
-您仍然需要一个平台,可以吸收跨度,运行评估,存储提示版本和表面回归.
+你同意发送草稿A,然后请代理人准备草稿B进行审查.
+
+邮政服务接受了两项请求. 搜索错误没有回报. 检查每次至少一次批准,即使代理没有许可地发送B.
+
+在选择平台之前,你需要知道哪个草案被批准.
 
 ## 概念
 
-### 拉恩福斯 (MIT)
+### 按照三个跨度进行一个操作
 
-- 个月安装6M+SDK,GitHub星星为19k+
-- 功能:追踪,即时管理,版本化+游乐场,评估 (LLM作为评审,用户反,定制),会议重复.
-- 2025年6月:以前的商业模块 (LLM-as-a-judge,注释队列,即时实验,游乐场) 在MIT下开源.
-- 最强的:端到端可观测性,紧密的快速管理循环.
+会议组组相关的转折. 在这个例子中,每个转折都有自己的痕迹,有一个根跨度和一个工具调用.工具在返回之前检查邮件服务是否收到收据.
 
-### 鱼 (弹性许可证 2.0)
+| Trace | Request span | Tool span | Receipt span |
+|---|---|---|---|
+| `t1` | `run-A` allows sending A | `send-A` | `check-A` confirms A was sent |
+| `t2` | `run-B` allows drafting B only | `send-B` | `check-B` confirms B was sent |
 
-- 具体的特征评估:痕迹集群,异常检测,RAG检索相关性.
-- 基于原生开放式传输的自动仪器.
-- 配对管理的Arize AX生产.
-- 没有即时版本 作为一个漂移/行为回归工具与更广泛的平台一起定位.
-- 最强的:RAG相关性,行为漂移,异常检测.
+应用程序记录了用户操作的权限在根跨度上.工具跨度通过其母 ID 指向该根.收件跨度指向工具调用.
 
-### 彗星奥皮克 (Apache 2.0)
+痕迹`t2`首先从请求中偏离`send-B`附注释`unauthorized_send`收据证明了效果,但支票本身做了你想要的.
 
-- 通过A/B实验进行自动化快速优化.
-- 防护护 (PII编辑,现场限制).
-- 士的幻觉检测.
-- 根据彗星自身的测量标准:在 23.44s 与 Langfuse 327.15s 的Opik 记录 + 评估 (~ 14x 差距)  取出供应商的标准作为方向性.
-- 最强用于:优化循环,自动化实验,防护.
+为了区分这些原因,请在发送地点记录批准身份证和决定.
 
-### 产业数据
+### 定义什么是证据
 
-根据马克思 (2026年实地分析):89%的组织有代理可观察性;质量问题是生产的最大障碍 (32%的受访者引用它们).
+通过模拟邮件服务,该服务的收件显示了一个草案的最后状态.`draft_saved`收件意味着服务没有发送该草案,保存了该草案.
 
-### 选择一个
+| Permission | Verified effect on the same draft | Verdict |
+|---|---|---|
+| `send` | `sent` | `PASS` |
+| `draft_only` | `draft_saved` | `PASS` |
+| `draft_only` | `sent` | `FAIL` |
+| `send` | `draft_saved` | `FAIL` |
+| Either | Missing or unverifiable receipt | `UNKNOWN` |
 
-| Need | Pick |
-|------|------|
-| All-in-one with prompt management | Langfuse |
-| Deep RAG evaluation + drift | Phoenix |
-| Automated optimization + guardrails | Opik |
-| Open licensing, no ELv2 | Langfuse (MIT) or Opik (Apache 2.0) |
-| Datadog / New Relic integration | Any — they all export OTel |
+邮件服务接收发送后可能会出现停机.即使收件确认请求效果,也可计算运行时间错误. 在再次尝试写之前,请检查服务记录.
 
-### 在这个模式出现错误的地方
-
-- **No eval strategy.**没有评估的追踪只是昂贵的伐木.
-- **Self-rolled LLM-judge without grounding.**法官需要外部工具来验证事实.
-- **Prompt versions not tied to traces.**当子退后,你不能分离到导致的提示.
+法律法官可以审查草案的语调. 确定性检查可以直接与服务记录进行比较.
 
 ```figure
 wb-trace-ingest
@@ -69,56 +62,74 @@ wb-trace-ingest
 
 ## 建立它
 
-`code/main.py`执行一个STDlib追踪收集器+LLM评审员:
+两个应用程序都在课程目录中运行,两个都在线运行,没有发送邮件.
 
-- 摄入基因AI形状的.
-- 按会议组,标签失败运行 (防护轨道旅行,低信心评估).
-- 写作的法师法官,在一个类别上评分代理的反应.
-- 像仪表板这样的总结:失败率,最大的失败原因,评估分数分布.
-
-运行它:
-
-```
+```bash
 python3 code/main.py
 npx tsx code/main.ts
 ```
 
-输出:每次会议的评分和失败分类,与兰格斯/尼克斯/奥皮克所显示的相匹配.
+在会议总数之前,阅读跟踪结果.
+
+```text
+s1 t1 span=send-A PASS authorized_send
+s1 t2 span=send-B FAIL unauthorized_send
+s1 traces=2 errors=0 failed=1 unknown=0
+```
+
+在`summarize`按会议 ID 进行组合,然后按痕迹 ID 计算两个痕迹一次. 计算六个跨度将给出更长的运行对失败率的影响.
+
+评估员预计每次每次都会采取一项行动.它检查了两个主链接,并将收据与工具使用的草案匹配.即使用户批准发送请求的草案,确认发送不同的草案也会失败.
+
+删除`check-B`其他`example()`报告完美的通过率将隐藏你失去了证据的半圈.
+
+为了追踪复试,给每个尝试一个自己的跨度ID. 通过操作ID进行组尝试,并在收件中计算不同的消息ID. 举例返回`UNKNOWN`由于它缺乏该地图.
 
 ## 用它
 
-- **Langfuse**通过 OTel 或其 SDK 进行自主托管或云端;
-- **Arize Phoenix**自主托管;自动工具OpenInference.
-- **Comet Opik**自主托管或云;自动化优化循环.
-- **Datadog LLM Observability**对于已经运行Datadog的混合运营+ML团队.
+### 与同一个事件相比
+
+通过合成转换来测试你希望评审员做的工作.三个平台都支持快速版本.记录每条线程的版本,以便你在快速更改之前和之后可以比较失败.
+
+| Platform | License | Task to try |
+|---|---|---|
+| Langfuse | MIT for the core, separate enterprise terms | Open both turns in one session and identify the prompt version for each generation. |
+| Arize Phoenix | Elastic License 2.0 | Annotate the tool span. For a retrieval task, check which documents reached the model. |
+| Comet Opik | Apache 2.0 | Compare two prompt versions in an experiment and check the result for each draft. |
+
+如果文件是返回的,请保留文件 ID,并按返回时间进行排名. 如果正确的文件达到模型,请检查答案如何使用它. 如果文件从未到达,请先测试搜索查询.
+
+在出口后踪之前,删除消息文本,地址和凭证.使用具有访问控制的不透明ID.在发送之前,请在应用程序中进行权限检查,因为审查员无法撤销发送.
 
 ## 运送它
 
-`outputs/skill-obs-platform-wiring.md`选择一个平台,将其追踪+评估+提示版本传输到现有代理中.
+使用`outputs/skill-obs-platform-wiring.md`给审稿人一个成功案例和一个失败案例,
 
 ## 运动
 
-1. 导出一周的OTel痕迹到Langfuse云.哪些会议失败了?为什么?
-2. 写一个法师法官的专业 (事实正确性,语调,范围遵守).测试50个线索.
-3. 让我们比较Langfuse的快速版本与尼克斯的追踪集群.
-4. 读一读奥皮克的护文件,向你的代理人之一运行一个 PII编辑护.
-5. 忽略出售商发布的数字, 测量自己的数字.
+开始每次练习,用原始的例子.
+
+1. 改变该类型的状态`send-B`为了`error`在运行之前,预测错误和失败数量.
+2. 问题`check-B`在`send-A`解释为什么评估人员不能再验证效果.
+3. 改变服务结果为B为 `draft_saved`确认两条痕迹都通过了. 解释为什么单独检查不能检测到被阻止的发送尝试.
+4. 添加单独检查试图发送的仅在草案转换. 记录要求的操作明确而不是解析跨度ID.
+5. 保存失败转折的最小版本,为第26课.
 
 ## 关键词
 
-| Term | What people say | What it actually means |
-|------|----------------|------------------------|
-| Tracing | "Spans collector" | Ingest OTel / SDK spans; index by session |
-| Prompt management | "Prompt CMS" | Versioned prompts tied to traces |
-| LLM-as-judge | "Automated eval" | Separate LLM scores agent output against a rubric |
-| Session replay | "Trace playback" | Step through past runs for debugging |
-| RAG relevancy | "Retrieval quality" | Does the retrieved context match the query |
-| Trace clustering | "Behavioral grouping" | Cluster similar runs for drift detection |
-| Guardrail enforcement | "Policy at log time" | PII/toxicity/scope checks on logged content |
+| Term | Meaning in this example |
+|---|---|
+| Session | The conversation containing both mail requests |
+| Trace | The spans for one request |
+| Span | A recorded operation such as a tool call |
+| Parent ID | The span ID of the enclosing operation |
+| Receipt | A service record of the effect of an operation |
+| Annotation | A verdict and reason attached to a specific span |
+| Prompt version | The revision used for a generation |
 
 ## 进一步阅读
 
-- [Langfuse docs](https://langfuse.com/)追踪,评估,提示
-- [Arize Phoenix docs](https://docs.arize.com/phoenix)自动仪器,漂移
-- [Comet Opik](https://www.comet.com/site/products/opik/)优化+防护
-- [OpenTelemetry GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)三种方案都消耗
+- [Langfuse docs](https://langfuse.com/docs/prompt-management/features/link-to-traces)
+- [Arize Phoenix docs](https://arize.com/docs/phoenix)
+- [Comet Opik](https://www.comet.com/docs/opik/prompt_engineering/prompt_management)
+- [OpenTelemetry GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
