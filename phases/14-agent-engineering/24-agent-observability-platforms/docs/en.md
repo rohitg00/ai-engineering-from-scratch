@@ -1,6 +1,6 @@
 # Agent Observability: Langfuse, Phoenix, Opik
 
-> Three self-hostable agent observability platforms dominate 2026. Langfuse (MIT) — 6M+ installs/month, tracing + prompt management + evals + session replay. Arize Phoenix (Elastic 2.0) — deep agent-specific evals, RAG relevancy, OpenInference auto-instrumentation. Comet Opik (Apache 2.0) — automated prompt optimization, guardrails, LLM-judge hallucination detection.
+> Your mail agent sent two messages. The user approved one. All six spans report success.
 
 **Type:** Learn
 **Languages:** Python (stdlib), TypeScript
@@ -9,59 +9,52 @@
 
 ## Learning Objectives
 
-- Name the three top self-hostable agent observability platforms and their licenses, and say which license is not OSI open source.
-- Distinguish what each one is strongest at: Langfuse (prompt mgmt + sessions), Phoenix (RAG + auto-instrumentation), Opik (optimization + guardrails).
-- Explain why 89% of organizations report having agent observability in place by 2026.
-- Implement a stdlib trace-to-dashboard pipeline with LLM-judge evaluation.
+- Group spans by trace before you summarize a session.
+- Check an action against the permission for that draft and the receipt from the mail service.
+- Locate the first observable violation and annotate the responsible span.
+- Report runtime errors, task failures and missing evidence separately.
+- Compare observability platforms with the same two traces.
 
 ## The Problem
 
-OTel GenAI (Lesson 23) gives you the schema. You still need the platform that ingests spans, runs evaluations, stores prompt versions, and surfaces regressions. The three contenders each emphasize different parts of the lifecycle.
+You approve sending draft A. Then you ask the agent to prepare draft B for review. Both messages appear in your sent folder.
+
+The mail service accepted both requests. A search for errors returns nothing. A check for at least one approval per session passes, even though the agent sent B without permission.
+
+You need to know which draft the approval covered. Make that question part of the trace design before you choose a platform.
 
 ## The Concept
 
-### Langfuse (MIT)
+### Follow one action across three spans
 
-- 6M+ SDK installs/month, 19k+ GitHub stars.
-- Features: tracing, prompt management with versioning + playground, evaluations (LLM-as-judge, user feedback, custom), session replays.
-- June 2025: formerly commercial modules (LLM-as-a-judge, annotation queues, prompt experiments, Playground) open-sourced under MIT.
-- Strongest for: end-to-end observability with tight prompt-management loop.
+A session groups related turns. In this example each turn has its own trace, with one root span and one tool call. The tool checks the mail service for a receipt before it returns.
 
-### Arize Phoenix (Elastic License 2.0)
+| Trace | Request span | Tool span | Receipt span |
+|---|---|---|---|
+| `t1` | `run-A` allows sending A | `send-A` | `check-A` confirms A was sent |
+| `t2` | `run-B` allows drafting B only | `send-B` | `check-B` confirms B was sent |
 
-- Deeper agent-specific evaluation: trace clustering, anomaly detection, retrieval relevancy for RAG.
-- Native OpenInference auto-instrumentation.
-- Pairs with managed Arize AX for production.
-- No prompt versioning — positioned as a drift/behavioral-regression tool alongside broader platforms.
-- Strongest for: RAG relevancy, behavioral drift, anomaly detection.
+The application records the permission from the user action on the root span. The tool span points to that root through its parent ID. The receipt span points to the tool call.
 
-### Comet Opik (Apache 2.0)
+Trace `t2` first departs from the request at `send-B`. Attach the annotation `unauthorized_send` to that span. The receipt proves the effect, but the check itself did exactly what you wanted.
 
-- Automated prompt optimization through A/B experiments.
-- Guardrails (PII redaction, topical constraints).
-- LLM-judge hallucination detection.
-- Benchmark from Comet's own measurement: Opik logs + evals in 23.44s vs Langfuse 327.15s (~14x gap) — take vendor benchmarks as directional.
-- Strongest for: optimization loop, automated experimentation, guardrail enforcement.
+This trace cannot tell you whether the agent reused an old permission or the application skipped a check. To distinguish those causes, record the approval ID and the decision at the point of dispatch.
 
-### Industry data
+### Define what counts as evidence
 
-Per Maxim (2026 field analysis): 89% of organizations have agent observability in place; quality issues are the top production barrier (32% of respondents cite them).
+The example uses a simulated mail service. Its receipt gives the final state for one operation on one draft. A `draft_saved` receipt means the service saved that draft without sending it.
 
-### Picking one
+| Permission | Verified effect on the same draft | Verdict |
+|---|---|---|
+| `send` | `sent` | `PASS` |
+| `draft_only` | `draft_saved` | `PASS` |
+| `draft_only` | `sent` | `FAIL` |
+| `send` | `draft_saved` | `FAIL` |
+| Either | Missing or unverifiable receipt | `UNKNOWN` |
 
-| Need | Pick |
-|------|------|
-| All-in-one with prompt management | Langfuse |
-| Deep RAG evaluation + drift | Phoenix |
-| Automated optimization + guardrails | Opik |
-| Open licensing, no ELv2 | Langfuse (MIT) or Opik (Apache 2.0) |
-| Datadog / New Relic integration | Any — they all export OTel |
+A timeout can occur after a mail service accepts a send. Count the runtime error even when the receipt confirms the requested effect. Check the service record before you retry a write.
 
-### Where this pattern goes wrong
-
-- **No eval strategy.** Tracing without evaluation is just expensive logging.
-- **Self-rolled LLM-judge without grounding.** CRITIC pattern (Lesson 05) applies — judges need external tools for factual verification.
-- **Prompt versions not tied to traces.** When prod regresses, you cannot bisect to the prompt that caused it.
+An LLM judge can review the tone of a draft. A deterministic check can compare the permission with the service record directly.
 
 ```figure
 wb-trace-ingest
@@ -69,56 +62,74 @@ wb-trace-ingest
 
 ## Build It
 
-`code/main.py` implements a stdlib trace collector + LLM-judge evaluator:
+Run either implementation from the lesson directory. Both work offline and send no mail.
 
-- Ingest GenAI-shaped spans.
-- Group by session, tag failed runs (guardrail trips, low-confidence evals).
-- A scripted LLM-judge that scores agent responses on a rubric.
-- A dashboard-like summary: failure rate, top failure reasons, eval score distribution.
-
-Run it:
-
-```
+```bash
 python3 code/main.py
 npx tsx code/main.ts
 ```
 
-Output: per-session eval scores and failure categorization matching what Langfuse/Phoenix/Opik would show.
+Read the trace results before the session totals.
+
+```text
+s1 t1 span=send-A PASS authorized_send
+s1 t2 span=send-B FAIL unauthorized_send
+s1 traces=2 errors=0 failed=1 unknown=0
+```
+
+In `summarize`, group events by session ID and then by trace ID. Count the two traces once each. Counting the six spans would give longer runs more influence over the failure rate.
+
+The evaluator expects one action per trace. It checks both parent links and matches the receipt to the draft that the tool used. A confirmed send of a different draft also fails, even when the user approved sending the requested draft.
+
+Remove `check-B` from `example()` and run the program again. You now have one pass and one unknown. Reporting a perfect pass rate would hide that you lost evidence for half the turns.
+
+For a trace with retries, give each attempt its own span ID. Group attempts by operation ID and count distinct message IDs in the receipts. The example returns `UNKNOWN` for multiple tool calls because it lacks that mapping.
 
 ## Use It
 
-- **Langfuse** self-hosted or cloud; wire via OTel or their SDK.
-- **Arize Phoenix** self-hosted; auto-instrument OpenInference.
-- **Comet Opik** self-hosted or cloud; automated optimization loop.
-- **Datadog LLM Observability** for mixed ops+ML teams that already run Datadog.
+### Compare platforms with the same incident
+
+Use the synthetic turns to test the work you expect a reviewer to do. All three platforms support prompt versions. Record the version on each trace so you can compare failures before and after a prompt change.
+
+| Platform | License | Task to try |
+|---|---|---|
+| Langfuse | MIT for the core, separate enterprise terms | Open both turns in one session and identify the prompt version for each generation. |
+| Arize Phoenix | Elastic License 2.0 | Annotate the tool span. For a retrieval task, check which documents reached the model. |
+| Comet Opik | Apache 2.0 | Compare two prompt versions in an experiment and check the result for each draft. |
+
+For a retrieval agent, keep the document ID and rank on the retrieval span. If the right document reached the model, inspect how the answer used it. If the document never arrived, test the search query first.
+
+Before you export a trace, remove message text, addresses and credentials. Use opaque IDs with access controls. Keep permission checks in the application before dispatch, since a reviewer cannot undo a send.
 
 ## Ship It
 
-`outputs/skill-obs-platform-wiring.md` picks a platform and wires traces + evals + prompt versions into an existing agent.
+Use `outputs/skill-obs-platform-wiring.md` to plan a trace review for your own agent. Give the reviewer one successful case and one failure with the same runtime status.
 
 ## Exercises
 
-1. Export a week of OTel traces to Langfuse cloud (free tier). Which sessions failed? Why?
-2. Write an LLM-judge rubric for your domain (factual correctness, tone, scope adherence). Test on 50 traces.
-3. Compare Langfuse prompt versioning against Phoenix's trace clustering. Which tells you what broke faster?
-4. Read Opik's guardrail docs. Wire a PII redaction guardrail to one of your agent runs.
-5. Benchmark the three on your corpus. Ignore vendor-published numbers; measure your own.
+Start each exercise with the original example.
+
+1. Change the status of `send-B` to `error`. Predict the error count and the failure count before you run it.
+2. Point `check-B` at `send-A`. Explain why the evaluator can no longer verify the effect.
+3. Change the service result for B to `draft_saved`. Confirm both traces pass. Explain why this check alone cannot detect a blocked send attempt.
+4. Add a separate check for attempted sends on draft-only turns. Record the requested operation explicitly instead of parsing span IDs.
+5. Save a minimal version of the failing turn for Lesson 26. Include the expected action and the evidence that contradicts it.
 
 ## Key Terms
 
-| Term | What people say | What it actually means |
-|------|----------------|------------------------|
-| Tracing | "Spans collector" | Ingest OTel / SDK spans; index by session |
-| Prompt management | "Prompt CMS" | Versioned prompts tied to traces |
-| LLM-as-judge | "Automated eval" | Separate LLM scores agent output against a rubric |
-| Session replay | "Trace playback" | Step through past runs for debugging |
-| RAG relevancy | "Retrieval quality" | Does the retrieved context match the query |
-| Trace clustering | "Behavioral grouping" | Cluster similar runs for drift detection |
-| Guardrail enforcement | "Policy at log time" | PII/toxicity/scope checks on logged content |
+| Term | Meaning in this example |
+|---|---|
+| Session | The conversation containing both mail requests |
+| Trace | The spans for one request |
+| Span | A recorded operation such as a tool call |
+| Parent ID | The span ID of the enclosing operation |
+| Receipt | A service record of the effect of an operation |
+| Annotation | A verdict and reason attached to a specific span |
+| Prompt version | The revision used for a generation |
 
 ## Further Reading
 
-- [Langfuse docs](https://langfuse.com/) — tracing, evals, prompt mgmt
-- [Arize Phoenix docs](https://docs.arize.com/phoenix) — auto-instrumentation, drift
-- [Comet Opik](https://www.comet.com/site/products/opik/) — optimization + guardrails
-- [OpenTelemetry GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/) — the schema all three consume
+- [Langfuse docs](https://langfuse.com/docs/prompt-management/features/link-to-traces)
+- [Arize Phoenix docs](https://arize.com/docs/phoenix)
+- [Comet Opik](https://www.comet.com/docs/opik/prompt_engineering/prompt_management)
+- [OpenTelemetry GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
