@@ -1,6 +1,6 @@
 # ReWOO y Planificación y ejecución: Planificación desacoplada
 
-> ReAct intercalara el pensamiento y la acción en un flujo. ReWOO los separa: un plan grande por delante, luego ejecutar. 5 veces menos tokens, +4% de precisión en HotpotQA, y se puede destilar el planificador en un modelo 7B. Plan-and-Ejecutar lo generalizó; Plan-and-Act lo escalaron a la navegación web.
+> Su agente informa de una población de 503 millones de personas, la búsqueda falló y la siguiente herramienta redondeó el código de error.
 
 **Type:** Build
 **Languages:** Python (stdlib), TypeScript
@@ -9,62 +9,84 @@
 
 ## Objetivos de aprendizaje
 
-- Explica por qué la división Planner / Worker / Solver de ReWOO ahorra tokens y mejora la robustez sobre el bucle intercaído de ReAct.
-- Implementar un plan DAG, un ejecutor de orden de dependencia y un solver que compone las salidas de trabajador  todos stdlib.
-- Decidir cuándo una tarea debe ejecutarse como plan-then-execute vs. ReAct intercalados, utilizando el marco de 2026 "cinco patrones de flujo de trabajo" (Antropic).
-- Reconocer cuándo se necesitan los datos de los planes sintéticos de Plan-and-Act para tareas web o móviles de largo horizonte.
+- Explica cuándo un planificador separado reduce el número de tokens de entrada.
+- Construye un plan y ejecute sus pasos en orden de dependencia.
+- Bloquear los cálculos que dependen de una búsqueda fallida y mantener resultados independientes.
+- Decida cuándo una nueva observación requiere un plan diferente.
+- Explicar el papel de los planes sintéticos en la formación de agentes web.
 
 ## El problema
 
-El ciclo de observación de pensamiento-acción-observación intercalados de ReAct es simple y flexible, pero cada llamada de herramienta tiene que llevar el contexto previo completo  incluyendo cada pensamiento anterior. El uso de tokens crece cuadráticamente con la profundidad. Peor: cuando una herramienta falla en medio del ciclo, el modelo tiene que derivar de nuevo todo el plan de la observación de errores.
+Necesitas la población del metro de la capital de Francia, redondeada al millón más cercano. Puedes especificar el cálculo antes de saber el nombre de la ciudad.
 
-ReWOO (Xu et al., arXiv:2305.18323, mayo 2023) notó esto y hizo una apuesta: planear todo de antemano, buscar evidencia en paralelo, componer la respuesta al final. Una llamada de LLM a planificar, N herramienta pide evidencia (puede ser paralelo), una llamada de LLM a resolver. El comercio es menos flexible (el plan es estático) para una mayor eficiencia de tokens y modos de fracaso más claros.
+Escriba la segunda consulta como `population of #E1`Si la primera búsqueda regresa a París, el ejecutor puede llenar la ciudad sin pedirle al modelo que planee de nuevo.
+
+Ahora supongamos que la segunda búsqueda regrese .`error: 503 unavailable`Una función que extrae el primer número será redondeada 503.`503 million`, el cálculo parece un éxito.
+
+El ejecutor sabe exactamente qué resultado necesita el cálculo.
 
 ## El concepto
 
 ### Los tres papeles
 
-```
-Planner:  user_question -> [plan_dag]
-Workers:  [plan_dag]     -> [evidence]        (tool calls, possibly parallel)
-Solver:   user_question, plan_dag, evidence -> final_answer
-```
+Un planificador ReWOO elige las herramientas antes de ver cualquier observación. Produce un gráfico acíclico dirigido (DAG).
 
-Planner produce un DAG. Cada nodo nombra una herramienta, sus argumentos y de qué nodos anteriores depende (referencias como `#E1`¿ Qué ?`#E2`Los trabajadores ejecutan los nodos en orden topológico.
+| Role | Input | Output |
+|------|-------|--------|
+| Planner | User question | Plan with references such as `#E1` |
+| Workers | Tool arguments with resolved references | Evidence or a failure for each step |
+| Solver | Question, plan and worker results | Answer with any missing facts marked unavailable |
 
-### ¿Por qué 5 veces menos tokens?
+El ejecutor visita cada paso después de sus dependencias. Los pasos independientes pueden ejecutarse en paralelo. La demostración los ejecuta secuencialmente para que pueda inspeccionar cada decisión.
 
-ReAct crece la longitud del momento linealmente con el recuento de pasos. En el paso 10, el momento contiene pensamiento 1 más acción 1 más observación 1 más pensamiento 2 más acción 2 más observación 2, etc. Cada paso intermedio también incluye redundantemente el momento original.
+### Costo de los tokens
 
-ReWOO paga un planador de instrucciones (gran), N de trabajadores pequeños (cada uno sólo la llamada de herramienta, sin cadena), y un solver de instrucciones.
+En un bucle ReAct que mantiene la historia completa, el modelo lee cada observación de nuevo en cada turno posterior. Si cada paso agrega la misma cantidad de texto, la entrada total en todos los giros crece cuadráticamente.
 
-### Por qué es más robusto
+ReWOO puede utilizar una llamada modelo para planificar y otra para resolver.
 
-Si el trabajador 3 falla en ReAct, el bucle tiene que razonar fuera del error en medio del flujo. En ReWOO, el trabajador 3 devuelve una cadena de error; el solucionador lo ve en contexto con el plan original y puede degradar con gracia. La localización del fallo es por nodo, no por paso.
+[Table 2 of the ReWOO paper](https://arxiv.org/pdf/2305.18323#page=7)informa los siguientes resultados en HotpotQA.
+
+| Method | Average tokens | Accuracy |
+|--------|---------------:|---------:|
+| ReAct | 9,795.1 | 40.8% |
+| ReWOO | 1,986.2 | 42.4% |
+
+ReWOO utilizó aproximadamente una quinta parte de los tokens en este experimento. La precisión aumentó en 1,6 puntos porcentuales. Divide esa ganancia por el 40,8% original para obtener la mejora relativa de aproximadamente 3,9%.
+
+### Un paso fallido y un paso bloqueado necesitan soluciones diferentes
+
+Si la búsqueda de población falla, investigue el servicio de búsqueda. Si la redondeación nunca se ejecutó porque no había entrada, volver a intentar la función de redondeo no puede ayudar.
+
+Almacenar cada resultado en `results`. Copia sólo los valores de éxito en `evidence`Un paso sólo puede ejecutarse cuando cada referencia que utiliza aparece en ese mapa.
+
+Si un informe necesita tanto la población redondeada como una segunda ciudad, encontrar la segunda ciudad por sí sola no puede completar el informe.
 
 ### Destilación de planificadores
 
-El segundo resultado del artículo: debido a que el planificador no ve observaciones, se puede ajustar un modelo 7B en las salidas del planificador de un maestro 175B. El modelo pequeño maneja la planificación; el modelo grande no es necesario en la inferencia. Esto es ahora estándar  muchos agentes de producción 2026 usan un planificador pequeño y un ejecutor grande o viceversa.
+El planificador ve la pregunta antes de que se ejecuten las herramientas. Por lo tanto, puede entrenar un modelo más pequeño en la pregunta y planificar pares de un modelo más grande.
 
-### Plan y ejecución (2023)
+### Planificación y ejecución
 
-El post de agosto de 2023 del equipo de LangChain generalizó ReWOO en un nombre de patrón: Plan-and-Ejecute. El planificador de adelanto emite una lista de pasos, el ejecutor ejecuta cada paso, un replanificador opcional puede revisar después de observar los resultados. Esto es más cercano a ReAct que ReWOO (el replanificador trae las observaciones de nuevo a la planificación) pero conserva los ahorros de tokens.
+Un plan fijo funciona cuando un nuevo resultado cambia sólo un argumento. Un replanificador puede cambiar los pasos mismos cuando un resultado cambia la tarea.
 
-### Plan y Acta (Erdogan et al., arXiv:2503.09572, ICML 2025)
+Supongamos que necesitas la población dentro de los límites de la ciudad y la búsqueda devuelve una estimación del área metropolitana. La llamada tuvo éxito y las unidades coinciden. Todavía necesitas una fuente diferente antes de redondear.
 
-Plan-and-Act escala el patrón a agentes web y móviles de largo horizonte. La contribución clave son los datos de planes sintéticos: un generador de trayectoria etiquetado produce datos de entrenamiento donde el plan es explícito. Se utiliza para ajustar a los modelos de planificador que siguen trabajando más allá de 3050 pasos en tareas similares a WebArena donde una sola trayectoria de ReAct pierde coherencia.
+### Plan y Acto
+
+Plan-and-Act capacita a un planificador para tareas más largas como la navegación web. Generará planes a partir de secuencias de acción de ejemplo.
 
 ### ¿Cuándo elegir cuál
 
 | Pattern | When |
 |---------|------|
-| ReAct | Short tasks, unknown environment, need reactive exception handling |
-| ReWOO | Structured tasks with known tools, token-sensitive, parallelizable evidence |
-| Plan-and-Execute | Like ReWOO but with replanning after partial execution |
-| Plan-and-Act | Long-horizon (>30 steps), web/mobile/computer-use |
-| Tree of Thoughts | Search is worth paying for (Lesson 04) |
+| ReAct | You need each observation to choose the next action |
+| ReWOO | You know the dependencies before the first tool call |
+| Plan-and-Execute | Some results require a change to the remaining steps |
+| Plan-and-Act | You can train on long web or mobile action sequences |
+| Tree of Thoughts | You can compare several candidate paths before choosing one (Lesson 04) |
 
-Guía de Anthropic de diciembre 2024: comience con lo más simple. Si la tarea es una llamada de herramienta más un resumen, no construya ReWOO. Si la tarea es una tarea de investigación de 40 pasos, no haga ReAct solo.
+Para una sola búsqueda y un resumen, llame directamente a la herramienta.
 
 ```figure
 rewoo-plan
@@ -72,55 +94,74 @@ rewoo-plan
 
 ## Construye el mismo
 
-`code/main.py`Implementa un juguete ReWOO:
+Ejecutar cualquiera de las implementaciones desde el directorio de lecciones.
 
-- `Planner` una política guionada que emite un plan DAG desde una solicitud.
-- `Worker` Envía la llamada de herramienta de cada nodo a través del registro.
-- `Solver` Compuesto escrito que lee pruebas y produce una respuesta final.
-- Resolución de dependencia  referencias como `#E1`se sustituyen por resultados de trabajadores anteriores.
-
-La demostración responde a "Cuál es la población de la capital de Francia, redondeada a millones?" utilizando un plan de dos pasos: (1) buscar la capital, (2) buscar la población, y luego resolver.
-
-- ¿Qué quieres decir ?
-
-```
+```bash
 python3 code/main.py
 npx tsx code/main.ts
 ```
 
-El rastro muestra el plan completo primero, luego los resultados del trabajador, luego la composición del solver. Comparar el recuento de tokens (imprimiremos un recuento de caracteres aproximado) con una ejecución interleaved de estilo ReAct  ReWOO gana en este tipo de tarea estructurada.
+La primera prueba utiliza una población de metro simulada de `11.2 million`. E1 encuentra París, E2 busca su población y E3 redondea el resultado a `11 million`La demostración compara el número de caracteres para dos estrategias de ejecución.
+
+La segunda carrera introduce un error de búsqueda y añade una búsqueda independiente de la capital de Alemania.
+
+```text
+FAILED LOOKUP
+  E1 -> Paris
+  E2 -> error: 503 unavailable
+  E3 -> blocked: E2
+  E4 -> Berlin
+```
+
+El solver informa de París y marca la población no disponible.
+
+La demo se reserva el prefijo`error:`En las herramientas propias, devuelva un campo de estado separado para que el texto ordinario no pueda cambiar el estado de ejecución.
+
+La función de redondeo también verifica las unidades.`HTTP 503`E2 ahora devuelve una cadena que el registro acepta E3 corre y rechaza la entrada malformada
+
+### Verifique las llamadas
+
+Haga las pruebas para su implementación.
+
+```bash
+python3 -m unittest discover -s code/tests -v
+npx tsx --test code/tests/evidence.test.ts
+```
+
+Los dos casos de fallo producen la misma respuesta final. Las pruebas comprueban que E3 recibió cero llamadas en el primer caso y una en el segundo.
 
 ## Usalo
 
-LangGraph envía Plan-and-Execute como receta (`create_react_agent`Para ReAct, gráficos personalizados para ejecutar el plan). Los flujos de CrewAI codifican el patrón directamente: se definen las tareas de antemano y el Flow DAG las ejecuta.
+Mantenga la identificación y revisión de cada entrada utilizada en un cálculo. Si una fuente corrige E2, marque E3 y cualquier resultado derivado de E3 como obsoleto. Mantenga E1 y E4 si sus propias entradas siguen siendo válidas.
+
+Si un paso posterior ya intentó enviar por correo electrónico el informe, compruebe primero el registro de entrega.
 
 ## Envío
 
-`outputs/skill-rewoo-planner.md`genera un plan DAG de ReWOO a partir de una solicitud del usuario, dado un catálogo de herramientas. Valida el plan (acíclico, cada referencia resuelta, cada herramienta existe) antes de entregarlo a un ejecutor.
+Usar`outputs/skill-rewoo-planner.md`Para convertir una solicitud y un catálogo de herramientas en un plan validado, comprobar qué pasos aún pueden ejecutarse si una búsqueda falla.
 
 ## Los ejercicios
 
-1. Paralelamente ejecución de trabajadores para nodos de plan independientes. ¿Qué te compra en un DAG de 6 nodos con 2 grupos paralelos?
-2. Añadir un nodo de replanificación que se dispara si algún trabajador devuelve un error. ¿Cuál es el menor cambio en ReWOO que lo hace Plan-and-Ejecute?
-3. Reemplazar`Planner`con un modelo pequeño (clase 7B) y mantener `Solver`¿Cuál es el resultado de la división?
-4. Leer la sección 4 del documento de ReWOO sobre la destilación de planificadores.
-5. Portar el juguete a la forma de trayectoria de Plan-y-Act: plan es una secuencia, no un DAG. ¿Qué compensaciones cambian?
+1. Añadir E5 para combinar los resultados de E3 y E4. Verificar que un E2 fallido bloquea E3 y E5 mientras E4 sigue funcionando.
+2. Comience con un plan exitoso en cuatro pasos.`11.2 million metro`¿ Qué ?`11.8 million metro`. Recomputar E3 y verificar que ninguna de las búsquedas de capital vuelve a correr.
+3. Requerir una población de la ciudad en lugar de una estimación del metro. Decidir qué debe cambiar el replanificador cuando la fuente devuelve el área geográfica equivocada.
+4. Realice búsquedas independientes en paralelo. Compara el tiempo transcurrido y el número de llamadas con la versión secuencial.
+5. Comparar los planes de un modelo más pequeño y un profesor más grande.
 
 ## Términos clave
 
-| Term | What people say | What it actually means |
-|------|----------------|------------------------|
-| ReWOO | "Reasoning without observations" | Plan, then fetch evidence in parallel, then solve — no observations in the planning prompt |
-| Plan-and-Execute | "LangChain's plan-execute pattern" | ReWOO with an optional replanner node after execution |
-| Plan-and-Act | "Scaled plan-execute" | Explicit planner/executor split with synthetic plan training data for long-horizon tasks |
-| Evidence reference | "#E1, #E2, ..." | Plan-node placeholder substituted with prior worker output at dispatch time |
-| Planner distillation | "Small planner, big executor" | Fine-tune a small model on planner traces from a large teacher |
-| Token efficiency | "Fewer round trips" | 5x fewer tokens on HotpotQA vs ReAct in the paper |
-| DAG executor | "Topological dispatcher" | Runs plan nodes in dependency order; parallel at each level |
+| Term | Meaning |
+|------|---------|
+| ReWOO | Reasoning Without Observation. The planner specifies calls before workers collect results. |
+| Plan-and-Execute | An executor runs planned steps and can request a revised plan. |
+| Plan-and-Act | A planner trained on synthetic plans guides the actions of an executor. |
+| Evidence reference | A placeholder such as `#E1` for the successful result of a named step. |
+| Planner distillation | Training a smaller planner on plans produced by a larger model. |
+| Blocked step | A step the executor skips because a required input is unavailable. |
 
 ## Leer más
 
-- [Xu et al., ReWOO: Decoupling Reasoning from Observations (arXiv:2305.18323)](https://arxiv.org/abs/2305.18323) el papel canónico
-- [Erdogan et al., Plan-and-Act (arXiv:2503.09572)](https://arxiv.org/abs/2503.09572) planificador ejecutor a escala con planes sintéticos
-- [LangGraph Plan-and-Execute tutorial](https://docs.langchain.com/oss/python/langgraph/overview) la receta marco
-- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) Elige el patrón más simple que funcione
+- [Xu et al., ReWOO: Decoupling Reasoning from Observations (arXiv:2305.18323)](https://arxiv.org/abs/2305.18323)
+- [Erdogan et al., Plan-and-Act (arXiv:2503.09572)](https://arxiv.org/abs/2503.09572)
+- [LangGraph Plan-and-Execute tutorial](https://docs.langchain.com/oss/python/langgraph/overview)
+- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
