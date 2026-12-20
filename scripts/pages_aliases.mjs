@@ -89,8 +89,54 @@ function expand(source, destination) {
   return pairs;
 }
 
+// /learn/<phase>/<lesson> rewrites to a function by query string
+// (?cleanPhase=…&cleanLesson=…), so no file in site/ matches it. Its slugs are
+// the lesson directories with their NN- prefixes dropped, the same mapping
+// site/progress.js uses to build the links.
+const LESSON_REWRITE = /^\/api\/lesson\?cleanPhase=:(\w+)&cleanLesson=:(\w+)$/;
+
+function lessonPairs() {
+  const phases = join(ROOT, 'phases');
+  if (!existsSync(phases)) return [];
+  const pairs = [];
+  for (const phase of readdirSync(phases, { withFileTypes: true })) {
+    if (!phase.isDirectory() || !/^\d+-[a-z0-9-]+$/.test(phase.name)) continue;
+    for (const lesson of readdirSync(join(phases, phase.name), { withFileTypes: true })) {
+      if (!lesson.isDirectory() || !/^\d+-[a-z0-9-]+$/.test(lesson.name)) continue;
+      if (!existsSync(join(phases, phase.name, lesson.name, 'docs', 'en.md'))) continue;
+      pairs.push([
+        `learn/${phase.name.replace(/^\d+-/, '')}/${lesson.name.replace(/^\d+-/, '')}`,
+        `phases/${phase.name}/${lesson.name}`,
+      ]);
+    }
+  }
+  return pairs;
+}
+
+// The target already carries ?path=, so the visitor's own query is appended
+// with & rather than a second ?.
+const lessonStub = (target) => `<!doctype html>
+<meta charset="utf-8">
+<title>Redirecting…</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=${target}">
+<script>location.replace(${JSON.stringify(target)} + (location.search ? "&" + location.search.slice(1) : "") + location.hash);</script>
+<p>Redirecting to <a href="${target}">${target}</a>…</p>
+`;
+
 let count = 0;
 for (const { source, destination, has } of rewrites) {
+  if (!has && LESSON_REWRITE.test(destination || '')) {
+    for (const [slug, lessonPath] of lessonPairs()) {
+      const file = join(OUT, slug, 'index.html');
+      if (existsSync(file) && !readFileSync(file, 'utf8').includes(STUB_MARK)) continue;
+      const target = '../'.repeat(slug.split('/').length) + 'lesson.html?path=' + encodeURIComponent(lessonPath);
+      mkdirSync(join(OUT, slug), { recursive: true });
+      writeFileSync(file, lessonStub(target), 'utf8');
+      count++;
+    }
+    continue;
+  }
   // Conditional rewrites are Vercel's content negotiation: /about with an
   // `accept` header goes to the /api/markdown function, which no static host
   // can serve. Only the unconditional page rewrite belongs in a stub.
@@ -117,3 +163,19 @@ for (const { source, destination, has } of rewrites) {
   }
 }
 console.log(`wrote ${count} clean-URL alias${count === 1 ? '' : 'es'}`);
+
+// site/progress.js builds lesson links as root-relative /learn/…, which escapes
+// the /<repo>/ base path this fork publishes under. Resolve them against the
+// directory progress.js itself was served from, which is the site root.
+const PROGRESS = join(OUT, 'progress.js');
+const ROOT_LEARN = "return '/learn/' +";
+const BASE_LEARN = "return ((typeof document !== 'undefined' && document.querySelector('script[src*=\"progress.js\"]')) ? new URL('.', document.querySelector('script[src*=\"progress.js\"]').src).pathname : '/') + 'learn/' +";
+if (existsSync(PROGRESS)) {
+  const js = readFileSync(PROGRESS, 'utf8');
+  if (js.includes(ROOT_LEARN)) {
+    writeFileSync(PROGRESS, js.replace(ROOT_LEARN, BASE_LEARN), 'utf8');
+    console.log('progress.js: lesson links now resolve against the site root');
+  } else if (!js.includes(BASE_LEARN)) {
+    console.warn(`progress.js: "${ROOT_LEARN}" not found; lesson links may escape the base path`);
+  }
+}

@@ -94,6 +94,15 @@ jobs:
       - name: install build tools
         run: npm install --no-audit --no-fund
 
+      # vercel.json's buildCommand starts with site/prebuild.js. Two of its three
+      # steps run here: deepen-history unshallows the clone so pages get
+      # last-modified dates, and fetch-releases writes releases.json for the
+      # What's new page. The third, fetch-translation-coverage, is Vercel-only.
+      - name: prebuild (history and releases)
+        run: |
+          node site/deepen-history.js
+          node site/fetch-releases.js
+
       # Writes data.js, sitemap.xml, llms.txt and build-meta.js into site/.
       # build.js reads the deploy's git ref to decide which branch lesson.html
       # fetches docs/en.md from; VERCEL_GIT_COMMIT_REF is its documented input.
@@ -103,7 +112,7 @@ jobs:
         run: node site/build.js
 
       # The rest of vercel.json's buildCommand, minus its two Vercel-only steps:
-      # fetch-translation-coverage reads upstream's `translations` branch, which
+      # fetch-translation-coverage (inside prebuild.js) reads upstream's `translations` branch, which
       # this fork does not use, and clean-urls targets Vercel's rewrite engine,
       # which pages_aliases.mjs stands in for below.
       - name: build projects, agents, manuals and search
