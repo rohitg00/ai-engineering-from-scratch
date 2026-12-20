@@ -6,10 +6,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This checkout is **`yennanliu/ai-engineering-from-scratch`**, a fork of `rohitg00/ai-engineering-from-scratch`.
 
-**Always branch, open pull requests, and merge inside this fork.** Every PR targets
+**ALWAYS make PRs in <https://github.com/yennanliu/ai-engineering-from-scratch>.** Branch, open
+pull requests, and merge inside this fork. Every PR, including an upstream sync, targets
 `yennanliu/ai-engineering-from-scratch` → its own `main`
-(<https://github.com/yennanliu/ai-engineering-from-scratch/pulls>). Never open a PR against
-`rohitg00/…` unless the user explicitly asks to contribute upstream.
+(<https://github.com/yennanliu/ai-engineering-from-scratch/pulls>). `rohitg00/…` is a read-only
+source: fetch from the `upstream` remote, never push to it or open a PR against it, unless the user
+explicitly asks to contribute upstream.
+
+Syncing from upstream means: branch `sync/upstream-YYYY-MM` from `main`, merge `upstream/main`,
+repair the fork layers, push to `origin`, and open the PR in this fork. `docs/fork-sync.md` is the
+runbook.
 
 **Every change lands through a PR in this fork — not a direct push to `main`.** Work on a branch,
 push the branch, and open the PR against this fork's `main`.
@@ -59,12 +65,17 @@ Upstream files that carry a fork edit. Expect them in sync conflicts and keep th
 | `.github/workflows/cheatsheets-generate.yml`, `practice-generate.yml` | **Deleted on purpose**: they spend an Anthropic API key to author upstream content, which this fork receives by syncing. A modify/delete conflict on either resolves with `git rm`. `interviews-generate.yml` and `translate.yml` stay because upstream tests read them; both are inert here. |
 
 `.github/workflows/pages.yml` (fork-only) mirrors `vercel.json`'s `buildCommand` minus its two
-Vercel-only steps. When a sync changes that `buildCommand`, update `pages.yml` to match.
+Vercel-only steps (`fetch-translation-coverage`, inside `site/prebuild.js`, and `clean-urls`). When a
+sync changes that `buildCommand`, update `pages.yml` to match. Upstream links lessons as
+`/learn/<phase>/<lesson>`; `scripts/pages_aliases.mjs` writes one stub per lesson for that and
+rewrites the built `progress.js` so those links keep the `/<repo>/` base path. A test fails if
+upstream changes the `progress.js` line it rewrites.
 
 Before merging any branch into `main`, check that it deletes nothing:
 `git diff --diff-filter=D --name-only main..<branch>` must come back empty (once `main` no
 longer has the two deleted generator workflows above, a sync that re-adds them is the thing to
-catch, not a deletion).
+catch, not a deletion). On a sync branch, a path may appear only if upstream deleted it too:
+`git log -1 --diff-filter=D upstream/main -- <path>` names the upstream commit.
 
 ## What this repo is
 
