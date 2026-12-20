@@ -207,6 +207,29 @@ after the whole run has finished.
 
 ## Sync log
 
+### 2026-12: `sync/upstream-2026-12`, 169 upstream commits (to `33726353c`)
+
+Conflicts: 6 files: `site/lesson.html` (1 hunk), the script tags of `index.html`, `assessment.html`
+and `certification.html`, `site/data.js` and `i18n/readme-source.sha256`. Upstream had already
+updated every locale README, so `audit_readme_locales.py` passed as merged.
+
+| Problem | Fix |
+|---|---|
+| Upstream deleted `.github/ISSUE_TEMPLATE/bug_report.md` and `new_lesson_proposal.md` (#866), so the "deletes nothing" check listed them | Kept the deletions, which are upstream's. `CLAUDE.md` now says how to tell an upstream deletion from a fork one. |
+| `index.html` and `lesson.html` re-added `langs.js`, `lang-picker.js` and `AIFS_onLangChange` | Dropped them again and kept upstream's new `descent.js` and fragment-link handler. |
+| Upstream's answer-length rebalance (#855) rewrote and reordered the options in 359 of 361 zh quizzes, so 324 zh answer keys were wrong | 8 agents retranslated 1,780 questions from per-question `old_en`/`new_en`/`zh_current` batches. Their output was applied by a script that checked `correct`, `stage`, option count, and that unchanged English kept its zh text. |
+| 100 `zh.md` failed `--verify` | The mechanical fence pass fixed 91. One agent ported the other 10: TS and Rust ports in 5 lessons, full retranslation of 4 rewritten phase-14 lessons, and the CAISI to CAISSI rename in 15/22. |
+| Lessons now link as `/learn/<phase>/<lesson>` (a Vercel function rewrite), and `progress.js` builds those links root-relative | `pages_aliases.mjs` writes one stub per lesson and rewrites the built `progress.js` to resolve against the site root. A test fails if upstream changes that line. |
+| `vercel.json`'s `buildCommand` now starts with `site/prebuild.js` | `pages.yml` runs `deepen-history.js` and `fetch-releases.js` but not `fetch-translation-coverage.js`, which is Vercel-only. |
+| 51 glossary definitions were rewritten upstream | The dictionary still pairs the new English with the old zh text. Left for a follow-up. |
+
+Left for follow-up PRs, as agreed for this sync: the content drift that `zh_drift.py --kind content` reports
+(348 `zh.md` files after the PR), and the 51 glossary definitions.
+
+On this machine `python3` is a broken mise shim, so the checks ran with `/opt/homebrew/bin/python3`.
+`test_budget_project_figures.js` and `test_dataset_project_figures.js` shell out to `python3`, so put a
+working one first on `PATH`. `test_projects_data.js` also needs `rustc`.
+
 ### 2026-11: #36, `sync/upstream-2026-11`, 254 upstream commits (to `e9fb44680`)
 
 Conflicts: 21 files. They were the README and 12 locale READMEs, `site/lesson.html` (8 hunks), three
