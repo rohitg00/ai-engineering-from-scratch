@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What is the goal of coreference resolution?",
       "options": [
-        "Cluster all mentions (named, nominal, pronominal) that refer to the same real-world entity",
-        "Extract relations",
-        "Tag parts of speech",
-        "Translate pronouns to nouns"
+        "Cluster all mentions that refer to the same real-world entity",
+        "Extract relations between pairs of entities named in a text",
+        "Tag parts of speech for the pronouns in each sentence of text",
+        "Translate pronouns to nouns by dictionary lookup per sentence"
       ],
       "correct": 0,
       "explanation": "Coref clusters mention spans that all refer to the same entity."
@@ -18,9 +18,9 @@
       "stage": "pre",
       "question": "Which type of expression is a 'nominal' mention?",
       "options": [
-        "A verb",
-        "A pronoun like 'she'",
-        "A proper noun only",
+        "A verb phrase such as 'plans to buy' or 'is hiring'",
+        "A pronoun such as 'she' or 'they' in a sentence",
+        "A proper noun only, such as 'Apple' or 'Paris'",
         "A noun phrase such as 'the CEO' or 'the company'"
       ],
       "correct": 3,
@@ -30,9 +30,9 @@
       "stage": "check",
       "question": "What is the modern (Lee et al., 2017) coref architecture?",
       "options": [
-        "Rule-based syntactic parsing only",
-        "Decision trees",
-        "End-to-end span-based: enumerate spans, score mentions, then score antecedent probabilities and cluster greedily",
+        "Rule-based syntactic parsing only, using hand-written pronoun rules",
+        "Decision trees over hand-built mention-pair features and gender lists",
+        "End-to-end span ranking: score mentions, then score antecedents",
         "BM25 retrieval"
       ],
       "correct": 2,
@@ -43,9 +43,9 @@
       "question": "What does CoNLL F1 average?",
       "options": [
         "MUC, B-cubed, and CEAF-phi4 F1 scores",
-        "Precision and recall",
+        "Precision and recall over all spans",
         "F1 across languages",
-        "Token and span F1"
+        "Token-level and span-level F1 scores"
       ],
       "correct": 0,
       "explanation": "CoNLL F1 is the mean of MUC, B-cubed, and CEAF-phi4 metrics."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What is bridging anaphora?",
       "options": [
-        "An implicit reference like 'the wheels' implying the wheels of a previously mentioned car",
-        "A mistranslation",
-        "A pronoun before its referent",
-        "A pronoun without an antecedent"
+        "An implicit link like 'the wheels' pointing to a car mentioned earlier",
+        "A mistranslation of a pronoun into the wrong target-language gender",
+        "A pronoun that appears before its referent within the same sentence",
+        "A pronoun without any antecedent anywhere earlier in the document"
       ],
       "correct": 0,
       "explanation": "Bridging links a mention to a part-of or related entity that was implied but not explicitly stated."
@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "Why is LLM-only coref unreliable on long documents?",
       "options": [
-        "Coref requires a CFG",
-        "LLMs cannot read text",
-        "Tokenizers fail",
-        "Single-call LLMs over-merge or silently drop mentions across 50+ paragraphs; require sliding-window plus merge"
+        "A single LLM call over-merges or drops mentions across long texts",
+        "Coref requires a CFG parse tree that LLMs cannot produce reliably",
+        "Tokenizers fail on long documents before the LLM ever reads them",
+        "LLMs cannot read text beyond a few hundred tokens in any single call"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Long-doc LLM coref degrades; sliding-window with cross-window merging mitigates."
     },
     {
       "stage": "post",
       "question": "Why merge coref clusters into NER results before downstream tasks?",
       "options": [
-        "Required by Wikidata",
-        "So downstream tasks see one entity per cluster rather than one per surface mention, dramatically improving coverage",
-        "Lower latency",
-        "To increase token count"
+        "Required by Wikidata before any entity can be linked or stored",
+        "So downstream tasks see one entity per cluster, not per mention",
+        "Lower latency, since clusters shorten the text passed downstream",
+        "To increase token count so downstream models see more context"
       ],
       "correct": 1,
       "explanation": "Without merging, NER counts each surface form separately and misses 60-80% of entity mentions."
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "Why are hard-coded gender rules a fragility in coref systems?",
       "options": [
-        "They break on non-binary referents, organizations, and animals; learned scoring is more robust",
-        "They cannot use POS tags",
-        "They require GPU",
-        "They run too fast"
+        "They break on non-binary referents, organizations, and animals",
+        "They cannot use POS tags or verb agreement cues in the sentence",
+        "They require GPU memory to hold the full pronoun lookup table",
+        "They run too fast, so context windows are skipped over entirely"
       ],
       "correct": 0,
       "explanation": "Gender heuristics fail in demographically diverse text; learned models are preferred."

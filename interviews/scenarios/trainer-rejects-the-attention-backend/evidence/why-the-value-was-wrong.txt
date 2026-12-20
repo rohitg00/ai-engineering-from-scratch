@@ -1,6 +1,6 @@
 title: where the flag value came from, and the one pair that both sides accept
 source: manuals/sglang-101/sections/7-2-sglang-as-an-rl-rollout-engine.md
-lines: 211-213
+lines: 230-232
 lang: text
 note: The first paragraph explains why the name reached the trainer unchanged.
 ---

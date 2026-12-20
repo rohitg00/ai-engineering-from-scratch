@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why does the harness run each task inside an E2B or Daytona sandbox?",
       "options": [
-        "To enable GPU access for the agent loop",
-        "To bypass model-provider rate limits",
-        "To isolate filesystem and tool execution from the host so the worktree can be torn down on completion",
-        "To benchmark token throughput on cold caches"
+        "To enable GPU access for the agent loop and speed up local inference",
+        "To bypass model-provider rate limits by spreading calls across sandbox IPs",
+        "To isolate tool execution from the host so the worktree can be discarded",
+        "To benchmark token throughput on cold caches before each task begins"
       ],
       "correct": 2,
       "explanation": ""
@@ -42,9 +42,9 @@
       "stage": "check",
       "question": "The capstone caps each tool result at roughly 4k tokens. Which failure mode does that primarily prevent?",
       "options": [
-        "Model overfitting to tool-call traces",
-        "Sandbox escape via malicious shell metacharacters",
-        "Stale plan state across resumed sessions",
+        "Model overfitting to the tool-call traces seen during fine-tuning",
+        "Sandbox escape via malicious shell metacharacters in tool arguments",
+        "Stale plan state across resumed sessions after a mid-run restart",
         "Context poisoning and runaway cost when a tool returns a large dump"
       ],
       "correct": 3,
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What does the PreCompact hook do at the 150k-token mark?",
       "options": [
-        "Cancels the run and refunds the user budget",
-        "Force-pushes the current branch to back up progress",
-        "Summarizes older turns into a prior-state block so the plan and new observations still fit",
-        "Switches the backing model to a smaller draft model"
+        "Cancels the run and refunds the unused portion of the user budget",
+        "Force-pushes the current branch to a remote to back up progress",
+        "Summarizes older turns into a prior-state block so the plan still fits",
+        "Switches the backing model to a smaller draft model to save tokens"
       ],
       "correct": 2,
       "explanation": ""
@@ -78,9 +78,9 @@
       "stage": "post",
       "question": "Which metric set is the deliverable measuring against?",
       "options": [
-        "WER, MOS, and first-audio-out",
+        "WER, MOS, and first-audio-out latency per turn",
         "MRR@10 and nDCG@10",
-        "Perplexity, BLEU, and ROUGE",
+        "Perplexity, BLEU, and ROUGE-L on held-out text",
         "pass@1, turns-per-task, and dollar-per-task"
       ],
       "correct": 3,

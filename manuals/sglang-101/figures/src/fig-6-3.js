@@ -4,7 +4,7 @@ const { figure } = require('../../../_shared/figkit.js');
 
 const lanes = [
   { x: 84, name: 'client', hue: 'olive' },
-  { x: 242, name: 'gateway', hue: 'blue' },
+  { x: 242, name: 'sgl-router', hue: 'blue' },
   { x: 400, name: 'prefill', sub: 'bootstrap :8998', hue: 'blue' },
   { x: 558, name: 'decode', hue: 'blue' },
 ];
@@ -21,7 +21,7 @@ const rows = [
 module.exports = figure('fig-6-3', {
   height: 380,
   title: 'One disaggregated request',
-  desc: 'Four lifelines: client, gateway, prefill server with its bootstrap server on port 8998, and decode server. The client posts a request to the gateway. The gateway sends it with a bootstrap room to prefill and to decode at the same time. Decode looks up the prefill rank and sends the addresses of reserved KV slots. Prefill runs its forward pass and writes the KV pages into those slots by RDMA. Decode streams tokens to the client.',
+  desc: 'Four lifelines: client, router, prefill server with its bootstrap server on port 8998, and decode server. The client posts a request to the router. The router sends it with a bootstrap room to prefill and to decode at the same time. Decode looks up the prefill rank and sends the addresses of reserved KV slots. Prefill runs its forward pass and writes the KV pages into those slots by RDMA. Decode streams tokens to the client.',
 }, f => {
   for (const lane of lanes) {
     f.box({ x: lane.x, y: 10, w: 132, h: lane.sub ? 44 : 30, hue: lane.hue, title: lane.name, sub: lane.sub ? [lane.sub] : undefined, anchor: 'middle' });

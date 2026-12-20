@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What identifies every notification on a subscriptions/listen response stream?",
       "options": [
-        "The original listen request ID in subscription metadata",
-        "The resource MIME type",
-        "A newly generated protocol session",
-        "The server process ID"
+        "The listen request ID in subscription metadata",
+        "The resource MIME type in subscription metadata",
+        "A newly generated protocol session in metadata",
+        "The server process ID in subscription metadata"
       ],
       "correct": 0,
       "explanation": "The JSON-RPC ID of subscriptions/listen becomes io.modelcontextprotocol/subscriptionId and is repeated in the acknowledgment and every later event."

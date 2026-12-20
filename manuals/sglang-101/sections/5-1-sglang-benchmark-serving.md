@@ -6,6 +6,8 @@ A teammate posts "SGLang does 255 tokens per second on my laptop" in the team ch
 
 When you finish this section, you can run `sglang.benchmark.serving` with settings you can defend and read every line of its report. You can find the knee where more concurrency stops paying. You can also say which of your own numbers will transfer to a GPU and which will not.
 
+**Measured on SGLang 0.5.22 and 1.0.0.** The Mac and GB10 runs, the flush tests, the client comparison, and the hot and cooled L4 sweeps come from SGLang 0.5.22. The L4 wave test and the L4 open loop come from SGLang 1.0.0. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+
 ## The command we ran
 
 The server is one process with the model `mlx-community/Qwen3-0.6B-4bit` on the capture Mac. Every run in this section talks to this one server.
@@ -19,7 +21,7 @@ note: The full command, as the capture kit started it.
 SGLANG_USE_MLX=1 sglang serve --model-path mlx-community/Qwen3-0.6B-4bit --disable-cuda-graph --host 127.0.0.1 --port 30000 --enable-cache-report --enable-metrics --mem-fraction-static 0.4
 ```
 
-Two flags in that command need a note. SGLang's Apple silicon guide still passes `--disable-cuda-graph`, and the v0.5.22 help marks it deprecated in favor of `--cuda-graph-backend-{decode,prefill}=disabled`. On the MLX backend, decode is greedy unless you add `--mlx-enable-sampling`, so our runs measured the greedy path. The benchmark sends temperature 0 by default, so the client and the server agree here.
+Two flags in that command need a note. At 0.5.22 the Apple silicon guide passed `--disable-cuda-graph`, and the help marked it deprecated. SGLang 1.0.0 removed it, so on 1.0 pass `--disable-decode-cuda-graph --disable-prefill-cuda-graph` instead {{code}}. On the MLX backend, decode is greedy unless you add `--mlx-enable-sampling`, so our runs measured the greedy path. The benchmark sends temperature 0 by default, so the client and the server agree here.
 
 The client is the benchmark module that comes with SGLang. We ran it three times, with a concurrency cap of 1, 8, and 32. The run at 8 looks like this:
 
@@ -29,13 +31,15 @@ python -m sglang.benchmark.serving --backend sglang --port 30000 \
   --random-range-ratio 1.0 --num-prompts 32 --max-concurrency 8 --seed 7
 ```
 
-**The path changed.** The benchmark tools moved into the `sglang.benchmark` package in 2026-06. `python -m sglang.bench_serving` still runs as a deprecated alias that imports the new module. `python -m sglang.bench_one_batch` and `python -m sglang.bench_offline_throughput` do not run at v0.5.22. [PR #40795](https://github.com/sgl-project/sglang/pull/40795) deleted both aliases on 2026-09-22 {{code}}. If a tutorial uses those two paths, it was written for an older SGLang, and its other flags are suspect too.
+**The path changed.** The benchmark tools moved into the `sglang.benchmark` package in 2026-06. At 0.5.22, `python -m sglang.bench_serving` still ran as a deprecated alias, and 1.0.0 removed it {{code}}. Use `python -m sglang.benchmark.serving`.
+
+`python -m sglang.bench_one_batch` and `python -m sglang.bench_offline_throughput` did not run at 0.5.22 either. [PR #40795](https://github.com/sgl-project/sglang/pull/40795) deleted both aliases on 2026-09-22 {{code}}. If a tutorial uses those two paths, it was written for an older SGLang, and its other flags are suspect too.
 
 ## Four defaults that change the result
 
 The client makes choices before it measures anything. Each one changes the number you report, and most published benchmarks do not say which ones they kept.
 
-| Setting | Default at v0.5.22 | What it does to the result |
+| Setting | Default at 1.0.0 | What it does to the result |
 |---|---|---|
 | `--random-range-ratio` | 0.0 | Each length is drawn from 1 to the length you asked for, so the average prompt is about half of `--random-input-len` |
 | `ignore_eos` | on | The server ignores the end token, so every request generates exactly `--random-output-len` tokens |
@@ -97,7 +101,7 @@ id: fig-5-1b
 kind: structure
 title: what each line of the report is computed from
 claim: Concurrency and peak concurrent requests come from request timestamps after the run, so neither line repeats the cap you set.
-caption: Read each row left to right, from the report line to the formula in calculate_metrics to our value at a cap of 8. Olive boxes are client measurements. From capture/out/bench-random-c8.txt and the benchmark module at v0.5.22.
+caption: Read each row left to right, from the report line to the formula in calculate_metrics to our value at a cap of 8. Olive boxes are client measurements. From capture/out/bench-random-c8.txt and the benchmark module at v1.0.0.
 ```
 
 ## The sweep and the knee
@@ -213,44 +217,46 @@ On the L4, the flush raised the median TTFT of SGLang 4 to 9 times at 4 to 16 us
 
 ### We tested the waves on an L4
 
-A reading is a hypothesis until you change the variable it blames. We ran Qwen3-8B on one L4 with a cap of 16 and 64 prompts, three seeds per point. Only `--random-range-ratio` changed, from 1.0 to 0.5 to 0.0.
+A reading is a hypothesis until you change the variable it blames. We ran Qwen3-8B on one L4 with SGLang 1.0.0, a cap of 16, and 64 prompts, three seeds per point. Only `--random-range-ratio` changed, from 1.0 to 0.5 to 0.0.
 
 ```listing
 title: one wave on the L4 with fixed lengths
 source: capture/gpu/out-l4/server-waves-default.log
 lang: text
-note: Five consecutive lines from a run at a ratio of 1.0. Timestamps are kept, because the timing is the point.
+note: Seven consecutive lines from a run at a ratio of 1.0. Timestamps are kept, because the timing is the point.
 ---
-[2026-10-17 15:54:33] Prefill batch, #new-seq: 8, #new-token: 4096, #cached-token: 1, token usage: 0.34, #running-req: 1, #queue-req: 0, #pending-token: 513, cuda graph: True, input throughput (token/s): 3509.80
-[2026-10-17 15:54:34] Prefill batch, #new-seq: 8, #new-token: 3583, #cached-token: 0, token usage: 0.34, #running-req: 8, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 3503.78
-[2026-10-17 15:54:35] Decode batch, #running-req: 16, #token: 8240, token usage: 0.34, cuda graph: True, gen throughput (token/s): 2.62, #queue-req: 0
-[2026-10-17 15:54:37] Decode batch, #running-req: 16, #token: 8880, token usage: 0.37, cuda graph: True, gen throughput (token/s): 231.07, #queue-req: 0
-[2026-10-17 15:54:40] Decode batch, #running-req: 16, #token: 9520, token usage: 0.40, cuda graph: True, gen throughput (token/s): 229.85, #queue-req: 0
+[2026-12-05 20:05:40 PID2690288] Prefill batch, #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 56.74
+[2026-12-05 20:05:40 PID2690288] Prefill batch, #new-seq: 2, #new-token: 1022, #cached-token: 0, token usage: 0.23, #running-req: 1, #queue-req: 5, #pending-token: 0, cuda graph: True, input throughput (token/s): 3204.28
+[2026-12-05 20:05:41 PID2690288] Prefill batch, #new-seq: 8, #new-token: 4096, #cached-token: 4, token usage: 0.34, #running-req: 3, #queue-req: 0, #pending-token: 2677, cuda graph: True, input throughput (token/s): 3415.95
+[2026-12-05 20:05:42 PID2690288] Prefill batch, #new-seq: 6, #new-token: 2674, #cached-token: 3, token usage: 0.35, #running-req: 10, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 3162.17
+[2026-12-05 20:05:44 PID2690288] Decode batch, #running-req: 16, #token: 8771, token usage: 0.36, cuda graph: True, gen throughput (token/s): 119.78, #queue-req: 0
+[2026-12-05 20:05:47 PID2690288] Decode batch, #running-req: 16, #token: 9411, token usage: 0.39, cuda graph: True, gen throughput (token/s): 230.42, #queue-req: 0
+[2026-12-05 20:05:50 PID2690288] Decode batch, #running-req: 16, #token: 10051, token usage: 0.42, cuda graph: True, gen throughput (token/s): 229.11, #queue-req: 0
 ```
 
-The wave is in the log. Only one request was running, so fifteen had just finished together, and their replacements arrived together. The scheduler prefilled them as two chunks of up to 4,096 tokens, and then all 16 decoded together.
+The wave is in the log. No request was running, so all sixteen had just finished together, and their replacements arrived together. The scheduler prefilled them in four batches of up to 4,096 tokens, and then all 16 decoded together.
 
 ```figure
 id: fig-5-1h
 kind: chart
 title: Fixed lengths trade a slow first token for smooth decoding
-claim: With fixed lengths the median TTFT was 1,996 ms and P99 ITL 82 ms, and with mixed lengths they were 291 ms and 300 ms.
+claim: With fixed lengths the median TTFT was 1,835 ms and P99 ITL 81 ms, and with mixed lengths they were 287 ms and 299 ms.
 caption: Solid lines are median TTFT and dashed lines are P99 inter-token latency, three seeds per point, on a log scale. Plum is BF16 and green is FP8 with an FP8 KV cache. From capture/gpu/summary/l4.json.
 ```
 
 | Ratio | BF16 median TTFT | BF16 P99 ITL | FP8 median TTFT | FP8 P99 ITL |
 |---|---|---|---|---|
-| 1.0 | 1,996 ms | 82 ms | 1,526 ms | 55 ms |
-| 0.5 | 364 ms | 396 ms | 130 ms | 95 ms |
-| 0.0 | 291 ms | 300 ms | 129 ms | 95 ms |
+| 1.0 | 1,835 ms | 81 ms | 1,509 ms | 53 ms |
+| 0.5 | 331 ms | 367 ms | 131 ms | 96 ms |
+| 0.0 | 287 ms | 299 ms | 130 ms | 96 ms |
 
-**We measured** a first token 6.9 times slower with fixed lengths on BF16, and 11.8 times slower on FP8. The FP8 runs at the two ratios had median clocks of 1,185 and 2,040 MHz. So part of the FP8 factor is the clock. Mixed lengths sent fewer tokens. In seed 1 they sent 17,870 input tokens at a ratio of 0.0, against 32,768 at 1.0. So part of the gap is less work.
+**We measured** a first token 6.4 times slower with fixed lengths on BF16, and 11.6 times slower on FP8. The FP8 runs at the two ratios had median clocks of 1,200 and 1,815 MHz. So part of the FP8 factor is the clock. Mixed lengths sent fewer tokens. In seed 1 they sent 17,870 input tokens at a ratio of 0.0, against 32,768 at 1.0. So part of the gap is less work.
 
 The cache can explain another part. In each seed, the run at 1.0 came first and started with an empty cache. The runs at 0.5 and 0.0 came after it. Each of their prompts is the first part of a prompt from the run at 1.0. The BF16 pool of 24,094 tokens held only part of the 32,768 tokens of that run. The FP8 pool of 142,369 tokens could hold all of them.
 
-Less work and the cache do not explain the other half of the result. With mixed lengths, P99 ITL rose from 82 to 300 ms. New prompts arrived one by one, and each prefill stopped the running decodes. With fixed lengths, prefill happened only between waves.
+Less work and the cache do not explain the other half of the result. With mixed lengths, P99 ITL rose from 81 to 299 ms. Our 0.5.22 runs gave the same trade, 1,996 against 291 ms for the first token. New prompts arrived one by one, and each prefill stopped the running decodes. With fixed lengths, prefill happened only between waves.
 
-The GB10 gave the same shape with Qwen3-30B-A3B, three seeds per point. With fixed lengths, the BF16 median TTFT was 1,650 ms and P99 ITL 169 ms. With mixed lengths, they were 320 ms and 230 ms. FP8 went from 1,050 ms and 92 ms to 188 ms and 127 ms. Two GPUs and two models show the same trade, so on both of our machines it came from the workload, not from the hardware.
+The GB10 gave the same shape with Qwen3-30B-A3B on SGLang 0.5.22, three seeds per point. With fixed lengths, the BF16 median TTFT was 1,650 ms and P99 ITL 169 ms. With mixed lengths, they were 320 ms and 230 ms. FP8 went from 1,050 ms and 92 ms to 188 ms and 127 ms. Two GPUs and two models show the same trade, so on both of our machines it came from the workload, not from the hardware.
 
 The two settings measure two different servers. Fixed lengths measure bursts: a slow first token and smooth tokens after it. Mixed lengths measure steady traffic: a fast first token and stalls in the stream. Keep `--random-range-ratio 1.0` when you compare two builds, because it repeats exactly. Before you set a latency target from it, run your real length distribution too.
 
@@ -277,6 +283,7 @@ Use this protocol for every run that you compare:
 
 1. Start each run with an empty cache. Pass `--flush-cache` to `sglang.benchmark.serving`, which calls `/flush_cache` after the warm-up request {{code}}. You can also call `POST /flush_cache` yourself, or restart the server.
 2. Check that the flush ran. The server flushes only when no request runs or waits. Otherwise the route answers with HTTP 400, and the log says `Cache not flushed because there are pending requests` {{code}}.
+   A server started with `--admin-api-key` also asks for that key on `/flush_cache`. On our L4 with SGLang 1.0.0, a flush without the `Authorization: Bearer <key>` header returned 401 and flushed nothing. Give the benchmark the key with `--admin-api-key` or the `SGLANG_ADMIN_API_KEY` variable {{code}}.
 3. Use a new `--seed` for each run, so that the client sends new prompts.
 4. Record the cached tokens. Read `sglang:cached_tokens_total` from `/metrics` before and after the run. With `--enable-cache-report`, each OpenAI-style response also gives `usage.prompt_tokens_details.cached_tokens`.
 5. Write the cache setting and the cached tokens next to the result.
@@ -308,23 +315,23 @@ claim: FP8 served 1.03 requests per second within the target at 1 offered, and B
 caption: Dashed lines are requests completed per second. Solid lines are requests that met the target, with the range of three seeds as a band. Green is FP8 with an FP8 KV cache, plum is BF16. From capture/gpu/summary/gb10.json, the rate sweep.
 ```
 
-**We measured** this on the GB10. At 0.5 requests per second, BF16 already had a median time per token of 177.5 ms. The arrivals overlap: at 0.52 requests per second, each 128 tokens long at 177.5 ms per token, about 12 requests share each decode step. Only 0.07 requests per second met the target. FP8 met the target for every request up to 1 per second, then fell to 0.17 at 2.
+**We measured** this on the GB10, on SGLang 0.5.22. At 0.5 requests per second, BF16 already had a median time per token of 177.5 ms. The arrivals overlap: at 0.52 requests per second, each 128 tokens long at 177.5 ms per token, about 12 requests share each decode step. Only 0.07 requests per second met the target. FP8 met the target for every request up to 1 per second, then fell to 0.17 at 2.
 
 At 16 per second, BF16 completed 3.88 requests per second, and its P99 first token took 55,640.4 ms. FP8 completed 8.26. The GPU clock stayed at 2,496 MHz up to 4 requests per second. At 16, the GPU reached 89 C and spent 7.3 percent of the samples in thermal slowdown. The last BF16 point measures a hot GPU as well as a full queue.
 
-We ran the same open loop on one 24 GB L4 with Qwen3-8B, with the cool-down to 72°C before each run.
+We ran the same open loop on one 24 GB L4 with Qwen3-8B on SGLang 1.0.0, with the cool-down to 72°C before each run.
 
 ```figure
 id: fig-5-1g
 kind: chart
 title: the same open loop on a 24 GB L4
-claim: On the L4, FP8 served 3.18 requests per second within the target at 4 offered, and BF16 served none within the target from 4 offered.
+claim: On the L4, FP8 served 3.22 requests per second within the target at 4 offered, and BF16 served none within the target from 4 offered.
 caption: Dashed lines are requests completed per second. Solid lines are requests that met the target, with the range of three seeds as a band. Green is FP8 with an FP8 KV cache, plum is BF16. From capture/gpu/summary/l4.json, the rate sweep.
 ```
 
-**We measured** a different shape on the smaller card. Both servers met the target for every request up to 1 per second. BF16 held 0.88 within the target at 2 offered and none from 4. FP8 held 3.18 within the target at 4 offered, three times the best BF16 point. The FP8 server also had a pool of 142,369 tokens against 24,094 for BF16. From 4 offered, the BF16 pool was the limit.
+**We measured** a different shape on the smaller card. Both servers met the target for every request up to 1 per second. BF16 held 0.88 within the target at 2 offered and none from 4. FP8 held 3.22 within the target at 4 offered, three times the best BF16 point. The FP8 server also had a pool of 142,369 tokens against 24,094 for BF16. From 4 offered, the BF16 pool was the limit.
 
-Past its peak, BF16 completed fewer requests as we offered more: 2.01 per second at 4 offered, 1.91 at 8, and 1.62 at 16. The telemetry shows why. The median SM clock fell from 1,320 MHz at 4 offered to 465 MHz at 16. At 16, 70 percent of the samples showed thermal slowdown. On our passively cooled L4, overload cost throughput as well as latency.
+Past its peak, BF16 completed fewer requests as we offered more: 2.02 per second at 4 offered, 1.94 at 8, and 1.68 at 16. The telemetry shows why. The median SM clock fell from 1,320 MHz at 4 offered to 540 MHz at 16. At 16, 70 percent of the samples showed thermal slowdown. Our 0.5.22 sweep on the same card gave the same shape, with 3.18 for FP8 at 4 offered. On our passively cooled L4, overload cost throughput as well as latency.
 
 ## Check the client at high rates
 
@@ -418,4 +425,4 @@ Then enforce the knee outside the engine. The engine's own limit is set from mem
 - Report the client and the temperature with every result, and keep both fixed.
 ```
 
-Sources: python/sglang/benchmark/serving.py (calculate_metrics, argument defaults, flush_server_cache, --flush-cache, the asyncio client), python/sglang/benchmark/datasets/common.py (compute_random_lens), python/sglang/benchmark/datasets/random.py (sample_random_requests), python/sglang/srt/entrypoints/http_server.py (flush_cache), python/sglang/srt/managers/scheduler.py (flush_cache), python/sglang/srt/observability/metrics_collector.py (cached_tokens_total), python/sglang/srt/entrypoints/openai/usage_processor.py, python/sglang/bench_serving.py, PR #40795, all at v0.5.22 (baa9befa); capture/out/serve-help.txt, capture/out/server-default.command.txt, capture/out/server-default.log, capture/out/bench-random-c1.txt, capture/out/bench-random-c8.txt, capture/out/bench-random-c32.txt; capture/gpu/sweep.py, capture/gpu/summarize.py, capture/gpu/summary/gb10.json, capture/gpu/summary/l4.json, capture/gpu/summary/l4-throttled.json, capture/gpu/out-gb10/server-default.command.txt, capture/gpu/out-gb10/bench-random-c8.txt, capture/gpu/out-gb10/bench-random-c32.txt, capture/gpu/incidents/l4-thermal-throttle.txt; issue #3196. capture/gpu/out-l4/server-waves-default.log, capture/gpu/out-l4/waves-default-input-tokens.txt, capture/gpu/out-gb10/server-pools.log, capture/gpu/out-gb10/server-default.log, Chandrasekar and Kramberger, Identifying and Mitigating Systemic Measurement Bias in Production LLM Inference Benchmarks, arXiv 2605.24217 (2026-05), capture/gpu/out-l4/prefix-cache-flush.txt, capture/gpu/out-l4/bench-client-bias.txt, capture/gpu/out-l4/load-flushed-vs-unflushed.txt
+Sources: capture/gpu/out-l4/smoke-1.0/admin.txt, python/sglang/benchmark/serving.py (calculate_metrics, argument defaults, flush_server_cache, --flush-cache, the asyncio client), python/sglang/benchmark/datasets/common.py (compute_random_lens), python/sglang/benchmark/datasets/random.py (sample_random_requests), python/sglang/srt/entrypoints/http_server.py (flush_cache), python/sglang/srt/managers/scheduler.py (flush_cache), python/sglang/srt/observability/metrics_collector.py (cached_tokens_total), python/sglang/srt/entrypoints/openai/usage_processor.py, python/sglang/bench_serving.py (at v0.5.22 only), PR #40795, all at v1.0.0 (baa9befa); capture/out/serve-help.txt, capture/out/server-default.command.txt, capture/out/server-default.log, capture/out/bench-random-c1.txt, capture/out/bench-random-c8.txt, capture/out/bench-random-c32.txt; capture/gpu/sweep.py, capture/gpu/summarize.py, capture/gpu/summary/gb10.json, capture/gpu/summary/l4.json, capture/gpu/summary/l4-throttled.json, capture/gpu/out-gb10/server-default.command.txt, capture/gpu/out-gb10/bench-random-c8.txt, capture/gpu/out-gb10/bench-random-c32.txt, capture/gpu/incidents/l4-thermal-throttle.txt; issue #3196. capture/gpu/out-l4/server-waves-default.log, capture/gpu/out-l4/waves-default-input-tokens.txt, capture/gpu/out-gb10/server-pools.log, capture/gpu/out-gb10/server-default.log, Chandrasekar and Kramberger, Identifying and Mitigating Systemic Measurement Bias in Production LLM Inference Benchmarks, arXiv 2605.24217 (2026-05), capture/gpu/out-l4/prefix-cache-flush.txt, capture/gpu/out-l4/bench-client-bias.txt, capture/gpu/out-l4/load-flushed-vs-unflushed.txt; capture files recorded on SGLang 0.5.22, except the L4 wave and open-loop runs, recorded on SGLang 1.0.0; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

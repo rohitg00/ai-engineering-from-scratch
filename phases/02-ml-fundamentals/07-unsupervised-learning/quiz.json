@@ -4,12 +4,12 @@
     "stage": "pre",
     "question": "What distinguishes unsupervised learning from supervised learning?",
     "options": [
-      "Unsupervised learning has no labeled outputs -- the algorithm finds structure on its own",
-      "Unsupervised learning always produces better results",
-      "Unsupervised learning uses more data",
-      "Unsupervised learning only works with text data"
+      "Unsupervised learning only works on text and other sequence data",
+      "Unsupervised learning has no labels; it finds structure on its own",
+      "Unsupervised learning yields higher accuracy on the same data",
+      "Unsupervised learning requires far more training data than supervised"
     ],
-    "correct": 0,
+    "correct": 1,
     "explanation": "In unsupervised learning, there are no labels. The algorithm discovers patterns, groupings, or structure in the data without being told what the correct output should be."
   },
   {
@@ -30,10 +30,10 @@
     "stage": "post",
     "question": "K-Means fails on two interlocking half-moon shapes but DBSCAN succeeds. Why?",
     "options": [
-      "DBSCAN always outperforms K-Means on every dataset",
-      "DBSCAN uses more data than K-Means",
-      "DBSCAN finds clusters based on density, so it can discover arbitrary shapes, while K-Means assumes spherical clusters",
-      "K-Means cannot handle 2D data"
+      "DBSCAN always outperforms K-Means on every dataset, including spherical ones",
+      "DBSCAN trains on more samples than K-Means, so it sees more of each moon",
+      "DBSCAN clusters by density and finds any shape, while K-Means assumes spheres",
+      "K-Means cannot cluster two-dimensional data because it needs three axes"
     ],
     "correct": 2,
     "explanation": "K-Means assigns points to the nearest centroid, producing spherical (convex) clusters. DBSCAN grows clusters from dense regions, discovering any shape as long as the cluster is connected by density."
@@ -43,10 +43,10 @@
     "stage": "post",
     "question": "What is the silhouette score measuring?",
     "options": [
-      "The total number of clusters found",
-      "How similar each point is to its own cluster compared to the nearest other cluster",
-      "The speed of the clustering algorithm",
-      "The percentage of outliers in the data"
+      "The total number of clusters found divided by the number of points",
+      "How close each point is to its cluster versus the nearest other one",
+      "The speed of the clustering algorithm relative to K-Means runtime",
+      "The percentage of points that the algorithm flags as outliers"
     ],
     "correct": 1,
     "explanation": "Silhouette score = (b - a) / max(a, b), where a is mean intra-cluster distance and b is mean nearest-cluster distance. It ranges from -1 (wrong cluster) to +1 (well-clustered)."
@@ -56,12 +56,12 @@
     "stage": "post",
     "question": "How does a Gaussian Mixture Model differ from K-Means in its cluster assignments?",
     "options": [
+      "GMM uses no centers of any kind and assigns by nearest raw sample",
+      "GMM only works on one-dimensional data and cannot model covariance",
       "GMM uses hard assignments where each point belongs to exactly one cluster",
-      "GMM gives soft (probabilistic) assignments where each point has a probability of belonging to each cluster",
-      "GMM only works with one-dimensional data",
-      "GMM does not use centroids at all"
+      "GMM gives soft assignments: each point has a probability for every cluster"
     ],
-    "correct": 1,
+    "correct": 3,
     "explanation": "K-Means assigns each point to exactly one cluster (hard). GMM computes the probability that each point belongs to each Gaussian component (soft), and can model elliptical, overlapping clusters."
   }
 ]

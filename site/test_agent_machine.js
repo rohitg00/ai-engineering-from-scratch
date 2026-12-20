@@ -3,6 +3,7 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
+const { lessonCleanPath } = require('../lib/hub-routes');
 
 const root = path.resolve(__dirname, '..');
 const page = path.join(__dirname, 'inside-an-ai-agent.html');
@@ -156,7 +157,9 @@ test('the page carries every control, readout and social tag', () => {
 test('every lesson the inspector links to exists', async () => {
   const { INFO } = await import(path.join(root, 'scripts', 'agent-machine', 'content.mjs'));
   for (const [part, info] of Object.entries(INFO)) {
-    const lesson = decodeURIComponent(info.lesson.href.split('path=')[1]);
+    const lesson = info.lesson.path;
     assert.ok(fs.existsSync(path.join(root, lesson, 'docs', 'en.md')), `${part}: ${lesson}`);
+    assert.match(info.lesson.href, /^\/learn\/[a-z0-9-]+\/[a-z0-9-]+$/, part);
+    assert.equal(info.lesson.href, lessonCleanPath(lesson), part);
   }
 });

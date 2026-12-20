@@ -7,9 +7,9 @@
       "question": "Why freeze the task record schema before writing scoring code?",
       "options": [
         "It locks the contract so metrics, runners, and post-processors agree on field names",
-        "It allows arbitrary new metric names without further changes",
-        "It makes the JSON parser run faster",
-        "It removes the need for a validator"
+        "It allows arbitrary new metric names to be added without further changes to the runner",
+        "It makes the JSON parser run faster because unknown fields no longer need to be skipped",
+        "It removes the need for a validator because every record is generated from the schema"
       ],
       "correct": 0,
       "explanation": "The schema is the contract every downstream consumer reads from. Locking it lets you change components independently without breaking the rest."
@@ -30,8 +30,8 @@
       "stage": "check",
       "question": "What does the validator do when it sees an unknown top-level field on a record?",
       "options": [
-        "Logs a warning but accepts the record",
-        "Strips it and continues",
+        "Logs a warning but still accepts the whole record",
+        "Strips the unknown field and keeps the record as valid",
         "Renames it to metadata.unknown",
         "Returns a validation error and rejects the record"
       ],
@@ -43,8 +43,8 @@
       "question": "Why are few-shot examples attached to the task record rather than computed by the runner?",
       "options": [
         "Few-shot is only used during fine-tuning",
-        "Author intent is part of the eval; binding examples to the task removes per-model variance in prompt construction",
-        "It saves disk space",
+        "Author intent is part of the eval; binding examples to the task removes per-model prompt variance",
+        "It saves disk space because the runner deletes each example once the first model has used it",
         "The runner does not have file I/O"
       ],
       "correct": 1,

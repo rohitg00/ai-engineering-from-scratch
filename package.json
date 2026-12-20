@@ -7,9 +7,21 @@
     "node": ">=20"
   },
   "devDependencies": {
+    "@codemirror/autocomplete": "6.20.4",
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-python": "6.2.1",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/legacy-modes": "6.5.5",
+    "@codemirror/search": "6.7.3",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.2",
+    "@lezer/highlight": "1.2.5",
+    "@pierre/diffs": "1.7.2",
     "@shikijs/langs": "4.5.0",
     "@shikijs/themes": "4.5.0",
+    "esbuild": "0.28.2",
     "pagefind": "1.5.2",
+    "pyodide": "314.0.7",
     "shiki": "4.5.0"
   }
 }

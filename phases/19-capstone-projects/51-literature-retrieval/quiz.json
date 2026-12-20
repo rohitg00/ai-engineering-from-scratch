@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does the retrieval client run a BM25 pass and a citation graph pass?",
       "options": [
-        "Because the mock APIs require it",
-        "Because the parser fails otherwise",
-        "Because BM25 needs the graph to build its index",
-        "Because lexical hits miss foundational papers with different vocabulary, and graph hits miss papers that share no citation with the seed"
+        "Because the mock APIs reject a request unless both a lexical score and a graph edge are supplied",
+        "Because the parser fails otherwise, since it expects a score field and a citation field per record",
+        "Because BM25 needs the citation graph to build its inverted index of term weights over the corpus",
+        "Because lexical hits miss papers with different vocabulary, and graph hits miss papers with no citation to the seed"
       ],
       "correct": 3,
       "explanation": "Each pass catches what the other misses. Lexical covers shared vocabulary; the graph covers ancestor and descendant papers regardless of vocabulary."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why is the citation graph traversal capped at two hops?",
       "options": [
-        "Because the Python recursion limit forbids three hops",
+        "Because the Python recursion limit of 1000 frames forbids three hops in the traversal helper",
         "Because beyond two hops the result set tends to drift off topic and overwhelm downstream ranking",
-        "Because BM25 only scores two hops away",
-        "Because the corpus only stores two layers of citations"
+        "Because BM25 assigns scores to documents that sit within two hops of the seed paper",
+        "Because the corpus only stores two layers of citations for each paper in the mock data"
       ],
       "correct": 1,
       "explanation": "Two hops is the practical ceiling. Three hops blows up the result set on a connected graph and rarely returns more on topic papers."
@@ -66,10 +66,10 @@
       "stage": "check",
       "question": "Why is the corpus loaded once into a RetrievalClient instead of refetched per query?",
       "options": [
-        "Because the recency score requires it",
-        "Because the BM25 index and citation graph are built once at construction time and reused across queries",
-        "Because the mock APIs are slow on every call",
-        "Because the parser is global"
+        "Because the recency score needs a single clock reading taken when the client is built",
+        "Because the BM25 index and citation graph are built once at construction and reused",
+        "Because the mock APIs are slow on every call and would dominate the runtime of each query",
+        "Because the parser is global state that cannot be rebuilt without restarting the process"
       ],
       "correct": 1,
       "explanation": "Index construction is the expensive step. Reusing the index amortises that cost across every query the client handles."

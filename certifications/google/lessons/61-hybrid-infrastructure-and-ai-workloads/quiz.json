@@ -1,0 +1,79 @@
+{
+  "lesson": "61-hybrid-infrastructure-and-ai-workloads",
+  "title": "Provision Hybrid Infrastructure and AI Workloads",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Who owns the centralized network in Shared VPC?",
+      "options": [
+        "The workload identity",
+        "The host project",
+        "The billing account",
+        "The service project"
+      ],
+      "correct": 1,
+      "explanation": "The host project provides the shared network; service projects can attach eligible resources to it."
+    },
+    {
+      "stage": "check",
+      "question": "Which service publishes a private endpoint without peering entire network ranges?",
+      "options": [
+        "Private Service Connect",
+        "Cloud CDN signed URLs",
+        "Cloud DNS forwarding",
+        "Cloud NAT translation"
+      ],
+      "correct": 0,
+      "explanation": "Private Service Connect consumes or exposes a service rather than connecting entire address spaces."
+    },
+    {
+      "stage": "check",
+      "question": "Which load is most appropriate for Spot VMs?",
+      "options": [
+        "Strictly timed singleton tasks",
+        "Always-available database primaries",
+        "Non-retriable control loops",
+        "Checkpointable batch jobs"
+      ],
+      "correct": 3,
+      "explanation": "Checkpointable jobs can restart after interruption and recover useful progress."
+    },
+    {
+      "stage": "check",
+      "question": "What evidence best establishes that a second hybrid link is useful?",
+      "options": [
+        "Two links in the inventory",
+        "A steady monthly network bill",
+        "One successful route listing",
+        "Application behavior after path loss"
+      ],
+      "correct": 3,
+      "explanation": "Observed behavior under controlled loss tests convergence, reachability and actual application impact."
+    },
+    {
+      "stage": "post",
+      "question": "Which tool orchestrates repeatable preparation, training and validation steps?",
+      "options": [
+        "Agent Platform Pipelines",
+        "Cloud Storage lifecycle rules",
+        "Cloud DNS response policies",
+        "Private Service Connect"
+      ],
+      "correct": 0,
+      "explanation": "A pipeline represents a workflow of explicit, versioned stages rather than merely a connectivity or storage policy."
+    },
+    {
+      "stage": "post",
+      "question": "What is the safest first choice for a narrow OCR workflow?",
+      "options": [
+        "Create a custom GPU runtime",
+        "Train a new foundation model",
+        "Benchmark a prebuilt vision API",
+        "Reserve a large training cluster"
+      ],
+      "correct": 2,
+      "explanation": "Test the simplest candidate against representative inputs before taking on training and serving overhead."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "sensitive_exposure": false,
+  "replay_mismatch": false,
+  "labels": 30,
+  "min_labels": 100,
+  "quality_drop": 9,
+  "quality_limit": 5,
+  "input_distance": 20,
+  "distance_limit": 15
+}

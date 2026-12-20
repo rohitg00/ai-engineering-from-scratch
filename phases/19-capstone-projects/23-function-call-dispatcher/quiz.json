@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does timeout on a non-idempotent tool default to no retry?",
       "options": [
-        "Because the dispatcher cannot measure non-idempotent calls",
-        "Because non-idempotent handlers run faster",
-        "Because idempotency keys are slow",
-        "Because the tool may have partially committed; retry can duplicate the effect"
+        "Because the dispatcher cannot measure non-idempotent calls on timeout",
+        "Because non-idempotent handlers run faster and rarely need retries",
+        "Because idempotency keys are slow to compute for large payloads",
+        "Because the tool may have partly committed, so a retry duplicates it"
       ],
       "correct": 3,
       "explanation": "Retrying a db.write that timed out at 4.9s can produce a second write. The dispatcher refuses unless the handler tells it the call is safe to repeat."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What is the idempotency-key dedupe protecting against?",
       "options": [
-        "Schema validation errors",
-        "A retry that fires while the original call is still in flight",
-        "Process restarts",
-        "Slow networks"
+        "Schema validation errors raised by malformed arguments",
+        "A retry that fires while the first call is still in flight",
+        "Process restarts that wipe the in-memory result cache",
+        "Slow networks that stretch each call past its timeout"
       ],
       "correct": 1,
       "explanation": "Without dedupe, a retry at 5s races a slow original still pending. The cache collapses both into one handler invocation."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does the semaphore around _run_with_retries protect?",
       "options": [
-        "The handler from itself",
-        "The backend from too many simultaneous calls fanned out by gather()",
-        "The validator",
-        "The retry counter"
+        "The handler from itself when it recurses into another tool",
+        "The backend from too many calls fanned out by gather()",
+        "The validator from concurrent schema compilation by tasks",
+        "The retry counter from lost updates across async tasks"
       ],
       "correct": 1,
       "explanation": "A gather of forty calls would open forty concurrent dispatches without the limit. The semaphore caps the wave."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Why is the idempotency key derived by the caller, not by the dispatcher?",
       "options": [
-        "Because the cache cannot store strings",
-        "Because the registry would not have the key",
-        "Because deriving from args alone makes two semantically-different calls collide if they happen to share args",
-        "Because Python hashes are unstable"
+        "Because the cache cannot store strings longer than a key limit",
+        "Because the registry would not have the key at dispatch time",
+        "Because args alone can make semantically different calls collide",
+        "Because Python hashes are unstable and collide on short strings"
       ],
       "correct": 2,
       "explanation": "The caller knows the step id, the planner intent, the user. Args alone are not enough context to safely dedupe."
@@ -78,9 +78,9 @@
       "stage": "post",
       "question": "After max_attempts is reached with timeouts on an idempotent tool, what is returned?",
       "options": [
-        "DispatchOk with no result",
+        "DispatchOk with an empty result and a timeout warning",
         "DispatchError with kind=timeout and attempts==max_attempts",
-        "An exception is raised",
+        "An exception is raised to the caller of dispatch",
         "DispatchError with kind=internal"
       ],
       "correct": 1,

@@ -1,0 +1,4 @@
+{"case": "back-to-back", "gap_s": 0.0, "background_decode": false, "ttft_ms": [604.0, 672.8, 685.1, 701.9, 868.9, 847.3, 784.5, 839.1, 756.2, 944.5], "median_ttft_ms": 770.35}
+{"case": "two-second-gap", "gap_s": 2.0, "background_decode": false, "ttft_ms": [730.6, 673.7, 707.0, 666.9, 619.1, 640.5, 653.6, 618.8, 644.2, 653.6], "median_ttft_ms": 653.6}
+{"case": "ten-second-gap", "gap_s": 10.0, "background_decode": false, "ttft_ms": [583.4, 585.9, 586.7, 585.5, 584.8], "median_ttft_ms": 585.5}
+{"case": "while-another-request-decodes", "gap_s": 0.5, "background_decode": true, "ttft_ms": [697.2, 692.9, 699.7, 695.9, 700.1, 713.1, 702.5, 711.7, 782.4, 780.0], "median_ttft_ms": 701.3}

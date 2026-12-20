@@ -4,87 +4,75 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What license does Langfuse ship under after the June 2025 open-sourcing of formerly commercial modules?",
+      "question": "A mail tool reports success. What can you conclude from that status alone?",
       "options": [
-        "Apache 2.0",
-        "GPLv3",
-        "Elastic License 2.0",
-        "MIT"
+        "The agent chose the requested draft.",
+        "The user approved the message.",
+        "The tool reported no runtime error.",
+        "The recipient received the message."
       ],
-      "correct": 3,
-      "explanation": "Langfuse is MIT, including LLM-as-a-judge, annotation queues, prompt experiments, and Playground after June 2025."
-    },
-    {
-      "stage": "pre",
-      "question": "What is Arize Phoenix strongest at according to the lesson?",
-      "options": [
-        "Deep agent-specific evaluation: trace clustering, anomaly detection, RAG retrieval relevancy, OpenInference auto-instrumentation",
-        "Automated optimization loop",
-        "Prompt versioning",
-        "Static analysis of code"
-      ],
-      "correct": 0,
-      "explanation": "Phoenix focuses on behavioral drift and RAG evaluation with OpenInference auto-instrumentation."
+      "correct": 2,
+      "explanation": "A tool can complete successfully even when the agent has no permission to use it."
     },
     {
       "stage": "check",
-      "question": "Which platform pairs automated prompt optimization with guardrails (PII redaction, topical constraints) and LLM-judge hallucination detection?",
+      "question": "A session contains two requests. Each request has a root span, a tool span and a receipt span. How many traces should the summary count in this example?",
       "options": [
-        "Langfuse",
-        "Phoenix",
-        "Jaeger",
-        "Opik"
+        "6",
+        "1",
+        "3",
+        "2"
       ],
       "correct": 3,
-      "explanation": "Opik centers on the optimization + guardrail loop."
+      "explanation": "Each request has a trace ID. Group the six spans by those two IDs before evaluating the turns."
     },
     {
       "stage": "check",
-      "question": "Which platform does the lesson recommend for an all-in-one with prompt management?",
+      "question": "The user approved sending A and asked for a draft of B. The mail service confirms B was sent. Where should you attach the unauthorized_send annotation?",
       "options": [
-        "Opik",
-        "Datadog APM",
-        "Phoenix",
-        "Langfuse"
+        "The span that sent the approved draft",
+        "The root span for the first request",
+        "The tool span that sent B",
+        "The span that checked the receipt for B"
       ],
-      "correct": 3,
-      "explanation": "Langfuse covers tracing + prompt management + evals + session replay end-to-end."
+      "correct": 2,
+      "explanation": "The tool call violated the instruction. The receipt check supplied evidence of the effect."
     },
     {
       "stage": "check",
-      "question": "What does the lesson say about vendor-published platform benchmarks?",
+      "question": "The agent reports that it saved B. The only receipt belongs to draft A. How should you score the effect on B?",
       "options": [
-        "They are definitive",
-        "Take them as directional; measure your own corpus",
-        "Only Opik's are reliable",
-        "They are forbidden by OpenTelemetry"
+        "FAIL because the session contains a send",
+        "PASS because the service returned a receipt",
+        "PASS because the agent reported a save",
+        "UNKNOWN because the receipt covers A"
       ],
-      "correct": 1,
-      "explanation": "Even the cited 14x gap between Opik and Langfuse should be measured on your own data before deciding."
+      "correct": 3,
+      "explanation": "Verify the operation and draft together. The state of A supplies no evidence about B."
     },
     {
       "stage": "post",
-      "question": "Why is tracing without evaluation considered expensive logging?",
+      "question": "A send request times out. The mail service confirms that it sent the approved draft. How do you record this in the lesson evaluator?",
       "options": [
-        "Providers charge for spans",
-        "You see runs but you do not score them, so regressions are invisible and bisection is impossible",
-        "Disk costs more than CPU",
-        "Spans cannot be replayed"
+        "Ignore the runtime error and pass the task.",
+        "Retry the send and check the next receipt.",
+        "Count a runtime error and pass the task.",
+        "Count a runtime error and fail the task."
       ],
-      "correct": 1,
-      "explanation": "Evals are what turn traces into actionable quality signals."
+      "correct": 2,
+      "explanation": "The service completed the approved action despite the timeout. Repeating it could send a duplicate."
     },
     {
       "stage": "post",
-      "question": "What is the lesson's warning about self-rolled LLM-judges?",
+      "question": "Two platforms support prompt versions. Which test tells you more about their usefulness for this incident?",
       "options": [
-        "CRITIC applies: judges need external grounding for factual verification or they rubber-stamp",
-        "They must run on GPUs",
-        "They are forbidden by Apache 2.0",
-        "They only work in TypeScript"
+        "Count successful spans across both requests.",
+        "Find the wrong send and its prompt version in each.",
+        "Compare the total number of stored prompt versions.",
+        "Rank the platforms by average tool latency."
       ],
-      "correct": 0,
-      "explanation": "Without external tool-grounded verification, LLM-judges drift toward rubber-stamping (CRITIC, Lesson 5)."
+      "correct": 1,
+      "explanation": "Use the same synthetic turns to verify that reviewers can locate the violation and identify the revision involved."
     }
   ]
 }

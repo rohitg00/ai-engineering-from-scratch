@@ -1,0 +1,78 @@
+{
+  "lesson": "157-organization-governance-and-audit",
+  "title": "Organization Governance and Audit",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is an SCP's role for a production inference account?",
+      "options": [
+        "Record every API operation",
+        "Grant a new deployment action",
+        "Restore an archived resource",
+        "Set a permissions ceiling"
+      ],
+      "correct": 3,
+      "explanation": "Set a permissions ceiling fits the stated boundary. An alert about deletion is not proof that immutable evidence survived deletion."
+    },
+    {
+      "stage": "check",
+      "question": "An AI platform wants to restrict its training OU to approved Regions while letting teams deploy locally. Which mechanism sets that ceiling?",
+      "options": [
+        "An Organizations service control policy",
+        "An IAM Identity Center permission grant",
+        "A CloudTrail account event selector",
+        "A CloudWatch billing metric alarm"
+      ],
+      "correct": 0,
+      "explanation": "An SCP can set a permissions ceiling on affected principals in member accounts. Monitoring and permission grants do not impose that OU-wide boundary."
+    },
+    {
+      "stage": "check",
+      "question": "A security team must enroll new independent training accounts in its existing Organizations landing zone. Which mechanism is designed for that?",
+      "options": [
+        "Amazon CloudWatch cross-account metrics",
+        "AWS Control Tower account enrollment",
+        "AWS Backup cross-Region copy jobs",
+        "Amazon EC2 Image Builder image recipes"
+      ],
+      "correct": 1,
+      "explanation": "Control Tower supports landing-zone governance and account enrollment. Telemetry, backups and image pipelines can operate afterward but do not enroll accounts."
+    },
+    {
+      "stage": "check",
+      "question": "During an inference deployment incident, an auditor must distinguish a deployment API call from the endpoint's resource configuration. Which source records API activity?",
+      "options": [
+        "A Budgets notification for the organization",
+        "A CloudWatch dashboard for fleet capacity",
+        "A configured CloudTrail organization trail",
+        "A Config aggregator current resource view"
+      ],
+      "correct": 2,
+      "explanation": "CloudTrail records supported API activity. AWS Config provides supported configuration history and evaluations, useful for different evidence questions."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Rookwood Media model audit retention gate (retention days / required days / independent archive)?",
+      "options": [
+        "730 / 365 / 0",
+        "-1 / 365 / 1",
+        "90 / 365 / 1",
+        "365 / 365 / 1"
+      ],
+      "correct": 3,
+      "explanation": "The baseline meets all fixture requirements. A compliant retention period is insufficient if the workload also controls the evidence archive."
+    },
+    {
+      "stage": "post",
+      "question": "What should the team do when the model audit retention fixture blocks the change?",
+      "options": [
+        "Record the block and collect missing evidence",
+        "Promote using the alternate case as proof",
+        "Remove the adverse scenario from the review",
+        "Treat the failure as an automatic exception"
+      ],
+      "correct": 0,
+      "explanation": "A passing alternate does not override the failed requirement. An alert is not evidence that the model audit records survived."
+    }
+  ]
+}

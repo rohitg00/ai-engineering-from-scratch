@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What distinguishes indirect prompt injection (IPI) from direct prompt injection?",
       "options": [
-        "IPI is a synonym for jailbreaking",
-        "IPI embeds instructions inside external content (web pages, emails, tool outputs) that the agent consumes during normal operation, without the attacker touching the user's prompt",
-        "IPI only works on multimodal models",
-        "IPI requires fine-tuning the target model"
+        "IPI is a synonym for jailbreaking, where the user types the attack into the chat",
+        "IPI hides instructions in external content the agent reads, not in the user prompt",
+        "IPI only works on multimodal models, where the instructions hide inside images",
+        "IPI requires fine-tuning the target model on the attacker's poisoned examples"
       ],
       "correct": 1,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why do user-input filters miss IPI?",
       "options": [
-        "Filters cannot read JSON",
+        "Filters cannot read JSON, so instructions inside tool results go unparsed",
         "Filters only run after the model responds",
-        "User-input filters are case-sensitive",
-        "The payload never appears in the user's input; it appears in retrieved or tool-supplied content"
+        "User-input filters are case-sensitive, so payloads in mixed case slip past them",
+        "The payload is not in the user's input; it arrives in retrieved or tool content"
       ],
       "correct": 3,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is the central principle of Information Flow Control (IFC) for AI agents?",
       "options": [
-        "Disable all tools by default",
-        "Encrypt all retrieved content",
-        "Label content by source as trusted or untrusted; actions triggered by untrusted content must be ratified by trusted input before execution",
-        "Use only single-turn prompts"
+        "Disable all tools by default and require the user to re-enable each one per session",
+        "Encrypt all retrieved content in transit so injected instructions cannot reach the model",
+        "Label content as trusted or untrusted; actions from untrusted content need trusted approval",
+        "Use only single-turn prompts, so earlier content cannot influence a later action"
       ],
       "correct": 2,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "What did Nasr et al. (October 2025, 'The Attacker Moves Second') find about 12 published IPI defenses with adaptive attacks?",
       "options": [
-        "Adaptive attacks were too expensive to evaluate",
-        "Their reported near-zero ASR held under adaptive attack",
-        "Adaptive attacks (gradient, RL, random search, human red-team) broke >90% of them despite their original near-zero ASR claims",
-        "Only one defense was broken"
+        "Adaptive attacks were too expensive to run against more than two defenses",
+        "Their reported near-zero ASR held up under adaptive attack for most defenses",
+        "Adaptive attacks broke >90% of them despite their reported near-zero ASR",
+        "Only one defense was broken, and the other eleven held under adaptive attack"
       ],
       "correct": 2,
       "explanation": ""

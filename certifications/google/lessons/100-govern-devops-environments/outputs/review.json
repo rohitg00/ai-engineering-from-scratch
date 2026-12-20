@@ -1,0 +1,24 @@
+{
+  "permitted_regions": [
+    "europe-west1"
+  ],
+  "network_host": "net-host",
+  "environments": [
+    {
+      "name": "prod",
+      "region": "europe-west1",
+      "project": "rag-prod",
+      "identity": "prod-deploy",
+      "terraform_deletions": 0,
+      "approved_deletions": false
+    },
+    {
+      "name": "staging",
+      "region": "europe-west1",
+      "project": "rag-staging",
+      "identity": "staging-build",
+      "terraform_deletions": 0,
+      "approved_deletions": false
+    }
+  ]
+}

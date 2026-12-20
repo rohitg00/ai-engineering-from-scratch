@@ -6,6 +6,8 @@ A user turned on EAGLE-3 for Llama-3.1-8B on an A6000 and ran two tests. At batc
 
 When you finish this section, you can explain draft, verify, and acceptance length, and read the defaults SGLang picks. You can also find the request limit that speculation sets and decide where speculation belongs.
 
+**Measured on SGLang 0.5.22 and 1.0.0.** The GB10 results and the L4 runs on real prompts and long answers come from SGLang 0.5.22. The L4 starts and the L4 load sweep come from SGLang 1.0.0. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+
 ## The cost: decode is one token at a time
 
 Each decode step commits one token per request, and the next step needs that token as input. At batch 1 a step reads every weight of the model to compute one token. The GPU has compute to spare and memory traffic is the limit. A larger batch fills that spare compute with other requests.
@@ -21,7 +23,7 @@ id: fig-4-6
 kind: sequence
 title: one EAGLE step with steps 3, topk 1, and 4 draft tokens
 claim: One EAGLE step drafts a chain of tokens, verifies them in one target forward, and commits the accepted prefix plus one bonus token.
-caption: Read top to bottom. The numbers follow the default (3, 1, 4) for most models at v0.5.22. Green tokens are accepted and the rose token is rejected. From EAGLEWorkerV2.forward_batch_generation at v0.5.22.
+caption: Read top to bottom. The numbers follow the default (3, 1, 4) for most models at 1.0.0. Green tokens are accepted and the rose token is rejected. From EAGLEWorkerV2.forward_batch_generation at v1.0.0.
 ```
 
 1. **Draft.** The draft model runs `--speculative-num-steps` times. With `--speculative-eagle-topk` above 1, each step keeps several candidates per node and grows a tree. A tree builder keeps the best `--speculative-num-draft-tokens` nodes and builds a tree mask.
@@ -34,7 +36,7 @@ The accept thresholds `--speculative-accept-threshold-single` and `--speculative
 
 `--speculative-algorithm` accepts `EAGLE`, `EAGLE3`, `NEXTN`, `STANDALONE`, `NGRAM`, `DFLASH`, `DSPARK`, and `UNO`. `NEXTN` is another name for `EAGLE`. For DeepSeek V3 and other models that include multi-token prediction layers in the checkpoint, SGLang sets the draft model path to the model path. `NGRAM` needs no draft model at all. It looks up repeated token sequences in the text it has already seen.
 
-With `NGRAM`, SGLang turns off mixed chunked prefill {{code}}. The docs page at v0.5.22 also says that `NGRAM` turns off the overlap scheduler and runs on CUDA only. The v0.5.22 code accepts CUDA, CPU, and XPU, and it turns the overlap off only on CPU {{code}}. Read `disable_overlap_schedule` from `GET /server_info` to see what your server runs. When you compare `NGRAM` with no speculation, run both with the same overlap setting.
+With `NGRAM`, SGLang turns off mixed chunked prefill {{code}}. The docs page at 0.5.22 also said that `NGRAM` turns off the overlap scheduler and runs on CUDA only. The 1.0.0 code accepts CUDA, CPU, and XPU, and it turns the overlap off only on CPU {{code}}. Read `disable_overlap_schedule` from `GET /server_info` to see what your server runs. When you compare `NGRAM` with no speculation, run both with the same overlap setting.
 
 When you leave the shape unset, SGLang chooses `(num_steps, topk, num_draft_tokens)` from the model architecture.
 
@@ -47,7 +49,7 @@ With topk 1, the code forces the draft token count to the step count plus one.
 
 ## The limit nobody asked for
 
-The EAGLE, NGRAM, DFLASH, and DSPARK handlers at v0.5.22 each do the same thing when you did not set `--max-running-requests`. It sets the value to 48 and logs one warning: `Max running requests is reset to 48 for speculative decoding` {{code}}. Speculation needs memory for draft tokens and works best at small batch, so the cap protects the server. It also caps your benchmark.
+The EAGLE, NGRAM, DFLASH, and DSPARK handlers at 1.0.0 each do the same thing when you did not set `--max-running-requests`. It sets the value to 48 and logs one warning: `Max running requests is reset to 48 for speculative decoding` {{code}}. Speculation needs memory for draft tokens and works best at small batch, so the cap protects the server. It also caps your benchmark.
 
 A throughput test with speculation on and no explicit limit measures a server that admits 48 requests. If your traffic runs 200 concurrent requests, the other 152 wait in the queue, and time to first token grows. The warning prints once at startup, and it scrolls away before the first request.
 
@@ -55,7 +57,7 @@ A throughput test with speculation on and no explicit limit measures a server th
 
 The scheduler logs `accept len` and `accept rate` on each decode log line, and `/metrics` exports `sglang:spec_accept_length` and `sglang:spec_accept_rate`. Measure them on your own prompts, because acceptance depends on the text and on the draft. A field report by David Noel Ng {{field David Noel Ng 2026-08}} on two GH200 measured 3.5 to 5.05 tokens on DeepSeek-V4-Flash after a loader fix.
 
-Run a sample of your own traffic with and without speculation. Keep your real output lengths, and pass `--disable-ignore-eos` to the benchmark client. With no traffic sample, `--dataset-name speed-bench` reads a local copy of the SPEED-Bench prompts at v0.5.22 {{code}}. Compare these numbers:
+Run a sample of your own traffic with and without speculation. Keep your real output lengths, and pass `--disable-ignore-eos` to the benchmark client. With no traffic sample, use `--dataset-name speed-bench` with `--dataset-path` set to a downloaded copy of the SPEED-Bench throughput JSONL. At 1.0.0 the client stops without that path {{code}}. Compare these numbers:
 
 1. The acceptance length, from `sglang:spec_accept_length`.
 2. The median TPOT and the output throughput.
@@ -79,7 +81,7 @@ We ran EAGLE-3 on `Qwen/Qwen3-30B-A3B-Instruct-2507` on one NVIDIA GB10. The dra
 The first start failed. The draft config says 2,048 positions, and the target says 262,144. The context length check raised `ValueError` and ended with `To allow overriding this maximum, set the env var SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1` {{code}}. The cookbook command for this pair sets that variable, so we set it too.
 
 ```listing
-title: the draft context length check with the override set
+title: the draft context length check with the override set, GB10, SGLang 0.5.22
 source: capture/gpu/out-gb10/server-eagle3.log
 lang: text
 note: Three lines from the startup log. Timestamps are cut.
@@ -94,15 +96,15 @@ The variable only removes the check. It does not teach the draft to read long pr
 We expected the same refusal on a 24 GB L4. We started `Qwen/Qwen3-8B` with the draft `Tengyunw/qwen3_8b_eagle3` and no variable, and the server started. That draft declares 40,960 positions, the same as its target, so the check had nothing to refuse. The variable belongs to one draft config, not to EAGLE-3. Compare `max_position_embeddings` in both configs before you set it.
 
 ```listing
-title: an EAGLE-3 start on a 24 GB L4
+title: an EAGLE-3 start on a 24 GB L4, SGLang 1.0.0
 source: capture/gpu/out-l4/server-eagle3-no-env.log
 lang: text
 note: Four lines from the startup log. Timestamps are cut.
 ---
-… Load weight end. elapsed=3.89 s, type=Qwen3ForCausalLM, avail mem=6.41 GB, mem usage=15.28 GB.
-… Load weight end. elapsed=0.67 s, type=LlamaForCausalLMEagle3, avail mem=4.50 GB, mem usage=1.90 GB.
+… Load weight end. elapsed=3.69 s, type=Qwen3ForCausalLM, avail mem=6.41 GB, mem usage=15.28 GB.
+… Load weight end. elapsed=0.66 s, type=LlamaForCausalLMEagle3, avail mem=4.50 GB, mem usage=1.90 GB.
 … KV Cache is allocated. dtype: torch.bfloat16, #tokens: 8827, K size: 0.61 GB, V size: 0.61 GB
-… max_total_num_tokens=8827, chunked_prefill_size=4096, max_prefill_tokens=16384, max_running_requests=48, context_len=40960, available_gpu_mem=1.19 GB
+… max_total_num_tokens=8827, chunked_prefill_size=4096, max_prefill_tokens=16384, max_running_requests=48, context_len=40960, available_gpu_mem=1.27 GB
 ```
 
 The same start shows the price of a draft on a small card. The target alone had a pool of 24,094 tokens on this L4. With the draft loaded, the pool held 8,827 tokens, about 14 of our 640-token requests. The sweep server on the same card started with more free memory and held 9,951 tokens.
@@ -132,42 +134,42 @@ The cap is the limit. At concurrency 64, throughput was still higher than the ba
 
 ## What we measured on a 24 GB L4
 
-We ran the same sweep with the dense `Qwen/Qwen3-8B` and the `Tengyunw/qwen3_8b_eagle3` draft on one L4. The default server ran on 2026-10-16 and the EAGLE-3 server on 2026-10-17, both at a median clock of 1,080 MHz or more. This time we set the variable, as the sweep does for every EAGLE-3 server.
+We ran the same sweep with the dense `Qwen/Qwen3-8B` and the `Tengyunw/qwen3_8b_eagle3` draft on one L4. Both servers ran on SGLang 1.0.0 on 2026-12-05, on the same card. Every point had a median clock of 1,160 MHz or more, except EAGLE-3 at 64 users, at 900 MHz. This time we set the variable, as the sweep does for every EAGLE-3 server.
 
 ```listing
-title: the pool of an EAGLE-3 server on the L4
+title: the pool of an EAGLE-3 server on the L4, SGLang 1.0.0
 source: capture/gpu/out-l4/server-load-eagle3.log
 lang: text
 note: Startup lines from the server log of the sweep. Timestamps are cut.
 ---
 … KV Cache is allocated. dtype: torch.bfloat16, #tokens: 9951, K size: 0.68 GB, V size: 0.68 GB
-… max_total_num_tokens=9951, chunked_prefill_size=4096, max_prefill_tokens=16384, max_running_requests=48, context_len=40960, available_gpu_mem=1.23 GB
+… max_total_num_tokens=9951, chunked_prefill_size=4096, max_prefill_tokens=16384, max_running_requests=48, context_len=40960, available_gpu_mem=1.31 GB
 ```
 
 **We measured** a pool of 9,951 tokens against 24,094 without the draft. That pool holds about 15 of our 640-token requests, fewer than the cap of 48.
 
 | Concurrency | Default median TPOT | EAGLE-3 median TPOT | Default output tok/s | EAGLE-3 output tok/s |
 |---|---|---|---|---|
-| 1 | 60.16 ms | 25.61 ms | 13.42 | 31.81 |
-| 8 | 66.01 ms | 35.58 ms | 112.62 | 181.55 |
-| 32 | 96.18 ms | 43.82 ms | 270.11 | 269.42 |
-| 64 | 107.42 ms | 51.50 ms | 250.85 | 245.34 |
+| 1 | 60.16 ms | 26.53 ms | 13.62 | 31.97 |
+| 8 | 66.01 ms | 35.68 ms | 112.48 | 181.50 |
+| 32 | 96.04 ms | 44.17 ms | 271.17 | 271.43 |
+| 64 | 106.98 ms | 53.84 ms | 255.40 | 235.49 |
 
-The acceptance length was 2.73 to 2.74 tokens per step at every concurrency. Each token came out 1.6 to 2.3 times faster at every load. Yet from concurrency 32, the server delivered no more tokens per second than the default.
+The acceptance length was 2.71 to 2.73 tokens per step at every concurrency. Each token came out 1.6 to 2.3 times faster at every load. SGLang 0.5.22 gave the same picture on this card, with throughput within 4 percent at every point. Yet from concurrency 32, the server delivered no more tokens per second than the default.
 
 ```figure
 id: fig-4-4c
 kind: chart
 title: On a 24 GB card each token got faster, but the server did not
-claim: On the L4, EAGLE-3 gave 2.37 times the output throughput at concurrency 1 and 1.00 times at 32.
+claim: On the L4, EAGLE-3 gave 2.35 times the output throughput at concurrency 1 and 1.00 times at 32.
 caption: Violet is default TPOT divided by EAGLE-3 TPOT. Teal is EAGLE-3 output throughput divided by the default. The dashed rose line marks no gain. From capture/gpu/summary/l4.json.
 ```
 
-The pool explains the difference. With 15 requests in the pool, the rest waited for a slot. At concurrency 32, the median time to first token was 8,040 ms with EAGLE-3 and 2,970 ms without it. On a card where the KV pool is the limit, the draft spends the memory that the batch needs.
+The pool explains the difference. With 15 requests in the pool, the rest waited for a slot. At concurrency 32, the median time to first token was 7,950 ms with EAGLE-3 and 2,931 ms without it. On a card where the KV pool is the limit, the draft spends the memory that the batch needs.
 
 ## Know the limits of our results
 
-Both sweeps used the `random` dataset of the benchmark client, with 512 tokens in, 128 tokens out, and `ignore_eos` on. At v0.5.22 that dataset takes the first turn of ShareGPT conversations, then cuts or repeats it to 512 tokens {{code}}. It is real text, but it is not your traffic.
+Both sweeps used the `random` dataset of the benchmark client, with 512 tokens in, 128 tokens out, and `ignore_eos` on. At 0.5.22 that dataset took the first turn of ShareGPT conversations, then cuts or repeats it to 512 tokens {{code}}. It is real text, but it is not your traffic.
 
 Other teams found that tests like ours can overstate the gain. We did not measure these effects ourselves:
 
@@ -270,4 +272,4 @@ Use the draft layers that come with your model first. A model with multi-token p
 - Treat SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1 as a removed check, and test long prompts yourself.
 ```
 
-Sources: capture/gpu/out-gb10/server-eagle3.log, capture/gpu/out-l4/server-eagle3-no-env.log, capture/gpu/out-l4/server-load-eagle3.log, capture/gpu/summary/l4.json, server-eagle3.command.txt, eagle3-bench-random-c1.txt, eagle3-bench-random-c8.txt, eagle3-bench-random-c32.txt, capture/gpu/summary/gb10.json, python/sglang/srt/configs/model_config.py (_derive_context_length), docs/cookbook/specbundle/specbundle_usage.mdx, python/sglang/srt/speculative/eagle_worker_v2.py (forward_batch_generation), speculative/eagle_utils.py (build_tree_kernel_efficient, eagle_sample), arg_groups/speculative_hook.py (_auto_choose_speculative_params, _handle_eagle_family, _handle_ngram, _disable_overlap_schedule_for_cpu, _resolve_speculative_algorithm_alias), arg_groups/fields/spec.py, managers/tokenizer_manager.py (speculative meta_info), python/sglang/benchmark/datasets/random.py (sample_random_requests), python/sglang/benchmark/datasets/speed_bench.py, python/sglang/benchmark/serving.py (--disable-ignore-eos), docs/docs/advanced_features/speculative_decoding.mdx (the NGRAM row), managers/scheduler_components/metrics_reporter.py, and observability/metrics_collector.py at v0.5.22; issues #5274 and #6783; PR #33276; field reports by Ant Group on the LMSYS blog (2025-09-26) and David Noel Ng (2026-08-04); vendor reports by Google Cloud (2025-11-25) and Modal with Decagon (2025-11-13); Abramovich and others, SPEED-Bench: A Unified and Diverse Benchmark for Speculative Decoding, arXiv 2604.09557 (2026-02, revised 2026-05), Kumar, Sanghavi, and Das, Test-Time Speculation, arXiv 2605.09329 (2026-05), capture/gpu/out-l4/eagle3-acceptance-by-position.txt, Agrawal and others, On Evaluating Performance of LLM Inference Serving Systems, arXiv 2507.09019 (2025-07), capture/gpu/out-l4/spec-real-prompts.txt, capture/gpu/out-l4/eagle3-long-outputs.txt.
+Sources: capture/gpu/out-gb10/server-eagle3.log, server-eagle3.command.txt, eagle3-bench-random-c1.txt, eagle3-bench-random-c8.txt, eagle3-bench-random-c32.txt, capture/gpu/summary/gb10.json (SGLang 0.5.22); capture/gpu/out-l4/server-eagle3-no-env.log, capture/gpu/out-l4/server-load-eagle3.log, capture/gpu/summary/l4.json (SGLang 1.0.0); python/sglang/srt/configs/model_config.py (_derive_context_length), docs/cookbook/specbundle/specbundle_usage.mdx, python/sglang/srt/speculative/eagle_worker_v2.py (forward_batch_generation), speculative/eagle_utils.py (build_tree_kernel_efficient, eagle_sample), arg_groups/speculative_hook.py (_auto_choose_speculative_params, _handle_eagle_family, _handle_ngram, _disable_overlap_schedule_for_cpu, _resolve_speculative_algorithm_alias), arg_groups/fields/spec.py, managers/tokenizer_manager.py (speculative meta_info), python/sglang/benchmark/datasets/random.py (sample_random_requests), python/sglang/benchmark/datasets/speed_bench.py, python/sglang/benchmark/serving.py (--disable-ignore-eos), docs/docs/advanced_features/speculative_decoding.mdx (the NGRAM row), managers/scheduler_components/metrics_reporter.py, and observability/metrics_collector.py at v1.0.0; issues #5274 and #6783; PR #33276; field reports by Ant Group on the LMSYS blog (2025-09-26) and David Noel Ng (2026-08-04); vendor reports by Google Cloud (2025-11-25) and Modal with Decagon (2025-11-13); Abramovich and others, SPEED-Bench: A Unified and Diverse Benchmark for Speculative Decoding, arXiv 2604.09557 (2026-02, revised 2026-05), Kumar, Sanghavi, and Das, Test-Time Speculation, arXiv 2605.09329 (2026-05), capture/gpu/out-l4/eagle3-acceptance-by-position.txt, Agrawal and others, On Evaluating Performance of LLM Inference Serving Systems, arXiv 2507.09019 (2025-07), capture/gpu/out-l4/spec-real-prompts.txt, capture/gpu/out-l4/eagle3-long-outputs.txt; GB10 and Mac capture files recorded on SGLang 0.5.22 and L4 capture files recorded on SGLang 1.0.0, except the L4 files that the text marks as 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

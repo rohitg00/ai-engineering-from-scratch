@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does an HTN add over a free-form LLM plan?",
       "options": [
-        "Better embeddings",
-        "Cheaper inference",
-        "Provable correctness when operator preconditions and effects are enforced",
-        "Shorter prompts"
+        "Better embeddings for retrieving similar subtask descriptions quickly",
+        "Cheaper inference because the model plans with far fewer tokens",
+        "Provable correctness from enforced operator preconditions and effects",
+        "Shorter prompts because the plan is stored outside the context"
       ],
       "correct": 2,
       "explanation": "HTN's symbolic operators with preconditions and effects guarantee soundness by construction."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Which problem class is AlphaEvolve built for?",
       "options": [
-        "Multi-turn chat memory",
-        "Free-form prose generation",
-        "Vector search ranking",
-        "Optimizations with a machine-checkable, deterministic fitness function"
+        "Multi-turn chat memory for long-running consumer assistants",
+        "Free-form prose generation such as essays and marketing copy",
+        "Vector search ranking for large-scale retrieval over many documents",
+        "Problems with a machine-checkable, deterministic fitness function"
       ],
       "correct": 3,
       "explanation": "Evolutionary search needs a deterministic evaluator; AlphaEvolve targets domains where one exists."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "How does ChatHTN preserve plan soundness while using an LLM?",
       "options": [
-        "It uses a vector database",
-        "LLM suggestions only enter as candidate decompositions, validated against the operator schema; the symbolic layer owns correctness",
-        "It does not; soundness is best-effort",
-        "It fine-tunes the LLM on HTN traces"
+        "It uses a vector database to retrieve similar past plans and replays them unchanged",
+        "LLM suggestions enter only as candidate decompositions checked against the operator schema",
+        "It does not preserve soundness; each LLM plan is accepted on a best-effort basis by default",
+        "It fine-tunes the LLM on many HTN traces until its decompositions satisfy the operators"
       ],
       "correct": 1,
       "explanation": "The LLM expands the method library but cannot bypass operator preconditions and effects."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Which AlphaEvolve result does the lesson cite?",
       "options": [
-        "First improvement over Strassen for 4x4 complex matrix multiplication in 56 years",
+        "First gain over Strassen on 4x4 complex matrix multiplication in 56 years",
         "First proof of P=NP",
         "Beating GPT-4 on HumanEval",
-        "10x speedup of inference on Gemini"
+        "A 10x inference speedup on Gemini from a rewritten attention kernel"
       ],
       "correct": 0,
       "explanation": "AlphaEvolve found 48 scalar multiplications for 4x4 complex matmul, the first improvement on Strassen in 56 years."
@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "What is the lesson's warning about AlphaEvolve without a real evaluator?",
       "options": [
-        "It is slow",
-        "It cannot run on GPUs",
-        "Asking an LLM whether the code is better is not a fitness function; the evaluator must be deterministic and fast",
-        "It violates Apache 2.0"
+        "It violates Apache 2.0",
+        "It is slow because every candidate program needs a full model call to mutate it",
+        "It cannot run on GPUs, so every candidate must be evaluated on CPU machines",
+        "LLM opinion is not a fitness function; the evaluator must be deterministic and fast"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Without a deterministic evaluator the search has no signal to converge on."
     },
     {
       "stage": "post",
       "question": "When should you reach for ReAct or ReWOO instead of HTN or AlphaEvolve?",
       "options": [
-        "Never; HTN is strictly better",
-        "When you do not need formal soundness or a machine-checkable fitness; most agent tasks land here",
-        "When you have a GPU cluster available",
-        "When latency is below 100 ms"
+        "Never; HTN is strictly better, so it should replace ReAct in every agent task",
+        "When formal soundness and checkable fitness are not required; most agent tasks fit here",
+        "When you have a GPU cluster available to run many planner calls in parallel",
+        "When end-to-end latency must stay below 100 ms and no tool calls are made"
       ],
       "correct": 1,
       "explanation": "The lesson explicitly warns against over-engineering: most tasks do not need formal planning or evolutionary search."

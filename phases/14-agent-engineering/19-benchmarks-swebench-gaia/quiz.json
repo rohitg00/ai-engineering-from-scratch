@@ -6,34 +6,34 @@
       "stage": "pre",
       "question": "What does SWE-bench's evaluator check on a candidate patch?",
       "options": [
-        "Patch length under 200 lines",
-        "Previously failing tests now pass (FAIL_TO_PASS) and previously passing tests still pass (PASS_TO_PASS)",
-        "BLEU score against the reference fix",
-        "Patch passes a separate LLM judge"
+        "Failing tests now pass (FAIL_TO_PASS) and passing tests still pass (PASS_TO_PASS)",
+        "Patch passes a separate LLM judge that compares the diff to the issue text",
+        "BLEU score against the reference fix, with a threshold set for each repository",
+        "Patch length under 200 lines and no changes outside the failing test's module"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "The harness gates on test transitions: bug-revealing tests must flip while regression tests must stay green."
     },
     {
       "stage": "pre",
       "question": "Why does SWE-bench Verified exist?",
       "options": [
-        "It includes more languages",
-        "It runs faster",
-        "OpenAI's 500-task human-curated subset removes ambiguous issues and unreliable tests",
-        "It uses a different patch format"
+        "A 500-task human-curated subset without ambiguous issues or unreliable tests",
+        "It adds more programming languages than the original Python benchmark",
+        "It uses a different patch format that graders can apply with fewer errors",
+        "It runs faster because each task container is prebuilt and cached on disk"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Verified is the cleaner subset for credible reporting."
     },
     {
       "stage": "check",
       "question": "What did SWE-bench+ find about successful patches?",
       "options": [
-        "32.67% leaked solution text in the issue and 31.08% had suspiciously weak test coverage",
-        "Patches always exceeded 1000 lines",
-        "There is no contamination",
-        "All patches were memorized"
+        "32.67% leaked the solution in the issue and 31.08% had weak tests",
+        "Patches always exceeded 1000 lines, so reviewers could not read them",
+        "There is no contamination; each patch postdates every model's cutoff",
+        "All patches were memorized from public training data by the models"
       ],
       "correct": 0,
       "explanation": "SWE-bench+ flagged solution leakage and weak coverage on a large fraction of successful patches."
@@ -42,12 +42,12 @@
       "stage": "check",
       "question": "What is GAIA's design philosophy?",
       "options": [
-        "Hard for humans, easy for AI",
-        "Pure benchmark of vector retrieval",
-        "Only single-turn questions",
-        "Conceptually simple for humans (about 92%) but hard for AI (early GPT-4 with plugins: about 15%)"
+        "Only single-turn questions answered from the model's own memory without tools",
+        "Simple for humans (about 92%) but hard for AI (GPT-4 with plugins: about 15%)",
+        "Pure benchmark of vector retrieval over a fixed corpus of web documents",
+        "Hard for humans, easy for AI, so models beat people on nearly every question"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "GAIA is intentionally easy-for-humans, hard-for-AI, testing reasoning + tools + modality."
     },
     {
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What does the lesson identify as the wrong way to report SWE-bench numbers?",
       "options": [
-        "Reporting per-repo breakdowns",
-        "Reporting one aggregate number without mentioning Verified or SWE-bench+ context",
-        "Reporting step counts",
-        "Reporting wall-clock"
+        "Reporting per-repo breakdowns next to the overall resolve rate",
+        "Reporting one aggregate number without Verified or SWE-bench+ context",
+        "Reporting step counts and token totals for each resolved task",
+        "Reporting wall-clock time and cost for each resolved task"
       ],
       "correct": 1,
       "explanation": "Single-number fixation hides contamination and cost; always report Verified and per-distribution context."
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "Which dimension do these benchmarks NOT measure?",
       "options": [
-        "Test transitions",
-        "Step counts",
-        "Per-task success",
-        "Real-world operational cost (tokens, wall-clock), adversarial safety, and your own domain"
+        "Test transitions from failing to passing across the benchmark repos",
+        "Step counts per trajectory, as reported in OSWorld-Human gold paths",
+        "Operational cost (tokens, wall-clock), adversarial safety, and your own domain",
+        "Per-task success rates on each benchmark's own held-out task set"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Benchmarks aggregate; they do not capture cost, adversarial robustness, or your domain."
     }
   ]

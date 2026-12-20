@@ -1,0 +1,79 @@
+{
+  "lesson": "253-secrets-integrity-and-retention",
+  "title": "Secrets, Integrity, and Retention",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What must be enabled on a bucket before S3 Object Lock works?",
+      "options": [
+        "S3 Transfer Acceleration",
+        "S3 Event Notifications",
+        "S3 Requester Pays",
+        "S3 Versioning"
+      ],
+      "correct": 3,
+      "explanation": "Object Lock works only in buckets with S3 Versioning enabled."
+    },
+    {
+      "stage": "check",
+      "question": "Records must not be deleted early by anyone, including the root user. Which mode fits?",
+      "options": [
+        "Versioning without Object Lock",
+        "Compliance mode",
+        "Governance mode",
+        "A lifecycle expiration rule"
+      ],
+      "correct": 1,
+      "explanation": "Compliance mode blocks deletion and shortening of retention by any user until the period expires."
+    },
+    {
+      "stage": "check",
+      "question": "Who can delete a version under governance mode retention?",
+      "options": [
+        "A user with bypass permission who sends the header",
+        "Any user with s3:DeleteObject permission",
+        "No one until the retention period ends",
+        "Only the root user of the account"
+      ],
+      "correct": 0,
+      "explanation": "Governance mode allows deletion by users with s3:BypassGovernanceRetention who explicitly request the bypass."
+    },
+    {
+      "stage": "check",
+      "question": "How long does a legal hold protect an object version?",
+      "options": [
+        "Until the bucket is emptied",
+        "Until someone removes it",
+        "Until the next lifecycle run",
+        "For seven days by default"
+      ],
+      "correct": 1,
+      "explanation": "A legal hold has no expiry; it stays until a user with s3:PutObjectLegalHold removes it."
+    },
+    {
+      "stage": "post",
+      "question": "An app reads its database password from an environment variable. What is the better design?",
+      "options": [
+        "Store it in the CloudFormation template",
+        "Write it to a file on the instance",
+        "Base64-encode it in the variable",
+        "Fetch it from Secrets Manager at run time"
+      ],
+      "correct": 3,
+      "explanation": "Secrets Manager keeps the secret encrypted, supports rotation, and avoids plaintext in configuration."
+    },
+    {
+      "stage": "post",
+      "question": "Which feature masks credentials found in a CloudWatch Logs log group?",
+      "options": [
+        "A retention setting",
+        "A subscription filter to Firehose",
+        "A data protection policy",
+        "A metric filter"
+      ],
+      "correct": 2,
+      "explanation": "CloudWatch Logs data protection policies detect and mask sensitive data in log events."
+    }
+  ]
+}

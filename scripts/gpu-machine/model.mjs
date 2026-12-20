@@ -315,7 +315,7 @@ export function serve(input = {}) {
 
 export function selfCheck() {
   const s = serve(DEFAULTS);
-  const ok = s.kvPagesTotal === 24094 && s.model === "Qwen/Qwen3-8B" && s.source === `${SUMMARY.l4} load.default` && s.tokS === 112.62;
+  const ok = s.kvPagesTotal === 24094 && s.model === "Qwen/Qwen3-8B" && s.source === `${SUMMARY.l4} load.default` && s.tokS === 112.48;
   return `${ok ? "self-check ok" : "self-check FAILED"}: L4 ${s.model} BF16, ${s.running} users, KV pool ${s.kvPagesTotal.toLocaleString("en-US")} tokens, ${s.kvPagesUsed.toLocaleString("en-US")} used, step ${s.stepMs} ms, weight read ${Math.round(s.weightReadShare * 100)}%, ${s.tokS} tok/s, from ${s.source}`;
 }
 

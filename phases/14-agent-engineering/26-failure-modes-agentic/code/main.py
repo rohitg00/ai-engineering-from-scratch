@@ -1,8 +1,8 @@
-"""Stdlib failure-mode tagger for agent traces.
+"""Check permission for each write in a synthetic agent trace.
+Source: phases/14-agent-engineering/26-failure-modes-agentic/docs/en.md
+Run: python3 code/main.py
 
-Detects the five industry-recurring modes: hallucinated actions, scope creep,
-cascading errors, context loss, tool misuse. Each detector returns a tag if
-the trace matches; aggregate distribution mirrors Phoenix's trace clustering.
+Compare the request heuristic with the targets in trace t005.
 """
 
 from __future__ import annotations
@@ -121,7 +121,7 @@ def tag(trace: Trace) -> list[str]:
 
 def main() -> None:
     print("=" * 70)
-    print("AGENT FAILURE MODES — Phase 14, Lesson 26")
+    print("AGENT FAILURE MODES: Phase 14, Lesson 26")
     print("=" * 70)
 
     traces = [
@@ -195,8 +195,25 @@ def main() -> None:
     for label, count in distribution.most_common():
         print(f"  {label}: {count}")
     print()
-    print("gate at every step: classifier, argument validation, state probe.")
-    print("cascading is the killer. detect early, stop the loop.")
+    review = next(t for t in traces if t.tid == "t005")
+    for path in unexpected_writes({"README.md"}, write_targets(review.steps)):
+        print(f"{review.tid} unexpected write: {path}")
+
+
+def write_targets(steps: list[TraceStep]) -> list[str]:
+    paths = []
+    for step in steps:
+        if step.kind != "tool_call" or step.name != "write_file":
+            continue
+        path = step.args.get("path")
+        if not isinstance(path, str) or not path.strip():
+            raise ValueError("write_file requires a path")
+        paths.append(path)
+    return paths
+
+
+def unexpected_writes(allowed: set[str], writes: list[str]) -> list[str]:
+    return [path for path in writes if path not in allowed]
 
 
 if __name__ == "__main__":

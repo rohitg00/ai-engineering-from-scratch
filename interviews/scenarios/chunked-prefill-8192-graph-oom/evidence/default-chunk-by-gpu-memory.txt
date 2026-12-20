@@ -1,6 +1,6 @@
 title: the default chunk and the largest decode batch, by GPU memory
 source: manuals/sglang-101/sections/4-1-forwardmode-and-cuda-graphs.md
-lines: 50-57
+lines: 52-59
 lang: text
 note: Find the row for a card of 20 to 35 GB.
 ---

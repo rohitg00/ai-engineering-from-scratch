@@ -1,0 +1,78 @@
+{
+  "lesson": "43-networking-and-infrastructure-as-code",
+  "title": "Implement Networking and Review Infrastructure as Code",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How are the locations of a VPC and its subnets scoped?",
+      "options": [
+        "VPC regional; subnets zonal",
+        "VPC global; subnets regional",
+        "VPC regional; subnets global",
+        "VPC zonal; subnets global"
+      ],
+      "correct": 1,
+      "explanation": "A Google Cloud VPC spans regions, but individual subnet ranges are scoped to a region."
+    },
+    {
+      "stage": "check",
+      "question": "What enables one host project to administer networking for service projects?",
+      "options": [
+        "Cloud DNS",
+        "Cloud NAT",
+        "Shared VPC",
+        "Cloud VPN"
+      ],
+      "correct": 2,
+      "explanation": "Shared VPC keeps subnets in a host project and lets authorized service projects use them."
+    },
+    {
+      "stage": "check",
+      "question": "A VM with no external IPv4 address needs outbound internet access. Which component fits?",
+      "options": [
+        "Cloud CDN",
+        "Cloud Armor",
+        "Cloud DNS",
+        "Cloud NAT"
+      ],
+      "correct": 3,
+      "explanation": "Cloud NAT provides supported outbound connectivity without assigning a VM an external IPv4 address."
+    },
+    {
+      "stage": "check",
+      "question": "What does peering A to B and B to C automatically give A?",
+      "options": [
+        "No transit route to C",
+        "An encrypted tunnel to C",
+        "A shared project with C",
+        "Full packet transit to C"
+      ],
+      "correct": 0,
+      "explanation": "Peering is not transitive. Connecting B to C does not share that connection with A."
+    },
+    {
+      "stage": "post",
+      "question": "Terraform plans to delete a subnet still in use. What comes next?",
+      "options": [
+        "Rerun apply with project Owner rights",
+        "Stop and verify the proposed change",
+        "Apply and reconcile the outage later",
+        "Replace the VPC with its default tier"
+      ],
+      "correct": 1,
+      "explanation": "The review must verify the target and planned operation; apply would act on the deletion."
+    },
+    {
+      "stage": "post",
+      "question": "Which parameter prevents a firewall rule from applying to all VMs in scope?",
+      "options": [
+        "A larger log retention period",
+        "A second DNS record set",
+        "An explicit supported target",
+        "The budget notification channel"
+      ],
+      "correct": 2,
+      "explanation": "Firewall targets restrict which resources the rule applies to, separately from source and port criteria."
+    }
+  ]
+}

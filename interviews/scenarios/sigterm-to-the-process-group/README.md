@@ -13,7 +13,7 @@ manuals: [sglang-101#s-operating-sglang]
 practice: []
 cheatsheet: [sre-for-ai, sglang-serving]
 related: [scenarios/health-probes-add-load]
-updated: 2026-11-03
+updated: 2026-12-05
 system:
   version: SGLang 0.5.22 on its MLX path
   model: mlx-community/Qwen3-0.6B-4bit
@@ -46,7 +46,7 @@ The on-call engineer reads the end of one log and finds the crash in it. The tea
 2. Read the drain description. Which process must receive the signal, and what happens to the health endpoint while the drain runs?
 3. The second capture sends the signal to one process while a request runs. Trace the request from the signal to the exit code.
 4. A longer grace period was proposed. What decides the right value, and why does the output cap come first?
-5. Name the two ways a server skips the drain, and the environment variable trap at this version.
+5. Name the two ways a server skips the drain, and the environment variable trap at the captured version.
 
 ## Walkthrough
 
@@ -54,19 +54,19 @@ The on-call engineer reads the end of one log and finds the crash in it. The tea
 2. **Read who owns the drain.** The manual describes the path. On SIGTERM the HTTP server sets `gracefully_exit`, and `/health` begins to answer 503. A watchdog in the tokenizer manager checks the flag every 5 s and logs the remaining requests every 5 s until none remain. Then it sends `ShutdownReq` to the schedulers and gives them 15 s to exit before it kills them. The drain lives in the main process. A scheduler that gets the signal itself never gets the shutdown request, so the drain cannot begin.
 3. **Read the clean stop.** In the second capture, the probe sent SIGTERM to the server process alone while one request for 3000 tokens ran. The decode batches continue after the signal line, and one second later the log says that a health check arrived during shutdown and returned 503. That 503 is what the orchestrator needs: stop sending traffic here, the pod is on its way out. Ten seconds later the request returns 200, the watchdog logs zero remaining requests, and the server process finishes.
 4. **Read what the client saw.** Health 200 before the signal, 503 during the drain, the request complete with all 3000 tokens and the finish reason `length` after 14.2 s, and an exit code of 0. Nothing was lost, and the server was gone about thirteen seconds after the signal.
-5. **Read the two exits that skip the drain.** A server that is already `UnHealthy` exits at once, and so does a server with `SGL_FORCE_SHUTDOWN` set. The environment module declares the new name `SGLANG_FORCE_SHUTDOWN`, and its compatibility code copies old names to new names only, so the watchdog at this version still reads the old name. Setting only the new name does nothing. The manual read this in the code, did not run it, and calls it a likely bug. The same listing gives the rule for the grace period: longer than one request at the output cap, and a 32K-token answer at 30 tokens per second needs more than 18 minutes.
+5. **Read the two exits that skip the drain.** A server that is already `UnHealthy` exits at once. So does a server with the force-shutdown variable set, and its name depends on the version. At 0.5.22, the version of this incident, the watchdog read only `SGL_FORCE_SHUTDOWN`, and setting only `SGLANG_FORCE_SHUTDOWN` did nothing. At 1.0 the watchdog reads `SGLANG_FORCE_SHUTDOWN`, and a server with `SGL_FORCE_SHUTDOWN` set stops at startup with an error. The evidence quotes the manual, which now gives the 1.0 rule. The same evidence gives the rule for the grace period: longer than one request at the output cap, and a 32K-token answer at 30 tokens per second needs more than 18 minutes.
 
 ## Resolution
 
 The wrapper was the incident. It turned one SIGTERM into a signal for every process, the scheduler died before the parent could drain, and the parent reported a crash it did not cause. The fix is to make `sglang serve` the main process of the container, with `exec` in the script or as the entrypoint, so that the orchestrator's signal reaches the server alone. The capture is the proof: with the signal sent to one process, the request for 3000 tokens finished, `/health` returned 503 during the drain, and the exit code was 0.
 
-Then size the stop. Cap `max_tokens` first, and set the grace period longer than one request at that cap. A five-minute grace period with no output cap still cuts every answer that runs longer than five minutes. For a forced stop in a test environment, set `SGL_FORCE_SHUTDOWN=1`, never only the new name. The gateway retry stays out: a drain finishes the answer on the pod that holds its cache, and a retry starts the answer again from its first token on another pod.
+Then size the stop. Cap `max_tokens` first, and set the grace period longer than one request at that cap. A five-minute grace period with no output cap still cuts every answer that runs longer than five minutes. For a forced stop in a test environment on SGLang 1.0, set `SGLANG_FORCE_SHUTDOWN=1`. On the captured 0.5.22 server only the old name `SGL_FORCE_SHUTDOWN` worked, and 1.0 refuses to start with it. The gateway retry stays out: a drain finishes the answer on the pod that holds its cache, and a retry starts the answer again from its first token on another pod.
 
 ## Wrong turns
 
 - "Raise the grace period to five minutes." The signal reached the scheduler child directly, so the drain never began. No grace period helps a drain that does not start, and a grace period shorter than one answer at the output cap still cuts answers.
 - "Retry the broken streams at the gateway." A retry pays for the prompt and the generated tokens a second time on another pod. The drain finishes the answer where it runs.
-- "Set SGLANG_FORCE_SHUTDOWN=1 for a fast stop in staging." At this version the watchdog reads SGL_FORCE_SHUTDOWN, so the new name does nothing, and a forced stop skips the drain, which is the incident.
+- "Set a force-shutdown variable for a fast stop in staging." A forced stop skips the drain, which is the incident. The name also depends on the version: 0.5.22 reads only SGL_FORCE_SHUTDOWN, and 1.0 reads only SGLANG_FORCE_SHUTDOWN and refuses to start with the old name.
 - "The scheduler crashed, so file a bug against the engine." Exit code -15 is a signal, not a fault. The log says who died first and who sent the signal.
 
 ## Generalize

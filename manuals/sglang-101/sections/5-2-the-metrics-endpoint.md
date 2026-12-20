@@ -6,9 +6,11 @@ Your dashboard says the prefix cache hit rate is 94 percent. Over the same run, 
 
 When you finish this section, you can turn the endpoint on and tell a gauge from a counter and a histogram. You can compute a hit rate that means something, and write six alerts for a server past its knee.
 
+**Measured on SGLang 0.5.22.** The logs and numbers in this section come from our runs on SGLang 0.5.22. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+
 ## Turn it on first
 
-The endpoint is off by default. The field `enable_metrics` defaults to `False` at v0.5.22 {{code}}, and without `--enable-metrics` the server does not mount the path `/metrics` at all. Our capture server started with the flag, as [section 5.1](#s-sglang-benchmark-serving) shows. After the default experiments, it exported 81 metric families in 603 sample lines that start with `sglang:`.
+The endpoint is off by default. The field `enable_metrics` defaults to `False` at 1.0.0 {{code}}, and without `--enable-metrics` the server does not mount the path `/metrics` at all. Our capture server started with the flag, as [section 5.1](#s-sglang-benchmark-serving) shows. After the default experiments, it exported 81 metric families in 603 sample lines that start with `sglang:`.
 
 **Our position:** start every server with `--enable-metrics`, including the one on your laptop. We did not measure its cost, and we expect it to be small next to a decode step. The cost of an incident without history is the whole investigation.
 
@@ -114,7 +116,7 @@ Read every new metric in its HELP text and in the code before you build on it. N
 
 ## The incidents
 
-**A gauge that never moves.** The scheduler code at v0.5.22 carries a comment that `sglang:utilization` stays at 0 since a regression it links to #22713 {{code}}. Our capture agrees: the gauge reads 0.0 after a run that kept the server busy for minutes. A dashboard panel built on it would show an idle fleet during an outage.
+**A gauge that never moves.** The scheduler code at 1.0.0 still carries a comment that `sglang:utilization` stays at 0 since a regression it links to #22713 {{code}}. Our capture agrees: the gauge reads 0.0 after a run that kept the server busy for minutes. A dashboard panel built on it would show an idle fleet during an outage.
 
 **A health probe that piled up work.** [Issue #35884](https://github.com/sgl-project/sglang/issues/35884) reported that a timed-out `/health` call did not cancel its request in the scheduler {{issue #35884}}. Each failed probe left one more orphaned request behind, and under load the probes added to the load they were trying to detect. A related report, [issue #22511](https://github.com/sgl-project/sglang/issues/22511), shows the message "health check failed" under high load on a large model {{issue #22511}}. Watch the queue and latency series, and treat a failing probe as one more symptom.
 
@@ -123,8 +125,8 @@ Read every new metric in its HELP text and in the code before you build on it. N
 - Alert on histogram percentiles and counter rates over a window, never on one gauge scrape.
 - Compute the cache hit rate from `prefill_effective_tokens_total`, not from the `cache_hit_rate` gauge.
 - Page on sustained `num_queue_reqs` above 0 and on `token_usage` near 1.0.
-- Ignore `sglang:utilization` at v0.5.22, because it stays at 0.
+- Ignore `sglang:utilization`, because at 1.0.0 it still stays at 0.
 - Compare queue time and TTFT of the same requests to see how much latency is waiting.
 ```
 
-Sources: python/sglang/srt/arg_groups/fields/observability.py (enable_metrics), python/sglang/srt/managers/scheduler_components/metrics_reporter.py (cache hit rate and utilization), python/sglang/srt/observability/metrics_collector.py, all at v0.5.22 (baa9befa); capture/out/metrics.txt, capture/out/no-radix-cache-metrics.txt, capture/out/server-default.command.txt; issues #35884 and #22511.
+Sources: python/sglang/srt/arg_groups/fields/observability.py (enable_metrics), python/sglang/srt/managers/scheduler_components/metrics_reporter.py (cache hit rate and utilization), python/sglang/srt/observability/metrics_collector.py, all at v1.0.0 (baa9befa); capture/out/metrics.txt, capture/out/no-radix-cache-metrics.txt, capture/out/server-default.command.txt; issues #35884 and #22511; capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

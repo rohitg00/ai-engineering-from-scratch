@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why is gather-then-write the wrong checkpoint pattern at scale?",
       "options": [
-        "All state passes through rank 0; write bandwidth is the slowest single link, not the aggregate, so a TB-scale write takes hours",
-        "It needs special hardware",
-        "It uses too much CPU",
-        "It looks ugly"
+        "All state passes through rank 0; write bandwidth is one link, not the aggregate, so a TB write takes hours",
+        "It needs special hardware, because rank 0 must have a faster network card than every other rank in the job",
+        "It uses too much CPU, because rank 0 must serialise and compress every other rank's shard of the model",
+        "It looks ugly in the training logs, because rank 0 prints one line for each shard that it gathers"
       ],
       "correct": 0,
       "explanation": "Sharded write scales with cluster size: 64 ranks writing in parallel finish in 1/64 the time of one rank writing the gathered state."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What does the manifest record that the shard files cannot?",
       "options": [
-        "world_size, schema version, per-shard sha256, and shard ownership; gives the loader a contract to validate before touching state",
-        "Hostname",
-        "Random numbers",
-        "Filesystem name"
+        "world_size, schema version, per-shard sha256, and shard ownership, so the loader can validate before loading",
+        "Hostname of the node that wrote each shard, so the loader can ssh in and fetch it if the file is missing",
+        "Random numbers drawn for each shard at save time, so the loader can detect a changed seed on resume",
+        "Filesystem name and mount options for each shard, so the loader can pick a matching read buffer size"
       ],
       "correct": 0,
       "explanation": "Without the manifest the loader has to guess which shard belongs to which rank and trust the file count is right."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why write to <name>.tmp and rename instead of writing directly?",
       "options": [
-        "Required by torch",
-        "Faster",
-        "Saves memory",
-        "POSIX rename within a filesystem is atomic: a crash mid-write leaves the previous file untouched. Direct writes can leave half-finished checkpoints that poison the next resume"
+        "Required by torch, whose save function raises an error when the target path already exists on disk",
+        "Faster, because the temporary file lives on a RAM disk and is copied to the target afterwards",
+        "Saves memory, because the rename frees the page cache that the temporary file was occupying",
+        "POSIX rename within a filesystem is atomic, so a crash mid-write leaves the previous file untouched"
       ],
       "correct": 3,
       "explanation": "Without atomic write a partial save plus an updated manifest pointing at it corrupts state on the next load."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does sha256 per shard defend against?",
       "options": [
-        "Slowdown",
-        "Network attacks",
-        "Partial or corrupted writes; verifying the hash on load catches truncated shards before they touch model state",
-        "Memory leak"
+        "Slowdown of the training loop, via skipping shards unchanged since last save",
+        "Network attacks, because the hash authenticates each shard with a secret key that rank 0 alone holds",
+        "Partial or corrupted writes; the hash check on load catches truncated shards before they touch the model",
+        "Memory leak in the loader, via freeing each shard buffer after reading"
       ],
       "correct": 2,
       "explanation": "Without sha256 verification a truncated shard loads silently and corrupts the optimiser, surfacing later as NaN loss."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Why does the load path reject a world_size mismatch loudly?",
       "options": [
-        "Resuming a 4-rank shard layout on 8 ranks silently misassigns shards; loud rejection forces the operator to use the cross-world-size rebalance path",
-        "Hardware needs it",
-        "Easier to code",
-        "Cosmetic"
+        "Loading a 4-rank layout on 8 ranks silently misassigns shards, so the operator must use the rebalance path",
+        "Hardware needs it, because each GPU is wired to a fixed shard index by the driver when the job launches",
+        "Easier to code, because the loader then needs no branch for the case where the world size changed in between",
+        "Cosmetic; the check changes the wording of the error that the loader prints before it exits with a code"
       ],
       "correct": 0,
       "explanation": "The cross-world-size rebalance is a separate operation; silently splicing wrong sized shards corrupts state."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why does production rotate checkpoints (keep last K)?",
       "options": [
-        "Compression",
-        "Aesthetic",
-        "It does not",
-        "Without rotation the disk fills mid-run and the next checkpoint fails; rotation deletes the oldest before writing the new one, bounding disk usage"
+        "Compression: older checkpoints are merged into one compressed archive to save space on the volume",
+        "Aesthetic: a short list of recent checkpoints is easier for operators to scan in the output directory",
+        "It does not; production keeps every checkpoint so that any past step can be replayed at a later stage",
+        "Without rotation the disk fills mid-run and the next checkpoint fails; deleting the oldest bounds disk usage"
       ],
       "correct": 3,
       "explanation": "Real runs keep 3-5 recent checkpoints; the oldest is dropped before each new save so the disk budget is fixed."

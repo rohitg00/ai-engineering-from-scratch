@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "What is the precise distinction between evals and A/B tests in the lesson?",
       "options": [
-        "Only A/B tests are required",
-        "Evals answer \"can the model do the job?\" on a labeled set; A/B tests answer \"do users care?\" with live randomized traffic",
-        "Evals are user-facing; A/B tests are offline",
-        "They are interchangeable"
+        "Only A/B tests are required, because live randomized traffic exposes every failure that evals find",
+        "Evals are user-facing with live randomized traffic, while A/B tests are offline labeled sets",
+        "Evals ask \"can the model do the job?\" offline; A/B tests ask \"do users care?\" on live traffic",
+        "They are interchangeable, because both measure whether the model does the job for users"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "What does CUPED do for an experiment?",
       "options": [
-        "Disables multiple-comparison correction",
-        "Regresses out pre-period variance before comparing post-period, typically reducing variance 30-70% and boosting effective sample size",
-        "Increases sample size by hiring more users",
-        "Replaces sequential testing entirely"
+        "Disables multiple-comparison correction so that many metrics can be read at one alpha level",
+        "Regresses out pre-period variance before comparing post-period, often cutting variance 30-70%",
+        "Increases sample size by pulling in more users from the pre-period into each arm of the test",
+        "Replaces sequential testing entirely, so experiments run to a fixed horizon with no peeking"
       ],
       "correct": 1,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why do you need multiple-comparison corrections (Bonferroni or Benjamini-Hochberg) when running many A/Bs?",
       "options": [
-        "They speed up experiments",
-        "They are only needed for sequential tests",
-        "They are required by GDPR",
-        "Running 20 tests at 95% confidence produces one false positive by chance; corrections control family-wise error or false discovery rate"
+        "They speed up experiments by letting each arm stop as soon as its p-value dips below 0.05",
+        "They are only needed for sequential tests, where repeated peeking inflates the error rate",
+        "They are required by GDPR whenever experiments assign users to more than two variants",
+        "20 tests at 95% confidence yield one false positive by chance; corrections control FWER or FDR"
       ],
       "correct": 3,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does SRM (sample ratio mismatch) detect?",
       "options": [
-        "Slow tokenizer performance",
-        "PII leakage",
-        "An assignment-hash bug producing a delivered split that diverges from the intended (e.g. 47/53 when targeting 50/50)",
-        "Memory leaks in the experiment platform"
+        "Slow tokenizer performance that skews latency in one variant relative to the other arm",
+        "PII leakage of user identifiers into the assignment logs of either arm of the experiment",
+        "An assignment bug giving a delivered split that diverges from intended (e.g. 47/53 vs 50/50)",
+        "Memory leaks in the experiment platform that grow the heap over several days of runtime"
       ],
       "correct": 2,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Why does LLM non-determinism require buffering sample size?",
       "options": [
-        "Non-determinism reduces required samples",
-        "It violates IID assumptions; effective sample size drops, so multiply required size by roughly 1.3-1.5x as a safety margin",
-        "It is irrelevant to power calculations",
-        "It only matters offline"
+        "Non-determinism reduces required samples because noisier outputs make each trial more informative",
+        "It violates IID assumptions, so effective sample size drops; multiply required size by about 1.3-1.5x",
+        "It is irrelevant to power calculations, since the variance is the same as deterministic code",
+        "It only matters offline, where evals repeat prompts, and not for live randomized traffic"
       ],
       "correct": 1,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "How does the lesson contrast Statsig and GrowthBook?",
       "options": [
-        "GrowthBook is closed source",
-        "Identical feature sets",
-        "Statsig is warehouse-native only",
-        "Statsig is all-in-one SaaS (acquired by OpenAI Sept 2025, $1.1B); GrowthBook is open-source MIT, warehouse-native, with Bayesian/Frequentist/Sequential engines and CUPED/SRM/BH"
+        "GrowthBook is closed source and licensed per seat, while Statsig is the MIT-licensed open-source option",
+        "Identical feature sets, since both are warehouse-native open-source tools under the MIT license",
+        "Statsig is warehouse-native only, while GrowthBook is the all-in-one hosted SaaS with no self-host option",
+        "Statsig is all-in-one SaaS (acquired by OpenAI in Sept 2025); GrowthBook is MIT open source and warehouse-native"
       ],
       "correct": 3,
       "explanation": ""

@@ -43,9 +43,9 @@
       "question": "Why does the client validate the RFC 9207 iss value before redeeming an authorization code?",
       "options": [
         "To prevent redeeming an honest issuer's code at the wrong token endpoint",
-        "To avoid refreshing the JWKS cache",
-        "To replace PKCE with issuer discovery",
-        "To select a tool from server/discover"
+        "To avoid refreshing the JWKS cache each time the issuer rotates keys",
+        "To replace PKCE with issuer discovery metadata during the code exchange",
+        "To select a tool from server/discover before the token call is made"
       ],
       "correct": 0,
       "explanation": "The issuer check defends against authorization-server mix-up. It complements PKCE by confirming the response came from the issuer recorded before redirect."
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Where should an MCP resource server cache authorization for the current stateless transport?",
       "options": [
-        "Under Mcp-Session-Id until the client sends DELETE",
-        "Inside the server/discover result for all later calls",
-        "In the SSE connection until it reconnects",
-        "Nowhere as a protocol-session decision; validate the bearer token on every request"
+        "Under Mcp-Session-Id until the client sends DELETE or the token expires",
+        "Inside the server/discover result, reused for all later calls from that client",
+        "In the SSE connection state until the stream reconnects or the token expires",
+        "Nowhere as a session decision; validate the bearer token on every request"
       ],
       "correct": 3,
       "explanation": "MCP 2026-07-28 removes protocol sessions. Each request crosses the authorization boundary independently, so identity, audience, expiry, and scope are checked each time."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which deployment evidence is strongest before trusting an authorization server?",
       "options": [
-        "The target server's discovered metadata checked against PKCE, issuer, enrollment, and resource-binding requirements",
-        "A vendor category table copied from an older lesson",
-        "A product page that says OAuth is supported",
-        "A successful login that does not inspect the token audience"
+        "The target's discovered metadata checked against PKCE, issuer, enrollment, and resource binding",
+        "A vendor category table copied from an older lesson and applied to every server it lists",
+        "A product page that says OAuth is supported and links to the vendor's security overview",
+        "A successful login and token response that does not inspect the token audience claim"
       ],
       "correct": 0,
       "explanation": "Capabilities change by deployment and version. The live discovery document is the concrete contract to check, followed by end-to-end issuer and audience validation."

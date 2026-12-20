@@ -1,0 +1,258 @@
+{
+  "id": "aws-dva-c03-diagnostic",
+  "version": 1,
+  "track": "aws-dva-c03",
+  "kind": "diagnostic",
+  "title": "Developer Associate Diagnostic",
+  "timeLimitMinutes": 30,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "dva-c03-diag-dev-001",
+      "domain": "development-with-aws-services",
+      "objective": "Develop code for applications that are hosted on AWS",
+      "type": "single",
+      "prompt": "Answer events from a RAG assistant must reach several targets, including a SaaS analytics partner, based on rules that match fields such as the model ID and grounding score. Which service fits best?",
+      "options": [
+        "A Kinesis stream that every target reads from directly",
+        "Amazon EventBridge with rules that match event patterns",
+        "A Step Functions workflow started for each new answer",
+        "An SQS standard queue that every target polls in turn"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "EventBridge routes events to targets by pattern matching and supports partner and API destinations. A shared queue splits messages, and the other options need custom routing code.",
+      "references": [
+        "certifications/aws/lessons/131-decoupling-and-event-patterns",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-dev-002",
+      "domain": "development-with-aws-services",
+      "objective": "Develop code for applications that are hosted on AWS",
+      "type": "single",
+      "prompt": "An answer function calls Amazon Bedrock Runtime through the SDK. Which error should the client not retry automatically?",
+      "options": [
+        "ServiceUnavailable",
+        "AccessDeniedException",
+        "RequestTimeout",
+        "ThrottlingException"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Access denied is a permanent authorization failure, so a retry repeats it. Throttling, unavailability, and timeouts are transient and suit bounded retries with backoff.",
+      "references": [
+        "certifications/aws/lessons/132-sdk-retries-and-idempotency"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-dev-003",
+      "domain": "development-with-aws-services",
+      "objective": "Develop code for AWS Lambda",
+      "type": "single",
+      "prompt": "S3 upload notifications invoke a document-embedding function asynchronously. By default, how many times does Lambda retry a failed asynchronous invocation before discarding the event or sending it to a destination?",
+      "options": [
+        "Two more times",
+        "Five more times",
+        "Until it succeeds",
+        "Zero more times"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Lambda retries a failed asynchronous invocation twice by default, and you can lower this to zero. The event then goes to a configured destination or DLQ, or is discarded.",
+      "references": [
+        "certifications/aws/lessons/136-lambda-event-sources-and-failures"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-dev-004",
+      "domain": "development-with-aws-services",
+      "objective": "Use data stores during application development",
+      "type": "single",
+      "prompt": "A user renames a chat conversation and immediately reloads it through GetItem on the base table. The reload sometimes shows the old name. What should the developer change?",
+      "options": [
+        "Increase the table's write capacity mode setting",
+        "Read the item through a global secondary index",
+        "Add a random delay between the write and the read",
+        "Set ConsistentRead to true on the GetItem call"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Strongly consistent reads on the base table return the latest committed write. GSIs support only eventually consistent reads, and delays or capacity changes do not guarantee freshness.",
+      "references": [
+        "certifications/aws/lessons/137-dynamodb-keys-and-access-patterns"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-sec-001",
+      "domain": "security",
+      "objective": "Implement encryption and manage sensitive data by using AWS services",
+      "type": "single",
+      "prompt": "An answer function fetches its vector store password from Secrets Manager on every invocation, adding latency and cost. What should it do?",
+      "options": [
+        "Store the secret in a plain environment variable set at deploy time",
+        "Fetch the secret once a day with a cron job and email it to the team",
+        "Copy the secret into the code so no lookup is ever needed at runtime",
+        "Cache the secret outside the handler and refresh it after a time limit"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Caching in the execution environment, for example with the Parameters and Secrets extension, cuts calls while still picking up rotation. Hardcoding and plain variables expose the secret and defeat rotation.",
+      "references": [
+        "certifications/aws/lessons/140-encryption-and-sensitive-data",
+        "certifications/aws/lessons/135-lambda-configuration-and-vpc"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-sec-002",
+      "domain": "security",
+      "objective": "Implement authentication and authorization mechanisms for applications and AWS services",
+      "type": "single",
+      "prompt": "An internal embedding API is called only by other AWS workloads that run with IAM roles. Which API Gateway authorization fits?",
+      "options": [
+        "A resource policy allowing any principal",
+        "A Cognito user pool authorizer for sign-in",
+        "An API key that is shared by all callers",
+        "IAM authorization with SigV4-signed requests"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "IAM authorization verifies the caller's signed request and its role permissions. User pools target end users, API keys are not authentication, and an open policy allows everyone.",
+      "references": [
+        "certifications/aws/lessons/139-application-auth-and-federation",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-sec-003",
+      "domain": "security",
+      "objective": "Identify and mitigate security risks associated with using and integrating AI services into application development",
+      "type": "single",
+      "prompt": "Model invocation logging is enabled for Amazon Bedrock, and prompts contain customer phone numbers. What should the developer do?",
+      "options": [
+        "Ask users not to type phone numbers into the assistant's chat box",
+        "Disable encryption on the log destination so that audits are easier",
+        "Redact phone numbers before invoking and limit access to the logs",
+        "Keep the logs indefinitely so any later leak can be investigated"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Minimizing what reaches logs and restricting log access limits exposure of personal data. Weaker encryption and indefinite retention widen exposure, and user requests are not a control.",
+      "references": [
+        "certifications/aws/lessons/141-securing-ai-service-integrations",
+        "certifications/aws/lessons/140-encryption-and-sensitive-data"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-dep-001",
+      "domain": "testing-and-deployment",
+      "objective": "Deploy code by using AWS continuous integration and continuous delivery (CI/CD) services",
+      "type": "single",
+      "prompt": "Production invokes a Lambda alias named live for a RAG answer function. A new version with a rewritten prompt misbehaves after release. What is the fastest rollback?",
+      "options": [
+        "Edit the $LATEST code in the console to the old code",
+        "Remove the alias so callers fall back to $LATEST",
+        "Point the live alias back to the previous version",
+        "Delete the new version and publish the code again"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Aliases are pointers to published versions, so moving the alias back is immediate and exact. Rebuilding or editing $LATEST takes longer and changes what runs.",
+      "references": [
+        "certifications/aws/lessons/146-deployment-strategies-and-rollback"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-dep-002",
+      "domain": "testing-and-deployment",
+      "objective": "Implement and automate application testing in AWS environments",
+      "type": "single",
+      "prompt": "Where should unit tests, including those that stub the model call, run in a CodePipeline release so failures stop a bad change?",
+      "options": [
+        "In a CodeBuild action before any deploy stage",
+        "In the production stage after the deployment",
+        "On each developer's laptop, by convention only",
+        "In a separate job that runs once every week"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A failed CodeBuild action stops the pipeline before deployment. Tests after production deploy are too late, and weekly or voluntary runs do not gate releases.",
+      "references": [
+        "certifications/aws/lessons/145-iac-and-pipelines",
+        "certifications/aws/lessons/143-tests-events-and-ai-assisted-development"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-dep-003",
+      "domain": "testing-and-deployment",
+      "objective": "Prepare application artifacts to be deployed to AWS",
+      "type": "single",
+      "prompt": "A small inference API that calls a hosted model runs as an ECS task on AWS Fargate. Which network mode must its task definition use?",
+      "options": [
+        "bridge",
+        "host",
+        "awsvpc",
+        "none"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Fargate tasks require awsvpc, which gives each task its own elastic network interface. Bridge and host modes apply to EC2 launch types.",
+      "references": [
+        "certifications/aws/lessons/144-container-images-and-orchestration"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-tro-001",
+      "domain": "troubleshooting-and-optimization",
+      "objective": "Optimize applications by using AWS services and features",
+      "type": "single",
+      "prompt": "An embedding function returns TooManyRequestsException during a bulk document upload while account concurrency is mostly unused. Its reserved concurrency is set to 5. What is the cause?",
+      "options": [
+        "Reserved concurrency of 5 caps the function at five executions",
+        "The function's memory is too small to start new environments fast",
+        "The account has reached its Regional concurrency quota for Lambda",
+        "The function timeout is so short that requests are rejected early"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Reserved concurrency both guarantees and caps a function's concurrency, so a sixth concurrent request is throttled. The account has spare capacity, and memory or timeout do not throttle invocations.",
+      "references": [
+        "certifications/aws/lessons/149-performance-and-readiness-capstone",
+        "certifications/aws/lessons/147-root-cause-analysis"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-tro-002",
+      "domain": "troubleshooting-and-optimization",
+      "objective": "Optimize applications by using AWS services and features",
+      "type": "single",
+      "prompt": "An SNS topic fans out inference events to several SQS queues, but each subscriber needs only some event types and discards the rest. How can the team reduce wasted processing?",
+      "options": [
+        "Send each message type to every queue in a larger batch",
+        "Add a subscription filter policy on each subscription",
+        "Increase the SQS visibility timeout on every subscriber",
+        "Have each subscriber poll the topic directly for its type"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Filter policies deliver only matching messages to a subscription, cutting delivery and processing. Batching and visibility timeouts do not filter, and SNS topics are not polled.",
+      "references": [
+        "certifications/aws/lessons/149-performance-and-readiness-capstone",
+        "certifications/aws/lessons/131-decoupling-and-event-patterns"
+      ]
+    }
+  ]
+}

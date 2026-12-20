@@ -1,0 +1,1151 @@
+{
+  "id": "google-pca-mock-01",
+  "version": 1,
+  "track": "google-pca",
+  "kind": "mock",
+  "title": "Professional Cloud Architect Full Mock",
+  "timeLimitMinutes": 120,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "pca-mock-01-001",
+      "domain": "operations-excellence",
+      "objective": "Support deployed solutions",
+      "type": "single",
+      "prompt": "After restarting a policy assistant, the operator says it is restored. What evidence should the runbook request before closure?",
+      "options": [
+        "A successful process exit code alone",
+        "The newest chart's refreshed timestamp",
+        "A screenshot of the deployment list",
+        "Successful user journey probes"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Confirm the impaired user journey, for example by running a synthetic policy lookup and checking that the assistant produces a draft with the expected source. Process startup alone cannot prove the recovery.",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations"
+      ]
+    },
+    {
+      "id": "pca-mock-01-002",
+      "domain": "infrastructure-provisioning",
+      "objective": "Orchestrate end-to-end ML workflows",
+      "type": "single",
+      "prompt": "An ML experiment chooses between accelerator types. What best supports a provisioning decision?",
+      "options": [
+        "Estimate only storage transfer volume",
+        "Assume device count scales linearly",
+        "Choose the newest accelerator by name",
+        "Benchmark model throughput and cost"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Representative benchmarks cover model compatibility, utilization, checkpoint overhead, throughput and cost, including scaling effects not captured by a nominal device count.",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-mock-01-003",
+      "domain": "security-compliance",
+      "objective": "Design for security",
+      "type": "single",
+      "prompt": "An approved source commit does not prove a deployed inference image came from it. Which evidence fills the gap?",
+      "options": [
+        "The registry's project display name",
+        "A screenshot of the merge message",
+        "Provenance and deployed digest",
+        "A tag shared by every environment"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Artifact provenance and an immutable digest link what ran to the approved build. A tag, commit screenshot, or registry name alone does not.",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-mock-01-004",
+      "domain": "architecture-design",
+      "objective": "Envision future solution improvements",
+      "type": "single",
+      "prompt": "Policy limits an embedding corpus and all its copies to one region. Which trigger merits reopening that ADR?",
+      "options": [
+        "Review moves to another weekday",
+        "Policy approves a second location",
+        "The service gets a new name in the roadmap",
+        "A dashboard gains another series"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A permitted second location changes the constraint that originally ruled out a regional recovery alternative; other changes do not change eligibility.",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-005",
+      "domain": "architecture-design",
+      "objective": "Design network, storage, and compute resources",
+      "type": "single",
+      "prompt": "A training platform requires custom Kubernetes controllers as well as Pod networking and scheduling. Which compute option best fits?",
+      "options": [
+        "Google Kubernetes Engine",
+        "Cloud SQL for PostgreSQL",
+        "Cloud Storage with lifecycle rules",
+        "Cloud Run functions"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "GKE exposes Kubernetes primitives needed to deploy controllers and configure workloads, whereas serverless function runtimes intentionally abstract control over Kubernetes administration.",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-006",
+      "domain": "infrastructure-provisioning",
+      "objective": "Configure network topologies",
+      "type": "single",
+      "prompt": "Three AI teams need centrally managed subnets and shared routing while retaining separate service projects. Which setup fits?",
+      "options": [
+        "Shared VPC host and service projects",
+        "Individual VPCs with no routing links",
+        "Public IPs on every application VM",
+        "One project with shared editor access"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Shared VPC separates the host network from application service projects, supporting centralized network administration without forcing a single application project.",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-mock-01-007",
+      "domain": "architecture-design",
+      "objective": "Design for technical requirements",
+      "type": "single",
+      "prompt": "A live policy assistant synchronously calls retrieval, reranking, and a model endpoint. What must the design validate for a p95 goal?",
+      "options": [
+        "Total monthly instance count",
+        "End-to-end latency at peak",
+        "The sum of database table sizes",
+        "Individual mean latencies at idle"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Tail latency depends on the whole request path under load, including retries and queueing; averages or static inventory do not prove it.",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-008",
+      "domain": "architecture-design",
+      "objective": "Design for business requirements",
+      "type": "single",
+      "prompt": "A retailer needs tax calculations that already exist as a supported external service. What justifies evaluating buy before build?",
+      "options": [
+        "The vendor brand replaces any risk review",
+        "Review of integration fit and terms",
+        "The decision to remove all monitoring",
+        "An ownership plan without support costs"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A fit check compares external dependencies, contracts, costs and capabilities with a custom option instead of assuming external ownership removes risk.",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-009",
+      "domain": "operations-excellence",
+      "objective": "Ensure reliability in production",
+      "type": "multiple",
+      "prompt": "A team plans to interrupt the inference dependency to test the assistant's fallback. Which two conditions should it specify before starting?",
+      "options": [
+        "Automatic escalation to all production",
+        "An owner for verification and recovery",
+        "A bounded scope and abort threshold",
+        "Removal of every operational safeguard"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "A bounded scope and abort threshold protect users; explicit ownership ensures the system can be recovered and the claims of the drill can be verified.",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations"
+      ]
+    },
+    {
+      "id": "pca-mock-01-010",
+      "domain": "architecture-design",
+      "objective": "Design for business requirements",
+      "type": "single",
+      "prompt": "Alder uses a model to surface cold-chain shipment exceptions. Which success measure best connects the design to dispatch's workflow?",
+      "options": [
+        "Age of the newest container image",
+        "Count of infrastructure pull requests",
+        "Number of hosts provisioned by region",
+        "Time to reconcile shipment exceptions"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The time to reconcile exceptions measures whether the intended process actually improved; infrastructure activity does not establish the impact on operators.",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-011",
+      "domain": "process-optimization",
+      "objective": "Analyze and define business processes",
+      "type": "single",
+      "prompt": "A regional outage drill restores the assistant, but nobody knows who informs staff or processes urgent tickets manually. What plan needs revision?",
+      "options": [
+        "The storage lifecycle configuration",
+        "The application image build manifest",
+        "The business continuity plan",
+        "The GPU capacity allocation policy"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The business continuity plan assigns staff communications and ownership of manual handling for urgent tickets. A successful technical restore cannot show that those duties are covered during an outage.",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost"
+      ]
+    },
+    {
+      "id": "pca-mock-01-012",
+      "domain": "security-compliance",
+      "objective": "Design for security",
+      "type": "single",
+      "prompt": "A training data project already uses IAM. The owner also needs a service perimeter to restrict cross-boundary requests to its supported managed data services. Which mechanism adds that control?",
+      "options": [
+        "VPC Service Controls",
+        "Cloud Build substitutions",
+        "Autoscaling by CPU target",
+        "Cloud CDN signed URLs"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "VPC Service Controls adds contextual data boundary controls for supported services; it complements identity permissions and is not replaced by networking or deployment settings.",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-mock-01-013",
+      "domain": "security-compliance",
+      "objective": "Design for security",
+      "type": "single",
+      "prompt": "A review UI for an AI assistant needs identity-based employee access without making reviewers project administrators. What should be assessed?",
+      "options": [
+        "A larger perimeter around billing",
+        "A broad public ingress allow rule",
+        "Shared credentials in browser storage",
+        "Identity-Aware Proxy with IAM roles"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Identity-Aware Proxy provides identity-aware access for supported applications, and scoped roles avoid giving each user unnecessary control over project resources.",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-mock-01-014",
+      "domain": "security-compliance",
+      "objective": "Design for security",
+      "type": "single",
+      "prompt": "The team that deploys the training pipeline can also disable the production key for its corpus. What is the cleanest redesign?",
+      "options": [
+        "Rotate the key after every deployment",
+        "Allow deployments only after office hours",
+        "Move the same rights to a new project",
+        "Split deploy and key administration roles"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Separation of duties limits what a compromised or mistaken deployer can do by keeping production key administration with a different accountable role.",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-mock-01-015",
+      "domain": "architecture-design",
+      "objective": "Design for business requirements",
+      "type": "single",
+      "prompt": "Alder Cold Chain: Dispatch wants model-based excursion alerts, but the sensor data and labels must stay in approved EU locations. What should the review treat as a hard filter?",
+      "options": [
+        "Approved locations for data and copies",
+        "Length of the operations document",
+        "Estimated reduction in missed alerts alone",
+        "Preference for one common runtime"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Residency rules can disqualify a design regardless of benefit or runtime preference, and apply to primary data, replicas and backups.",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-016",
+      "domain": "architecture-design",
+      "objective": "Design for technical requirements",
+      "type": "single",
+      "prompt": "Alder Cold Chain: Forecast load is within a tracking API's compute quota, but the relational store saturates before it reaches 200 ms p95. Which experiment helps choose a design?",
+      "options": [
+        "Load-test the API and storage together",
+        "Review only the daily latency median",
+        "Increase API replicas without testing",
+        "Switch all reads to the analytics dataset"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "An end-to-end benchmark at representative peak traffic reveals whether the limiting data dependency actually meets the user-visible service target during the expected demand.",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-017",
+      "domain": "architecture-design",
+      "objective": "Design network, storage, and compute resources",
+      "type": "single",
+      "prompt": "Alder Cold Chain: The telemetry ingest API for the training dataset is a stateless container with uneven traffic. The warehouse database stays the source of truth. Which runtime imposes the least cluster management?",
+      "options": [
+        "A dedicated VM per scanner fleet",
+        "GKE Standard with self-managed pools",
+        "Cloud Run with bounded scaling",
+        "Compute Engine with a custom image"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Cloud Run runs the telemetry container without managing cluster nodes. Combine scaling bounds with connection pooling to protect the legacy source database during the pilot.",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-018",
+      "domain": "infrastructure-provisioning",
+      "objective": "Configure network topologies",
+      "type": "single",
+      "prompt": "Alder Cold Chain: Both warehouse uplinks share the same peer router. What should the infrastructure owner do before calling them redundant?",
+      "options": [
+        "Create two routes on the single router",
+        "Test independent end-to-end paths",
+        "Duplicate the links in the diagram",
+        "Increase throughput on the main link"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Multiple links on the same peer share a failure domain; redundancy claims require independent paths and proof that the actual application survives the failure.",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-019",
+      "domain": "security-compliance",
+      "objective": "Design for compliance",
+      "type": "single",
+      "prompt": "Alder Cold Chain: Finance proposes backing up the labeled telemetry in a new country to cut model pipeline costs. Who must validate the design before any export?",
+      "options": [
+        "The author of the cost spreadsheet",
+        "The team selling the backup tool",
+        "The owner of the UI design system",
+        "The accountable data policy owner"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Data location obligations apply to backups and recovery copies. The accountable privacy or policy owner must review the planned location rather than assume lower cost grants an exception.",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-020",
+      "domain": "implementation",
+      "objective": "Advise teams on successful deployment",
+      "type": "single",
+      "prompt": "Alder Cold Chain: Replication lag is zero before planned cutover, but scanner retries might have duplicated records used as training inputs. What should dispatch check next?",
+      "options": [
+        "The total size of audit log files",
+        "Data invariants and retry effects",
+        "Only the tracker instance count",
+        "Only the average response time"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Zero replication lag does not prove the source operations were unique or the business records reconcile; validate replays and domain invariants before moving the writer.",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-021",
+      "domain": "operations-excellence",
+      "objective": "Ensure reliability in production",
+      "type": "single",
+      "prompt": "Alder Cold Chain: Warm standby restores tracking and the rule-based model fallback in 44 minutes, but the latest committed telemetry recovered is 19 minutes old at disruption. RTO is 60 minutes and RPO is 15 minutes. What is the decision?",
+      "options": [
+        "Treat both measurements as one target",
+        "Pass both and promote the design now",
+        "Fail time but pass the data-loss target",
+        "Pass time, hold for data-loss fixes"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The design meets RTO and misses RPO; both bounds are independently necessary, so do not mark the rehearsal ready until the data recovery gap is addressed.",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-022",
+      "domain": "architecture-design",
+      "objective": "Create a migration plan",
+      "type": "single",
+      "prompt": "A company migrates existing software under a processor-based license. What belongs in a pre-migration estimate?",
+      "options": [
+        "First dashboard's frontend framework",
+        "Names of all previous sprint owners",
+        "The target project's display color",
+        "Licensing terms at target capacity"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "License rules can change the cost and feasible resource types, so estimate using the target topology and confirm terms before choosing it.",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-023",
+      "domain": "architecture-design",
+      "objective": "Design for technical requirements",
+      "type": "multiple",
+      "prompt": "A public appointment API targets quick recovery with tightly bounded data loss. Which two candidate results directly test those requirements?",
+      "options": [
+        "Size of the primary database instance",
+        "Monthly count of deployment approvals",
+        "Time to restore successful requests",
+        "Gap from last recovered write to disruption"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Elapsed restoration time tests RTO. The gap between the latest recovered committed write and the disruption tests RPO. Approvals and instance size establish neither result.",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-024",
+      "domain": "implementation",
+      "objective": "Advise teams on successful deployment",
+      "type": "single",
+      "prompt": "A team will deprecate a document version field in a retrieval API used by several assistants. What should precede removal?",
+      "options": [
+        "Measure usage and migrate clients",
+        "Change its type without a version plan",
+        "Give only the gateway team a deadline",
+        "Remove it before the next client release"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Telemetry shows whether callers still depend on the field; compatible changes and a migration window prevent breaking old clients during deployment.",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates"
+      ]
+    },
+    {
+      "id": "pca-mock-01-025",
+      "domain": "architecture-design",
+      "objective": "Create a migration plan",
+      "type": "single",
+      "prompt": "A library network is migrating its catalog, the source for its grounded assistant. What should precede moving the retrieval API?",
+      "options": [
+        "Resize every storage volume first",
+        "Decommission legacy DNS entries",
+        "Map its live dependency paths",
+        "Remove the legacy write endpoint"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Discovery and dependency mapping expose the actual callers and routes that must remain connected and tested in the first migration wave.",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-026",
+      "domain": "process-optimization",
+      "objective": "Analyze and define technical processes",
+      "type": "single",
+      "prompt": "Model gateway 503s became intermittent after a deployment. Which sequence offers a useful diagnosis?",
+      "options": [
+        "Reduce sampling until the alert stops",
+        "Replace the service mesh and compare later",
+        "Segment failures by release and trace path",
+        "Scale every component before collecting data"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Segmentation and traces identify scope and potential causes without mutating several variables, which would make it harder to identify what actually resolved the incident.",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost"
+      ]
+    },
+    {
+      "id": "pca-mock-01-027",
+      "domain": "process-optimization",
+      "objective": "Analyze and define technical processes",
+      "type": "single",
+      "prompt": "After a production incident, responders attribute it to an operator error. What should the review prioritize?",
+      "options": [
+        "Replacing the most recent responder",
+        "Deleting the operation's audit history",
+        "Contributing conditions and owned fixes",
+        "Adding a manual approval to all work"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A useful review identifies the conditions that made the failure possible and assigns corrective actions, rather than relying on blame or indiscriminate process overhead.",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost"
+      ]
+    },
+    {
+      "id": "pca-mock-01-028",
+      "domain": "implementation",
+      "objective": "Advise teams on successful deployment",
+      "type": "multiple",
+      "prompt": "The ingestion API for embedding requests may receive retries after timeouts. Which two practices should the deployment checklist require?",
+      "options": [
+        "A stable key for each logical write",
+        "An integration test for repeated delivery",
+        "A retry path that bypasses authorization",
+        "A unique logical operation on every retry"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Stable operation identity enables deduplication, and an integration test proves the service applies a repeated request safely after timeouts or network disruptions.",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates"
+      ]
+    },
+    {
+      "id": "pca-mock-01-029",
+      "domain": "architecture-design",
+      "objective": "Design network, storage, and compute resources",
+      "type": "single",
+      "prompt": "A team needs transactional SQL and compatibility with a modest existing PostgreSQL application. Which option should it evaluate first?",
+      "options": [
+        "Managed Cloud SQL for PostgreSQL",
+        "Cloud Storage for per-row updates",
+        "BigQuery as the synchronous write store",
+        "Cloud CDN as the primary record store"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cloud SQL supports the requested engine and relational write behavior without requiring the application to adopt an unrelated storage model.",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-030",
+      "domain": "infrastructure-provisioning",
+      "objective": "Configure storage systems",
+      "type": "multiple",
+      "prompt": "Which two checks directly validate an archive retention policy for regulated model evaluation records?",
+      "options": [
+        "Deletion timing under retention rules",
+        "Number of views in the console",
+        "The same policy for derived copies",
+        "Provisioned CPU for the uploader"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Validation must check when restricted files can be deleted and whether derived copies are governed too. Compute and views do not address retention.",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-mock-01-031",
+      "domain": "implementation",
+      "objective": "Interact with Google Cloud programmatically",
+      "type": "single",
+      "prompt": "The pipeline that promotes model releases uses local service emulators in tests. What should a targeted staging test add?",
+      "options": [
+        "Real service authorization and quota checks",
+        "The same fixture strings tested locally",
+        "A second local fake of cloud networking",
+        "More unit tests without a service call"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A real staging environment can validate identity and service limits that emulators do not model, complementing—not replacing—fast local functional tests.",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates"
+      ]
+    },
+    {
+      "id": "pca-mock-01-032",
+      "domain": "implementation",
+      "objective": "Interact with Google Cloud programmatically",
+      "type": "single",
+      "prompt": "A service calls a Google API from code with temporary credentials. What should the team use instead of scraping shell output?",
+      "options": [
+        "A supported API client library",
+        "An HTML report parsed with regex",
+        "A spreadsheet updated by operators",
+        "An unversioned console procedure"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Supported client libraries give versioned API semantics and structured errors, making programmatic interactions easier to validate than parsing human-oriented terminal output.",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates"
+      ]
+    },
+    {
+      "id": "pca-mock-01-033",
+      "domain": "process-optimization",
+      "objective": "Analyze and define technical processes",
+      "type": "single",
+      "prompt": "AI teams repeatedly misconfigure new service projects. Which process reduces toil and preserves their autonomy?",
+      "options": [
+        "Manual network setup in every project",
+        "Templates with exception review",
+        "A requirement for one shared runtime",
+        "Broad owner permissions for all teams"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Reviewable templates remove repeated errors and create a consistent starting point, while an explicit exception process preserves flexibility for unusual workloads.",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost"
+      ]
+    },
+    {
+      "id": "pca-mock-01-034",
+      "domain": "operations-excellence",
+      "objective": "Manage deployments and releases",
+      "type": "single",
+      "prompt": "A new retrieval revision gets 5% of traffic but shows elevated errors on a low-volume query path. What should the team do before ramping?",
+      "options": [
+        "Increase allocation to every user immediately",
+        "Hold the ramp and compare path-level data",
+        "Accept global averages as the only gate",
+        "Remove checks on low-volume endpoints"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A global average can mask a serious path-level regression. Keep exposure bounded and gather comparable samples or restore the prior release when the evidence warrants it.",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations"
+      ]
+    },
+    {
+      "id": "pca-mock-01-035",
+      "domain": "infrastructure-provisioning",
+      "objective": "Configure network topologies",
+      "type": "single",
+      "prompt": "A producer needs to expose a private embedding API to a consumer whose network addresses overlap. Which option avoids joining their entire address spaces?",
+      "options": [
+        "Use broad VPC Network Peering",
+        "Add internet access to both backends",
+        "Publish via Private Service Connect",
+        "Mirror the producer subnet CIDRs"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Private Service Connect provides service-oriented private access without exposing the producer's whole network. Authorization and DNS still need independent configuration.",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-mock-01-036",
+      "domain": "architecture-design",
+      "objective": "Design for business requirements",
+      "type": "single",
+      "prompt": "Bramble Transit: Fare and detour policies change frequently, and every draft needs evidence. Which pilot best preserves flexibility and requires no training run?",
+      "options": [
+        "Predict replies from past ticket labels",
+        "Deploy a blank chatbot to production",
+        "Ground drafts in approved policy retrieval",
+        "Fine-tune on a quarterly policy snapshot"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Managed retrieval can surface current sources and citations without retraining. The pilot can validate freshness and evidence before choosing a more complex design.",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-037",
+      "domain": "infrastructure-provisioning",
+      "objective": "Configure prebuilt AI solutions or APIs",
+      "type": "single",
+      "prompt": "Bramble Transit: A separate pilot reads stop names from a photo; custom training is not required. What is the best initial technical comparison?",
+      "options": [
+        "A dedicated cluster for training a model",
+        "A general data warehouse as the OCR runtime",
+        "A prebuilt vision API on sample images",
+        "An accelerator reservation without benchmarking"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A representative test of a dedicated API gives a quick fitness check for a narrow extraction task before committing to model training and serving.",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-038",
+      "domain": "security-compliance",
+      "objective": "Design for security",
+      "type": "single",
+      "prompt": "Bramble Transit: A pilot retrieves operations manuals but must never ingest incident reports. Where should reviewers enforce that condition?",
+      "options": [
+        "At the final reply editor alone",
+        "Only when showing source citations",
+        "At the index ingestion boundary",
+        "Only in a formatting instruction"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Prevent unauthorized content from reaching the index in the first place; formatting, citation suppression and manual editing cannot undo prior access or exposure.",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-039",
+      "domain": "security-compliance",
+      "objective": "Design for security",
+      "type": "multiple",
+      "prompt": "Bramble Transit: A publisher fears unauthorized incident text could be included in prompts or debugging logs. Which two controls directly reduce the exposure?",
+      "options": [
+        "Give all staff the same document role",
+        "Redact sensitive fields before logging",
+        "Increase trace sampling for all users",
+        "Restrict retrieval to authorized sources"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Source authorization prevents restricted content being retrieved, and redaction prevents sensitive fields from persisting in logs; broader access or logging makes exposure worse.",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-040",
+      "domain": "process-optimization",
+      "objective": "Analyze and define business processes",
+      "type": "single",
+      "prompt": "Bramble Transit: Monthly inference spend fell, but agents now spend twice as long correcting replies. Which metric should determine whether economics improved?",
+      "options": [
+        "Token cost per draft alone",
+        "Full cost per approved draft",
+        "Monthly runtime billing by region",
+        "Count of endpoint deployments"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Include review and rework in the cost per approved output, otherwise a cost decrease in inference can hide a worse business result.",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-041",
+      "domain": "process-optimization",
+      "objective": "Analyze and define business processes",
+      "type": "single",
+      "prompt": "Bramble Transit: Staff report the pilot creates work because its outputs require many corrections. What is the best change management response?",
+      "options": [
+        "Run a measured pilot with support staff",
+        "Roll out globally to improve utilization",
+        "Ignore feedback until billing stabilizes",
+        "Remove all manual checks to save time"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Use representative support staff to measure rework and quality against the baseline and change rollout criteria before expanding exposure or removing safeguards.",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-042",
+      "domain": "implementation",
+      "objective": "Advise teams on successful deployment",
+      "type": "single",
+      "prompt": "Bramble Transit: The pilot must be reversible even when policy retrieval fails. Which release design limits user impact?",
+      "options": [
+        "Route failed evidence requests to autopost",
+        "Feature flag with manual workflow fallback",
+        "Remove every legacy policy source at once",
+        "Replace all existing reply tools immediately"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A reversible flag preserves the manual workflow and prevents unavailable evidence or a bad release from forcing the system to send an unverified reply.",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-043",
+      "domain": "security-compliance",
+      "objective": "Design for security",
+      "type": "single",
+      "prompt": "A team must restore a CMEK-protected backup of its grounding corpus. Which dependency should it test explicitly?",
+      "options": [
+        "The primary application can create VMs",
+        "Recovery identity can use the required key",
+        "Every developer can rotate the key",
+        "The key name matches the bucket name"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Restoration depends on key availability and a correctly scoped recovery identity. Test access without granting generalized key administration to the recovery team.",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-mock-01-044",
+      "domain": "process-optimization",
+      "objective": "Analyze and define business processes",
+      "type": "multiple",
+      "prompt": "Which two costs belong in a TCO comparison for moving an ML data pipeline, even when training compute spend is unchanged?",
+      "options": [
+        "Ongoing operator support time",
+        "Count of slides in the planning deck",
+        "Number of engineering team names",
+        "Cross-region data transfer fees"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Labor and egress are recurring operating costs influenced by design, so excluding them biases comparisons even when compute capacity does not change.",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost"
+      ]
+    },
+    {
+      "id": "pca-mock-01-045",
+      "domain": "infrastructure-provisioning",
+      "objective": "Configure compute systems",
+      "type": "single",
+      "prompt": "A batch embedding backfill must finish before staff sign in, but some partitions can retry after preemption. Which capacity pattern limits deadline risk and cost?",
+      "options": [
+        "Scale exclusively on average CPU",
+        "Use only Spot without checkpointing",
+        "Provision peak demand for every hour",
+        "Reliable baseline plus Spot overflow"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Baseline capacity protects deadline-critical progress while retryable overflow can use cheaper interruptible capacity without making the deadline depend on it.",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-mock-01-046",
+      "domain": "infrastructure-provisioning",
+      "objective": "Configure compute systems",
+      "type": "single",
+      "prompt": "Cloud Run scales a retrieval service quickly, saturating its legacy policy database with connections. Which change addresses the binding constraint?",
+      "options": [
+        "Bound instance count and connection pools",
+        "Set higher maximum instances per service",
+        "Add more build workers for deployments",
+        "Increase request timeout across clients"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bounding aggregate connections prevents unconstrained scaling from overwhelming the downstream database; validate with representative load tests and observe downstream queueing and latency.",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-mock-01-047",
+      "domain": "infrastructure-provisioning",
+      "objective": "Configure storage systems",
+      "type": "single",
+      "prompt": "Archived model evaluation outputs are read almost daily during month-end audits. What should drive the default storage class decision?",
+      "options": [
+        "The number of files per transfer",
+        "Only the advertised storage rate",
+        "The owner's choice of bucket labels",
+        "Access, retrieval and duration costs"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Compare costs across the entire workload, including read fees and minimum storage duration, rather than optimizing only the storage price.",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-mock-01-048",
+      "domain": "operations-excellence",
+      "objective": "Evaluate quality controls",
+      "type": "single",
+      "prompt": "What provides stronger evidence than a backup-completed log for restore quality?",
+      "options": [
+        "A count of logs written by exporters",
+        "A screenshot of scheduled backup times",
+        "Isolated restore with data integrity checks",
+        "Matching file names across two buckets"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "An isolated restore and actual integrity checks exercise the recovery path and show that backed-up data can be used, not merely copied.",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations"
+      ]
+    },
+    {
+      "id": "pca-mock-01-049",
+      "domain": "operations-excellence",
+      "objective": "Apply operational excellence principles",
+      "type": "single",
+      "prompt": "A model gateway has a 30-day 99.9% SLO and 18 of 10,000 eligible requests failed. What should the operations review note?",
+      "options": [
+        "This sample proves annual availability",
+        "Failures remain inside the budget by two",
+        "The SLO target was exceeded by 0.18%",
+        "The observed sample exceeds its budget"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Ten failures fit the budget for ten thousand requests. Eighteen is above that allowance, but one sample is not proof of annual performance.",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations"
+      ]
+    },
+    {
+      "id": "pca-mock-01-050",
+      "domain": "implementation",
+      "objective": "Interact with Google Cloud programmatically",
+      "type": "single",
+      "prompt": "The infrastructure plan for a new retrieval runtime would unexpectedly replace the source database. What should happen before applying it?",
+      "options": [
+        "Ignore the plan exit code and retry later",
+        "Investigate and obtain an explicit review",
+        "Apply immediately and enable more logging",
+        "Skip review by changing the project label"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "An unexpected destructive replacement changes the deployment risk. Review dependency effects, protection settings, and rollback or restore evidence before authorizing any apply.",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates"
+      ]
+    },
+    {
+      "id": "pca-mock-01-051",
+      "domain": "security-compliance",
+      "objective": "Design for security",
+      "type": "single",
+      "prompt": "A company wants to reject creation of resources in disallowed regions. Which control belongs in the design?",
+      "options": [
+        "A resource location organization policy",
+        "A larger global load balancing quota",
+        "A metric filter in the billing project",
+        "A resource tag without enforcement"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Organization Policy can constrain supported resource configurations, whereas tags, cost alerts and quotas are not by themselves location policy enforcement.",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-mock-01-052",
+      "domain": "infrastructure-provisioning",
+      "objective": "Orchestrate end-to-end ML workflows",
+      "type": "single",
+      "prompt": "A team wants to prove which trained model reached serving. Which pipeline output is most useful?",
+      "options": [
+        "A screenshot of idle accelerators",
+        "A mutable alias with no run metadata",
+        "An estimate of notebook startup time",
+        "Artifact version and promotion evidence"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A traceable artifact identifier tied to the passing validation run lets reviewers connect deployed behavior to the evidence used for promotion.",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-mock-01-053",
+      "domain": "architecture-design",
+      "objective": "Design network, storage, and compute resources",
+      "type": "single",
+      "prompt": "An existing training framework requires a shared POSIX file system for checkpoints. Which storage type should be evaluated first?",
+      "options": [
+        "A managed file share",
+        "An object event notification",
+        "A document database index",
+        "An analytical data warehouse"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A shared file service gives applications file-based access semantics; query engines and objects are not drop-in replacements for those assumptions.",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-054",
+      "domain": "security-compliance",
+      "objective": "Design for compliance",
+      "type": "single",
+      "prompt": "An auditor needs evidence that only approved principals accessed regulated model training inputs. Which evidence is most relevant?",
+      "options": [
+        "Uptime reports for the dashboard",
+        "A list of supported database versions",
+        "Protected audit logs and access review",
+        "A spreadsheet of monthly workloads"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Data access audit evidence and permission review support the claim. Verify the required logs are enabled, restricted, retained, and appropriate for the regulation.",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-mock-01-055",
+      "domain": "operations-excellence",
+      "objective": "Use observability solutions",
+      "type": "single",
+      "prompt": "An inference gateway burns its error budget rapidly for several minutes before recovering. What alert design reduces noise without ignoring sustained loss?",
+      "options": [
+        "Page for every isolated unsuccessful event",
+        "Require paired short and long burn windows",
+        "Use monthly spending as the main alert",
+        "Alert only when CPU reaches its peak"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Paired windows check both recent impact and sustained burn, reducing pages from transient events without waiting until the full error budget is consumed.",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations"
+      ]
+    },
+    {
+      "id": "pca-mock-01-056",
+      "domain": "process-optimization",
+      "objective": "Analyze and define technical processes",
+      "type": "single",
+      "prompt": "The serving image passes tests in staging, but production deploys a rebuild with different dependencies. Which technical process addresses this?",
+      "options": [
+        "Rebuild with local tools in every stage",
+        "Build once and promote a versioned artifact",
+        "Select artifact tags by convention alone",
+        "Add longer deployment approval windows"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A versioned immutable artifact ties production to the same binary tested in staging, so environment differences do not silently include different builds.",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost"
+      ]
+    }
+  ]
+}

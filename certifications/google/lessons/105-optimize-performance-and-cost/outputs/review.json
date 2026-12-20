@@ -1,0 +1,18 @@
+{
+  "baseline": {
+    "cost_cents": 2000,
+    "successes": 1000,
+    "p95_ms": 290,
+    "quality_bps": 9700
+  },
+  "candidate": {
+    "cost_cents": 1600,
+    "successes": 1000,
+    "p95_ms": 320,
+    "quality_bps": 9650
+  },
+  "latency_limit_ms": 350,
+  "quality_floor_bps": 9600,
+  "spot": false,
+  "interruptible": false
+}

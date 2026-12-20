@@ -1,0 +1,359 @@
+{
+  "id": "aws-saa-c03",
+  "slug": "saa-c03",
+  "examCode": "SAA-C03",
+  "credential": "AWS Certified Solutions Architect - Associate",
+  "shortName": "Solutions Architect Associate",
+  "level": "Associate",
+  "accent": "amber",
+  "summary": "Design secure, resilient, high-performing, cost-optimized AWS architectures through model serving, RAG pipelines, and accelerator workloads. Deploy and probe a read-only MCP retrieval tool in the offline capstone.",
+  "audience": "Cloud practitioners, developers, and architects preparing to design AWS workloads.",
+  "recommendedExperience": [
+    "AWS targets candidates with at least one year of hands-on experience designing AWS cloud solutions."
+  ],
+  "exam": {
+    "items": 65,
+    "timeLimitMinutes": 130,
+    "feeUsd": 150,
+    "passingScaledScore": 720,
+    "scoreScale": "100-1000",
+    "validityMonths": 36,
+    "format": "Multiple choice and multiple response (50 scored, 15 unscored)",
+    "delivery": "Pearson VUE testing center or online proctored exam",
+    "guideVersion": "SAA-C03",
+    "effective": "Verified December 13, 2026",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
+  },
+  "domains": [
+    {
+      "id": "secure",
+      "name": "Design Secure Architectures",
+      "weight": 30,
+      "objectives": [
+        "Design secure access to AWS resources",
+        "Design secure workloads and applications",
+        "Determine appropriate data security controls"
+      ]
+    },
+    {
+      "id": "resilient",
+      "name": "Design Resilient Architectures",
+      "weight": 26,
+      "objectives": [
+        "Design scalable and loosely coupled architectures",
+        "Design highly available and/or fault-tolerant architectures"
+      ]
+    },
+    {
+      "id": "high-performing",
+      "name": "Design High-Performing Architectures",
+      "weight": 24,
+      "objectives": [
+        "Determine high-performing and/or scalable storage solutions",
+        "Design high-performing and elastic compute solutions",
+        "Determine high-performing database solutions",
+        "Determine high-performing and/or scalable network architectures",
+        "Determine high-performing data ingestion and transformation solutions"
+      ]
+    },
+    {
+      "id": "cost-optimized",
+      "name": "Design Cost-Optimized Architectures",
+      "weight": 20,
+      "objectives": [
+        "Design cost-optimized storage solutions",
+        "Design cost-optimized compute solutions",
+        "Design cost-optimized database solutions",
+        "Design cost-optimized network architectures"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/00-exam-guides-and-versions",
+      "domains": [
+        "secure",
+        "resilient",
+        "high-performing",
+        "cost-optimized"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/01-aws-service-glossary",
+      "domains": [
+        "secure",
+        "resilient",
+        "high-performing",
+        "cost-optimized"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/02-accounts-and-regions",
+      "domains": [
+        "secure",
+        "resilient"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "domains": [
+        "secure"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/04-cost-guardrails",
+      "domains": [
+        "cost-optimized"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/05-teardown-and-evidence",
+      "domains": [
+        "cost-optimized"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/09-shared-responsibility",
+      "domains": [
+        "secure"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/100-architecture-decisions",
+      "domains": [
+        "secure"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/101-federation-and-roles",
+      "domains": [
+        "secure"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/102-private-network-paths",
+      "domains": [
+        "secure"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/103-data-and-key-controls",
+      "domains": [
+        "secure"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/104-ingress-and-edge-protection",
+      "domains": [
+        "secure"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/105-queues-events-and-workflows",
+      "domains": [
+        "resilient"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/106-multi-az-availability",
+      "domains": [
+        "resilient"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/107-backup-and-disaster-recovery",
+      "domains": [
+        "resilient"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/108-scaling-and-load-distribution",
+      "domains": [
+        "resilient"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/109-storage-access-patterns",
+      "domains": [
+        "high-performing"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/110-elastic-compute",
+      "domains": [
+        "high-performing"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/111-relational-data-performance",
+      "domains": [
+        "high-performing"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/112-key-value-and-cache",
+      "domains": [
+        "high-performing"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/113-regional-and-global-networking",
+      "domains": [
+        "high-performing"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/114-ingestion-and-transformation",
+      "domains": [
+        "high-performing"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/115-storage-lifecycle-economics",
+      "domains": [
+        "cost-optimized"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/116-compute-purchasing",
+      "domains": [
+        "cost-optimized"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/117-database-cost-models",
+      "domains": [
+        "cost-optimized"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/118-network-cost-models",
+      "domains": [
+        "cost-optimized"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/119-observability-and-budget-guardrails",
+      "domains": [
+        "cost-optimized"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/120-architecture-tradeoff-review",
+      "domains": [
+        "secure",
+        "resilient",
+        "high-performing",
+        "cost-optimized"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/121-mcp-service-capstone",
+      "domains": [
+        "secure",
+        "resilient",
+        "high-performing",
+        "cost-optimized"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-saa-c03-diagnostic",
+      "path": "certifications/aws/assessments/saa-c03/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Solutions Architect Associate Diagnostic",
+      "timeLimitMinutes": 35
+    },
+    {
+      "id": "aws-saa-c03-mock-01",
+      "path": "certifications/aws/assessments/saa-c03/mock-01.json",
+      "kind": "mock",
+      "title": "Solutions Architect Associate Full Mock",
+      "timeLimitMinutes": 130
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "saa-c03-21-day",
+      "label": "21-day focused plan",
+      "durationDays": 21,
+      "hoursPerWeek": 9,
+      "milestones": [
+        "Week 1: diagnostic, foundations and secure design",
+        "Week 2: resilience and performance labs",
+        "Week 3: cost review, MCP capstone, full mock and remediation"
+      ]
+    },
+    {
+      "id": "saa-c03-42-day",
+      "label": "42-day steady plan",
+      "durationDays": 42,
+      "hoursPerWeek": 5,
+      "milestones": [
+        "Weeks 1-2: diagnostic, foundations and secure design",
+        "Weeks 3-4: resilience and performance",
+        "Week 5: cost models and architecture review",
+        "Week 6: MCP capstone, full mock and remediation"
+      ]
+    }
+  ]
+}

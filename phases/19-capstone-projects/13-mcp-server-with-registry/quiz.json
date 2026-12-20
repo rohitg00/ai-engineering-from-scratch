@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does this capstone use both server.json and server/discover?",
       "options": [
-        "server.json stores sessions, while server/discover deletes them",
-        "The Registry requires both files to contain identical version dates",
-        "They are two names for the same tool manifest",
-        "server.json publishes install and endpoint metadata, while server/discover reports live protocol capabilities"
+        "server.json stores sessions on disk, while server/discover deletes them on exit",
+        "The Registry requires both files to contain identical version dates and hashes",
+        "They are two names for the same tool manifest, served from two different paths",
+        "server.json publishes install metadata; server/discover reports live capabilities"
       ],
       "correct": 3,
       "explanation": "The Registry record helps clients locate and configure a server. The live RPC reports what the running process supports. Their schemas and version domains are independent, but the published identity must use the authenticated namespace and match live serverInfo."
@@ -19,9 +19,9 @@
       "question": "What replaces the initialize handshake in MCP revision 2026-07-28?",
       "options": [
         "Mcp-Session-Id plus notifications/initialized",
-        "Every request carries protocol version and client capabilities, and clients can call mandatory server/discover",
-        "A GET request that opens a permanent server stream",
-        "A session cookie sent once per TCP connection"
+        "Each request carries version and capabilities; clients can call server/discover",
+        "A GET request that opens a permanent server stream for list changes",
+        "A session cookie sent once per TCP connection and bound to its client IP"
       ],
       "correct": 1,
       "explanation": "The protocol is stateless. Version and capabilities are request metadata, while server/discover provides live version and capability discovery without creating a session."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Which tools/list behavior supports safe and efficient discovery?",
       "options": [
-        "A response cached forever without a scope",
-        "A random tool order on each replica",
-        "A connection-local list created during initialize",
-        "Deterministic order plus ttlMs and a correct public or private cacheScope"
+        "A response cached forever without a scope, shared across tenants",
+        "A random tool order on each replica to spread cache load",
+        "A connection-local list created during the initialize handshake",
+        "Deterministic order plus ttlMs and the right cacheScope"
       ],
       "correct": 3,
       "explanation": "Stable ordering improves reproducibility and prompt caching. ttlMs communicates freshness, and cacheScope prevents user-specific results from leaking through shared caches."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Which Streamable HTTP design matches the current stateless transport?",
       "options": [
-        "All clients require sticky load-balancer routing",
-        "POST creates a session, GET resumes it, and DELETE closes it",
-        "A standalone GET stream uses Last-Event-ID replay",
-        "Each JSON-RPC message uses its own POST, with JSON or request-scoped SSE for a request"
+        "All clients require sticky load-balancer routing to one replica",
+        "POST creates a session, GET resumes it, and DELETE closes it later",
+        "A standalone GET stream that uses Last-Event-ID replay on reconnect",
+        "Each JSON-RPC message is its own POST with a JSON or SSE reply"
       ],
       "correct": 3,
       "explanation": "Current Streamable HTTP is POST-only for MCP messages and has no protocol session, standalone GET stream, session DELETE, or Last-Event-ID resumability."
@@ -54,12 +54,12 @@
       "stage": "post",
       "question": "What must a production server validate before a policy-approved tool handler runs?",
       "options": [
-        "Only that server.json lists the remote URL",
-        "Only the tool's destructiveHint annotation",
-        "Only that a human posted an approval message",
-        "Protocol metadata plus token issuer, audience or resource, expiry, scope, and any exact-action approval"
+        "Protocol metadata plus token issuer, audience, expiry, scope, and approval",
+        "That server.json lists the remote URL, transport type, and auth mode",
+        "Only that a human posted an approval message in the review channel",
+        "The tool's destructiveHint annotation and the input schema version"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Transport metadata, token validation, and policy are separate gates. Annotations and publication metadata do not grant authority."
     },
     {
@@ -67,9 +67,9 @@
       "question": "Which evidence best supports the claim that the server scales without protocol sessions?",
       "options": [
         "A server.json remote entry",
-        "A wire-level concurrent run across two interchangeable replicas with no affinity dependency",
-        "A unit test that constructs one response dictionary",
-        "A diagram showing a load balancer"
+        "A wire-level concurrent run across two replicas with no affinity",
+        "A unit test that constructs one response dictionary for each tool",
+        "A diagram showing a load balancer in front of several replicas"
       ],
       "correct": 1,
       "explanation": "The real transport and deployment boundary must be exercised. Alternating requests across replicas proves correctness is not hidden in one process or sticky session."

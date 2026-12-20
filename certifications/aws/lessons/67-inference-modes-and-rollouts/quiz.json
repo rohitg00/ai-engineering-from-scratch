@@ -1,0 +1,78 @@
+{
+  "lesson": "67-inference-modes-and-rollouts",
+  "title": "Select a SageMaker AI Inference Mode and Safe Rollout",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What fits an overnight job that scores a prepared S3 dataset?",
+      "options": [
+        "A provisioned Bedrock prompt",
+        "A web-facing real-time variant",
+        "A continuously running Kinesis Data Streams producer",
+        "A scheduled SageMaker Batch Transform job"
+      ],
+      "correct": 3,
+      "explanation": "Batch Transform processes prepared data without maintaining an interactive endpoint. An overnight output file does not require per-request synchronous delivery."
+    },
+    {
+      "stage": "check",
+      "question": "Callers submit large inputs and can fetch results later. Which inference mode fits?",
+      "options": [
+        "Queue the input with SageMaker Asynchronous Inference",
+        "Real-time inference with a browser timeout",
+        "Serverless inference without payload checks",
+        "Run a separate SageMaker Batch Transform job for each upload"
+      ],
+      "correct": 0,
+      "explanation": "An asynchronous response contract decouples request submission and result retrieval. Verify payload and duration limits for the chosen service mode."
+    },
+    {
+      "stage": "check",
+      "question": "Which test duplicates requests without showing candidate responses to users?",
+      "options": [
+        "Canary",
+        "Replay requests with shadow testing",
+        "Deleting the incumbent endpoint",
+        "Replacing the active fleet"
+      ],
+      "correct": 1,
+      "explanation": "Shadowing observes a candidate without using its responses. Canary results do reach a controlled portion of live callers and therefore carry different exposure."
+    },
+    {
+      "stage": "check",
+      "question": "What helps trigger rollback for a bad canary?",
+      "options": [
+        "Measure only the health of the old version",
+        "Wait until every user has switched",
+        "Compare version-tagged errors and latency",
+        "Compare payload sizes without outcome data"
+      ],
+      "correct": 2,
+      "explanation": "Version-specific outcome signals distinguish candidate regressions from an unrelated incident. Define decision thresholds and an operator or automated rollback policy upfront."
+    },
+    {
+      "stage": "post",
+      "question": "What is the largest live canary share within the fixture's 700-request limit?",
+      "options": [
+        "5%",
+        "14%",
+        "10%",
+        "7%"
+      ],
+      "correct": 3,
+      "explanation": "One percent is one hundred requests in this fixture. Seven percent reaches the example bound for caller-visible exposure."
+    },
+    {
+      "stage": "post",
+      "question": "When is serverless inference worth comparing with a persistent endpoint?",
+      "options": [
+        "Intermittent synchronous traffic with tolerable startup",
+        "Continuous traffic that needs a dedicated GPU fleet and predictable latency",
+        "A periodic export with no response deadline",
+        "Long asynchronous jobs with huge inputs"
+      ],
+      "correct": 0,
+      "explanation": "Serverless may suit unpredictable synchronous traffic with idle gaps, subject to the supported hardware and latency constraints. Check capabilities before migration."
+    }
+  ]
+}

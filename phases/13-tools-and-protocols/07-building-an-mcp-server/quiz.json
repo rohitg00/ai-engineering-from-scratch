@@ -19,21 +19,21 @@
     {
       "stage": "check",
       "question": "Which successful result fields are required on tools/list?",
-      "options": ["protocolVersion and tools", "resultType, ttlMs, cacheScope, tools", "initialized and tools", "sessionId and tools"],
+      "options": ["protocolVersion, serverInfo, and tools", "resultType, ttlMs, cacheScope, tools", "initialized, sessionId, and tools", "sessionId, capabilities, and tools"],
       "correct": 1,
       "explanation": "Modern list results are typed and cacheable."
     },
     {
       "stage": "check",
       "question": "Why should a server sort tools deterministically?",
-      "options": ["To stabilize caches and model context", "To create a session", "To negotiate the protocol", "To replace authorization"],
+      "options": ["To stabilize caches and model context", "To create a session for later calls", "To negotiate the protocol version", "To replace the authorization check"],
       "correct": 0,
       "explanation": "Stable ordering makes equivalent registries produce equivalent responses."
     },
     {
       "stage": "post",
       "question": "A valid tool call runs but the domain operation fails. Which shape fits?",
-      "options": ["notifications/initialized", "HTTP DELETE", "A complete tool result with isError true", "A new server request"],
+      "options": ["notifications/initialized", "HTTP DELETE to end the session", "A full result with isError true", "A new server-to-client request"],
       "correct": 2,
       "explanation": "Tool-level failures stay visible to the model through content and isError."
     },

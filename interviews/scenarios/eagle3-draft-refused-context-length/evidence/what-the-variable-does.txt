@@ -1,6 +1,6 @@
 title: what the override does and does not do
 source: manuals/sglang-101/sections/4-4-speculative-decoding.md
-lines: 92-94
+lines: 94-96
 lang: text
 note: Two paragraphs. Read why the L4 start needed no override.
 ---

@@ -1,0 +1,30 @@
+{
+  "programName": "Workspace & Gemini Enterprise Enablement Wave 1",
+  "executiveSponsor": "Chief Operating Officer",
+  "acceptableUsePolicyPublished": true,
+  "approvedEnterpriseTool": "Google Workspace with Gemini + Gemini Enterprise",
+  "championRatio": 0.05,
+  "feedbackCadenceDays": 14,
+  "trainingTracks": [
+    {
+      "role": "executives",
+      "hours": 2,
+      "focus": "Portfolio prioritization, ROI governance, and risk sponsorship"
+    },
+    {
+      "role": "champions",
+      "hours": 8,
+      "focus": "Prompt libraries, peer coaching, and structured feedback capture"
+    },
+    {
+      "role": "practitioners",
+      "hours": 4,
+      "focus": "Daily workflow prompting, grounding checks, and acceptable-use rules"
+    },
+    {
+      "role": "governance",
+      "hours": 4,
+      "focus": "SAIF reviews, privacy escalation, and HITL audit sampling"
+    }
+  ]
+}

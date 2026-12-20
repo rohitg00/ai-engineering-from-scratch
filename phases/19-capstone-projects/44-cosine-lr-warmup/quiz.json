@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "Why does the cosine-with-warmup schedule start at zero rather than at lr_max?",
       "options": [
-        "Random tradition",
-        "Because lr_max is illegal at step zero",
-        "The first thousand updates are noisy; a linear ramp from zero to lr_max gives the optimizer a small effective step size while running estimates stabilise",
-        "Because Adam requires it"
+        "Early updates are noisy, so a ramp keeps steps small while Adam stabilises",
+        "Because lr_max is illegal at step zero in the PyTorch Adam implementation",
+        "Random tradition inherited from early recurrent network training papers",
+        "Because Adam requires a zero learning rate to initialise its moment buffers"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Warmup keeps brittle early updates small; the model otherwise either diverges or plateaus."
     },
     {
       "stage": "check",
       "question": "Why is the schedule implemented as a single function over step rather than three glued segments?",
       "options": [
-        "A glued schedule loses one boundary the first time lr_max is changed; the single function evaluates the same closed-form expression and preserves continuity at warmup and total endpoints",
-        "Linters require it",
-        "Random",
-        "Single functions are smaller"
+        "Glued segments break continuity when lr_max changes; one function does not",
+        "Linters require it because glued segments trip the cyclomatic complexity rule",
+        "Random choice made when the trainer module was first drafted by the team",
+        "Single functions are smaller and compile to faster bytecode in CPython 3.12"
       ],
       "correct": 0,
       "explanation": "Continuity at lr(warmup_steps) and lr(total_steps) follows from the closed form."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What happens for step > total_steps in the schedule?",
       "options": [
-        "It returns nan",
-        "It throws an exception",
-        "It wraps around",
-        "It pins at lr_min; the schedule does not extrapolate, and trainers that need to extend training change total_steps explicitly"
+        "It returns nan, which the trainer detects and halts the run with a warning",
+        "It throws an exception that the trainer catches to end the run early",
+        "It wraps around to step zero and restarts the warmup ramp from zero lr",
+        "It pins at lr_min; the schedule does not extrapolate past total_steps"
       ],
       "correct": 3,
       "explanation": "A pinned floor keeps an overshooting trainer in a documented state instead of crashing."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why log gradient L2 norm next to the learning rate?",
       "options": [
-        "Tradition",
-        "The norm is the other half of training health: a divergent run spikes its norm before the loss; a too-aggressive peak shows up as a norm that stays high after warmup",
-        "It looks pretty",
-        "Adam requires it"
+        "Tradition carried over from the original Adam optimizer paper's logging setup",
+        "The norm shows training health: a divergent run spikes it before the loss does",
+        "It looks pretty on dashboards next to the loss curve and the lr trace line",
+        "Adam requires it to compute the second-moment estimate for each update step"
       ],
       "correct": 1,
       "explanation": "Co-logging makes pathological schedules visible at run time, not after the fact."
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Why configure warmup_steps as a fraction of total_steps in production?",
       "options": [
-        "Fractions are cleaner",
-        "A fixed warmup count that suits a 20k-step run is essentially no warmup in a 200M-step run; the fraction (typical 1-3 percent) scales with training duration",
-        "Hardware requirement",
-        "Random preference"
+        "Fractions are cleaner to write in config files and easier to diff",
+        "A fixed warmup count that suits a short run is negligible in a long run",
+        "Hardware requirement imposed by the accelerator's clock ramp-up behavior",
+        "Random preference of the team that wrote the first config schema file"
       ],
       "correct": 1,
       "explanation": "Absolute warmup counts misbehave across training-duration scales."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why is a non-zero lr_min typical in production?",
       "options": [
-        "A floor near 10 percent of lr_max keeps the optimizer learning during the long tail; an lr_min of zero produces a curve that looks good and a model that has not finished training",
-        "Numerical stability",
-        "Backward compatibility",
-        "Adam requires non-zero"
+        "A floor near 10 percent of lr_max keeps learning going in the tail",
+        "Numerical stability of the cosine term when it nears the final step",
+        "Backward compatibility with older checkpoints and trainer configs",
+        "Adam requires a non-zero learning rate for its second-moment update"
       ],
       "correct": 0,
       "explanation": "The tail of the schedule is where late-stage refinements land; zeroing it wastes that signal."

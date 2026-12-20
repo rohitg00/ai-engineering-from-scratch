@@ -27,8 +27,8 @@ from: phases/18-ethics-safety-alignment/24-regulatory-frameworks-eu-us-uk-korea/
 
 | Factor | EU | US | UK | Korea |
 |---|---|---|---|---|
-| Body or law | EU AI Act | CAISI under NIST | AI Security Institute | AI Framework Act |
-| Key date | In force 1 August 2024 | Renamed June 2025 | Renamed February 2025 | Effective January 2026 |
+| Body or law | EU AI Act | CAISSI under NIST | AI Security Institute | AI Framework Act |
+| Key date | In force 1 August 2024 | Renamed June 2025 and 2026 | Renamed February 2025 | Effective January 2026 |
 | Posture | Strict, risk-tiered | Pro-growth | Narrow security focus | MSIT-led |
 | Main duty | Risk tiers, Article 50 labels | Standards and innovation | Frontier capability security | Local representatives for foreign AI companies |
 | Extra | Penalties up to 15M EUR or 3% | States fill federal gaps | Open-sourced Inspect | Consolidates 19 AI bills |
@@ -162,7 +162,7 @@ type: glossary
 from: phases/18-ethics-safety-alignment/24-regulatory-frameworks-eu-us-uk-korea/docs/en.md, phases/18-ethics-safety-alignment/27-data-provenance-training-governance/docs/en.md, phases/18-ethics-safety-alignment/28-alignment-research-ecosystem/docs/en.md
 
 - **GPAI**: General-Purpose AI. Large foundation models.
-- **CAISI**: Center for AI Standards and Innovation. Renamed from the US AISI.
+- **CAISSI**: Center for Advancing Innovation and Standards for Super Intelligence. Called CAISI until 2026.
 - **MSIT**: Ministry of Science and ICT. Hosts the Korean AISI.
 - **TDM**: text-and-data-mining. EU Copyright Directive exception with opt-out.
 - **CPRA**: Privacy Rights Act. AB 2013 item 7 triggers it.

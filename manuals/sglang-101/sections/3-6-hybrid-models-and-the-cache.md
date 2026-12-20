@@ -1,10 +1,12 @@
 # Hybrid models and the cache
 
-> Sliding-window and Mamba layers keep state that a token-level tree cannot split at any position, so hybrid models are where many reported cache failures sit at v0.5.22.
+> Sliding-window and Mamba layers keep state that a token-level tree cannot split at any position, so hybrid models are where many reported cache failures sat in the 0.5 releases.
 
 A team serves a hybrid model that mixes linear-attention layers with full-attention layers. They turn on HiCache and run twenty requests that hit the host tier. All twenty answers are fluent and on topic for a different prompt. The usage block reports full cached tokens, and nothing in the logs warns them.
 
 When you finish this section, you can say why hybrid models break the simple picture of [the radix tree](#s-radixcache). You can also test the cache on your model before your users test it for you.
+
+**Measured on SGLang 0.5.22.** The logs and numbers in this section come from our runs on SGLang 0.5.22. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
 
 ## Three kinds of layer state
 
@@ -35,19 +37,21 @@ Read these two lines on your own model first. `hybrid_swa=True` or `hybrid_ssm=T
 
 For SWA, the tree keeps a marker where window KV was dropped, and a match stops at the marker. `--swa-full-tokens-ratio` sets the size of the SWA pool against the full pool. It defaults to `None`, and model-specific overrides set it. The DeepSeek-V4 override sets it to 0.1 {{code}}.
 
-For Mamba, the tree stores state snapshots on some nodes and copies a snapshot when a request reuses it. `--mamba-radix-cache-strategy` chooses how SGLang keeps snapshots: `auto` by default, `no_buffer`, `extra_buffer`, or `extra_buffer_lazy` {{code}}. `--mamba-track-interval` sets how often decode saves a snapshot, every 256 tokens by default.
+For Mamba, the tree stores state snapshots on some nodes and copies a snapshot when a request reuses it. At 1.0, `--hybrid-cache-checkpoints-level` decides where snapshots go {{code}}. The default, 2, saves state only where requests branch and where a request ends, with a soft cap of one state for each path. Level 3 saves state at every prefill chunk and every decode tracking point, which was the 0.5.22 behaviour. Models that also have sliding-window layers save a snapshot at every chunk at both levels.
+
+`--mamba-radix-cache-strategy` chooses how SGLang keeps snapshots: `auto` by default, `no_buffer`, `extra_buffer`, or `extra_buffer_lazy` {{code}}. Under level 3, `--mamba-track-interval` sets how often decode saves a snapshot, every 256 tokens by default. Version 1.0 also adds `--enable-unified-memory`, marked experimental, which puts the KV and state pools in one shared buffer.
 
 ```figure
 id: fig-3-6
 kind: tree
 title: a Mamba prefix resumes only at a snapshot
-claim: A new request that matches 1,800 tokens of a Mamba model resumes from the last snapshot at 1,792 tokens, and prefills 8 tokens.
-caption: Read from the root down. Snapshots every 256 decode tokens follow the --mamba-track-interval default. The token counts are an example, not a capture.
+claim: With level 3 snapshots, a new request that matches 1,800 tokens of a Mamba model resumes from the snapshot at 1,792 tokens, and prefills 8 tokens.
+caption: Read from the root down. Snapshots every 256 decode tokens follow --mamba-track-interval under --hybrid-cache-checkpoints-level 3. At the 1.0 default, level 2, snapshots sit only at branch points and request ends. Models that also have sliding-window layers still snapshot every chunk. The token counts are an example, not a capture.
 ```
 
 ## What goes wrong, in the issues
 
-Many reported cache bugs at v0.5.22 involve hybrid models. We did not run a hybrid model ourselves. These four issues show the range.
+Many reported cache bugs in the 0.5 releases involve hybrid models. We did not run a hybrid model ourselves. These four issues show the range. The level 2 default of 1.0 moves where snapshots sit, so check issues 2 and 3 again on 1.0.
 
 1. **A wrong answer from a host-tier hit.** Issue #39830 is the opening story of this section {{issue #39830}}. A hybrid linear-attention model with HiCache gave fluent answers to a different prompt on 20 of 20 host-tier hits. Cold requests and GPU hits were correct.
 2. **Zero reuse for an identical prompt.** In issue #22935, the match of a repeated prompt ends inside an edge, and the node split creates a node with no Mamba state {{issue #22935}}. The match stops at the last node with state, so the identical prompt reuses nothing.
@@ -72,4 +76,4 @@ Then read the open issues for your model family before each upgrade. Between 202
 - Read the open cache issues for your model family before each upgrade.
 ```
 
-Sources: python/sglang/srt/mem_cache/unified_radix_cache.py, python/sglang/srt/mem_cache/unified_cache/components/README.md, python/sglang/srt/arg_groups/fields/exec_.py (mamba_radix_cache_strategy, mamba_track_interval), python/sglang/srt/arg_groups/fields/schedule.py (swa_full_tokens_ratio), python/sglang/srt/arg_groups/model_overrides/deepseek_v4.py, python/sglang/srt/arg_groups/fields/observability.py (kv_canary) at v0.5.22, capture/out/server-default.log, issues #39830, #22935, #37834, and #36131; the GitHub commit list for path python/sglang/srt/mem_cache since 2026-09-01 at tag v0.5.22 (333 commits, counted 2026-10-22)
+Sources: python/sglang/srt/mem_cache/unified_radix_cache.py, python/sglang/srt/mem_cache/unified_cache/components/README.md, python/sglang/srt/arg_groups/fields/exec_.py (mamba_radix_cache_strategy, mamba_track_interval), python/sglang/srt/arg_groups/fields/schedule.py (swa_full_tokens_ratio), python/sglang/srt/arg_groups/model_overrides/deepseek_v4.py, python/sglang/srt/arg_groups/fields/observability.py (kv_canary) at v1.0.0, capture/out/server-default.log, issues #39830, #22935, #37834, and #36131; the GitHub commit list for path python/sglang/srt/mem_cache since 2026-09-01 at tag v0.5.22 (333 commits, counted 2026-10-22); capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

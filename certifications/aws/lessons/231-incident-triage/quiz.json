@@ -1,0 +1,79 @@
+{
+  "lesson": "231-incident-triage",
+  "title": "Production Incident Triage",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What should the first incident timeline identify?",
+      "options": [
+        "The least busy engineer's shift history",
+        "Every unrelated change since project inception",
+        "The presumed root cause before reviewing logs",
+        "Affected traffic and first reliable signals"
+      ],
+      "correct": 3,
+      "explanation": "Scope and trustworthy timestamps let responders test hypotheses against actual impact."
+    },
+    {
+      "stage": "check",
+      "question": "What does a matching change timestamp prove?",
+      "options": [
+        "A guaranteed successful rollback",
+        "A complete verified causal chain",
+        "Useful temporal correlation only",
+        "No possibility of other contributors"
+      ],
+      "correct": 2,
+      "explanation": "Timing alone is correlation; verify the mechanism and reachability in the affected path."
+    },
+    {
+      "stage": "check",
+      "question": "What should you do when a healthy prior release remains compatible and only the canary fails?",
+      "options": [
+        "Pause rollout and revert candidate traffic",
+        "Shift all traffic to reproduce the issue",
+        "Rebuild the prior release from a branch",
+        "Replace the audit log with a summary"
+      ],
+      "correct": 0,
+      "explanation": "A known-good compatible rollback limits impact before a longer causal investigation."
+    },
+    {
+      "stage": "check",
+      "question": "When may a rollback itself create a fault?",
+      "options": [
+        "When one engineer is on call for the service",
+        "When shared state no longer supports it",
+        "When test logs are retained for a month",
+        "When the deployment group uses stable names"
+      ],
+      "correct": 1,
+      "explanation": "Incompatible schema or other state can break the prior revision after traffic is reverted."
+    },
+    {
+      "stage": "post",
+      "question": "What checks whether a mitigation actually worked?",
+      "options": [
+        "Inspect the old staging branch name",
+        "Measure the user-impact signal again",
+        "Count the lines in the incident record",
+        "Use the deployment job status alone"
+      ],
+      "correct": 1,
+      "explanation": "Recovered user-facing measurements are stronger evidence than workflow completion."
+    },
+    {
+      "stage": "post",
+      "question": "The old and new cohorts fail equally after a dependency timeout. What deserves early investigation?",
+      "options": [
+        "The dependency shared by both cohorts",
+        "A retention policy for unrelated artifacts",
+        "Only the build cache used for old code",
+        "Only the candidate's image tag format"
+      ],
+      "correct": 0,
+      "explanation": "Failure across revisions and a dependency time signal support checking the shared path first."
+    }
+  ]
+}

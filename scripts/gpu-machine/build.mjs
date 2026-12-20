@@ -8,6 +8,7 @@ import * as M from "./model.mjs";
 import { ABSTRACT, SPECS } from "./hardware.mjs";
 import { NAMES, PART_ORDER, SCENARIOS } from "./content.mjs";
 import { W, H } from "./parts.mjs";
+import { importBundle, sample } from "../machine-import/bundle.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
@@ -88,6 +89,9 @@ const DATA = {
   machine: { l4: { model: M.MACHINE.l4.model }, gb10: { model: M.MACHINE.gb10.model } },
 };
 
+const IMPORT = importBundle(join(HERE, "import.mjs"));
+const SAMPLES = [sample(join(HERE, "samples", "sglang-bench-l4.jsonl"), "Two L4 benchmark records", "8 and 64 users on Qwen3-8B with SGLang 1.0.0, trimmed from the SGLang 101 captures")];
+
 const script = [
   module("../agent-machine/kit/iso-kit.mjs", "K"),
   module("../agent-machine/kit/ink.mjs", "Ink", [['import { iso, segment, slabOf, solidSvg } from "./iso-kit.mjs";', "const { iso, segment, slabOf, solidSvg } = K;"]]),
@@ -96,6 +100,8 @@ const script = [
   module("data.mjs", "Dt"),
   module("model.mjs", "M", [['import { ENV, LOGS, RUNS, SOURCES } from "./data.mjs";', "const { ENV, LOGS, RUNS, SOURCES } = Dt;"], ['import { SPECS } from "./hardware.mjs";', "const { SPECS } = Hw;"]]),
   `const D = ${JSON.stringify(DATA)};`,
+  IMPORT.script,
+  `const MI_SAMPLES = ${JSON.stringify(SAMPLES)};`,
   readFileSync(join(HERE, "live.js"), "utf8"),
 ].join("\n");
 const wrapped = `(() => {\n${script}\n})();`;
@@ -151,7 +157,7 @@ const html = `<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Caveat:wght@600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261015a">
+  <link rel="stylesheet" href="style.css?v=20261208a">
   <script>
     (function () {
       var root = document.documentElement;
@@ -162,7 +168,7 @@ const html = `<!DOCTYPE html>
       var poster = /[?&]poster(?:=([a-z0-9]))?\\b/.exec(location.search); if (poster) root.setAttribute('data-poster', poster[1] || '1');
     })();
   </script>
-  <style>${k.ISO_CSS}${ink.INK_CSS}${readFileSync(join(HERE, "materials.css"), "utf8")}${readFileSync(join(HERE, "page.css"), "utf8")}</style>
+  <style>${k.ISO_CSS}${ink.INK_CSS}${readFileSync(join(HERE, "materials.css"), "utf8")}${readFileSync(join(HERE, "page.css"), "utf8")}${IMPORT.css}</style>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -200,6 +206,7 @@ const html = `<!DOCTYPE html>
           <button type="button" class="gm-btn" data-gm-repair>Repair</button>
           <button type="button" class="gm-btn" data-gm-explode aria-pressed="false">Explode</button>
           <button type="button" class="gm-btn" data-gm-reset>Reset</button>
+          <button type="button" class="gm-btn" data-gm-import aria-haspopup="dialog">Load a benchmark</button>
           <div class="gm-speed" role="group" aria-label="Animation speed">
             <span>Speed</span>
             <button type="button" data-gm-speed="0.5" aria-pressed="false">½×</button>
@@ -264,6 +271,7 @@ const html = `<!DOCTYPE html>
           <button type="button" role="tab" id="gm-tab-specs" aria-controls="gm-panel-specs" aria-selected="false" tabindex="-1" data-gm-tab="specs">Specs</button>
         </div>
         <div class="gm-panel" id="gm-panel-run" role="tabpanel" aria-labelledby="gm-tab-run" data-gm-panel="run">
+          <div data-gm-import-banner hidden></div>
           <p class="gm-label">Machine</p>
           <p class="gm-work" data-gm-model></p>
           <p class="gm-label">Workload</p>
@@ -271,7 +279,7 @@ const html = `<!DOCTYPE html>
           <p class="gm-label">Outcome <span class="gm-status" data-gm-status data-status="served">served</span></p>
           <p class="gm-truth" data-gm-outcome></p>
           <p class="gm-muted" data-gm-measured></p>
-          <p class="gm-honest">This is a simulation. The page does not run a model in your browser. The pool sizes, weight sizes, chunk sizes, step times, first-token times and throughputs are medians of three seeds from the SGLang 101 runs on one NVIDIA L4 and one NVIDIA GB10. The admission count and the weight-read share are arithmetic on those numbers and the published bandwidth. Where a setting was not measured, the page says so. The motion is paced for reading, not to scale.</p>
+          <p class="gm-honest" data-gm-honest>This is a simulation. The page does not run a model in your browser. The pool sizes, weight sizes, chunk sizes, step times, first-token times and throughputs are medians of three seeds from the SGLang 101 runs on one NVIDIA L4, on SGLang 1.0.0 except the hot-card run, and one NVIDIA GB10, on SGLang 0.5.22. The admission count and the weight-read share are arithmetic on those numbers and the published bandwidth. Where a setting was not measured, the page says so. The motion is paced for reading, not to scale.</p>
           <div class="gm-share">
             <button type="button" class="gm-btn" data-gm-copy>Copy link to this setup</button>
           </div>
@@ -307,14 +315,14 @@ const html = `<!DOCTYPE html>
       <h2>What the machine shows</h2>
       <div class="gm-why-grid">
         <p><strong>Decode is a memory read.</strong> On the L4, one decode step of Qwen3-8B in BF16 reads 16.41 GB of weights. At the peak 300 GB/s that takes 54.7 ms, and the measured step at one user took 60.16 ms. The SMs wait for the bytes.</p>
-        <p><strong>Fewer bytes, faster steps.</strong> FP8 weights are 8.81 GB on the L4. The step at one user fell to 39.66 ms, and the freed memory grew the KV pool from 24,094 to 142,369 tokens. At 64 users the output went from 250.85 to 735.91 tok/s.</p>
-        <p><strong>The pool decides who runs.</strong> The scheduler admits a request only when the pool has room. At 64 users the BF16 pool holds 37 requests and the rest wait. At a memory fraction of 0.74, four 2,048-token prefixes no longer fit, and the median first token took 12.6 s, against 0.47 s at 1,024 shared tokens.</p>
-        <p><strong>Launch gaps are small.</strong> Without CUDA graphs, each kernel launch crosses from the host. On the L4 that added 0.47 ms to a 60 ms step at one user. Next to the weight read, the launch path barely matters.</p>
+        <p><strong>Fewer bytes, faster steps.</strong> FP8 weights are 8.81 GB on the L4. The step at one user fell to 39.65 ms, and the freed memory grew the KV pool from 24,094 to 142,369 tokens. At 64 users the output went from 255.40 to 736.22 tok/s.</p>
+        <p><strong>The pool decides who runs.</strong> The scheduler admits a request only when the pool has room. At 64 users the BF16 pool holds 37 requests and the rest wait. At a memory fraction of 0.74, four 2,048-token prefixes no longer fit, and the median first token took 12.2 s, against 0.49 s at 1,024 shared tokens.</p>
+        <p><strong>Launch gaps are small.</strong> Without CUDA graphs, each kernel launch crosses from the host. On the L4 that added 0.49 ms to a 60 ms step at one user. Next to the weight read, the launch path barely matters.</p>
       </div>
       <div class="gm-cta">
         <p>Measure it on your own GPU.</p>
         <a class="gm-btn gm-btn--primary" href="manual-sglang-101.html">Read the SGLang 101 manual</a>
-        <a class="gm-btn" href="/lesson?path=${encodeURIComponent("phases/17-infrastructure-and-production/09-production-quantization")}">Production quantization</a>
+        <a class="gm-btn" href="/learn/infrastructure-and-production/production-quantization">Production quantization</a>
       </div>
     </section>
   </main>
@@ -327,7 +335,7 @@ const html = `<!DOCTYPE html>
         <a href="about.html">About</a>
         <a href="catalog.html">Catalog</a>
         <a href="glossary.html">Glossary</a>
-        <a href="https://github.com/rohitg00/ai-engineering-from-scratch/issues/new/choose" target="_blank" rel="noopener">Report</a>
+        <a href="https://github.com/rohitg00/ai-engineering-from-scratch/issues/new?template=bug_report.yml&amp;title=%5Bbug%5D%20inside-an-llm-serving-gpu%3A%20" target="_blank" rel="noopener">Report</a>
         <a href="sponsors.html">Sponsor us</a>
       </div>
     </div>
@@ -346,7 +354,7 @@ const html = `<!DOCTYPE html>
       });
     })();
   </script>
-  <script src="header.js?v=20261103a" defer></script>
+  <script src="header.js?v=20261207a" defer></script>
   <script>${wrapped.replace(/<\/(script)/gi, "<\\/$1")}</script>
 </body>
 </html>

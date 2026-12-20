@@ -2,10 +2,10 @@
 id: sglang-serving
 title: LLM Serving with SGLang
 code: LS
-subtitle: Start, size, measure and fix an SGLang server. SGLang 0.5.22.
+subtitle: Start, size, measure and fix an SGLang server. SGLang 1.0.
 hue: 200
 sources: manuals/sglang-101
-source_hash: d7a954f07c2cb645
+source_hash: 8e11f8f4f4ede156
 ---
 
 ## Start a server
@@ -76,7 +76,7 @@ from: manuals/sglang-101/sections/r-1-flags-and-defaults.md, manuals/sglang-101/
 | `--kv-cache-dtype` | `auto` | Keeps the model data type |
 | `--stream-interval` | 1 | Streams after every step |
 | `--tp-size` | 1 | One GPU unless the weights need more |
-| `--cache-threshold` | 0.3 | Gateway match rate for prefix affinity |
+| `sgl-router --policy` | `round_robin` | Pass `cache_aware` for chat traffic, with `--kv-events-config` on every server |
 
 ## Fix these errors
 type: troubleshooting

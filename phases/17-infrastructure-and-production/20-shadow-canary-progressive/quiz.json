@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What is the right way to order shadow, canary, and A/B testing for an LLM rollout?",
       "options": [
-        "Skip shadow entirely",
-        "Shadow (zero-impact compare), then canary (live traffic progressive with gates), then A/B for distinct alternatives once stability is confirmed",
-        "Canary first, then shadow, then A/B",
-        "A/B first, then shadow, then canary"
+        "Skip shadow entirely, start at canary with full traffic, then run A/B once metrics look stable",
+        "Shadow (zero-impact compare), then canary (live traffic with gates), then A/B for alternatives",
+        "Canary first on live traffic, then shadow for zero-impact comparison, then A/B for alternatives",
+        "A/B first for distinct alternatives, then shadow for comparison, then canary on live traffic"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "Which set of five metrics does the lesson gate canary progressions on?",
       "options": [
-        "GPU temp, fan speed, queue depth, cost, latency",
-        "Just throughput",
-        "Latency percentiles, cost per request, error/refusal rate, output length distribution, user-feedback rate",
-        "Accuracy on offline eval only"
+        "GPU temperature, fan speed, queue depth, power draw, tokenizer throughput, memory clock",
+        "Just throughput measured in tokens per second at the load balancer, averaged hourly",
+        "Latency percentiles, cost per request, error/refusal rate, output length, user-feedback rate",
+        "Accuracy on the offline eval set only, rerun against the frozen golden dataset nightly"
       ],
       "correct": 2,
       "explanation": ""
@@ -31,9 +31,9 @@
       "question": "Roughly how much run-to-run accuracy variance does the lesson cite for identical inputs on LLMs?",
       "options": [
         "Under 0.1%",
-        "Up to about 15%, due to GPU FP non-associativity plus batch-size variance",
+        "Up to about 15%, from GPU FP non-associativity and batch-size variance",
         "Always 50%",
-        "Identical outputs run-to-run"
+        "Identical outputs run-to-run because inference is bitwise deterministic on GPUs"
       ],
       "correct": 1,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is shadow mode for, in the lesson's framing?",
       "options": [
-        "A complete quality test that replaces evals",
-        "A smoke test catching cost blow-ups, length regressions, refusal changes, and hard errors — not a quality guarantee",
-        "Replacement for rollback",
-        "Final production rollout step"
+        "A complete quality test that replaces offline evals, since mirrored traffic covers every user case",
+        "A smoke test for cost blow-ups, length shifts, refusals and hard errors, not a quality guarantee",
+        "Replacement for rollback, since mirrored traffic lets you undo a bad model change instantly",
+        "Final production rollout step that sends all live traffic to the candidate model at once"
       ],
       "correct": 1,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "What is the correct rollback design per the lesson?",
       "options": [
-        "Manual SSH to each pod",
-        "Redeploy with new model digest, taking hours",
-        "Flip a policy flag and revert the pinned model digest in seconds — no redeploy",
-        "Wait for the next release window"
+        "Manual SSH to each pod to swap the model files and restart the serving process",
+        "Redeploy with the previous model digest through the full CI pipeline, taking hours",
+        "Flip a policy flag and revert the pinned model digest in seconds",
+        "Wait for the next release window and ship the previous model digest with it"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why is cost listed as a gate alongside latency and quality?",
       "options": [
-        "A 20% better model can be 3x more expensive per call; shipping that without a cost gate breaks unit economics",
-        "Cost is the same across providers",
-        "Cost is automatically capped by every provider",
-        "Cost is a vanity metric"
+        "A 20% better model can cost 3x more per call; without a cost gate, unit economics break",
+        "Cost is the same across providers, so it needs no separate tracking from latency",
+        "Cost is automatically capped by every provider through hard per-key monthly limits",
+        "Cost is a vanity metric that finance teams track but engineering gates should ignore"
       ],
       "correct": 0,
       "explanation": ""

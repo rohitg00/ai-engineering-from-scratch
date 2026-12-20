@@ -1,0 +1,79 @@
+{
+  "lesson": "137-dynamodb-keys-and-access-patterns",
+  "title": "Choose Data Stores and Query DynamoDB by Its Keys",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which DynamoDB operation reads every conversation turn in the table and filters afterward?",
+      "options": [
+        "GetItem on the primary key",
+        "BatchGetItem by keys",
+        "Query on a global index",
+        "Scan across the table"
+      ],
+      "correct": 3,
+      "explanation": "Scan reads every item and consumes capacity for items the filter discards."
+    },
+    {
+      "stage": "check",
+      "question": "You know the conversation ID and need the turns from the last hour to rebuild the model's context. Which operation fits?",
+      "options": [
+        "Scan with a filter on time",
+        "GetItem with the full key",
+        "Query with a key condition",
+        "PutItem with a condition"
+      ],
+      "correct": 2,
+      "explanation": "Query takes partition key equality plus a sort key range condition."
+    },
+    {
+      "stage": "check",
+      "question": "The evaluation team needs a strongly consistent read of DOWN-rated answers, and feedback is the partition key of a GSI. What is true?",
+      "options": [
+        "GSIs support only eventually consistent reads",
+        "Strong reads on a GSI cost half the capacity",
+        "The GSI query is strongly consistent by default",
+        "The GSI must first be converted into an LSI"
+      ],
+      "correct": 0,
+      "explanation": "Global secondary indexes support only eventually consistent reads."
+    },
+    {
+      "stage": "check",
+      "question": "How many read capacity units do two strongly consistent reads per second of a 6 KB conversation turn use?",
+      "options": [
+        "Six units",
+        "Four units",
+        "Two units",
+        "Three units"
+      ],
+      "correct": 1,
+      "explanation": "A 6 KB item rounds up to two 4 KB units per strong read, and two reads use four units."
+    },
+    {
+      "stage": "post",
+      "question": "Two prompt engineers save edits to the same prompt template loaded at version 3. What prevents a lost update?",
+      "options": [
+        "A condition expression on the expected version",
+        "A larger provisioned write capacity setting",
+        "A global index on the version attribute",
+        "A strongly consistent read after the second write"
+      ],
+      "correct": 0,
+      "explanation": "A condition on the version makes the stale write fail with ConditionalCheckFailedException."
+    },
+    {
+      "stage": "post",
+      "question": "A finance report needs ad hoc SQL joins across tenants, token usage, and invoices. Which store fits the access pattern?",
+      "options": [
+        "Amazon S3 Glacier",
+        "Amazon SQS queue",
+        "Amazon Aurora",
+        "Amazon DynamoDB"
+      ],
+      "correct": 2,
+      "explanation": "Relational joins and ad hoc SQL fit Amazon RDS or Aurora."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "147-root-cause-analysis",
+  "title": "Find Root Causes in Logs, Traces, and Deployment Output",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "An update to the RAG stack shows five failed events. Which one is most likely the root cause?",
+      "options": [
+        "The last event in the rollback list",
+        "The event on the stack resource itself",
+        "The earliest failure that is not a cancellation",
+        "Any event whose reason mentions IAM"
+      ],
+      "correct": 2,
+      "explanation": "Later failures are usually cancellations caused by the first real failure, so read the earliest non-cancelled one."
+    },
+    {
+      "stage": "check",
+      "question": "How does X-Ray classify an HTTP 503 response from a downstream model endpoint?",
+      "options": [
+        "As an error",
+        "As a throttle",
+        "As a fault",
+        "As a success"
+      ],
+      "correct": 2,
+      "explanation": "X-Ray records 5xx responses as faults, 4xx as errors, and 429 as throttles."
+    },
+    {
+      "stage": "check",
+      "question": "Which Logs Insights clause groups the answer function's error counts by type?",
+      "options": [
+        "sort @timestamp desc",
+        "stats count(*) by errorType",
+        "display errorType only",
+        "parse @message by errorType pattern"
+      ],
+      "correct": 1,
+      "explanation": "stats count(*) by field aggregates matching records per value."
+    },
+    {
+      "stage": "check",
+      "question": "An /ask trace shows 2.1 of 2.4 seconds in a Bedrock InvokeModel subsegment with throttles. What is the first hypothesis?",
+      "options": [
+        "A missing Cognito authorizer scope claim",
+        "Model quota throttling and retries",
+        "A wrong Lambda handler string",
+        "A bug in the JSON serializer code"
+      ],
+      "correct": 1,
+      "explanation": "Throttles plus time spent in the model call point at the model quota and SDK retries, not at the handler code."
+    },
+    {
+      "stage": "post",
+      "question": "After a model switch, an AI tool suggests the cause is a missing IAM permission for the new model. What should you do next?",
+      "options": [
+        "Grant full admin to the role",
+        "Record it as the root cause",
+        "Roll back the last three releases now",
+        "Find log evidence that confirms it"
+      ],
+      "correct": 3,
+      "explanation": "An AI suggestion is a hypothesis; an AccessDeniedException naming the new model ARN would confirm it."
+    },
+    {
+      "stage": "post",
+      "question": "A CodeBuild run for the answer function fails. What in the build log narrows the failure first?",
+      "options": [
+        "The phase that failed and its exit code",
+        "The Region of the artifact bucket",
+        "The size of the source zip archive in MB",
+        "The name of the build project tag"
+      ],
+      "correct": 0,
+      "explanation": "The failed phase and exit code tell you which command to inspect."
+    }
+  ]
+}

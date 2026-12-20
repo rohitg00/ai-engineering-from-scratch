@@ -119,8 +119,9 @@ test('collection is server-rendered, escapes metadata, and sends readers to loca
   const handler = createHandler({ source: { getFeed: async () => ({ value: [{ ...item, title: '<script>bad</script>', description: 'A & B' }, guide] }) } });
   const result = await invoke(handler);
   assert.equal(result.status, 200);
-  assert.match(result.body, /href="\/blog\/example\/"/);
-  assert.match(result.body, /href="\/guides\/example\/"/);
+  assert.match(result.body, /href="\/blog\/example"/);
+  assert.match(result.body, /href="\/guides\/example"/);
+  assert.doesNotMatch(result.body, /href="\/(?:blog|guides)\/[a-z0-9-]+\/"/);
   assert.match(result.body, /&lt;script&gt;bad&lt;\/script&gt;/);
   assert.match(result.body, /A &amp; B/);
   assert.doesNotMatch(result.body, /rohitghumare\.com|Writing is temporarily unavailable/);
@@ -168,13 +169,192 @@ test('missing and invalid paths never fetch arbitrary articles; failures and met
   assert.doesNotMatch(result.body, /fixture outage|rohitghumare/);
 });
 
+function liveSite() {
+  const state = { now: 0, entries: [item, guide], down: false, feedCalls: 0 };
+  const page = entry => `<!DOCTYPE html><html><head><link rel="canonical" href="${entry.url}"><title>${entry.title}</title></head><body><article><h1>${entry.title}</h1><p>Full text of ${entry.id}</p></article></body></html>`;
+  const source = createPortfolioSource({ now: () => state.now, fetchImpl: async url => {
+    if (state.down) throw new Error('offline');
+    if (url === 'https://rohitghumare.com/api/content') {
+      state.feedCalls++;
+      return json(feed(state.entries));
+    }
+    return new Response(page(state.entries.find(entry => entry.url === url)), { headers: { 'Content-Type': 'text/html' } });
+  } });
+  const { createHandler } = require('../api/blogs');
+  state.list = createHandler({ source });
+  state.read = createHandler({ source, article: true });
+  return state;
+}
+
+function listedArticles(result) {
+  if (/^text\/markdown/.test(result.headers['content-type'])) {
+    return Array.from(result.body.matchAll(/^- \[[^\n]*?\]\(https:\/\/aiengineeringfromscratch\.com(\/(?:blog|guides)\/[a-z0-9-]+)\)/gm), match => match[1]);
+  }
+  return Array.from(result.body.matchAll(/<article class="writing-card"[^>]*>[\s\S]*?<h2><a href="([^"]+)">/g), match => match[1]);
+}
+
+const MARKDOWN_REQUESTS = [{ url: '/blogs.md' }, { url: '/blogs', headers: { accept: 'text/markdown' } }, { url: '/api/blogs?format=md', query: { format: 'md' } }];
+const HTML_REQUESTS = [{}, { headers: { accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' } }, { headers: { accept: '*/*' } }];
+
+test('an article published after the build is listed and served in HTML and in Markdown without a deploy', async () => {
+  const site = liveSite();
+  for (const request of HTML_REQUESTS) {
+    const page = await invoke(site.list, request);
+    assert.equal(page.status, 200);
+    assert.equal(page.headers['content-type'], 'text/html; charset=utf-8');
+    assert.equal(page.headers['cache-control'], 'public, max-age=0, s-maxage=300, must-revalidate');
+    assert.equal(page.headers.link, undefined);
+    assert.equal(page.headers['x-robots-tag'], undefined);
+    assert.deepEqual(listedArticles(page), ['/blog/example', '/guides/example']);
+    assert.match(page.body, /rel="canonical" href="https:\/\/aiengineeringfromscratch\.com\/blogs"/);
+  }
+  const fresh = { id: '/blog/published-after-the-build/', url: 'https://rohitghumare.com/blog/published-after-the-build/', kind: 'blog', title: 'Published after the build', description: 'A new article', datePublished: '2026-12-04' };
+  assert.equal((await invoke(site.read, { url: '/blog/published-after-the-build' })).status, 404);
+  site.entries = [fresh, item, guide];
+  site.now = 5 * 60 * 1000;
+  const expected = ['/blog/published-after-the-build', '/blog/example', '/guides/example'];
+  const html = await invoke(site.list);
+  assert.deepEqual(listedArticles(html), expected);
+  assert.equal(JSON.parse(/<script id="writing-schema" type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html.body)[1])['@graph'][0].mainEntity.numberOfItems, 3);
+  for (const request of MARKDOWN_REQUESTS) {
+    const markdown = await invoke(site.list, request);
+    assert.equal(markdown.status, 200, request.url);
+    assert.equal(markdown.headers['content-type'], 'text/markdown; charset=utf-8');
+    assert.equal(markdown.headers['cache-control'], html.headers['cache-control']);
+    assert.deepEqual(listedArticles(markdown), expected, request.url);
+  }
+  assert.equal(site.feedCalls, 2, 'HTML and Markdown read one shared run-time feed, fetched once per cache window');
+  for (const url of ['/blog/published-after-the-build', '/blog/published-after-the-build/']) {
+    for (const headers of [{}, { accept: 'text/markdown' }]) {
+      const article = await invoke(site.read, { url, headers });
+      assert.equal(article.status, 200, url);
+      assert.equal(article.headers['content-type'], 'text/html; charset=utf-8');
+      assert.equal(article.headers['cache-control'], 'public, max-age=0, s-maxage=300, must-revalidate');
+      assert.equal(article.headers.link, undefined);
+      assert.equal(article.headers['x-robots-tag'], undefined);
+      assert.equal(article.headers.location, undefined);
+      assert.match(article.body, /Full text of \/blog\/published-after-the-build\//);
+      assert.deepEqual(Array.from(article.body.matchAll(/<link rel="canonical" href="([^"]+)">/g), match => match[1]), [fresh.url]);
+      assert.doesNotMatch(article.body, /Markdown|\.md\b/);
+    }
+  }
+  const noSuffix = await invoke(site.read, { url: '/blog/published-after-the-build.md' });
+  assert.equal(noSuffix.status, 404, 'an article has no Markdown URL');
+  assert.equal(noSuffix.headers['content-type'], 'text/html; charset=utf-8');
+});
+
+test('a source outage degrades the Markdown collection exactly as it degrades the HTML one', async () => {
+  const site = liveSite();
+  await invoke(site.list);
+  site.down = true;
+  site.now = 5 * 60 * 1000;
+  const requests = HTML_REQUESTS.concat(MARKDOWN_REQUESTS);
+  for (const request of requests) {
+    const stale = await invoke(site.list, request);
+    assert.equal(stale.status, 200, JSON.stringify(request));
+    assert.equal(stale.headers['cache-control'], 'public, max-age=0, s-maxage=30, must-revalidate');
+    assert.deepEqual(listedArticles(stale), ['/blog/example', '/guides/example']);
+  }
+  site.now = 25 * 60 * 60 * 1000;
+  const cold = liveSite();
+  cold.down = true;
+  const logged = console.error;
+  console.error = () => {};
+  try {
+    for (const state of [site, cold]) {
+      for (const request of requests) {
+        const failed = await invoke(state.list, request);
+        assert.equal(failed.status, 503, JSON.stringify(request));
+        assert.equal(failed.headers['cache-control'], 'no-store');
+        assert.equal(failed.headers['x-robots-tag'], 'noindex');
+        assert.equal(failed.headers['content-type'], 'text/html; charset=utf-8');
+        assert.doesNotMatch(failed.body, /No articles or guides have been published yet|offline/);
+      }
+    }
+  } finally {
+    console.error = logged;
+  }
+  cold.down = false;
+  assert.deepEqual(listedArticles(await invoke(cold.list, MARKDOWN_REQUESTS[0])), ['/blog/example', '/guides/example'], 'a failed request leaves no empty list behind');
+});
+
+test('no Markdown route and no Link or noindex header rule matches an article URL', async t => {
+  const config = require('../vercel.json');
+  const source = rule => rule.src || rule.source;
+  const named = Object.fromEntries(['routes', 'rewrites', 'redirects', 'headers'].map(kind => [kind, config[kind].map(source).filter(value => /blog|guides/.test(value))]));
+  assert.deepEqual(named.routes, ['/blogs(?:\\.html)?/', '/blogs', '/(blog|guides)/([a-z0-9][a-z0-9-]*)/?']);
+  assert.deepEqual(named.rewrites, ['/blogs.md']);
+  assert.deepEqual(named.redirects, ['/blogs.html', '/:section(blog|guides)']);
+  assert.equal(named.headers.length, 1);
+  assert.match(named.headers[0], /^\/\(blogs\|/);
+  const articleRoute = config.routes.findIndex(rule => rule.dest === '/api/writing?path=/$1/$2/');
+  for (const pathname of ['/blog/example', '/blog/example/', '/guides/example', '/guides/example/']) {
+    assert.equal(config.routes.findIndex(rule => new RegExp('^' + rule.src + '$').test(pathname)), articleRoute, pathname);
+  }
+  for (const pathname of ['/blog/example.md', '/guides/example.md']) {
+    assert.equal(config.routes.some(rule => new RegExp('^' + rule.src + '$').test(pathname)), false, pathname);
+  }
+
+  const realFetch = globalThis.fetch;
+  const page = entry => `<!DOCTYPE html><html><head><link rel="canonical" href="${entry.url}"><title>${entry.title}</title></head><body><article><h1>${entry.title}</h1></article></body></html>`;
+  globalThis.fetch = async (url, options) => {
+    const target = String(url);
+    if (target === 'https://rohitghumare.com/api/content') return json(feed());
+    const entry = [item, guide].find(candidate => candidate.url === target);
+    if (entry) return new Response(page(entry), { headers: { 'Content-Type': 'text/html' } });
+    return realFetch(url, options);
+  };
+  t.after(() => { globalThis.fetch = realFetch; });
+  for (const name of ['../api/blogs', '../api/writing', '../scripts/serve-agent-site', './portfolio-source']) delete require.cache[require.resolve(name)];
+  const { createServer } = require('../scripts/serve-agent-site');
+  const server = createServer().listen(0, '127.0.0.1');
+  await new Promise(resolve => server.once('listening', resolve));
+  t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+  for (const entry of [item, guide]) {
+    const clean = entry.id.replace(/\/$/, '');
+    const plain = await realFetch(base + clean, { redirect: 'manual' });
+    const html = await plain.text();
+    assert.equal(plain.status, 200, clean);
+    assert.deepEqual(Array.from(html.matchAll(/<link rel="canonical" href="([^"]+)">/g), match => match[1]), [entry.url]);
+    for (const accept of ['text/markdown', 'text/markdown, text/html;q=0.5']) {
+      const negotiated = await realFetch(base + clean, { headers: { Accept: accept }, redirect: 'manual' });
+      assert.equal(negotiated.status, 200, clean);
+      assert.match(negotiated.headers.get('content-type'), /^text\/html/);
+      assert.equal(negotiated.headers.get('link'), null);
+      assert.equal(negotiated.headers.get('x-robots-tag'), null);
+      assert.equal(await negotiated.text(), html);
+    }
+    const suffix = await realFetch(`${base}${clean}.md`, { redirect: 'manual' });
+    assert.equal(suffix.status, 404, `${clean}.md`);
+    assert.equal(suffix.headers.get('link'), null);
+    assert.doesNotMatch(suffix.headers.get('content-type') || '', /markdown/);
+  }
+  const list = await realFetch(`${base}/blogs`);
+  assert.equal(list.status, 200);
+  assert.match(list.headers.get('content-type'), /^text\/html/);
+  assert.deepEqual(listedArticles({ headers: { 'content-type': 'text/html' }, body: await list.text() }), ['/blog/example', '/guides/example']);
+  const markdown = await realFetch(`${base}/blogs.md`);
+  assert.equal(markdown.status, 200);
+  assert.equal(markdown.headers.get('link'), '<https://aiengineeringfromscratch.com/blogs>; rel="alternate"; type="text/html"');
+  assert.deepEqual(listedArticles({ headers: { 'content-type': 'text/markdown' }, body: await markdown.text() }), ['/blog/example', '/guides/example']);
+  for (const [from, to] of [['/blog', '/blogs'], ['/guides', '/blogs'], ['/blogs.html', '/blogs']]) {
+    const redirect = await realFetch(base + from, { redirect: 'manual' });
+    assert.equal(redirect.status, 308, from);
+    assert.equal(redirect.headers.get('location'), to);
+  }
+});
+
 test('writing routes precede static files and package the collection template', () => {
   const config = require('../vercel.json');
-  for (const pathname of ['/blogs', '/blogs.html', item.id, guide.id]) {
+  for (const pathname of ['/blogs', item.id, guide.id, item.id.replace(/\/$/, ''), guide.id.replace(/\/$/, '')]) {
     const route = config.routes.find(entry => new RegExp('^' + entry.src + '$').test(pathname));
     assert.ok(route, pathname);
     assert.match(route.dest, /^\/api\/(blogs|writing)/);
   }
+  assert.equal(config.routes.some(entry => entry.dest && new RegExp('^' + entry.src + '$').test('/blogs.html')), false);
+  assert.ok(config.redirects.some(rule => rule.source === '/blogs.html' && rule.destination === '/blogs' && rule.permanent));
+  assert.ok(config.redirects.some(rule => rule.source === '/:section(blog|guides)' && rule.destination === '/blogs' && rule.permanent));
   const trailing = config.routes.find(entry => new RegExp('^' + entry.src + '$').test('/blogs/'));
   assert.equal(trailing.status, 308);
   assert.equal(trailing.headers.Location, '/blogs');

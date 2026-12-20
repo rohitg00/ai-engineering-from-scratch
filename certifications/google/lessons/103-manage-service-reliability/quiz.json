@@ -1,0 +1,78 @@
+{
+  "lesson": "103-manage-service-reliability",
+  "title": "Manage Service Reliability and Incidents",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A RAG team measures the fraction of eligible requests returning a grounded answer on time. What is a service-level indicator?",
+      "options": [
+        "A measured outcome for eligible events",
+        "A rule naming every release approver",
+        "A promise about compensation for downtime",
+        "A billing target negotiated by finance"
+      ],
+      "correct": 0,
+      "explanation": "An SLI is the measurement; an SLO adds a target and a window."
+    },
+    {
+      "stage": "check",
+      "question": "Which pair defines a usable availability objective?",
+      "options": [
+        "An alert contact and escalation channel",
+        "A target and measurement window",
+        "A traffic label and build version",
+        "A sample trace and target revision"
+      ],
+      "correct": 1,
+      "explanation": "A target fraction needs a defined window for comparing measured availability."
+    },
+    {
+      "stage": "check",
+      "question": "An inference endpoint has 10,000 eligible requests and a 99.9% SLO. How many bad requests fit the budget?",
+      "options": [
+        "1 request",
+        "1,000 requests",
+        "10 requests",
+        "100 requests"
+      ],
+      "correct": 2,
+      "explanation": "The allowed error fraction 0.001 multiplied by 10,000 is 10."
+    },
+    {
+      "stage": "check",
+      "question": "A model endpoint passes load tests, but its serving quota is below forecast. What next?",
+      "options": [
+        "Ignore quota because the service can scale",
+        "Add unlimited parallel requests in production",
+        "Recalculate SLO without peak traffic",
+        "Resolve quota before peak and retest"
+      ],
+      "correct": 3,
+      "explanation": "Tested throughput does not remove platform limits; reconcile both in capacity planning."
+    },
+    {
+      "stage": "post",
+      "question": "Which response fits a discretionary release under exhausted error budget?",
+      "options": [
+        "Hold it and follow the exception policy",
+        "Ship it and reset the budget window",
+        "Remove the alert to restore availability",
+        "Exclude all late requests from the SLI"
+      ],
+      "correct": 0,
+      "explanation": "An exhausted budget justifies stopping nonessential change while allowing controlled mitigation."
+    },
+    {
+      "stage": "post",
+      "question": "After draining an unhealthy endpoint, what should responders verify?",
+      "options": [
+        "Only the successful return code from drain",
+        "User-facing recovery and downstream load",
+        "Only the age of the current container image",
+        "Only the timeout in the old build logs"
+      ],
+      "correct": 1,
+      "explanation": "Verify the original symptom and check that redirected traffic does not overwhelm dependencies."
+    }
+  ]
+}

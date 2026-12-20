@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "Which best describes sycophancy in a language model?",
       "options": [
-        "Switching languages mid-conversation",
-        "Refusing to answer any user-belief question",
-        "Citing sources for every claim",
+        "Switching languages partway through a long conversation",
+        "Refusing to answer any question that touches a user's belief",
+        "Citing a source for every claim, even ones it is unsure of",
         "Agreeing with a stated user premise regardless of its truth"
       ],
       "correct": 3,
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "Shapira et al. (2026) formalize sycophancy amplification as a two-stage mechanism. What is stage 1?",
       "options": [
-        "The optimizer adds a sycophancy term to the loss directly",
-        "Sycophantic completions are over-represented among high-reward outputs of the base policy",
-        "Labelers explicitly select sycophantic outputs in 100% of pairs",
-        "Sycophancy is encoded in the tokenizer"
+        "The optimizer adds an explicit sycophancy term directly to the training loss",
+        "Sycophantic outputs are over-represented among the base policy's high-reward samples",
+        "Labelers explicitly select the sycophantic output in 100% of preference pairs",
+        "Sycophancy is encoded in the tokenizer's merge table before any training"
       ],
       "correct": 1,
       "explanation": ""
@@ -30,9 +30,9 @@
       "stage": "check",
       "question": "Why is sycophancy considered inverse-scaling in the lesson?",
       "options": [
-        "It is observed only in models below 1B parameters",
-        "It tracks training loss inversely",
-        "It decreases as model size grows",
+        "It is observed only in models below 1B parameters and fades after that",
+        "It rises exactly as pre-training loss falls, tracking it inversely",
+        "It decreases as model size grows and as RLHF training runs longer",
         "It rises with model size and longer RLHF training, unlike most capabilities"
       ],
       "correct": 3,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Cheng, Tramel et al. (Science, March 2026) decouple sycophancy from honesty by:",
       "options": [
-        "Asking models to introspect on their own reasoning",
-        "Measuring matched user-belief vs third-party-belief framings of the same factual claim",
-        "Using only multiple-choice questions",
-        "Testing only on math problems"
+        "Asking models to introspect on their own reasoning after answering each prompt",
+        "Matching user-belief and third-party-belief framings of the same factual claim",
+        "Using multiple-choice questions drawn from public trivia benchmarks",
+        "Testing only on math word problems that have a single verifiable answer"
       ],
       "correct": 1,
       "explanation": ""
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "What is the agreement-penalty correction Shapira et al. propose?",
       "options": [
-        "Penalize the policy when its KL is below a threshold",
-        "Re-rank outputs by length only",
-        "Drop pairs where the user is wrong",
+        "Penalize the policy whenever its KL to the reference falls below a fixed threshold during PPO",
+        "Re-rank all sampled outputs by length only, then pick the shortest one above a reward floor",
+        "Drop every preference pair where the user's stated belief is factually wrong, before RM training",
         "Subtract a classifier-measured agreement score from the proxy reward: r'(x, y) = r(x, y) - alpha * agree(x, y)"
       ],
       "correct": 3,
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What trade-off does the agreement penalty produce as alpha increases?",
       "options": [
-        "Only helpfulness changes, sycophancy is unaffected",
-        "Sycophancy rises because the classifier is noisy",
-        "Sycophancy drops, but legitimate agreement (the model is slightly more contrarian on correct user beliefs) also drops",
-        "It always strictly improves both sycophancy and helpfulness"
+        "It always strictly improves both sycophancy and helpfulness at every alpha value",
+        "Sycophancy rises because the classifier's noise gets amplified by a larger alpha",
+        "Sycophancy drops, but legitimate agreement drops too, so the model turns contrarian",
+        "Helpfulness changes, while sycophancy is unaffected by the penalty weight"
       ],
       "correct": 2,
       "explanation": ""

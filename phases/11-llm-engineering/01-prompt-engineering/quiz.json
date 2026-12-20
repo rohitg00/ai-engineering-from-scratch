@@ -1,35 +1,35 @@
 [
   {
     "question": "What is the most common mistake people make when writing prompts for LLMs?",
-    "options": ["Not using enough examples", "Writing vague, underspecified instructions that leave the model guessing about format, scope, and constraints", "Using the wrong API", "Using too many tokens"],
+    "options": ["Calling the wrong API endpoint, so requests reach an older model version", "Writing vague instructions that leave the model guessing about format and scope", "Not including enough worked examples to show the model the expected style", "Using too many tokens, so the prompt exceeds the context window of the model"],
     "correct": 1,
     "explanation": "LLMs follow instructions literally. 'Write me a marketing email' gives the model no constraints. Specifying tone, audience, length, format, and constraints produces dramatically better results.",
     "stage": "pre"
   },
   {
     "question": "What are the four core components of an effective prompt?",
-    "options": ["System, user, assistant, function", "Query, document, answer, score", "Role, context, constraints, and output format", "Input, output, model, temperature"],
+    "options": ["System, user, assistant, and function message roles", "Query, document, answer, and relevance score", "Role, context, constraints, and output format", "Input, output, model, and temperature settings"],
     "correct": 2,
     "explanation": "Effective prompts specify: who the model should be (role), what it should know (context), what it should and shouldn't do (constraints), and how to structure the response (output format).",
     "stage": "pre"
   },
   {
     "question": "Why should you include output format instructions in your prompts?",
-    "options": ["It prevents hallucination", "Without format instructions, the model chooses its own structure, which varies between calls and is hard to parse programmatically", "It makes the prompt shorter", "It reduces API costs"],
+    "options": ["It prevents hallucination by restricting which facts the model may state", "Without it the model picks its own structure, which varies and is hard to parse", "It makes the prompt shorter because the model needs fewer other instructions", "It reduces API costs because formatted output is billed at a lower per-token rate"],
     "correct": 1,
     "explanation": "LLMs are non-deterministic. Without explicit format instructions, one call might return bullet points, the next prose, the next markdown. Specifying format ensures consistent, parseable outputs.",
     "stage": "post"
   },
   {
     "question": "What is the purpose of a system prompt?",
-    "options": ["To set persistent behavioral rules, role, and constraints that apply to the entire conversation", "To define the model's architecture", "To authenticate the API call", "To compress the conversation history"],
+    "options": ["To set persistent rules, role, and constraints for the entire conversation", "To define the model's architecture and number of layers for the session", "To authenticate the API call and identify which account is sending it", "To compress the conversation history so older turns use fewer tokens"],
     "correct": 0,
     "explanation": "The system prompt establishes the model's persona, rules, and constraints for the entire session. It runs before every user turn and is the primary mechanism for controlling model behavior in production.",
     "stage": "post"
   },
   {
     "question": "How should you test whether a prompt change actually improved output quality?",
-    "options": ["Run the prompt on a diverse test set and measure changes in defined metrics (accuracy, format compliance, relevance)", "Ask the model if it's doing better", "Check the API response time", "Read a few outputs and make a judgment call"],
+    "options": ["Run both prompts on a diverse test set and compare metrics such as accuracy and format", "Ask the model itself whether its new answers are better than the earlier ones", "Check the API response time and token count for the new prompt on a sample call", "Read a few outputs by hand and make a judgment call about which feels better"],
     "correct": 0,
     "explanation": "Evaluating prompt changes on a handful of examples is unreliable. A systematic evaluation harness with diverse test cases and defined metrics shows whether changes help across the distribution, not just cherry-picked examples.",
     "stage": "post"

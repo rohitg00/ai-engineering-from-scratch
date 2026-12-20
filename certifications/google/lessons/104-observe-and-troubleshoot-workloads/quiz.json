@@ -1,0 +1,78 @@
+{
+  "lesson": "104-observe-and-troubleshoot-workloads",
+  "title": "Observe and Troubleshoot Workloads",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What lets a responder join inference-gateway logs and vector-retrieval spans for one RAG request?",
+      "options": [
+        "A count of dashboards in the folder",
+        "The build's configured instance limit",
+        "The monthly project billing label",
+        "A propagated trace identifier"
+      ],
+      "correct": 3,
+      "explanation": "A trace identifier is stable across spans and correlated logs for the same request."
+    },
+    {
+      "stage": "check",
+      "question": "An LLM endpoint emits token and latency metrics. Which design avoids a time series per request?",
+      "options": [
+        "Group errors by route and revision",
+        "Use request IDs as metric labels",
+        "Use every email as a new label",
+        "Use entire stack traces as labels"
+      ],
+      "correct": 0,
+      "explanation": "Bounded dimensions support actionable analytics without one series per request."
+    },
+    {
+      "stage": "check",
+      "question": "A RAG request body contains a prompt prohibited by logging policy. What is appropriate for that field?",
+      "options": [
+        "Allow the field until the first incident",
+        "Remove the field before log export",
+        "Exclude the field from dashboard headings",
+        "Label the field as safe during backup"
+      ],
+      "correct": 1,
+      "explanation": "Redact before downstream copies are created rather than hiding stored data."
+    },
+    {
+      "stage": "check",
+      "question": "What is the role of a synthetic monitor?",
+      "options": [
+        "Assign on-call responsibility for each project",
+        "Replace all existing request instrumentation",
+        "Exercise a workflow without waiting for users",
+        "Measure discounts for hosted agent requests"
+      ],
+      "correct": 2,
+      "explanation": "An active probe supplies evidence even when real-user traffic is absent."
+    },
+    {
+      "stage": "post",
+      "question": "A RAG request log exists, but the trace has no retrieval or generation spans. What next?",
+      "options": [
+        "Delete the log so both sources agree",
+        "Turn off alerting for the affected route",
+        "Assume the downstream work took no time",
+        "Check sampling and context propagation"
+      ],
+      "correct": 3,
+      "explanation": "Missing spans can reflect collection and propagation gaps rather than skipped downstream work."
+    },
+    {
+      "stage": "post",
+      "question": "Which alert includes enough information to guide an on-call response?",
+      "options": [
+        "A symptom, owning team, and response playbook",
+        "A bare link to the production billing account",
+        "An unfiltered archive of every alert message",
+        "A metric name with no owner or threshold"
+      ],
+      "correct": 0,
+      "explanation": "An alert should identify what happened, who acts, and where to start."
+    }
+  ]
+}

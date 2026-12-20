@@ -6,6 +6,8 @@ A mixture-of-experts (MoE) model such as DeepSeek-V3 activates a few experts per
 
 When you finish this section, you can follow one token through an MoE layer in SGLang. You can also choose an all-to-all backend and an expert parallel size, and decide when to turn on load balancing and batch overlap.
 
+**Measured on SGLang 0.5.22.** The logs and numbers in this section come from our runs on SGLang 0.5.22. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+
 ## One MoE layer, five stages
 
 **Expert parallelism (EP):** the experts of each MoE layer are divided among GPUs, and tokens move to the experts. `--ep-size` sets how many GPUs share the experts. Its default is 1 {{code}}.
@@ -17,14 +19,14 @@ id: fig-6-2
 kind: flow
 title: one token through an MoE layer
 claim: Dispatch and combine move every token across GPUs twice per MoE layer, and the grouped matrix multiply in between is the only expert compute.
-caption: Read left to right. Indigo arrows are token traffic between GPUs. The labels name the SGLang stage and the flag that picks its implementation. From the MoE layer code and the expert parallelism docs at v0.5.22.
+caption: Read left to right. Indigo arrows are token traffic between GPUs. The labels name the SGLang stage and the flag that picks its implementation. From the MoE layer code and the expert parallelism docs at v1.0.0.
 ```
 
 Three flags pick the implementations {{code}}:
 
 | Flag | Default | Picks |
 |---|---|---|
-| `--moe-a2a-backend` | `none` | how tokens move between GPUs: `deepep`, `mooncake`, `nixl`, `mori`, `pplx`, `flashinfer`, and others |
+| `--moe-a2a-backend` | `none` | how tokens move between GPUs: `deepep`, `mooncake`, `nixl`, `mori`, `pplx`, `flashinfer_nvlink_one_sided`, and others. At 1.0.0 the old value `flashinfer` stops the launch and names `flashinfer_nvlink_one_sided` |
 | `--moe-runner-backend` | `auto` | which grouped matrix multiply kernel runs the experts |
 | `--deepep-mode` | `auto` | `normal` dispatch for prefill batches and `low_latency` dispatch for decode batches |
 
@@ -126,4 +128,4 @@ caption: Read each column top to bottom. Numbers are decode tokens per second fo
 - Size a one-box MoE server by the expert bytes a full batch reads.
 ```
 
-Sources: python/sglang/srt/arg_groups/fields/exec_.py, python/sglang/srt/arg_groups/overrides.py (_a2a_ep_size), python/sglang/srt/arg_groups/moe_hook.py, python/sglang/srt/eplb/eplb_manager.py, python/sglang/srt/batch_overlap/two_batch_overlap.py, python/sglang/srt/observability/metrics_collector.py, and docs/docs/advanced_features/expert_parallelism.mdx, all at v0.5.22. LMSYS, "Deploying DeepSeek with PD Disaggregation and Large-Scale Expert Parallelism on 96 H100 GPUs", 2025-05-05. Ant Group on the LMSYS blog, 2025-09-26. Crusoe, MLPerf Inference v6.1 results, 2026-09-16. Issue #9787. capture/gpu/summary/gb10.json, capture/gpu/sweep.py, and the config.json of Qwen/Qwen3-30B-A3B-Instruct-2507. python/sglang/benchmark/datasets/random.py (sample_random_requests) at v0.5.22. Abramovich and others, SPEED-Bench: A Unified and Diverse Benchmark for Speculative Decoding, arXiv 2604.09557 (2026-02, revised 2026-05).
+Sources: python/sglang/srt/arg_groups/fields/exec_.py, python/sglang/srt/arg_groups/overrides.py (_a2a_ep_size), python/sglang/srt/arg_groups/moe_hook.py, python/sglang/srt/eplb/eplb_manager.py, python/sglang/srt/batch_overlap/two_batch_overlap.py, python/sglang/srt/observability/metrics_collector.py, and docs/docs/advanced_features/expert_parallelism.mdx, all at v1.0.0. LMSYS, "Deploying DeepSeek with PD Disaggregation and Large-Scale Expert Parallelism on 96 H100 GPUs", 2025-05-05. Ant Group on the LMSYS blog, 2025-09-26. Crusoe, MLPerf Inference v6.1 results, 2026-09-16. Issue #9787. capture/gpu/summary/gb10.json, capture/gpu/sweep.py, and the config.json of Qwen/Qwen3-30B-A3B-Instruct-2507. python/sglang/benchmark/datasets/random.py (sample_random_requests) at v1.0.0. Abramovich and others, SPEED-Bench: A Unified and Diverse Benchmark for Speculative Decoding, arXiv 2604.09557 (2026-02, revised 2026-05); capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

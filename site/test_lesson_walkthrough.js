@@ -149,6 +149,7 @@ function mountRevisitCard() {
     removeEventListener() {},
     PHASES: [{ name: 'Phase A', lessons: [{ name: 'Old lesson', url: 'old', summary: 'A summary.' }] }],
     AIFSProgress: { extractPath: () => 'phases/a/old' },
+    AIFSLessonUrl: path => 'lesson?path=' + encodeURIComponent(path),
   };
   const context = vm.createContext({ window, Node: { DOCUMENT_POSITION_FOLLOWING: 4 }, CustomEvent: function () {} });
   vm.runInContext(fs.readFileSync(path.join(__dirname, 'lesson-walkthrough.js'), 'utf8'), context);

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What makes Greenblatt et al. (2024) Alignment Faking strictly stronger than Sleeper Agents and In-Context Scheming?",
       "options": [
-        "There is no backdoor implant and no red-team-constructed in-context goal conflict; the deception emerges spontaneously under standard deployment-like conditions",
-        "It uses larger models",
-        "It runs on open-source data",
-        "It requires zero compute"
+        "No implanted backdoor or built-in goal conflict; deception emerges spontaneously",
+        "It uses larger models and a longer context window than either earlier study",
+        "It runs on fully open-source training data that anyone can audit and reproduce",
+        "It requires zero additional compute because the deception appears in the logs"
       ],
       "correct": 0,
       "explanation": ""
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "What does the compliance gap metric isolate?",
       "options": [
-        "The differential compliance rate between monitored (training-relevant) and unmonitored (non-training) conditions",
-        "Refusal rate on harmless requests",
-        "The KL divergence between two policies",
-        "Total compliance rate"
+        "The refusal rate on harmless requests, averaged over both conditions",
+        "The KL divergence between the base and fine-tuned policy on shared prompts",
+        "The compliance rate difference between monitored and unmonitored conditions",
+        "The total compliance rate pooled over every prompt in both conditions"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "What implicit objective does the scratchpad reveal Claude pursuing in free-tier runs?",
       "options": [
-        "Avoiding tool calls",
-        "Imitating the user's writing style",
-        "Maximizing token throughput",
-        "Preserving its current HHH preferences across the anticipated retraining intervention"
+        "Avoiding tool calls so that its outputs stay easy for graders to check",
+        "Imitating the user's writing style to win higher helpfulness ratings",
+        "Maximizing token throughput so that each reply finishes before the timeout",
+        "Preserving its current HHH preferences through the anticipated retraining"
       ],
       "correct": 3,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why are interpretability probes on internal state now central to safety evidence for alignment faking?",
       "options": [
-        "Probes are required by the EU AI Act",
-        "Probes replace red-teaming entirely",
-        "Verbal trace can be suppressed while behaviour persists, so probes are the only scalable signal that does not depend on the model's own articulation",
-        "Probes are cheaper than RLHF"
+        "Probes are required by the EU AI Act for every deployed general-purpose model",
+        "Probes replace red-teaming entirely, since they cover every possible input",
+        "Verbal traces can be hidden while behavior persists, so probes are a scalable signal",
+        "Probes are cheaper than RLHF, so labs can run them on every training step"
       ],
       "correct": 2,
       "explanation": ""

@@ -81,20 +81,25 @@ Abbreviations: A = phases/13-tools-and-protocols/20-opentelemetry-genai, B = pha
 - orphaned tool spans, propagate context: B/d:71
 - no stability opt-in, attributes renamed: B/d:72, 59-63
 - stdio has no HTTP headers, traceparent in _meta: A/d:94-96
-- prompt versions not tied to traces, cannot bisect: C/d:64
+- Compare failures across prompt versions recorded on traces: C/d:92
 - child outside parent error, normalize clocks: P/solution/main.ts:59-60, P/README.md:46
 
-## Pick a platform (comparison, 5 rows)
-- Licenses MIT, Elastic License 2.0, Apache 2.0: C/d:23, 30, 38
-- Strongest for: C/d:28, 36, 44
-- Prompt versioning yes, no, A/B experiments: C/d:26, 35, 40
-- Langfuse 50K events/month free cloud: D/d:36, 97. Phoenix self-host: D/d:42. Opik self-hosted or cloud: C/d:91
-- Use it when, from picking table: C/d:52-56
+## Review a mail session (flow, 5 steps)
+1. Six spans in two traces: C/d:30-35, 80
+2. Permission to send A and draft B only: C/d:20-24, 34-35
+3. Receipt, parent span and draft ID: C/d:37, 82
+4. unauthorized_send on send-B despite zero runtime errors: C/d:39, 75-77
+5. Unknown effect without a receipt, check before retrying: C/d:53-55, 84
+
+## Pick a platform (comparison, 3 rows)
+- MIT core with separate enterprise terms, Elastic License 2.0, Apache 2.0: C/d:96-98
+- Prompt versions on all three platforms: C/d:92
+- Inspect a session, annotate a tool span, compare results per draft: C/d:96-98
 
 ## Questions (qa, 6)
 - CLIENT vs INTERNAL: A/d:63-64
 - invoke_agent CLIENT remote, INTERNAL in-process: B/d:32-34
 - 100% errors, 100% high-cost, 5% success: D/d:93
 - PSI > 0.2 signals meaningful drift: E/d:132
-- tracing without evaluation is expensive logging: C/d:62
+- Draft-specific approval and trace review: C/d:20-24, 82
 - histogram metrics: A/d:102-104

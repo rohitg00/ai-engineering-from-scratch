@@ -1,0 +1,97 @@
+name: "Free credits: suggest a program"
+description: Suggest a free credit program for the /free-credits directory.
+title: "Free credits: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every listing on [/free-credits](https://aiengineeringfromscratch.com/free-credits) is checked against the provider's own program page. Copy the offer and the rules in the page's own words.
+        To report a listing that is wrong or out of date, use the [report form](https://github.com/rohitg00/ai-engineering-from-scratch/issues/new?template=free-credits-report.yml&title=Free+credits+fix%3A+) instead.
+  - type: input
+    id: name
+    attributes:
+      label: Program name
+      placeholder: Acme for Startups
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+      placeholder: Acme
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official program URL
+      description: The provider's own program page, starting with https://. No referral, affiliate or tracking parameters.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: offer
+    attributes:
+      label: What you get
+      description: The offer as stated on the page, including any amount, duration and limits.
+    validations:
+      required: true
+  - type: textarea
+    id: eligibility
+    attributes:
+      label: Who qualifies
+      description: The eligibility rules as stated on the page, one per line.
+    validations:
+      required: true
+  - type: textarea
+    id: apply
+    attributes:
+      label: How to apply
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: Deadline
+      description: Leave empty if the page states no deadline.
+      placeholder: YYYY-MM-DD
+    validations:
+      required: false
+  - type: dropdown
+    id: access
+    attributes:
+      label: Access
+      options:
+        - Apply directly
+        - Needs an investor
+        - Partner or invite
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - AI and developer tools
+        - Cloud and infrastructure
+        - Other perks
+    validations:
+      required: true
+  - type: input
+    id: checked_on
+    attributes:
+      label: Date you checked the page
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The offer is on the provider's own page.
+          required: true
+        - label: This is not a discount on a paid plan.
+          required: true
+        - label: The URL is not a referral or affiliate link.
+          required: true

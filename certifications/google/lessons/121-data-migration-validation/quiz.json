@@ -1,0 +1,79 @@
+{
+  "lesson": "121-data-migration-validation",
+  "title": "Validate a Data Migration and Cutover",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What starts a consistent baseline migration?",
+      "options": [
+        "A snapshot with a log position",
+        "A list of the newest target rows",
+        "The most recent successful load ID",
+        "A source sample"
+      ],
+      "correct": 0,
+      "explanation": "A snapshot tied to a source change position lets replication apply exactly the changes needed after the copy."
+    },
+    {
+      "stage": "check",
+      "question": "A team needs database changes in an analytics sink. Which service fits supported CDC sources?",
+      "options": [
+        "BigQuery BI Engine",
+        "Storage Transfer Service",
+        "Transfer Appliance shipment",
+        "Datastream for CDC"
+      ],
+      "correct": 3,
+      "explanation": "Datastream captures supported database changes; an appliance or object transfer does not provide continuous CDC."
+    },
+    {
+      "stage": "check",
+      "question": "Two tables have equal counts but one account is wrong. Which check helps?",
+      "options": [
+        "Compare duration of both jobs",
+        "Compare number of sink partitions",
+        "Compare values by stable key",
+        "Compare export sizes"
+      ],
+      "correct": 2,
+      "explanation": "Keyed comparisons catch different values that do not change the overall row count."
+    },
+    {
+      "stage": "check",
+      "question": "Why fence the old writer before final cutover?",
+      "options": [
+        "Force every reader to drop its cache",
+        "Record the final write position",
+        "Guarantee all schema changes are safe",
+        "Prevent backups"
+      ],
+      "correct": 1,
+      "explanation": "A write fence gives replication a definite final position to catch before clients are redirected."
+    },
+    {
+      "stage": "post",
+      "question": "Rollback must preserve new-side commits. Which plan addresses that?",
+      "options": [
+        "Revert DNS after the first failed report",
+        "Restore only the baseline source snapshot",
+        "Reconcile new writes before reversing traffic",
+        "Discard new target rows by ingest time"
+      ],
+      "correct": 2,
+      "explanation": "Rollback needs a path to preserve acknowledged changes that did not occur on the old source."
+    },
+    {
+      "stage": "post",
+      "question": "Lag meets budget but the target trails the write fence. What should happen?",
+      "options": [
+        "Wait for the final write position",
+        "Ignore offsets and compare file dates",
+        "Skip checks for unchanged dimensions",
+        "Switch at dashboard refresh"
+      ],
+      "correct": 0,
+      "explanation": "Meeting the usual lag budget is not the same as applying every write acknowledged before the fence."
+    }
+  ]
+}

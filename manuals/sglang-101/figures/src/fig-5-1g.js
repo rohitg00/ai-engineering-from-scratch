@@ -14,7 +14,7 @@ const series = [
 module.exports = figure('fig-5-1g', {
   height: 350,
   title: 'The same open loop on a 24 GB L4',
-  desc: 'Poisson arrivals at 0.5 to 16 requests per second on one L4 with Qwen3-8B. Dashed lines show requests completed per second, solid lines show the requests that met a first token under 1 second and a mean time per token under 100 milliseconds. FP8 serves 3.18 requests per second within the target at 4 offered. BF16 peaks at 0.96 within the target at 1 offered, and completes fewer requests as the offered rate rises past 4.',
+  desc: 'Poisson arrivals at 0.5 to 16 requests per second on one L4 with Qwen3-8B. Dashed lines show requests completed per second, solid lines show the requests that met a first token under 1 second and a mean time per token under 100 milliseconds. FP8 serves 3.22 requests per second within the target at 4 offered. BF16 peaks at 0.96 within the target at 1 offered, and completes fewer requests as the offered rate rises past 4.',
 }, f => {
   const c = chart(f, { x: 66, y: 56, w: 540, h: 230, xScale: 'log2', yScale: 'linear', xDomain: [0.5, 16], yDomain: [0, 6], xTicks: [0.5, 1, 2, 4, 8, 16], yTicks: [0, 2, 4, 6], xLabel: 'offered request rate, requests per second (Poisson)', yLabel: 'requests per second' });
   for (const s of series) {

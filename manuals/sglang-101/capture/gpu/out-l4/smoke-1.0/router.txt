@@ -1,0 +1,105 @@
+== c4-r-no-model-id: EXITED rc=2
+  --model-id <MODEL_ID>
+
+Usage: sgl-router --model-id <MODEL_ID> --worker-urls <WORKER_URLS>... --host <HOST> --port <PORT>
+
+For more information, try '--help'.
+== c4-r-gwcachethreshold: EXITED rc=2
+   flag: --cache-threshold 0.3
+
+Usage: sgl-router --model-id <MODEL_ID> --worker-urls <WORKER_URLS>... --host <HOST> --port <PORT> --cb-threshold <CB_THRESHOLD>
+
+For more information, try '--help'.
+== c4-r-gwbalanceabsthreshold: EXITED rc=2
+   flag: --balance-abs-threshold 64
+
+Usage: sgl-router --model-id <MODEL_ID> --worker-urls <WORKER_URLS>... --host <HOST> --port <PORT> --cb-threshold <CB_THRESHOLD>
+
+For more information, try '--help'.
+== c4-r-gwbalancerelthreshold: EXITED rc=2
+   flag: --balance-rel-threshold 1.5
+
+Usage: sgl-router --model-id <MODEL_ID> --worker-urls <WORKER_URLS>... --host <HOST> --port <PORT> --cb-threshold <CB_THRESHOLD>
+
+For more information, try '--help'.
+== c4-r-gwevictioninterval: EXITED rc=2
+   flag: --eviction-interval 120
+
+Usage: sgl-router --model-id <MODEL_ID> --worker-urls <WORKER_URLS>... --host <HOST> --port <PORT> --sticky-eviction-interval-secs <STICKY_EVICTION_INTERVAL_SECS>
+
+For more information, try '--help'.
+== c4-r-gwmaxtreesize: EXITED rc=2
+   flag: --max-tree-size 67108864
+
+Usage: sgl-router --model-id <MODEL_ID> --worker-urls <WORKER_URLS>... --host <HOST> --port <PORT> --max-waiting-requests <MAX_WAITING_REQUESTS>
+
+For more information, try '--help'.
+== c4-r-gwprometheusport: EXITED rc=2
+   flag: --prometheus-port 29000
+
+Usage: sgl-router --model-id <MODEL_ID> --worker-urls <WORKER_URLS>... --host <HOST> --port <PORT>
+
+For more information, try '--help'.
+== c4-r-gwpddisaggregation: EXITED rc=2
+   flag: --pd-disaggregation
+
+Usage: sgl-router --model-id <MODEL_ID> --worker-urls <WORKER_URLS>... --host <HOST> --port <PORT>
+
+For more information, try '--help'.
+== c4-r-default: RUNNING after 12s
+   before: w30010=1 w30011=1 
+   req1 HTTP 200 {"id":"091c4df092d740f78b46b97ffd163357","object":"chat.completion","created":1796483789,"model":"Qwen/Qwen3-0.6B","choi
+   req2 HTTP 200 {"id":"756ba40e3bea4b9e8db9da4fcff10861","object":"chat.completion","created":1796483789,"model":"Qwen/Qwen3-0.6B","choi
+   req3 HTTP 200 {"id":"bab37e305b0e4c7bb937122f0c3a4e91","object":"chat.completion","created":1796483789,"model":"Qwen/Qwen3-0.6B","choi
+   req4 HTTP 200 {"id":"fdb24615801c416fb82b5933e1122e0f","object":"chat.completion","created":1796483789,"model":"Qwen/Qwen3-0.6B","choi
+   after:  w30010=3 w30011=3 
+   router /v1/models HTTP 200
+2026-12-05T15:14:48.036198Z  WARN sgl_router: shutdown drain leaves no room under terminationGracePeriodSeconds for the in-flight drain that follows it; raise the grace period to at least the drain plus in-flight request time, 
+2026-12-05T15:14:48.036209Z  INFO sgl_router: sgl-router 0.1.0 starting on 127.0.0.1:30020 configured_decode_policy=PowerOfTwo
+2026-12-05T15:14:48.403443Z  INFO sgl_router::tokenizer: tokenizer loaded model=Qwen/Qwen3-0.6B backend="hf" l1="off" l1_cache_mb=0
+2026-12-05T15:14:49.966856Z  WARN sgl_router::tokenizer: UNVERIFIED input_ids forwarding: router rendering is verified against SGLang only for DeepSeek-V4, V4.1, GLM-5.3, Kimi-K3, MiniMax-M3, Qwen3.8 and StepFun, so this model 
+2026-12-05T15:14:49.967405Z  INFO sgl_router::workers::manager: discovery: +worker http://127.0.0.1:30010 (Plain)
+2026-12-05T15:14:49.967438Z  INFO sgl_router: listening on 127.0.0.1:30020
+2026-12-05T15:14:49.967486Z  INFO sgl_router::workers::manager: discovery: +worker http://127.0.0.1:30011 (Plain)
+2026-12-05T15:14:49.996710Z  INFO sgl_router::workers::manager: /v1/messages keeps inline system turns in place only while every worker of the model reports supports_inline_system worker_url=http://127.0.0.1:300
+2026-12-05T15:14:49.997718Z  INFO sgl_router::workers::manager: /v1/messages keeps inline system turns in place only while every worker of the model reports supports_inline_system worker_url=http://127.0.0.1:300
+2026-12-05T15:14:50.022932Z  INFO sgl_router::state::kv_events::index: kv-events: worker is not publishing; cache-aware routing disabled for this worker worker_url=http://127.0.0.1:30010
+2026-12-05T15:14:50.023497Z  INFO sgl_router::state::kv_events::index: kv-events: worker is not publishing; cache-aware routing disabled for this worker worker_url=http://127.0.0.1:30011
+2026-12-05T15:16:29.433492Z  INFO sgl_router::server::app: http_request pod_id=unknown request_id=- method=POST path=/v1/chat/completions status=20
+== c4-r-cache-aware: EXITED rc=1
+   before: w30010=3 w30011=3 
+   req1 HTTP 200 {"id":"56f49d5dd3bc4b7b9d115ad2ff1f99f0","object":"chat.completion","created":1796483794,"model":"Qwen/Qwen3-0.6B","choi
+   req2 HTTP 200 {"id":"3116c26824e544de864250b1445e0733","object":"chat.completion","created":1796483794,"model":"Qwen/Qwen3-0.6B","choi
+   req3 HTTP 200 {"id":"ace77fae8622446eb375888f947915ab","object":"chat.completion","created":1796483794,"model":"Qwen/Qwen3-0.6B","choi
+   req4 HTTP 200 {"id":"dae1a15b4ad04822af0898bf9722b97f","object":"chat.completion","created":1796483794,"model":"Qwen/Qwen3-0.6B","choi
+   after:  w30010=5 w30011=5 
+   router /v1/models HTTP 200
+2026-12-05T15:16:31.985657Z  WARN sgl_router: shutdown drain leaves no room under terminationGracePeriodSeconds for the in-flight drain that follows it; raise the grace period to at least the drain plus in-flight request time, 
+2026-12-05T15:16:31.985669Z  INFO sgl_router: sgl-router 0.1.0 starting on 127.0.0.1:30020 configured_decode_policy=PowerOfTwo
+2026-12-05T15:16:32.353644Z  INFO sgl_router::tokenizer: tokenizer loaded model=Qwen/Qwen3-0.6B backend="hf" l1="off" l1_cache_mb=0
+2026-12-05T15:16:33.727084Z  WARN sgl_router::tokenizer: UNVERIFIED input_ids forwarding: router rendering is verified against SGLang only for DeepSeek-V4, V4.1, GLM-5.3, Kimi-K3, MiniMax-M3, Qwen3.8 and StepFun, so this model 
+2026-12-05T15:16:33.727557Z  INFO sgl_router::workers::manager: discovery: +worker http://127.0.0.1:30010 (Plain)
+2026-12-05T15:16:33.727634Z  INFO sgl_router::workers::manager: discovery: +worker http://127.0.0.1:30011 (Plain)
+2026-12-05T15:16:33.757384Z  INFO sgl_router::workers::manager: /v1/messages keeps inline system turns in place only while every worker of the model reports supports_inline_system worker_url=http://127.0.0.1:300
+2026-12-05T15:16:33.772027Z  INFO sgl_router::workers::manager: /v1/messages keeps inline system turns in place only while every worker of the model reports supports_inline_system worker_url=http://127.0.0.1:300
+environment: line 3: kill: (-2552663) - No such process
+
+#### rerun of cache_aware on port 30021 (first attempt collided with the default router still draining on 30020)
+== c4-r-cache-aware2: RUNNING after 12s
+   before: w30010=5 w30011=5 
+   req1 HTTP 200 {"id":"de2421f198944f869b2ac6332f9a17df","object":"chat.completion","created":1796483843,"model":"Qw
+   req2 HTTP 200 {"id":"f51c05254d214f15a7d1becd772c9136","object":"chat.completion","created":1796483843,"model":"Qw
+   req3 HTTP 200 {"id":"16d0d8fc74774fda9e7feead35fb5d8b","object":"chat.completion","created":1796483843,"model":"Qw
+   req4 HTTP 200 {"id":"133a85fa0fde413081787f162141d46c","object":"chat.completion","created":1796483843,"model":"Qw
+   after:  w30010=6 w30011=8 
+   GET /readyz HTTP 200 
+   GET /health HTTP 200 
+   GET /workers HTTP 404 
+   GET /v1/models HTTP 200 {"object":"list","data":[{"id":"Qwen/Qwen3-0.6B","object":"model","owned_by":"sglang"}]}
+   GET /metrics HTTP 200 # HELP sgl_router_requests_total Total requests received at the router HTTP edge, counted before worker dispatch (true intake). # TYPE sgl_router_requ
+2026-12-05T15:17:11.360080Z  INFO sgl_router: sgl-router 0.1.0 starting on 127.0.0.1:30021 configured_decode_policy=PowerOfTwo
+2026-12-05T15:17:12.983208Z  INFO sgl_router: listening on 127.0.0.1:30021
+2026-12-05T15:17:13.037290Z  INFO sgl_router::state::kv_events::index: kv-events: worker is not publishing; cache-aware routing disabled for this worker worker_url=http://127.0.0.1:30011
+2026-12-05T15:17:13.038319Z  INFO sgl_router::state::kv_events::index: kv-events: worker is not publishing; cache-aware routing disabled for this worker worker_url=http://127.0.0.1:30010
+2026-12-05T15:17:23.905770Z  INFO sgl_router::server::app: http_request pod_id=unknown request_id=- method=GET path=/workers status=404 outcome="client_error" worker="" engine_rid="" model="" stream=false images=0 videos=0 audios=
+   router stopped after 60s

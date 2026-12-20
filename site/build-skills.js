@@ -1,7 +1,9 @@
 'use strict';
 
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const { AGENT_DIRECTIVE_MARKDOWN } = require('../lib/agent-search');
 
 const ROOT = path.join(__dirname, '..');
 const SKILLS = path.join(ROOT, 'skills');
@@ -10,6 +12,8 @@ const MARKDOWN = path.join(__dirname, 'skills.md');
 const ORIGIN = 'https://aiengineeringfromscratch.com';
 const REPO = 'rohitg00/ai-engineering-from-scratch';
 const GITHUB = `https://github.com/${REPO}`;
+const SITE_SKILL = 'ai-engineering-from-scratch';
+const DISCOVERY_SCHEMA = 'https://schemas.agentskills.io/discovery/0.2.0/schema.json';
 const AGENTS = 'Claude, Cursor, Codex, OpenClaw, Hermes, or any agent that reads SKILL.md';
 
 const GROUPS = [
@@ -51,6 +55,8 @@ const GROUPS = [
     skills: {
       'claude-certification': { line: 'Tutor for the four independent Claude certification tracks: choose a track, learn lesson by lesson, run labs, and take practice exams.', say: ['prepare for the Claude certification', 'resume my certification'], writes: 'CLAUDE-CERTIFICATION.md' },
       'mcpa-certification': { line: 'Tutor for the Model Context Protocol Associate exam: lessons, practical labs, and practice questions with feedback.', say: ['prepare for MCPA', 'MCPA practice exam'], writes: 'MCPA-CERTIFICATION.md' },
+      'google-certification': { line: 'Choose a Google Cloud credential, find official sources, and study a published route one lesson at a time.', say: ['prepare for a Google Cloud certification', 'choose a Google Cloud certification'], writes: 'GOOGLE-CERTIFICATION.md' },
+      'aws-certification': { line: 'Choose an AWS exam edition and study the offline AWS foundations one lesson at a time.', say: ['prepare for an AWS certification', 'start the AWS foundations'], writes: 'AWS-CERTIFICATION.md' },
     },
   },
   {
@@ -203,8 +209,7 @@ function card(name, info, meta) {
             <dt>Say</dt><dd>${info.say.map((phrase) => `<q>${escape(phrase)}</q>`).join(' ')}</dd>
             <dt>Writes</dt><dd>${escape(info.writes)}</dd>
           </dl>
-          ${example}
-          <footer>
+          ${example ? example + '\n          ' : ''}<footer>
             <button type="button" class="sk-copy" data-copy="${escape(install)}" aria-label="Copy the install command for ${name}">Copy install</button>
             <a href="${GITHUB}/blob/main/skills/${name}/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
           </footer>
@@ -256,7 +261,7 @@ function build() {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261015a">
+  <link rel="stylesheet" href="style.css?v=20261208a">
   <script>
     (function () {
       var root = document.documentElement;
@@ -338,7 +343,7 @@ python3 scripts/install_skills.py .skills --type all --dry-run</code></pre>
         <a href="catalog.html">Catalog</a>
         <a href="skills.html">Skills</a>
         <a href="glossary.html">Glossary</a>
-        <a href="${GITHUB}/issues/new/choose" target="_blank" rel="noopener">Report</a>
+        <a href="${GITHUB}/issues/new?template=bug_report.yml&amp;title=%5Bbug%5D%20skills%20page%3A%20" target="_blank" rel="noopener">Report</a>
         <a href="sponsors.html">Sponsor us</a>
       </div>
     </div>
@@ -363,7 +368,7 @@ python3 scripts/install_skills.py .skills --type all --dry-run</code></pre>
       });
     })();
   </script>
-  <script src="header.js?v=20261103a" defer></script>
+  <script src="header.js?v=20261207a" defer></script>
   <script src="dither.js?v=20261013a" defer></script>
   <script src="skills-demo.js?v=20261013a" defer></script>
 </body>
@@ -371,11 +376,35 @@ python3 scripts/install_skills.py .skills --type all --dry-run</code></pre>
 `;
   fs.writeFileSync(OUT, html);
   fs.writeFileSync(MARKDOWN, markdown(meta, artifacts));
+  writeAgentSkill();
   return { total, artifacts };
 }
 
+function skillFrontMatter(text) {
+  const block = /^---\n([\s\S]*?)\n---\n/.exec(text);
+  if (!block) throw new Error('The site skill has no front matter.');
+  const fields = {};
+  for (const line of block[1].split('\n')) {
+    const field = /^([a-z-]+):\s*(.*)$/.exec(line);
+    if (field) fields[field[1]] = field[2].replace(/^"(.*)"$/, '$1');
+  }
+  return fields;
+}
+
+function writeAgentSkill(siteDir = __dirname) {
+  const dir = path.join(siteDir, 'agent-skills');
+  const bytes = fs.readFileSync(path.join(dir, SITE_SKILL, 'SKILL.md'));
+  const { name, description } = skillFrontMatter(bytes.toString('utf8'));
+  if (name !== SITE_SKILL) throw new Error(`The site skill must be named ${SITE_SKILL}.`);
+  const digest = `sha256:${crypto.createHash('sha256').update(bytes).digest('hex')}`;
+  const json = value => `${JSON.stringify(value, null, 2)}\n`;
+  fs.writeFileSync(path.join(siteDir, 'skill.md'), bytes);
+  fs.writeFileSync(path.join(dir, 'index.json'), json({ $schema: DISCOVERY_SCHEMA, skills: [{ name, type: 'skill-md', description, url: `/.well-known/agent-skills/${name}/SKILL.md`, digest }] }));
+  fs.writeFileSync(path.join(dir, 'legacy-index.json'), json({ skills: [{ name, description, files: ['SKILL.md'] }] }));
+}
+
 function markdown(meta, artifacts) {
-  const lines = ['# Skills · AI Engineering from Scratch', '', `Canonical page: ${ORIGIN}/skills.html`, '', `Install every skill: \`npx skills add ${REPO}\`. One skill: add \`--skill <name>\`. Works with ${AGENTS}.`, ''];
+  const lines = ['# Skills · AI Engineering from Scratch', '', AGENT_DIRECTIVE_MARKDOWN, '', `Canonical page: ${ORIGIN}/skills`, '', `Install every skill: \`npx skills add ${REPO}\`. One skill: add \`--skill <name>\`. Works with ${AGENTS}.`, ''];
   GROUPS.forEach((group, i) => {
     lines.push(`## ${String(i + 1).padStart(2, '0')} ${group.title}`, '', group.when, '');
     for (const [name, info] of Object.entries(group.skills)) {

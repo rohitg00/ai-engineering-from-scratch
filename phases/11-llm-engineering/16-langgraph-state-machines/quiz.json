@@ -5,10 +5,10 @@
       "stage": "post",
       "question": "Why does the `messages` field in a LangGraph State TypedDict need `Annotated[list, add_messages]`?",
       "options": [
-        "It compresses the message list when checkpoints are written to disk.",
-        "It enables streaming of token deltas from the model.",
-        "It converts plain dicts into LangChain message objects at runtime.",
-        "Without the reducer, node updates overwrite the list instead of appending, so every turn loses the prior history."
+        "It compresses the message list with gzip when checkpoints are written to disk.",
+        "It enables streaming of token deltas from the model to the client as they arrive.",
+        "It converts plain dicts into LangChain message objects at runtime before each node.",
+        "Without the reducer, node updates overwrite the list instead of appending to it."
       ],
       "correct": 3,
       "explanation": ""
@@ -17,10 +17,10 @@
       "stage": "post",
       "question": "What is the difference between `interrupt_before=['tools']` and `interrupt_after=['tools']`?",
       "options": [
-        "`interrupt_before` pauses after the model emits tool_calls but before the tools execute; `interrupt_after` pauses after the tools have already run.",
+        "`interrupt_before` pauses before the tools run; `interrupt_after` pauses after they have run.",
         "`interrupt_before` runs the tool in a sandbox first; `interrupt_after` runs it in production.",
-        "No difference; they are aliases.",
-        "`interrupt_before` is for unit tests; `interrupt_after` is for production."
+        "No difference; they are aliases for the same pause hook in the compiled graph's execution loop.",
+        "`interrupt_before` is meant for unit tests; `interrupt_after` is meant for production runs."
       ],
       "correct": 0,
       "explanation": ""
@@ -29,10 +29,10 @@
       "stage": "post",
       "question": "Given a thread's checkpoint history, how do you time-travel to a prior state and explore a different branch?",
       "options": [
-        "Set `graph.rewind = True` and reinvoke.",
+        "Set `graph.rewind = True` in the config, then reinvoke the graph with the same thread_id and input.",
         "Call `graph.reset(thread_id)` then `graph.invoke(new_input, config)`.",
-        "Delete the checkpoint directory and reinvoke with the same thread_id.",
-        "Invoke the graph with the desired prior `checkpoint_id` in the config; passing `None` as input replays from that checkpoint, passing a new value appends to it before resuming."
+        "Delete the checkpoint directory on disk and reinvoke the graph with the same thread_id and input.",
+        "Invoke the graph with the prior `checkpoint_id` in the config; None replays from there, a new input branches."
       ],
       "correct": 3,
       "explanation": ""
@@ -41,9 +41,9 @@
       "stage": "post",
       "question": "In a four-node ReAct graph (agent, tools, conditional edge, static edge back to agent), where does the conditional edge live?",
       "options": [
-        "From `START`, routing to either `agent` or `END` based on input length.",
-        "From `tools` back to `agent`, routing on whether tool output was empty.",
-        "There is no conditional edge; both are static.",
+        "From `START`, routing to either `agent` or `END` based on the length of the input text.",
+        "From `tools` back to `agent`, routing on whether the tool output was empty or not.",
+        "There is no conditional edge; both edges in the loop are static and unconditional.",
         "From `agent`, routing to `tools` if the last message has tool_calls and to `END` otherwise."
       ],
       "correct": 3,
@@ -53,10 +53,10 @@
       "stage": "post",
       "question": "When should you use `Send(node_name, state)` instead of a plain edge?",
       "options": [
-        "To invoke a node in a different process for isolation.",
-        "To defer a node until a timer expires.",
-        "To retry a node after a failure.",
-        "To dispatch N parallel executions of a target node whose outputs merge back through the state reducer."
+        "To invoke a node in a separate process, so it is isolated from the main graph state.",
+        "To defer a node until a timer expires, delaying the rest of the graph run in between.",
+        "To retry a node after a failure, using exponential backoff between each of the attempts.",
+        "To fan out N parallel runs of a target node whose outputs merge through the state reducer."
       ],
       "correct": 3,
       "explanation": ""

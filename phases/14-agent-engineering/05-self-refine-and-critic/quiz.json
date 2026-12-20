@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why does Self-Refine require history on the refine step?",
       "options": [
-        "History is needed for billing",
-        "Providers cache only on history",
-        "It speeds up token generation",
-        "Without prior outputs and critiques the refine step repeats earlier mistakes; the ablation shows quality drops sharply"
+        "History is needed for billing, since the provider meters refine calls by turn",
+        "Providers apply prompt caching only when the request includes history",
+        "It speeds up token generation by letting the model reuse its key-value state",
+        "Without prior outputs and critiques, the refine step repeats earlier mistakes"
       ],
       "correct": 3,
       "explanation": "The refine prompt conditions on the full history so the model does not repeat its earlier errors."
@@ -30,12 +30,12 @@
       "stage": "check",
       "question": "What does CRITIC change relative to Self-Refine?",
       "options": [
-        "It uses a larger model for generation",
-        "It runs the feedback step in parallel",
-        "It replaces the self-feedback step with an external tool-grounded verifier",
-        "It removes the refine step"
+        "It uses a larger model for generation and a smaller one for feedback",
+        "It swaps the self-feedback step for an external tool-grounded verifier",
+        "It runs the feedback step in parallel with the generation step",
+        "It removes the refine step and returns the first draft as is"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "CRITIC swaps self-critique for a verify step routed through search, code interpreter, calculator, or domain verifiers."
     },
     {
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What is a rubber-stamp loop and how does the lesson recommend avoiding it?",
       "options": [
-        "A guardrail that times out; widen the timeout",
-        "A retry that always fails; raise the budget",
-        "Same model and same prompt critiquing its own output and approving it; use structurally different prompts or a separate smaller critic",
-        "A test that always passes; remove the test"
+        "A guardrail that times out under heavy load and stalls the run; widen the timeout to 10 minutes",
+        "A retry loop that fails every time it runs and burns tokens; raise the retry budget to 20",
+        "One model critiquing its own output under one prompt; use distinct prompts or a separate critic",
+        "A test that passes on any input and hides regressions; delete it from the suite and re-run CI"
       ],
       "correct": 2,
       "explanation": "Same-style self-critique converges on 'looks good to me'; differentiate the evaluator from the optimizer."
@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "Which SDK feature in OpenAI Agents SDK is CRITIC-shaped?",
       "options": [
-        "Sessions",
-        "Tracing",
-        "Handoffs",
+        "Sessions, the stored conversation history between runs",
+        "Tracing, the span records for every model call",
+        "Handoffs, which pass control to another agent",
         "Output guardrails (which can call tools)"
       ],
       "correct": 3,
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "What stop condition does the lesson recommend for 2026 evaluator-optimizer loops?",
       "options": [
-        "Stop only when the model says 'fine'",
-        "Never stop; let the agent self-improve indefinitely",
-        "Stop only when the verifier passes",
-        "Combine: verifier passes OR (model says fine AND iterations >= 2) OR iterations >= max_iterations"
+        "Stop when the verifier passes, however many iterations or tokens that takes",
+        "Stop when the model says 'fine' in its own critique, ignoring any verifier",
+        "Verifier passes, or model says fine after 2+ iterations, or max_iterations is hit",
+        "Never stop; let the agent keep improving its output without an iteration limit"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "A combined condition avoids single-condition failure modes."
     }
   ]

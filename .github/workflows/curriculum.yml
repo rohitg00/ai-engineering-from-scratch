@@ -10,6 +10,7 @@ on:
       - ".claude/skills/**"
       - "scripts/audit_lessons.py"
       - "scripts/run_lesson_tests.py"
+      - "scripts/test_run_lesson_tests.py"
       - "scripts/link_check.py"
       - "scripts/test_link_check.py"
       - "scripts/audit_certifications.py"
@@ -19,6 +20,9 @@ on:
       - "scripts/debias_certification_questions.py"
       - "scripts/debias_quizzes.py"
       - "scripts/check_quiz_bias.py"
+      - "scripts/test_check_quiz_bias.py"
+      - "scripts/rebalance_quiz_lengths.py"
+      - "scripts/quiz_bias_baseline.json"
       - "scripts/build_readme_i18n.py"
       - "scripts/audit_readme_locales.py"
       - "scripts/test_audit_readme_locales.py"
@@ -27,17 +31,29 @@ on:
       - "scripts/check_readme_counts.py"
       - "scripts/install_skills.py"
       - "scripts/test_agent_negotiation.js"
+      - "scripts/test_agent_markdown.js"
+      - "scripts/markdown-parity.js"
       - "scripts/test_agent_readiness.py"
       - "scripts/test_seo_routes.js"
       - "scripts/test_function_bundles.js"
       - "scripts/test_skill_artifact_bundles.py"
       - "scripts/test_translate_workflow.py"
+      - "scripts/test_issue_templates.py"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/PULL_REQUEST_TEMPLATE.md"
+      - ".github/PULL_REQUEST_TEMPLATE/**"
+      - "landscape/categories.json"
       - "scripts/translate_matrix.py"
       - "scripts/translation_freshness.py"
       - "scripts/translate_lessons.py"
       - "scripts/translate_ui_strings.py"
       - "scripts/test_translate_ui_strings.py"
       - "site/test_learning_paths.js"
+      - "site/start-guide.js"
+      - "site/placement.js"
+      - "site/next-step.js"
+      - "site/test_placement.js"
+      - "site/test_next_step.js"
       - "languages.json"
       - "README.md"
       - "i18n/*/README.md"
@@ -49,15 +65,19 @@ on:
       - "assets/**"
       - "ROADMAP.md"
       - "glossary/**"
+      - "compare/**"
+      - "credits/**"
       - "site/build.js"
       - "site/**"
       - "scripts/agent-machine/**"
       - "scripts/decompiler-machine/**"
       - "scripts/gpu-machine/**"
+      - "scripts/machine-import/**"
       - "api/**"
       - "lib/**"
       - "scripts/test_agent_api.js"
       - "scripts/test_agent_wire.js"
+      - "scripts/test_agent_search.js"
       - "scripts/test_api_state.js"
       - "scripts/serve-agent-site.js"
       - "vercel.json"
@@ -72,6 +92,7 @@ on:
       - ".claude/skills/**"
       - "scripts/audit_lessons.py"
       - "scripts/run_lesson_tests.py"
+      - "scripts/test_run_lesson_tests.py"
       - "scripts/link_check.py"
       - "scripts/test_link_check.py"
       - "scripts/audit_certifications.py"
@@ -81,6 +102,9 @@ on:
       - "scripts/debias_certification_questions.py"
       - "scripts/debias_quizzes.py"
       - "scripts/check_quiz_bias.py"
+      - "scripts/test_check_quiz_bias.py"
+      - "scripts/rebalance_quiz_lengths.py"
+      - "scripts/quiz_bias_baseline.json"
       - "scripts/build_readme_i18n.py"
       - "scripts/audit_readme_locales.py"
       - "scripts/test_audit_readme_locales.py"
@@ -89,17 +113,29 @@ on:
       - "scripts/check_readme_counts.py"
       - "scripts/install_skills.py"
       - "scripts/test_agent_negotiation.js"
+      - "scripts/test_agent_markdown.js"
+      - "scripts/markdown-parity.js"
       - "scripts/test_agent_readiness.py"
       - "scripts/test_seo_routes.js"
       - "scripts/test_function_bundles.js"
       - "scripts/test_skill_artifact_bundles.py"
       - "scripts/test_translate_workflow.py"
+      - "scripts/test_issue_templates.py"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/PULL_REQUEST_TEMPLATE.md"
+      - ".github/PULL_REQUEST_TEMPLATE/**"
+      - "landscape/categories.json"
       - "scripts/translate_matrix.py"
       - "scripts/translation_freshness.py"
       - "scripts/translate_lessons.py"
       - "scripts/translate_ui_strings.py"
       - "scripts/test_translate_ui_strings.py"
       - "site/test_learning_paths.js"
+      - "site/start-guide.js"
+      - "site/placement.js"
+      - "site/next-step.js"
+      - "site/test_placement.js"
+      - "site/test_next_step.js"
       - "languages.json"
       - "README.md"
       - "i18n/*/README.md"
@@ -111,15 +147,19 @@ on:
       - "assets/**"
       - "ROADMAP.md"
       - "glossary/**"
+      - "compare/**"
+      - "credits/**"
       - "site/build.js"
       - "site/**"
       - "scripts/agent-machine/**"
       - "scripts/decompiler-machine/**"
       - "scripts/gpu-machine/**"
+      - "scripts/machine-import/**"
       - "api/**"
       - "lib/**"
       - "scripts/test_agent_api.js"
       - "scripts/test_agent_wire.js"
+      - "scripts/test_agent_search.js"
       - "scripts/test_api_state.js"
       - "scripts/serve-agent-site.js"
       - "vercel.json"
@@ -154,6 +194,8 @@ jobs:
         run: python3 scripts/test_check_mcpa_wire.py
       - name: external link-checker extraction tests
         run: python3 -m unittest scripts.test_link_check
+      - name: issue forms, PR templates and the links that open them
+        run: python3 scripts/test_issue_templates.py
       - name: MCPA lesson transcripts match the 2026-07-28 wire shape
         run: python3 scripts/check_mcpa_wire.py
       - name: skill artifact bundles install without losing companion files
@@ -188,44 +230,78 @@ jobs:
         run: node --test site/test_decompiler_machine.js
       - name: GPU machine simulation and page stay in sync
         run: node --test site/test_gpu_machine.js
+      - name: machine trace and benchmark import parses safely
+        run: node --test site/test_machine_import.js
       - name: lesson highlights re-anchor and survive storage faults
         run: node --test site/test_highlights.js site/test_highlights_store.js
       - name: my highlights page filters, exports, and stays local
         run: node --test site/test_highlights_page.js
       - name: practice pages hide the solution and progress survives storage faults
         run: node --test site/test_practice.js site/test_practice_store.js site/test_projects_state.js
+      - name: the playground build stays hashed and small and lessons load it only on intent
+        run: node --test site/test_playground_build.js site/test_playground_loader.js site/test_playground_lesson.js site/test_playground_progress.js site/test_playground_ui.mjs
       - name: the interview bank follows its contract and its pages fold the answers
         run: node scripts/interviews/validate.js && node --test scripts/interviews/test_validate.js site/test_interviews.js && node site/build-interviews.js --check
       - name: code blocks render by kind and copy commands only
         run: node --test site/test_code_render.js site/test_lesson_code.js
+      - name: llms.txt keeps one discovery section after the summary
+        run: node --test site/test_build_agents.js
+      - name: WebMCP tools register only when the browser exposes a model context
+        run: node --test site/test_webmcp.js
       - name: build the static site
-        run: node site/build.js && node site/build-projects.js --strict && node site/build-agents.js
+        run: node site/build.js && node site/build-projects.js --strict && node site/build-agents.js && node site/build-agents.js && node site/build-manuals.js && node site/build-search.js && test "$(grep -c '^## API and MCP$' site/llms.txt)" = 1
       - name: deployment bundles stay small and preserve runtime assets
         run: |
           npm install --prefix "$RUNNER_TEMP/function-trace" --no-save --no-package-lock @vercel/nft@1.5.0
           NODE_PATH="$RUNNER_TEMP/function-trace/node_modules" node --test scripts/test_function_bundles.js
       - name: public API and MCP contracts
         run: node --test scripts/test_agent_api.js scripts/test_agent_wire.js scripts/test_api_state.js
+      - name: lesson last-modified dates come from git history or are left out
+        run: node --test site/test_lesson_dates.js
+      - name: agent search endpoint, index, and discovery files
+        run: node --test scripts/test_agent_search.js
       - name: dynamic lesson and certification routes preserve their public contracts
         run: node --test scripts/test_seo_routes.js
       - name: agent-facing discovery surfaces stay complete
         run: python3 scripts/test_agent_readiness.py
       - name: Markdown negotiation stays cache-safe
         run: node --test scripts/test_agent_negotiation.js
+      - name: every page has a Markdown URL, the agent directive, and matching Markdown
+        run: node --test scripts/test_agent_markdown.js
       - name: static preview routes stay navigable
         run: node --test site/test_static_preview_routes.js
+      - name: fourth LLM comparison batch publishes decisions and evidence
+        run: node --test site/test_compare_llm_4.js
       - name: clean page URLs and published discovery links stay consistent
         run: node --test site/test_clean_urls.js
+      - name: comparison and how-to pages follow their contract and link to real pages
+        run: node --test site/test_compare.js && node site/build-compare.js --check
+      - name: third LLM comparison batch publishes decisions and evidence
+        run: node --test site/test_compare_llm_3.js
+      - name: LLM comparison pages follow their contract
+        run: node --test site/test_compare_llm.js
+      - name: the free credits page lists only checked programs with clean links
+        run: node site/build-credits.js --check && node --test site/test_credits.js
+      - name: every sitemap lists only canonical clean URLs
+        run: node --test site/test_sitemap_urls.js
+      - name: second LLM comparison batch publishes decisions and evidence
+        run: node --test site/test_compare_llm_2.js
       - name: synced writing keeps full articles and canonical metadata
         run: node --test site/test_portfolio_sync.js site/test_writing_mirror.js site/test_portfolio_cache.js site/test_writing_seo.js
       - name: learning paths links and routes stay valid
         run: node --test site/test_learning_paths.js
+      - name: start paths, placement check, and next step stay consistent
+        run: node --test site/test_placement.js site/test_next_step.js
       - name: sponsor placement preserves approved artwork and ownership
         run: node --test site/test_sponsors.js
+      - name: homepage proof numbers, agent tiles, and sponsor slots come from their sources
+        run: node --test site/test_home_proof.js
       - name: site chrome translations cover every CI language and match the pages
         run: node --test site/test_ui_i18n.js
       - name: quiz answer positions are de-biased
         run: python3 scripts/debias_quizzes.py --check
+      - name: quiz length checker and rebalance helper tests
+        run: python3 scripts/test_check_quiz_bias.py
       - name: quiz answer lengths do not give away the answer
         run: python3 scripts/check_quiz_bias.py --check
       - name: certification answer positions are de-biased
@@ -254,12 +330,70 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with:
           python-version: "3.12"
+      - name: the lesson test runner shows why a lesson failed
+        run: python3 scripts/test_run_lesson_tests.py
       - name: run each lesson's own tests
         # No scientific dependencies are installed here, so lessons that need
         # one (torch, numpy, and the rest of the allowlist in the script) are
         # skipped, not failed. The stdlib lessons run for real, which catches
         # the class of breakage where a lesson cannot import its own module.
         run: python3 scripts/run_lesson_tests.py
+
+  lesson-ports:
+    name: lesson ports compile and run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
+        with:
+          persist-credentials: false
+      - name: single-file Rust lessons build without warnings and run
+        run: |
+          for file in $(git ls-files 'phases/*/code/*.rs'); do
+            [ -f "$(dirname "$file")/Cargo.toml" ] && continue
+            echo "::group::$file"
+            rustc --edition 2021 -D warnings -O -o "$RUNNER_TEMP/lesson" "$file"
+            timeout 120 "$RUNNER_TEMP/lesson" > /dev/null
+            echo "::endgroup::"
+          done
+      - uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9  # v2
+        with:
+          version: "1"
+      - name: Julia lesson ports run
+        run: |
+          for file in $(git grep -l 'Julia port of .*Julia standard library only' -- 'phases/*/code/*.jl'); do
+            echo "::group::$file"
+            (cd "$RUNNER_TEMP" && timeout 300 julia --startup-file=no "$GITHUB_WORKSPACE/$file" > /dev/null)
+            echo "::endgroup::"
+          done
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff  # v5
+        with:
+          go-version: "1.24"
+          cache: false
+      - name: Go lesson ports format, vet and run
+        run: |
+          for file in $(git grep -l 'Go port of .*Go standard library only' -- 'phases/*/code/*.go'); do
+            echo "::group::$file"
+            test -z "$(gofmt -l "$file")"
+            go vet "$file"
+            (cd "$RUNNER_TEMP" && timeout 120 go run "$GITHUB_WORKSPACE/$file" < /dev/null > /dev/null)
+            echo "::endgroup::"
+          done
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: "22"
+      - name: TypeScript lesson ports type-check and run
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ts" --no-save --no-package-lock tsx@4.19.2 typescript@5.6.3 @types/node@22.10.2
+          bin="$RUNNER_TEMP/ts/node_modules/.bin"
+          for file in $(git grep -l 'TypeScript port of .*Node standard library only' -- 'phases/*/code/*.ts'); do
+            echo "::group::$file"
+            "$bin/tsc" --strict --noEmit --target es2022 --module nodenext --moduleResolution nodenext --types node --typeRoots "$RUNNER_TEMP/ts/node_modules/@types" "$file"
+            case "$file" in
+              */code/lab.ts|*/code/experiments/*.ts) ;;
+              *) timeout 120 "$bin/tsx" "$file" > /dev/null ;;
+            esac
+            echo "::endgroup::"
+          done
 
   readme-counts-sync:
     name: README counts auto-fix (main only)

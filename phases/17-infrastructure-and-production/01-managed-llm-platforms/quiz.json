@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "Why is the lesson's recommended 2026 policy a two-provider minimum for product-critical LLM calls?",
       "options": [
-        "Hyperscalers refuse to sign BAAs unless you also use a competitor",
-        "Single-vendor pricing is always more expensive",
         "It is required by SOC 2 Type II",
-        "Frontier model leadership rotates monthly, so single-vendor lock-in shuts you out of two-thirds of the frontier"
+        "Single-vendor contracts raise per-token prices by a fixed 40% each year",
+        "Model leadership rotates monthly, so one vendor locks you out of the frontier",
+        "Hyperscalers refuse to sign BAAs for customers that rely on one provider"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "Which statement best describes the FinOps surface across the three platforms?",
       "options": [
-        "All three expose identical per-request attribution",
-        "Bedrock is cleanest native, Vertex is most flexible via BigQuery, Azure is most opaque without instrumentation",
-        "Vertex has no attribution surface at all",
-        "Azure is cleanest native, Bedrock is opaque"
+        "All three expose identical per-request attribution with no tagging required",
+        "Bedrock is cleanest, Vertex most flexible via BigQuery, Azure most opaque uninstrumented",
+        "Vertex has no attribution surface, so teams must proxy every call via a gateway",
+        "Azure is cleanest native, Bedrock is opaque without instrumentation, Vertex is rigid"
       ],
       "correct": 1,
       "explanation": ""

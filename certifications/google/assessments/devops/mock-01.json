@@ -1,0 +1,1012 @@
+{
+  "id": "google-devops-mock-01",
+  "version": 1,
+  "track": "google-devops",
+  "kind": "mock",
+  "title": "Professional Cloud DevOps Engineer Full Mock",
+  "timeLimitMinutes": 120,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "devops-mock-001",
+      "domain": "delivery",
+      "objective": "Build triggered and approved pipelines for application, infrastructure and ML artifacts",
+      "type": "single",
+      "prompt": "A Cloud Build job tests an inference container that bundles a tokenizer and model weights. What should the pipeline pass to the release step?",
+      "options": [
+        "The branch name at test time",
+        "The build worker's hostname",
+        "The immutable image digest",
+        "The repository's latest tag"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The digest identifies the exact bytes that passed tests. A tag or branch can move. Promote by digest so later changes to a tag cannot substitute another image.",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-mock-002",
+      "domain": "observability",
+      "objective": "Instrument and collect service and agent telemetry",
+      "type": "single",
+      "prompt": "A private RAG portal is idle overnight, but operators need to notice a failed login before users submit queries in the morning. What signal fits?",
+      "options": [
+        "A synthetic monitor that exercises login",
+        "An hourly count of completed deployments",
+        "A build log metric for compile duration",
+        "A trace sample taken only from real traffic"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "An active probe produces a signal when no users are generating requests. A trace sampled only from real requests cannot report an outage when nobody attempts to log in.",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-003",
+      "domain": "governance",
+      "objective": "Design organization resource hierarchies, networking, IAM and data residency",
+      "type": "single",
+      "prompt": "Model-serving teams own inference releases, but a central group retains subnet control for inference and retrieval. How should they organize the networks?",
+      "options": [
+        "Give each app its own transit gateway",
+        "Peer every team's independently owned network",
+        "Use one public endpoint per application",
+        "Place subnets in a Shared VPC host project"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Shared VPC separates control of shared subnets from deployment in service projects; peering independent networks leaves subnet control distributed. Application teams deploy into service projects without taking ownership of the centrally administered subnet.",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-004",
+      "domain": "reliability",
+      "objective": "Define SLIs, SLOs, SLAs and error-budget policy",
+      "type": "single",
+      "prompt": "A RAG SLO defines success as a grounded answer within its latency bound. The objective is 99.9% over 100,000 eligible requests. How many bad events can the window tolerate?",
+      "options": [
+        "100 bad events",
+        "1,000 bad events",
+        "5,000 bad events",
+        "10 bad events"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The allowed fraction is 0.001; multiplying by 100,000 yields 100 bad events. Count only events included in the SLI definition when calculating this window's allowed failures.",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-mock-005",
+      "domain": "optimization",
+      "objective": "Collect workload utilization, performance and recommendation evidence",
+      "type": "single",
+      "prompt": "An inference candidate costs $60 for 300 accepted answers; the stable release costs $80 for 500. What is true?",
+      "options": [
+        "The candidate costs less per success",
+        "The windows lack a useful cost measure",
+        "The candidate costs more per success",
+        "The windows have equal unit costs"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The candidate costs $0.20 per success versus $0.16 at baseline, so lower total spend masks worse unit economics. Comparing spend alone would reward a rollout that completes fewer expensive operations.",
+      "references": [
+        "certifications/google/lessons/105-optimize-performance-and-cost"
+      ]
+    },
+    {
+      "id": "devops-mock-006",
+      "domain": "delivery",
+      "objective": "Build triggered and approved pipelines for application, infrastructure and ML artifacts",
+      "type": "single",
+      "prompt": "An index infrastructure change and a new inference container have different approvers. How should the team structure their triggers?",
+      "options": [
+        "Apply infrastructure on every source commit",
+        "Separate plan and application build triggers",
+        "Build only after production changes succeed",
+        "Run both changes in one auto-approved job"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Separate triggers route each class of change through its required review and prevent app changes from implicitly authorizing infrastructure changes.",
+      "references": [
+        "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+      ]
+    },
+    {
+      "id": "devops-mock-007",
+      "domain": "observability",
+      "objective": "Instrument and collect service and agent telemetry",
+      "type": "single",
+      "prompt": "Operators need process and host telemetry from supported Compute Engine VMs that serve embeddings. Which collection component fits?",
+      "options": [
+        "Ops Agent on the relevant VM fleet",
+        "Artifact Registry scans on the VM image",
+        "Cloud KMS signing logs for app releases",
+        "Cloud Deploy verification on app targets"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ops Agent collects supported guest metrics and logs, which deployment and image scanning services do not. Place the collector on the monitored VMs and check that its data reaches the monitoring project.",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-008",
+      "domain": "governance",
+      "objective": "Manage infrastructure with declarative tools and automation",
+      "type": "single",
+      "prompt": "A Terraform diff replaces the RAG document-metadata database after only its resource address changed. What should the reviewer investigate first?",
+      "options": [
+        "Whether its labels can be applied separately",
+        "Whether a state move preserves the database",
+        "Whether billing export has the old identifier",
+        "Whether a new subnet offers spare capacity"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "An address change can look like destruction and creation. Check whether moving the state address preserves the existing database rather than approving replacement.",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-009",
+      "domain": "reliability",
+      "objective": "Define SLIs, SLOs, SLAs and error-budget policy",
+      "type": "single",
+      "prompt": "A model-backed checkout endpoint must return a usable ranking and complete checkout in 350 ms. Which SLI best reflects this outcome?",
+      "options": [
+        "Share of eligible requests with a usable ranking within 350 ms",
+        "Share of eligible requests that complete checkout within 350 ms",
+        "Share of completed checkouts with a usable ranking within 350 ms",
+        "Share of eligible requests with usable ranking and completed checkout by 350 ms"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Count an eligible request as good only when it returns a usable ranking and completes checkout within 350 ms end to end. The denominator includes all eligible requests, including failed checkouts. Measuring either step alone or excluding failed checkouts overstates success.",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-mock-010",
+      "domain": "optimization",
+      "objective": "Collect workload utilization, performance and recommendation evidence",
+      "type": "single",
+      "prompt": "A recommender flags a rarely used VM reserved to restore a model-serving endpoint. What should the owner check first?",
+      "options": [
+        "Whether the alert can use a lower severity",
+        "Whether its disk labels match the regular fleet",
+        "Its recovery role and tested capacity needs",
+        "Whether its resource name can be shortened"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Low utilization alone is not waste if the VM is needed for recovery; assess the requirement before deleting or downsizing it.",
+      "references": [
+        "certifications/google/lessons/105-optimize-performance-and-cost"
+      ]
+    },
+    {
+      "id": "devops-mock-011",
+      "domain": "delivery",
+      "objective": "Build triggered and approved pipelines for application, infrastructure and ML artifacts",
+      "type": "single",
+      "prompt": "A model training pipeline should run when an approved dataset arrives, not on every UI edit. What should trigger it?",
+      "options": [
+        "The UI repository's routine branch push",
+        "A change to the endpoint traffic percentage",
+        "An event for a qualified dataset version",
+        "The container's first live inference request"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Tie the trigger to the intended immutable input so training evidence identifies the approved data version. Endpoint and UI activity do not imply that a new dataset has cleared review.",
+      "references": [
+        "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+      ]
+    },
+    {
+      "id": "devops-mock-012",
+      "domain": "observability",
+      "objective": "Instrument and collect service and agent telemetry",
+      "type": "single",
+      "prompt": "An agent owner wants to observe tool timeouts without collecting prompts. What should the instrument emit?",
+      "options": [
+        "Every agent prompt in an exported audit record",
+        "Aggregate tool outcomes and execution latency",
+        "A time series keyed by raw user identifiers",
+        "Full input and response text at each tool call"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Bounded operational signals expose timeout behavior without retaining inputs that are not necessary for the decision. Prompt text and per-user labels introduce data and cardinality risks without answering the timeout question.",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-013",
+      "domain": "governance",
+      "objective": "Design CI/CD architecture across cloud, hybrid and multicloud",
+      "type": "single",
+      "prompt": "A datacenter runner builds the reranker's serving container, but promotion spans several cloud targets. Which architecture best links build evidence to deployment?",
+      "options": [
+        "Import tagged images into each target on demand",
+        "Let each target qualify its own mutable tag",
+        "Push one verified digest and promote by reference",
+        "Rebuild the source on each production runner"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A single immutable digest keeps each target linked to the same tested artifact even when deployment systems and environments differ.",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-014",
+      "domain": "reliability",
+      "objective": "Define SLIs, SLOs, SLAs and error-budget policy",
+      "type": "single",
+      "prompt": "The RAG endpoint's 99.9% objective permits a 0.1% bad-answer rate. A short window sees 1% bad answers. What is the burn rate relative to policy?",
+      "options": [
+        "10 times the allowed rate",
+        "100 times the allowed rate",
+        "0.1 times the allowed rate",
+        "2 times the allowed rate"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Burn rate is observed bad-event rate divided by the objective's allowed bad-event rate: 1% divided by 0.1% is 10. The observed rate would spend the budget ten times faster than the allowed rate under comparable traffic.",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-mock-015",
+      "domain": "optimization",
+      "objective": "Optimize cost with FinOps, pricing and workload-specific changes",
+      "type": "single",
+      "prompt": "The RAG team has a live inference pool and a checkpointable batch embedding queue. Which kind of work best suits Spot VMs?",
+      "options": [
+        "A scheduled task that cannot resume after loss",
+        "A standby that must start on demand every time",
+        "Restartable workers with checkpointed progress",
+        "A single latency-critical payment endpoint"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Spot capacity can be interrupted; checkpointed and retryable workers can absorb that risk. Provide retry capacity and a way to restart from durable checkpoints instead of relying on uninterrupted execution.",
+      "references": [
+        "certifications/google/lessons/105-optimize-performance-and-cost"
+      ]
+    },
+    {
+      "id": "devops-mock-016",
+      "domain": "delivery",
+      "objective": "Audit deployments and choose progressive rollout strategies and success metrics",
+      "type": "single",
+      "prompt": "Production approval identifies the digest of an inference image with bundled weights, but a later rebuild generated a different digest. What should delivery do?",
+      "options": [
+        "Promote the candidate if its registry is unchanged",
+        "Retag the rebuilt image to the approved name",
+        "Qualify and approve the new digest",
+        "Keep approval because the source SHA matches"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Approval belongs to the artifact tested. A shared source revision or registry does not prove byte equivalence. Retagging would change the label, not make evidence from the first image apply to the second.",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-mock-017",
+      "domain": "observability",
+      "objective": "Analyze, correlate, redact, route and retain logs and traces",
+      "type": "single",
+      "prompt": "A healthcare RAG service logs structured retrieval events. Policy forbids patient identifiers in an exported log dataset. Where should the team enforce this restriction?",
+      "options": [
+        "Suppress pages for privacy-related log fields",
+        "Redact prohibited fields before copying records",
+        "Hide columns in the incident response dashboard",
+        "Drop cached query results once a month"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Redaction before export prevents the destination from receiving the data. A display filter cannot remove copies already stored. Apply the control at collection or in an approved pre-export processor, before writing the downstream copy.",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-018",
+      "domain": "governance",
+      "objective": "Operate isolated staging, production and agent environments",
+      "type": "single",
+      "prompt": "The staging trigger for a retrieval service uses the production deployer. What reduces the chance of a staging change affecting the production index?",
+      "options": [
+        "Require staging to share the production project",
+        "Use distinct deployers with target-specific access",
+        "Give the build worker a broader custom role",
+        "Allow both deployers to impersonate each other"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Separate identities and scoped permissions stop staging from acquiring production access even if a staging trigger is misconfigured. A wider role would make this failure mode more serious, not add an independent boundary.",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-019",
+      "domain": "reliability",
+      "objective": "Define SLIs, SLOs, SLAs and error-budget policy",
+      "type": "single",
+      "prompt": "Customer support wants a document specifying credits when availability falls below a commitment. Which document serves that purpose?",
+      "options": [
+        "A service-level agreement",
+        "An incident response playbook",
+        "A service-level indicator",
+        "An internal error-budget policy"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The SLA defines the external commitment and remedies, while metrics and internal policies govern measurement and response. Use the SLI to measure the commitment, but keep release freezes and other internal mechanisms outside the agreement.",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-mock-020",
+      "domain": "optimization",
+      "objective": "Optimize cost with FinOps, pricing and workload-specific changes",
+      "type": "single",
+      "prompt": "Accelerator-backed inference has a measured base load and uncertain seasonal bursts. What cost plan avoids overcommitting?",
+      "options": [
+        "Commit for stable baseline usage only",
+        "Double minimum instances before forecasting",
+        "Move the full service to Spot VMs",
+        "Commit for the highest observed peak"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Stable utilization can justify commitment; uncertain bursts should not drive a long-lived obligation. Keep overflow on a flexible capacity option until demand is understood and sustained.",
+      "references": [
+        "certifications/google/lessons/105-optimize-performance-and-cost"
+      ]
+    },
+    {
+      "id": "devops-mock-021",
+      "domain": "delivery",
+      "objective": "Audit deployments and choose progressive rollout strategies and success metrics",
+      "type": "single",
+      "prompt": "A model canary has 40 requests with no failures. The gate requires 1,000 requests and acceptable inference p95. What should happen?",
+      "options": [
+        "Restart the stable service to compare results",
+        "Increase exposure because no errors appeared",
+        "Hold traffic and collect the missing evidence",
+        "Mark p95 passing based only on error count"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "No errors among 40 requests does not satisfy the stated evidence rule or establish that p95 is acceptable. Continue bounded exposure until the sample qualifies; do not change the rule after looking at the first results.",
+      "references": [
+        "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+      ]
+    },
+    {
+      "id": "devops-mock-022",
+      "domain": "observability",
+      "objective": "Analyze, correlate, redact, route and retain logs and traces",
+      "type": "single",
+      "prompt": "A RAG request is slow across retrieval, reranking, and generation. Which evidence best shows where that particular request spent time?",
+      "options": [
+        "A correlated distributed trace with child spans",
+        "A list of every warning in the organization",
+        "The deployment counts per service that week",
+        "Average CPU aggregated across all three services"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Spans reveal timing and parent-child relationships for the same request, which aggregates cannot. Match on the same trace so a slow span elsewhere in the service does not mislead the responder.",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-023",
+      "domain": "governance",
+      "objective": "Bootstrap development environments and govern AI-assisted tooling",
+      "type": "single",
+      "prompt": "Engineers need the same approved IDE and cloud tools on every managed workstation. What should the platform team distribute?",
+      "options": [
+        "A writable production image for all employees",
+        "A pinned workstation image with approved tooling",
+        "An installation note with unpinned latest versions",
+        "A shared administrator-owned terminal session"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A pinned image gives workstations a repeatable baseline and lets the team review tool upgrades intentionally. A shared, writable workstation or unpinned versions would make reproducing and auditing the environment harder.",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-024",
+      "domain": "reliability",
+      "objective": "Manage service lifecycle, capacity, quotas and autoscaling",
+      "type": "single",
+      "prompt": "A RAG endpoint expects 1,000 requests per second. Quota is 2,000, but the retrieval database saturates at 750. What should the operator do?",
+      "options": [
+        "Address the tested bottleneck before the peak",
+        "Raise the quota and skip another load test",
+        "Lower the quota to match the current forecast",
+        "Raise the SLO target to cover uncovered demand"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The database, not quota, limits measured throughput. Fix and retest the bottleneck before relying on more capacity. Once the tested limit exceeds demand, confirm quota and scaling policies still permit that throughput.",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-mock-025",
+      "domain": "optimization",
+      "objective": "Optimize cost with FinOps, pricing and workload-specific changes",
+      "type": "single",
+      "prompt": "Agent costs grow as inputs include repeated history. Which experiment preserves a useful guardrail?",
+      "options": [
+        "Trim repeated context and measure task success",
+        "Remove all history without a quality check",
+        "Switch every call to the largest available model",
+        "Set retries to unlimited to improve accuracy"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Reducing input can lower cost, but measuring completed tasks detects quality loss or retries that erase the savings. Track quality with the unit-cost comparison so a drop in effectiveness does not look like a savings.",
+      "references": [
+        "certifications/google/lessons/105-optimize-performance-and-cost"
+      ]
+    },
+    {
+      "id": "devops-mock-026",
+      "domain": "delivery",
+      "objective": "Audit deployments and choose progressive rollout strategies and success metrics",
+      "type": "single",
+      "prompt": "An index-metadata migration drops a column that the stable retriever still reads. What design makes rollback safe during mixed-version rollout?",
+      "options": [
+        "Increase request retries during the column drop",
+        "Point both versions at a newly empty database",
+        "Make the old build use the candidate's image tag",
+        "Expand the schema before removing the column later"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An expand/contract migration keeps both versions compatible until the rollback window closes. Remove the obsolete field only after the incompatible version is no longer a rollback candidate.",
+      "references": [
+        "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+      ]
+    },
+    {
+      "id": "devops-mock-027",
+      "domain": "observability",
+      "objective": "Analyze, correlate, redact, route and retain logs and traces",
+      "type": "single",
+      "prompt": "Security wants to stream approved, redacted model-serving audit logs to an external consumer. Which routing approach fits?",
+      "options": [
+        "An alert that emails every matching payload",
+        "A Cloud Deploy rollout for each log batch",
+        "A filtered sink to a Pub/Sub topic",
+        "A p95 chart shared with the consumer"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Pub/Sub gives an authorized subscriber a streaming destination; the sink chooses eligible logs. Share the approved topic and subscriber access rather than allowing an alert to forward arbitrary log payloads.",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-028",
+      "domain": "governance",
+      "objective": "Design organization resource hierarchies, networking, IAM and data residency",
+      "type": "single",
+      "prompt": "A deployment identity can create storage for model evaluation datasets, but policy rejects the requested location. Where should the operator look?",
+      "options": [
+        "The applicable inherited Organization Policy",
+        "The project's network egress usage report",
+        "The billing account's budget recipients",
+        "The workload's autoscaling event history"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "IAM granting create access does not override a location constraint inherited from a higher resource. Verify the organization or folder policy and choose an approved location rather than broadening the allow role.",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-029",
+      "domain": "reliability",
+      "objective": "Manage service lifecycle, capacity, quotas and autoscaling",
+      "type": "single",
+      "prompt": "A GKE HPA requests more inference Pods, but they remain Pending and events show no suitable accelerator node capacity. Which layer needs attention first?",
+      "options": [
+        "Cloud Billing exports and budget ownership",
+        "Container image tags and repository naming",
+        "The application's log retention period",
+        "Node provisioning and scheduling constraints"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The HPA already requested replicas; the scheduler cannot place them. Review node constraints and whether node autoscaling can supply them.",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-mock-030",
+      "domain": "optimization",
+      "objective": "Optimize cost with FinOps, pricing and workload-specific changes",
+      "type": "single",
+      "prompt": "After increasing inference concurrency on Cloud Run, cost per accepted answer falls but p95 exceeds the target. What should the team do?",
+      "options": [
+        "Disable p95 to focus on average latency",
+        "Hold the change and test a lower setting",
+        "Promote it because the invoice is smaller",
+        "Raise minimum instances without comparing results"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cost improvement is not sufficient when the agreed tail-latency guardrail fails. Test a reversible candidate against both. A smaller concurrency increase may retain some savings without the queueing cost.",
+      "references": [
+        "certifications/google/lessons/105-optimize-performance-and-cost"
+      ]
+    },
+    {
+      "id": "devops-mock-031",
+      "domain": "delivery",
+      "objective": "Audit deployments and choose progressive rollout strategies and success metrics",
+      "type": "single",
+      "prompt": "A new retrieval strategy must remain off for most tenants after the serving binary is deployed. Which mechanism directly controls adoption by tenant?",
+      "options": [
+        "Evaluate a tenant-scoped feature flag",
+        "Raise the service's minimum instance count",
+        "Move all tenants to the green environment",
+        "Rebuild the image once per target tenant"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Feature flags separate enabling the behavior from deploying the executable and can target a defined cohort. Tenants can remain on the existing behavior even when they run the same release as enabled tenants.",
+      "references": [
+        "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+      ]
+    },
+    {
+      "id": "devops-mock-032",
+      "domain": "observability",
+      "objective": "Manage dashboards, metrics, actionable alerts and notification routing",
+      "type": "single",
+      "prompt": "A short RAG latency spike creates a page but recovers on its own. What design reduces noise while preserving urgent SLO warnings?",
+      "options": [
+        "Notify on every individual failed request",
+        "Route all alerts to a weekly billing report",
+        "Combine fast and sustained budget-burn windows",
+        "Raise the SLO goal without changing the alerts"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Multiwindow policy looks at immediate severity and persistence so a brief blip does not dominate response. Choose windows appropriate for the response urgency; a billing report cannot replace outage notification.",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-033",
+      "domain": "governance",
+      "objective": "Operate isolated staging, production and agent environments",
+      "type": "single",
+      "prompt": "A team launches temporary model-evaluation environments on GKE for each change, and idle inventory keeps growing. What control addresses the leak?",
+      "options": [
+        "Share the production identity to create all namespaces",
+        "Assign each environment expiry and cleanup ownership",
+        "Add a folder just for the temporary environments",
+        "Increase the fleet's allowed maximum node count"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Expiry and an owner make teardown predictable. Inventory grouping or raising capacity does not remove unused environments. A lifecycle policy with a named cleanup action saves capacity rather than merely increasing the ceiling.",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-034",
+      "domain": "reliability",
+      "objective": "Manage service lifecycle, capacity, quotas and autoscaling",
+      "type": "single",
+      "prompt": "A legacy worker has no dashboard traffic but still processes a monthly billing job. What should retirement require?",
+      "options": [
+        "Scale it to zero and discard its logs immediately",
+        "Remove it after the next business-hour check",
+        "Keep it forever without recording an owner",
+        "Verify dependencies across a full job cycle"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Retirement must account for infrequent consumers. A window that excludes the monthly job offers false reassurance. Verify the billing job has moved or can complete safely before removing the worker.",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-mock-035",
+      "domain": "delivery",
+      "objective": "Audit deployments and choose progressive rollout strategies and success metrics",
+      "type": "single",
+      "prompt": "A serving image will roll through model replicas without doubling steady-state infrastructure. What compatibility check matters most?",
+      "options": [
+        "Every replica changes at the same instant",
+        "The stable and candidate labels are identical",
+        "Old and new replicas can serve together",
+        "The two stacks use unrelated data stores"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Rolling updates produce mixed versions for some time; downstream contracts and state must support that overlap. A change to a shared schema or protocol should tolerate each version receiving live traffic.",
+      "references": [
+        "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+      ]
+    },
+    {
+      "id": "devops-mock-036",
+      "domain": "observability",
+      "objective": "Manage dashboards, metrics, actionable alerts and notification routing",
+      "type": "single",
+      "prompt": "The on-call needs to tell whether retrieval errors increased after either of two serving rollouts. Which dashboard grouping is most useful?",
+      "options": [
+        "Request IDs as separate metric series",
+        "Total error count across all projects",
+        "Build elapsed time grouped by source branch",
+        "Rate and volume by deployed revision"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Revision labels isolate changes and volume supplies context for the rates. That grouping lets responders distinguish an isolated regression from a service-wide change in traffic.",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-037",
+      "domain": "governance",
+      "objective": "Bootstrap development environments and govern AI-assisted tooling",
+      "type": "single",
+      "prompt": "An assistant needs production inventory to draft a change, but operators must retain write approval. How should MCP access be designed?",
+      "options": [
+        "Allow mutation whenever a diff is attached",
+        "Use one write-capable operator tool for both",
+        "Give the assistant a shared deployment token",
+        "Expose scoped read tools to the assistant"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Read-only capabilities allow planning without granting production mutation. A proposed diff is not approval to apply it. Allowing a tool to mutate merely because a diff exists removes the operator's actual approval decision.",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-038",
+      "domain": "reliability",
+      "objective": "Mitigate incidents with traffic control, capacity or rollback",
+      "type": "single",
+      "prompt": "An inference rollout regresses only the candidate while the compatible stable revision remains healthy. What reduces impact soonest?",
+      "options": [
+        "Raise the latency alert threshold temporarily",
+        "Stop the ramp and route back to stable",
+        "Increase canary share to get a larger sample",
+        "Trigger another candidate build at the same SHA"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The stable revision is an available mitigation. Preserve evidence and verify recovery after redirecting traffic. Compare the affected SLI before and after the traffic change to check that the mitigation worked.",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability",
+        "certifications/google/lessons/119-devops-release-capstone"
+      ]
+    },
+    {
+      "id": "devops-mock-039",
+      "domain": "delivery",
+      "objective": "Audit deployments and choose progressive rollout strategies and success metrics",
+      "type": "single",
+      "prompt": "An ML candidate has healthy HTTP latency but a sharp drop in accepted recommendations. Which signal should block the ramp?",
+      "options": [
+        "The number of artifacts stored in staging",
+        "Recommendation acceptance for the canary cohort",
+        "The source trigger's last execution time",
+        "Successful container startup in the target"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A healthy serving process does not demonstrate acceptable model behavior. A comparable product-quality outcome should be part of the gate.",
+      "references": [
+        "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+      ]
+    },
+    {
+      "id": "devops-mock-040",
+      "domain": "observability",
+      "objective": "Troubleshoot infrastructure, delivery, application and telemetry issues",
+      "type": "single",
+      "prompt": "An inference metrics dashboard went silent immediately after a release, but request logs continue. What should the operator check?",
+      "options": [
+        "Whether a second deploy can erase the old signal",
+        "Whether the candidate is still emitting expected metrics",
+        "Whether the older error budget can be discarded",
+        "Whether the target billing project has an export"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Missing metrics with ongoing traffic suggest an instrumentation or ingestion problem rather than proof of health. Confirm the expected signal is emitted and ingested before interpreting silence as acceptable health.",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-041",
+      "domain": "governance",
+      "objective": "Design organization resource hierarchies, networking, IAM and data residency",
+      "type": "single",
+      "prompt": "A platform team wants consumers to reach a private inference service without connecting consumers' entire networks. Which option fits?",
+      "options": [
+        "Add VPC Network Peering for every consumer network",
+        "Move both applications into a shared public subnet",
+        "Create a new regional public address per consumer",
+        "Publish the service through Private Service Connect"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Private Service Connect publishes a service to private endpoints without needing general network peering. That gives the producer a service-level boundary without requiring broad network attachment for every client.",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-042",
+      "domain": "reliability",
+      "objective": "Mitigate incidents with traffic control, capacity or rollback",
+      "type": "single",
+      "prompt": "Both RAG revisions slow down at the same time and share a saturated retrieval database. What should the incident lead consider first?",
+      "options": [
+        "Retire the most recent deployment's artifact immediately",
+        "Redeploy the stable revision with unchanged database load",
+        "Increase the candidate traffic share for another sample",
+        "Reduce nonessential database demand and verify recovery"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A shared bottleneck can persist across deployments. A bounded change that reduces load addresses the observed failure mode. Redirecting traffic between two revisions that share the same database does not by itself unload it.",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-mock-043",
+      "domain": "delivery",
+      "objective": "Manage pipeline configuration, secrets, keys and short-lived credentials",
+      "type": "single",
+      "prompt": "A hosted CI runner needs to publish a model-serving image to Google Cloud without a downloaded key. Which control fits?",
+      "options": [
+        "Store a JSON account key in the runner repository",
+        "Share an unrestricted build agent across all projects",
+        "Use a long-lived browser user token in the workflow",
+        "Use a restricted Workload Identity Federation provider"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Federation can exchange trusted external identity assertions for short-lived access, with repository or workflow restrictions. The attribute condition gives the team a way to reject otherwise valid credentials from unapproved workflows.",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-mock-044",
+      "domain": "observability",
+      "objective": "Troubleshoot infrastructure, delivery, application and telemetry issues",
+      "type": "single",
+      "prompt": "A trace points to a long embedding-storage span only on the document-search route. What evidence helps test whether storage is broadly slow?",
+      "options": [
+        "Look up the most recent successful build time",
+        "Increase sampling only for a different region",
+        "Compare error volume across unrelated projects",
+        "Compare normal and slow traces for the same route"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Comparable traces can distinguish a route-specific retry or input effect from a wider dependency slowdown. Hold endpoint and version constant before interpreting how much of the latency the storage span explains.",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-045",
+      "domain": "delivery",
+      "objective": "Manage pipeline configuration, secrets, keys and short-lived credentials",
+      "type": "single",
+      "prompt": "An inference container needs the retrieval database password only after startup. Where should the pipeline put it?",
+      "options": [
+        "Write it to a deployment annotation for operators",
+        "Pass it as a Docker build argument and erase it later",
+        "Let a scoped runtime identity read Secret Manager",
+        "Encode it in the startup script in the image"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Runtime access avoids copying the password into build logs or image history and gives control to the runtime identity. Grant access to the one secret at the proper resource scope and keep its value out of the build context.",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-mock-046",
+      "domain": "observability",
+      "objective": "Troubleshoot infrastructure, delivery, application and telemetry issues",
+      "type": "single",
+      "prompt": "Inference requests fail only after a model promotion despite healthy application startup probes. What evidence helps distinguish serving errors from failed promotion?",
+      "options": [
+        "Compare workstation image versions by developer",
+        "Compare serving revisions, rollout state and request logs",
+        "Compare test-suite counts across the last five builds",
+        "Compare target project labels to billing names"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Rollout state shows what reached the target; revision-scoped logs show which serving version experiences the failure. Both are needed if a new rollout is recorded but not actually serving customer traffic.",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-047",
+      "domain": "delivery",
+      "objective": "Manage pipeline configuration, secrets, keys and short-lived credentials",
+      "type": "single",
+      "prompt": "The model delivery team needs to manage the cryptographic key used for signing rather than store a retrieval database secret. Which service is intended for the key?",
+      "options": [
+        "Artifact Registry metadata",
+        "Cloud Parameter Manager",
+        "Cloud Certificate Manager",
+        "Cloud Key Management Service"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Cloud KMS manages cryptographic keys and signing operations. The other services have different certificate, configuration, or artifact roles. A runtime password should instead be handled as a secret, not as the signing key.",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-mock-048",
+      "domain": "delivery",
+      "objective": "Secure software supply chains with scans, provenance, attestations and environment IAM",
+      "type": "single",
+      "prompt": "A registry scanner reports vulnerabilities in model-serving images, but releases still reach a supported target. What adds preventive admission control?",
+      "options": [
+        "Require a Binary Authorization attestation policy",
+        "Schedule nightly reports from Cloud Audit Logs",
+        "Enable a build completion notification webhook",
+        "Publish dashboard totals for each repository"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Scanning produces evidence; an enforced admission policy determines which artifacts are allowed to deploy. An alert or report can help operators investigate, but does not enforce a decision at admission time.",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-mock-049",
+      "domain": "delivery",
+      "objective": "Secure software supply chains with scans, provenance, attestations and environment IAM",
+      "type": "single",
+      "prompt": "A reviewer needs to know which source and builder created a serving image that bundles weights. Which record answers that question?",
+      "options": [
+        "A firewall flow log listing the builder IP",
+        "An approval note naming the rollout owner",
+        "Build provenance naming the artifact and inputs",
+        "A chart showing the number of deployments"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Provenance links a digest to its source and build process; an approval or network event does not establish artifact lineage.",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-mock-050",
+      "domain": "delivery",
+      "objective": "Secure software supply chains with scans, provenance, attestations and environment IAM",
+      "type": "single",
+      "prompt": "Which access arrangement prevents a compromised inference build step from directly approving or rolling out production changes?",
+      "options": [
+        "Grant the build worker the production deploy role",
+        "Separate builder, attestor and production deployer",
+        "Share one owner role across pipeline environments",
+        "Use the source committer as the runtime identity"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Independent and narrowly scoped duties limit what the build worker can change or claim. Make production approval and verification independent actions rather than credentials shared with arbitrary build steps.",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    }
+  ]
+}

@@ -62,7 +62,7 @@ def main() -> None:
     print("TAKEAWAY: external evaluation provides structural credibility.")
     print("lab-internal evaluations alone have a conflict of interest;")
     print("multi-org publications (e.g., Apollo + OpenAI, Redwood + Anthropic)")
-    print("are the quality control. MATS is the talent pipeline. UK AISI / CAISI")
+    print("are the quality control. MATS is the talent pipeline. UK AISI / CAISSI")
     print("are the regulatory counterparts (Lesson 24).")
     print("=" * 78)
 

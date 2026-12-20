@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What is the 2026 standard pattern for LLM service credentials?",
       "options": [
-        "Hardcode API keys in config files for speed",
-        "Email the key to each engineer",
-        "Store keys in a Slack channel",
-        "Centralized vault pulled by an AI gateway at runtime via IAM role; rotate in vault and all apps pick up in minutes"
+        "Hardcode API keys in config files and rotate them by redeploying every service on a fixed schedule",
+        "Email the key to each engineer and have them paste it into the local environment files they deploy",
+        "Store keys in a pinned Slack channel message that each service reads through a bot token",
+        "A centralized vault pulled by an AI gateway at runtime via IAM role; rotate once and apps pick it up"
       ],
       "correct": 3,
       "explanation": ""
@@ -19,8 +19,8 @@
       "question": "What rotation cadence does the lesson recommend for API keys, vault root tokens, and CI/CD credentials?",
       "options": [
         "Within 90 days, automated where possible, logged and tracked when manual",
-        "Only when leaked",
-        "Never",
+        "When leaked, after the security team confirms the credential was exposed",
+        "Never, since long-lived static credentials are easier to audit than rotated ones",
         "Every 5 years"
       ],
       "correct": 0,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why is consistent tokenization (Mesh approach) used for PII scrubbing?",
       "options": [
-        "It encrypts the prompt to the model",
+        "It encrypts the prompt to the model, so the provider cannot read any value inside the request",
         "It is required by ISO 27001",
-        "Same source value maps to the same placeholder, so the LLM preserves code and relationship semantics across the prompt",
-        "It uses less memory than regex"
+        "The same source value maps to one placeholder, so the LLM keeps code and relationship semantics",
+        "It uses less memory than regex because tokens are fixed-width lookups instead of patterns"
       ],
       "correct": 2,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What egress posture does the lesson recommend for LLM service subnets?",
       "options": [
-        "Whitelist a small set of domains (api.openai.com, api.anthropic.com, vector DB, vault) and drop everything else, with an allowlist-only DNS resolver",
-        "Block all egress including providers",
-        "Allow DNS but block HTTP",
-        "Allow all outbound traffic"
+        "Whitelist a small set of domains and drop everything else, with an allowlist-only DNS resolver",
+        "Block all egress including providers, so the service reaches models through a human-approved request queue",
+        "Allow DNS but block HTTP and HTTPS, so services resolve names yet cannot reach any provider",
+        "Allow all outbound traffic, then rely on provider-side API key restrictions to limit misuse"
       ],
       "correct": 0,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "What did the 2026 Vercel supply-chain incident teach about CI/CD credentials?",
       "options": [
-        "CI/CD credentials are low-risk and can stay in env files",
+        "CI/CD credentials are low-risk, so they can stay in plain env files in the repository",
         "CI/CD secrets cannot be stolen",
-        "Vercel was unaffected",
-        "CI/CD credentials are prod-equivalent — store in vault, scope narrowly, rotate aggressively"
+        "Vercel was unaffected, so the incident showed no lessons for credential handling in CI",
+        "CI/CD credentials are prod-equivalent: store in vault, scope narrowly, rotate aggressively"
       ],
       "correct": 3,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which audit log fields does the lesson recommend keeping for every LLM call?",
       "options": [
-        "Only the cost",
-        "Timestamp, user/tenant, prompt hash (not raw), model + version, token counts, cost, response hash, any guardrail trips",
-        "Just the raw prompt",
-        "Only the response"
+        "The cost and the tenant, written to the billing ledger with the full raw prompt attached",
+        "Timestamp, user/tenant, prompt hash, model version, token counts, cost, response hash, guardrail trips",
+        "Just the raw prompt and raw response, stored in plain text for later debugging by engineers",
+        "The response text, stored in plain text so that engineers can replay each call"
       ],
       "correct": 1,
       "explanation": ""

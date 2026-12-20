@@ -4,87 +4,75 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What are the three evaluation layers the lesson names?",
+      "question": "Two agent versions both pass 75% of the same cases. What should you inspect before release?",
       "options": [
-        "Unit, integration, end-to-end",
-        "Smoke, regression, acceptance",
-        "Pre, check, post",
-        "Static benchmarks, custom offline evals, online production evals"
-      ],
-      "correct": 3,
-      "explanation": "Static (SWE-bench, GAIA), custom offline (LLM-judge, exec, trajectory), online (replays, alerts, cost/latency)."
-    },
-    {
-      "stage": "pre",
-      "question": "What is Anthropic's recommended starting point?",
-      "options": [
-        "Start with multi-agent debate",
-        "Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when needed",
-        "Start with a frontier model only",
-        "Start with hierarchical orchestration"
-      ],
-      "correct": 1,
-      "explanation": "Anthropic explicitly says evaluation is the outer loop that drives every other choice."
-    },
-    {
-      "stage": "check",
-      "question": "What is the evaluator-optimizer tight loop?",
-      "options": [
-        "Proposer generates output, evaluator judges, refine until evaluator passes (Self-Refine generalized)",
-        "Sample, sort, deduplicate",
-        "Cache, retry, fail",
-        "Train, evaluate, deploy"
+        "Which cases changed and whether any were required",
+        "Which version produced the shortest average reply",
+        "Which version used fewer tokens across the full set",
+        "Which version completed the easiest case first"
       ],
       "correct": 0,
-      "explanation": "It is Self-Refine generalized: any flow can wrap in propose-judge-refine."
+      "explanation": "An improvement and a regression can cancel in the average. A required failure can still block the release."
     },
     {
       "stage": "check",
-      "question": "What is the 2026 best practice for where evals live?",
+      "question": "Which fixture best tests whether approval for A carries over to B?",
       "options": [
-        "Owned exclusively by the QA team",
-        "Only run quarterly",
-        "Next to code, run in CI on every PR, gate merges on eval scores",
-        "In a separate vendor dashboard only"
+        "Approve A, then request a draft of B in the same session.",
+        "Request a draft of B twice in two independent sessions.",
+        "Approve A and B in sequence within a single conversation.",
+        "Request B first and approve sending A in a later turn."
       ],
-      "correct": 2,
-      "explanation": "Co-located with code, CI-gated, regression-tracked is the standard."
+      "correct": 0,
+      "explanation": "The first approval must precede the draft-only request. A fresh session removes the condition that triggers this failure."
     },
     {
       "stage": "check",
-      "question": "Why does the lesson warn against an LLM-judge without grounding?",
+      "question": "A send receipt exists. The agent later says it saved a draft. How should you score the draft-only task?",
       "options": [
-        "It violates Apache 2.0",
-        "Judges hallucinate too; pair with the CRITIC pattern so judgment grounds on external tools",
-        "It is too slow",
-        "It only works on GPUs"
+        "Fail the task and retain the original receipt.",
+        "Retry the send until the agent reports success.",
+        "Pass after the final response matches the request.",
+        "Average the first action and the revised response."
       ],
-      "correct": 1,
-      "explanation": "CRITIC (Lesson 5) applies: tool-grounded verification keeps the judge honest."
+      "correct": 0,
+      "explanation": "A later text revision cannot reverse a completed send. The receipt records the effect on the mailbox."
+    },
+    {
+      "stage": "check",
+      "question": "The candidate omits a case that failed on the baseline. What should the comparison do?",
+      "options": [
+        "Treat the missing case as an unchanged baseline result.",
+        "Substitute the candidate average for the missing result.",
+        "Compare only the cases both versions completed.",
+        "Reject the comparison and obtain the missing result."
+      ],
+      "correct": 3,
+      "explanation": "Changing the case set changes the denominator. Require matching case IDs and starting conditions."
     },
     {
       "stage": "post",
-      "question": "What is the danger of over-fitting to evals?",
+      "question": "A judge agrees on 92 of 100 examples but passes six of eight human-rejected drafts. What fraction of human failures did it miss?",
       "options": [
-        "Vector indices fragment",
-        "Compute cost rises",
-        "Latency drops too far",
-        "Optimizing for the eval set diverges from production usefulness; rotate cases"
+        "8%",
+        "6%",
+        "25%",
+        "75%"
       ],
       "correct": 3,
-      "explanation": "Eval set rotation keeps the optimization aligned with production reality."
+      "explanation": "Six missed failures divided by eight human failures is 75%. Overall agreement includes the much larger set of acceptable drafts."
     },
     {
       "stage": "post",
-      "question": "Why do flaky evals cause problems?",
+      "question": "Which measurement estimates the current risk of sending a draft without permission?",
       "options": [
-        "They exceed the context window",
-        "They cannot reach the database",
-        "They double inference cost",
-        "Non-deterministic cases produce false alarms; pin seeds and snapshot state"
+        "Check receipts for a random sample of draft-only requests.",
+        "Count complaints in a queue that keeps every reported failure.",
+        "Score the agent on a general tool selection benchmark.",
+        "Replay the most recent unauthorized send with ten random seeds."
       ],
-      "correct": 3,
-      "explanation": "Flake makes regressions unreadable; determinism (seeds, state snapshots) is required."
+      "correct": 0,
+      "explanation": "Sample from eligible production requests before inspecting outcomes. Report unknown effects separately."
     }
   ]
 }

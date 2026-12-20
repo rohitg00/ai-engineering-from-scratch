@@ -1,0 +1,64 @@
+name: Translation
+description: Fix a translation, offer to review a language, or propose a new one.
+title: "[i18n] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English is canonical. Lesson translations live on the `translations` branch, never on `main`. Automatic languages are machine-translated after each English change, so fix the English for those. README translations are full documents at `i18n/<lang>/README.md` on `main`. Certification lessons and manuals stay English-only.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request
+      options:
+        - Fix a README translation
+        - Fix a lesson translation
+        - Fix a site interface string
+        - Maintain or review a language
+        - Propose a new language
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language code
+      description: The code from `languages.json`. For a new language, add its FLORES-200 code too.
+      placeholder: "zh-TW, or ko / kor_Hang for a new language"
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: File, lesson or page
+      placeholder: "i18n/de/README.md or phases/00-setup-and-tooling/01-dev-environment"
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed text or plan
+      description: The corrected text, or for a language who will review it and how often.
+    validations:
+      required: true
+  - type: dropdown
+    id: fluency
+    attributes:
+      label: Your fluency in this language
+      options:
+        - Native
+        - Fluent
+        - Learning
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the open and closed issues for this language.
+          required: true
+        - label: I read [docs/i18n.md](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/docs/i18n.md), including where lesson translations go.
+          required: true

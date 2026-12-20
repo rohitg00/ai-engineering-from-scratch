@@ -1,6 +1,6 @@
 title: the position of the manual on graphs, memory and startup
 source: manuals/sglang-101/sections/4-1-forwardmode-and-cuda-graphs.md
-lines: 143-149
+lines: 145-151
 lang: text
 note: Read the last paragraph.
 ---

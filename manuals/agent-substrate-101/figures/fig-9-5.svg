@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="fig-9-5-title fig-9-5-desc" font-family="JetBrains Mono, ui-monospace, monospace">
+  <title id="fig-9-5-title">Chat turns under memory and volumes fidelity</title>
+  <desc id="fig-9-5-desc">The same eight calls to each actor, with a one second deadline. Memory meets the deadline eight times. Volumes misses it at the first call and after each of three suspends. Both meet it on all four warm calls.</desc>
+  <text x="16" y="24" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">CALL</text>
+  <text x="201" y="24" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">MEMORY</text>
+  <text x="423" y="24" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">VOLUMES</text>
+  <text x="16" y="61" font-size="12" fill="var(--m-ink-soft, #4a4a4a)">1</text>
+  <text x="46" y="61" font-size="12" font-weight="700">first call</text>
+  <rect x="201" y="40" width="201" height="32" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="215" y="61" font-size="12" font-weight="700">0.584 s</text>
+  <text x="388" y="61" font-size="12" text-anchor="end" fill="var(--m-green-ink, #336b40)">on time</text>
+  <rect x="423" y="40" width="201" height="32" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="437" y="61" font-size="12" font-weight="700">5.083 s</text>
+  <text x="610" y="61" font-size="12" text-anchor="end" fill="var(--m-rose-ink, #b0344d)">late</text>
+  <text x="16" y="103" font-size="12" fill="var(--m-ink-soft, #4a4a4a)">2</text>
+  <text x="46" y="103" font-size="12" font-weight="700">warm</text>
+  <rect x="201" y="82" width="201" height="32" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="215" y="103" font-size="12" font-weight="700">0.113 s</text>
+  <text x="388" y="103" font-size="12" text-anchor="end" fill="var(--m-green-ink, #336b40)">on time</text>
+  <rect x="423" y="82" width="201" height="32" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="437" y="103" font-size="12" font-weight="700">0.097 s</text>
+  <text x="610" y="103" font-size="12" text-anchor="end" fill="var(--m-green-ink, #336b40)">on time</text>
+  <text x="16" y="145" font-size="12" fill="var(--m-ink-soft, #4a4a4a)">3</text>
+  <text x="46" y="145" font-size="12" font-weight="700">after suspend</text>
+  <rect x="201" y="124" width="201" height="32" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="215" y="145" font-size="12" font-weight="700">0.297 s</text>
+  <text x="388" y="145" font-size="12" text-anchor="end" fill="var(--m-green-ink, #336b40)">on time</text>
+  <rect x="423" y="124" width="201" height="32" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="437" y="145" font-size="12" font-weight="700">5.059 s</text>
+  <text x="610" y="145" font-size="12" text-anchor="end" fill="var(--m-rose-ink, #b0344d)">late</text>
+  <text x="16" y="187" font-size="12" fill="var(--m-ink-soft, #4a4a4a)">4</text>
+  <text x="46" y="187" font-size="12" font-weight="700">warm</text>
+  <rect x="201" y="166" width="201" height="32" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="215" y="187" font-size="12" font-weight="700">0.101 s</text>
+  <text x="388" y="187" font-size="12" text-anchor="end" fill="var(--m-green-ink, #336b40)">on time</text>
+  <rect x="423" y="166" width="201" height="32" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="437" y="187" font-size="12" font-weight="700">0.093 s</text>
+  <text x="610" y="187" font-size="12" text-anchor="end" fill="var(--m-green-ink, #336b40)">on time</text>
+  <text x="16" y="229" font-size="12" fill="var(--m-ink-soft, #4a4a4a)">5</text>
+  <text x="46" y="229" font-size="12" font-weight="700">after suspend</text>
+  <rect x="201" y="208" width="201" height="32" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="215" y="229" font-size="12" font-weight="700">0.323 s</text>
+  <text x="388" y="229" font-size="12" text-anchor="end" fill="var(--m-green-ink, #336b40)">on time</text>
+  <rect x="423" y="208" width="201" height="32" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="437" y="229" font-size="12" font-weight="700">4.877 s</text>
+  <text x="610" y="229" font-size="12" text-anchor="end" fill="var(--m-rose-ink, #b0344d)">late</text>
+  <text x="16" y="271" font-size="12" fill="var(--m-ink-soft, #4a4a4a)">6</text>
+  <text x="46" y="271" font-size="12" font-weight="700">warm</text>
+  <rect x="201" y="250" width="201" height="32" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="215" y="271" font-size="12" font-weight="700">0.097 s</text>
+  <text x="388" y="271" font-size="12" text-anchor="end" fill="var(--m-green-ink, #336b40)">on time</text>
+  <rect x="423" y="250" width="201" height="32" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="437" y="271" font-size="12" font-weight="700">0.098 s</text>
+  <text x="610" y="271" font-size="12" text-anchor="end" fill="var(--m-green-ink, #336b40)">on time</text>
+  <text x="16" y="313" font-size="12" fill="var(--m-ink-soft, #4a4a4a)">7</text>
+  <text x="46" y="313" font-size="12" font-weight="700">after suspend</text>
+  <rect x="201" y="292" width="201" height="32" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="215" y="313" font-size="12" font-weight="700">0.303 s</text>
+  <text x="388" y="313" font-size="12" text-anchor="end" fill="var(--m-green-ink, #336b40)">on time</text>
+  <rect x="423" y="292" width="201" height="32" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="437" y="313" font-size="12" font-weight="700">4.495 s</text>
+  <text x="610" y="313" font-size="12" text-anchor="end" fill="var(--m-rose-ink, #b0344d)">late</text>
+  <text x="16" y="355" font-size="12" fill="var(--m-ink-soft, #4a4a4a)">8</text>
+  <text x="46" y="355" font-size="12" font-weight="700">warm</text>
+  <rect x="201" y="334" width="201" height="32" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="215" y="355" font-size="12" font-weight="700">0.092 s</text>
+  <text x="388" y="355" font-size="12" text-anchor="end" fill="var(--m-green-ink, #336b40)">on time</text>
+  <rect x="423" y="334" width="201" height="32" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="437" y="355" font-size="12" font-weight="700">0.088 s</text>
+  <text x="610" y="355" font-size="12" text-anchor="end" fill="var(--m-green-ink, #336b40)">on time</text>
+</svg>

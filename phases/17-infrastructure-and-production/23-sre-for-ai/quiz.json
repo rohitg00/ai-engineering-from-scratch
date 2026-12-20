@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "What multi-agent shape does the lesson recommend for AI SRE?",
       "options": [
-        "Supervisor agent that breaks the incident into sub-queries for specialized log, metric, and runbook agents, then synthesizes and presents to a human",
-        "One monolithic agent owning everything",
-        "Random selection of one of three agents",
-        "Two agents in series with no supervisor"
+        "Random selection of one of three specialist agents per incident, with no synthesis or review step",
+        "A supervisor splits the incident across log, metric and runbook agents, then synthesizes for a human",
+        "One monolithic agent owning log search, metric queries, runbook lookup and remediation in one prompt",
+        "Two agents in series with no supervisor, the first one passing its raw output to the second"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "Which auto-remediation set does the lesson call safe?",
       "options": [
-        "Modifying IAM policies",
-        "Altering databases",
-        "Re-architecting service topology",
-        "Restart pod, revert a specific deploy, scale a pool within pre-approved bounds, enable a pre-approved feature flag"
+        "Modifying IAM policies to grant the agent whatever extra access an incident needs at the time",
+        "Altering databases by running schema fixes and data repairs the agent proposes during triage",
+        "Re-architecting service topology by moving services between clusters to relieve load",
+        "Restart a pod, revert a specific deploy, scale a pool within bounds, enable a pre-approved flag"
       ],
       "correct": 3,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "How does NeuBird Hawkeye use adversarial evaluation to filter hallucinated root causes?",
       "options": [
-        "Picks the higher-confidence model's answer always",
-        "Runs the same model twice on the same input",
-        "Two models independently analyze the same incident; agreement = high confidence, disagreement = escalate to human with both hypotheses",
-        "Uses GAN-style training"
+        "Picks the higher-confidence model's answer always, then discards the other model's analysis entirely",
+        "Runs the same model twice on the same input and keeps the root cause both runs repeat",
+        "Two models analyze independently; agreement is high confidence, disagreement escalates to a human",
+        "Uses GAN-style training, with a generator model that learns to fool a root-cause discriminator"
       ],
       "correct": 2,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does operational memory solve in AI SRE?",
       "options": [
-        "Loss of tribal knowledge when teams turn over — runbooks and post-mortems live in a vector DB that agents retrieve on every incident",
-        "Network egress filtering",
-        "Cold start of inference pods",
-        "Token cost attribution"
+        "Loss of tribal knowledge on turnover: runbooks and post-mortems sit in a vector DB agents query",
+        "Network egress filtering, by remembering which outbound domains each past incident needed to reach",
+        "Cold start of inference pods, by keeping model weights warm in memory between separate incidents",
+        "Token cost attribution, by remembering which team each model call should be billed to across sessions"
       ],
       "correct": 0,
       "explanation": ""
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "What MIT 2025 result does the lesson cite for pre-incident prediction?",
       "options": [
-        "Predictions remain unsolved",
+        "Predictions remain unsolved, with no model beating a simple threshold alert",
         "100% prediction with 1-second lead",
-        "89% of outages predicted 10-15 minutes early using logs + GPU temps + API error patterns",
+        "89% of outages predicted 10-15 minutes early from logs, GPU temps, API errors",
         "10% with no lead time"
       ],
       "correct": 2,
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What operational constraint does the lesson stress about predictive detection?",
       "options": [
-        "Predictions replace runbooks",
-        "Predictions without actuation are just dashboards — the operational question is what action (pre-drain, page, auto-scale) the prediction triggers",
+        "Predictions replace runbooks, since a predicted failure no longer needs a written procedure",
+        "Predictions without actuation are just dashboards; the question is which action they trigger",
         "Predictions should never be wired to action",
-        "Predictions are always accurate"
+        "Predictions are accurate, so a human just needs to confirm each alert before it pages"
       ],
       "correct": 1,
       "explanation": ""

@@ -1,0 +1,78 @@
+{
+  "lesson": "36-rag-and-agent-evaluation",
+  "title": "Evaluate RAG Pipelines and Agent Trajectories",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Retrieval recall is high but faithfulness is low. Where is the problem?",
+      "options": [
+        "Chunking",
+        "Generation grounding",
+        "Vector store sharding",
+        "Embedding dimension"
+      ],
+      "correct": 1,
+      "explanation": "The right passages arrived, so the model is not staying grounded in them."
+    },
+    {
+      "stage": "check",
+      "question": "Which AgentCore Evaluations level measures whether all user goals were met?",
+      "options": [
+        "Episode",
+        "Span",
+        "Session",
+        "Tool"
+      ],
+      "correct": 2,
+      "explanation": "Goal success rate is a session-level evaluator judged against assertions."
+    },
+    {
+      "stage": "check",
+      "question": "Tool selection accuracy is low. What should you fix first?",
+      "options": [
+        "Cache TTL",
+        "Output length",
+        "Tool parameters, before tool selection",
+        "Tool selection, before tool parameters"
+      ],
+      "correct": 3,
+      "explanation": "Parameter accuracy only matters once the correct tool is chosen."
+    },
+    {
+      "stage": "check",
+      "question": "Identity must be verified before any claim lookup. Which trajectory match fits?",
+      "options": [
+        "Exact-order match",
+        "Random sampling of tool calls",
+        "Any-order match",
+        "No trajectory check"
+      ],
+      "correct": 0,
+      "explanation": "Order matters, and in-order matching would accept a lookup before verification, so the check must use exact order."
+    },
+    {
+      "stage": "post",
+      "question": "An agent reaches correct answers but uses 12 tool calls where 3 suffice. What is the issue?",
+      "options": [
+        "A retrieval miss on every turn",
+        "Cost and latency inefficiency",
+        "A safety violation",
+        "A KMS error"
+      ],
+      "correct": 1,
+      "explanation": "Extra steps cost tokens and time even when the answer is right."
+    },
+    {
+      "stage": "post",
+      "question": "When should the agent regression suite run?",
+      "options": [
+        "Only at launch",
+        "Once a year",
+        "On every prompt, tool, model, or retrieval change",
+        "Only after incidents that customers report to support"
+      ],
+      "correct": 2,
+      "explanation": "Running on each change catches regressions before release."
+    }
+  ]
+}

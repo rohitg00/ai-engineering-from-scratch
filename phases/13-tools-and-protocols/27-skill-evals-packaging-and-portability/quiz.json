@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Which evaluation set best reveals whether a skill description over-triggers in the lesson model?",
       "options": [
-        "Clear positive prompts plus semantically close prompts that should remain negative",
-        "Only one successful end-to-end demonstration",
-        "A list of supported file extensions",
-        "Only prompts copied from the skill name"
+        "Clear positive prompts plus close prompts that should stay negative",
+        "One successful end-to-end demonstration on the author's host",
+        "A list of supported file extensions and the host versions tested",
+        "Only prompts copied word for word from the skill name and body"
       ],
       "correct": 0,
       "explanation": "Easy positives measure whether the intended task can trigger. Near-miss negatives measure whether adjacent tasks trigger incorrectly, which is necessary to calculate false positives and precision."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why compare baseline and with-skill artifacts using the same assertions?",
       "options": [
-        "To guarantee the skill works in every host",
-        "To remove the need for trigger tests",
-        "To let the skill modify the expected result during evaluation",
-        "To measure whether the skill improves the task output rather than merely activating"
+        "To guarantee the skill works in every host that can load the bundle",
+        "To remove the need for trigger tests and structural lint checks later",
+        "To let the skill modify the expected result while the evaluation runs",
+        "To measure whether the skill improves output, not just whether it activates"
       ],
       "correct": 3,
       "explanation": "Activation is not the outcome. A shared artifact contract tests whether loading the skill changes required headings, evidence, schema, or forbidden content while keeping the measurement comparable to baseline."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "A host loads SKILL.md but drops `references/` and `scripts/` during installation. How should a portability matrix classify a bundle that requires both?",
       "options": [
-        "Native, because the frontmatter loaded",
-        "Adapter required, with the missing companion-file and script capabilities listed",
-        "Unsupported, even if an adapter could preserve files",
-        "Guaranteed portable after renaming the directory"
+        "Native, because the frontmatter loaded and the body was read correctly",
+        "Adapter required, with the missing file and script capabilities listed",
+        "Unsupported, even if an adapter could preserve the files and scripts",
+        "Guaranteed portable after renaming the directory to match the skill name"
       ],
       "correct": 1,
       "explanation": "The host understands the core file, so it is not wholly unsupported. It still cannot satisfy the package's declared requirements natively, and the matrix should name the exact adapter work instead of flattening portability to yes or no."
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "What does a repeated-run rate add beyond one passing trigger evaluation?",
       "options": [
-        "A replacement for structural package lint",
-        "Permission for the skill to execute bundled scripts",
+        "A replacement for structural package lint and trigger-case design",
+        "Permission for the skill to execute bundled scripts without review",
         "Evidence about consistency across multiple executions of each case",
-        "A universal host invocation command"
+        "A universal host invocation command shared by every agent host"
       ],
       "correct": 2,
       "explanation": "A single run can hide nondeterminism. Per-case repeated-run rates reveal flaky activation or artifact production, while structural lint, runtime permissions, and host adapters remain separate concerns."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which release gate is most complete for an Agent Skill bundle?",
       "options": [
-        "The bundle has many reference files and a long description",
-        "The skill works on the author's machine without a baseline",
-        "SKILL.md exists and one positive prompt activates it",
-        "All six layers pass, local captured-mode values have matching source-bound digests, and an out-of-bundle trusted attestation binds the complete evidence root"
+        "The bundle has many reference files, a long description, and passes structural lint on the author's machine",
+        "The skill works on the author's machine, has no baseline run, and one positive prompt activates it",
+        "SKILL.md exists, the frontmatter validates, and one positive prompt activates it on the author's host",
+        "All six layers pass, digests match their sources, and a trusted external attestation binds the evidence root"
       ],
       "correct": 3,
       "explanation": "The six layers are package structure; trigger routing with precision, recall, and repeated-run stability; instruction and artifact behavior; script correctness; safety and authority; and packaging plus portability, including a manifest-verified clean install. Every layer must pass. Source-bound local digests detect mismatches but can be recomputed with relabeled fixtures, so production readiness also requires an external attestation whose exact trusted SHA-256 binds the complete evidence root."

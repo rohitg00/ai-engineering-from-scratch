@@ -1,6 +1,6 @@
 title: how to start on a shared machine with unified memory
 source: manuals/sglang-101/sections/3-2-mem-fraction-static-and-startup-sizing.md
-lines: 146-146
+lines: 148-148
 lang: text
 note: Four steps in one paragraph.
 ---

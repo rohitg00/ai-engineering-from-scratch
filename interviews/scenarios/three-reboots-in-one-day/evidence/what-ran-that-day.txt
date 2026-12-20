@@ -1,6 +1,6 @@
 title: what the manual records about the load of that day and the guard
 source: manuals/sglang-101/sections/7-2-sglang-as-an-rl-rollout-engine.md
-lines: 172-174
+lines: 191-193
 lang: text
 note: Read the share of time the container spent paused, and which numbers the authors still trust.
 ---

@@ -1,6 +1,6 @@
 title: the shared-prefix benchmark: four groups of 16 prompts with one system prompt each
 source: manuals/sglang-101/sections/3-3-radixcache.md
-lines: 9-11
+lines: 11-13
 lang: text
 note: Read the second paragraph.
 ---

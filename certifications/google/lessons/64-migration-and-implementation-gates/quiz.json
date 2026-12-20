@@ -1,0 +1,79 @@
+{
+  "lesson": "64-migration-and-implementation-gates",
+  "title": "Ship a Cloud Migration with Evidence Gates",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is a green transfer job insufficient to show?",
+      "options": [
+        "A task completed execution",
+        "A transfer yielded a result",
+        "A transfer was attempted",
+        "Source records reconcile"
+      ],
+      "correct": 3,
+      "explanation": "Completion is operational evidence, not proof that business records agree across systems."
+    },
+    {
+      "stage": "check",
+      "question": "Which approach supports old clients during an API migration?",
+      "options": [
+        "Introduce compatible fields first",
+        "Require all clients to upgrade now",
+        "Change response types in place",
+        "Delete old fields before testing"
+      ],
+      "correct": 0,
+      "explanation": "Compatible expansion gives consumers time to migrate without an abrupt break."
+    },
+    {
+      "stage": "check",
+      "question": "What should remain identical between staging and promotion?",
+      "options": [
+        "All environment-specific routing",
+        "Total destination storage size",
+        "End-user usage volume",
+        "Approved build artifact digest"
+      ],
+      "correct": 3,
+      "explanation": "The tested bits should be the deployed bits even though environment configuration differs."
+    },
+    {
+      "stage": "check",
+      "question": "A Pub/Sub emulator test passes. Which claim still needs validation?",
+      "options": [
+        "Test harness invocation details",
+        "Live IAM and resource limits",
+        "Local serialization handling",
+        "The fixture payload's format"
+      ],
+      "correct": 1,
+      "explanation": "Emulators help test protocol behavior locally, but do not prove production authorization or limits."
+    },
+    {
+      "stage": "post",
+      "question": "When testing writes clients may retry, what should you verify?",
+      "options": [
+        "Retries reserve a second storage tier",
+        "Retries always omit operation IDs",
+        "Retries do not duplicate effects",
+        "Retries always bypass the gateway"
+      ],
+      "correct": 2,
+      "explanation": "Stable operation identity and idempotency protect against duplicate effects after timeouts."
+    },
+    {
+      "stage": "post",
+      "question": "What happens before traffic rollback if the destination accepted writes?",
+      "options": [
+        "Disable validation for the window",
+        "Reconcile changes to the old writer",
+        "Remove destination logs now",
+        "Reset only the DNS TTL"
+      ],
+      "correct": 1,
+      "explanation": "The legacy authority must account for acknowledged destination updates before writes return."
+    }
+  ]
+}

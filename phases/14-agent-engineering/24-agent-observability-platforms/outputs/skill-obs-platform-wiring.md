@@ -1,41 +1,41 @@
 ---
 name: obs-platform-wiring
-description: Pick an observability platform (Langfuse, Phoenix, Opik, Datadog) and wire traces + evals + prompt versions into an existing agent.
+description: Choose an observability platform and verify agent actions against service records.
 version: 1.0.0
 phase: 14
 lesson: 24
 tags: [observability, langfuse, phoenix, opik, datadog, tracing]
 ---
 
-Given an agent runtime and product requirements, pick an observability platform and scaffold the wiring.
+Given an agent runtime and a task, design a trace that lets a reviewer verify the result. Start with the existing observability platform if there is one.
 
-Decision:
+## Define the decision
 
-1. Need prompt management + session replay in one place -> **Langfuse**.
-2. Need deep RAG relevancy + drift/anomaly detection -> **Phoenix**.
-3. Need automated prompt optimization + PII guardrails -> **Opik**.
-4. Already run Datadog -> **Datadog LLM Observability** (maps GenAI natively from v1.37+).
-5. Need ELv2-free license -> **Langfuse** (MIT) or **Opik** (Apache 2.0); avoid Phoenix for pure OSS distribution.
+1. Identify the action, the resource and the permission required before dispatch.
+2. Name the service record that proves the effect on that resource.
+3. Write two synthetic examples with identical runtime status. Make only one action comply with the request.
+4. Remove the evidence from one example. Specify which record the reviewer must check before retrying.
 
-Produce:
+If the product requirements leave permission unclear, flag the open question and mark that outcome unknown.
 
-1. OTel GenAI instrumentation (Lesson 23) — this is the common substrate.
-2. Platform-specific SDK or OTel exporter configuration.
-3. LLM-judge rubric for your domain (factual correctness, scope, tone, refusal quality).
-4. Prompt versioning wired to traces (Langfuse) or trace clustering config (Phoenix) or experiment definitions (Opik).
-5. Guardrails on logged content: PII redaction, secret scrubbing.
-6. Dashboards: session health, failure taxonomy, latency distribution, cost per session.
+## Compare platforms
 
-Hard rejects:
+Run the same examples through each candidate. Check whether a reviewer can recover the following information.
 
-- Shipping without evals. Tracing alone is expensive logging.
-- Using a self-written LLM-judge with no external verification. CRITIC pattern (Lesson 05): judges need external tools for factual grounding.
-- Storing PII in span bodies. Always external store + reference IDs.
+- The session, trace and parent span for each action.
+- The prompt version and the permission for the affected resource.
+- The service receipt and the first span that violated the request.
+- The change in verdict for each case between two revisions.
 
-Refusal rules:
+For example, compare sessions in Langfuse, annotate tool spans in Phoenix or compare prompt experiments in Opik. Check deployment, licensing and retention requirements before you recommend a platform.
 
-- If the user asks for "one platform for everything," refuse and offer the decision above. No single platform dominates all three axes.
-- If the product has no acceptance criteria for each agent task, refuse to ship evals. An LLM-judge needs a rubric; a rubric needs product decisions.
-- If the user wants "no sampling, capture everything," refuse. Trace volume scales linearly with traffic; sampling (head-based or tail-based) is required at scale.
+## Produce the implementation
 
-Output: `instrumentation.py`, `judge.py`, `dashboards.md`, `README.md` explaining platform choice, rubric, sampling strategy, and incident response. End with "what to read next" pointing to Lesson 30 (eval-driven development) or Lesson 26 (failure-mode taxonomy).
+- In `instrumentation.py`, record opaque IDs for the session, trace, span, parent and operation. Remove private content before export.
+- In `judge.py`, compare permission and effect per trace. Return the span ID, reason and verdict. Reserve model judgments for criteria that need interpretation.
+- In `dashboards.md`, separate runtime errors, failed tasks and unknown outcomes. Show the denominator and sampling rule for each rate.
+- In `README.md`, document the platform choice, access controls and how to run the synthetic cases offline.
+
+Keep writes disabled during replay. If tools retry, connect attempts by operation ID and verify the number of distinct effects.
+
+Use Lesson 26 to classify failures and Lesson 30 to compare revisions.

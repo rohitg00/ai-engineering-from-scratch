@@ -1,0 +1,79 @@
+{
+  "lesson": "120-data-system-design",
+  "title": "Design a Governed Data Platform",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does the fraud training data's recovery point objective limit?",
+      "options": [
+        "Maximum time before access returns",
+        "The maximum amount of lost history",
+        "Expected delay in scheduled loads",
+        "Percent of jobs meeting deadlines"
+      ],
+      "correct": 1,
+      "explanation": "The recovery point objective describes lost history; elapsed recovery time is the RTO."
+    },
+    {
+      "stage": "check",
+      "question": "Which principal normally queries only the curated dataset?",
+      "options": [
+        "The backup restoration worker",
+        "The raw transformation worker",
+        "The curated-data reporting consumer",
+        "The landing-data writer"
+      ],
+      "correct": 2,
+      "explanation": "A reporting principal should receive the narrow interface required by its job, not general raw-table access."
+    },
+    {
+      "stage": "check",
+      "question": "A replica mirrored a bad delete. What capability should be exercised next?",
+      "options": [
+        "Repeat the bad write against staging",
+        "Raise the warehouse's query capacity",
+        "Add a replica",
+        "Restore a known clean backup"
+      ],
+      "correct": 3,
+      "explanation": "An independent clean version can restore history that synchronized copies have already lost."
+    },
+    {
+      "stage": "check",
+      "question": "Where should temporary staging be checked for residency?",
+      "options": [
+        "Only for data encrypted with Google keys",
+        "Only if the final dataset is multi-regional",
+        "Along with results, backups, and source data",
+        "Only after the final report has been published"
+      ],
+      "correct": 2,
+      "explanation": "Temporary data is still within the obligation when it contains protected records."
+    },
+    {
+      "stage": "post",
+      "question": "A read-only report user can query raw tables. What changes first?",
+      "options": [
+        "Remove the inherited raw grant",
+        "Add a report filter",
+        "Increase the catalog scan frequency",
+        "Change the encryption key schedule"
+      ],
+      "correct": 0,
+      "explanation": "A view cannot constrain a principal who already has direct access to its underlying source."
+    },
+    {
+      "stage": "post",
+      "question": "Which measurement directly shows consumer freshness?",
+      "options": [
+        "Expected partitions visible by deadline",
+        "Total bytes retained in backup copies",
+        "Service identities with current tokens",
+        "Worker processes available at midnight"
+      ],
+      "correct": 0,
+      "explanation": "The partition indicator measures when users can actually query the data product."
+    }
+  ]
+}

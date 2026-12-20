@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Claude certification curriculum sources and assessments.
+"""Validate certification curriculum sources and assessments.
 
 Usage:
     python3 scripts/audit_certifications.py
@@ -33,7 +33,7 @@ PUBLIC_CERT_PAGES = (
     ROOT / "site" / "assessment.html",
 )
 
-LESSON_NAME_RE = re.compile(r"^[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*$")
+LESSON_NAME_RE = re.compile(r"^[0-9]{2,3}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FIELD_RE = re.compile(r"^\*\*(?P<name>[^*]+):\*\*\s*(?P<value>.+)$", re.MULTILINE)
 H1_RE = re.compile(r"^#\s+\S", re.MULTILINE)
@@ -153,6 +153,348 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         },
         "figureRuntime": "site/figures-mcpa-certifications.js",
         "lessonRefPrefix": "certifications/mcpa/lessons/",
+    },
+    "google": {
+        "entity": "google",
+        "commonFacts": {},
+        "examFacts": {
+            "google-pca": {"questionCount": "50–60", "timeLimitMinutes": 120, "feeUsd": 200, "validityMonths": 24},
+            "google-paa": {"items": 55, "questionCount": "50–60", "timeLimitMinutes": 120, "feeUsd": 200},
+            "google-devops": {"items": 50, "timeLimitMinutes": 120, "feeUsd": 200, "validityMonths": 24},
+        },
+        "expectedFigures": {
+            "00": "google-00-gen-ai-limits",
+            "01": "google-01-gemini-model-fit",
+            "02": "google-02-prompt-sampling",
+            "03": "google-03-grounding-rag",
+            "04": "google-04-eval-hitl-gate",
+            "05": "google-05-saif-governance",
+            "20": "google-20-agent-patterns",
+            "21": "google-21-low-code-workflow",
+            "22": "google-22-enterprise-data",
+            "23": "google-23-coding-sandbox",
+            "24": "google-24-skills-precedence",
+            "25": "google-25-mcp-contract",
+            "26": "google-26-adk-lifecycle",
+            "27": "google-27-session-memory",
+            "28": "google-28-multimodal-pipeline",
+            "29": "google-29-a2a-handoff",
+            "30-agent-runtime-deployment": "google-30-runtime-choice",
+            "31-cloud-run-deployment": "google-31-cloud-run-scale",
+            "32-agent-evaluation-datasets-and-rubrics": "google-32-eval-rubric",
+            "33-regression-testing-and-trace-debugging": "google-33-trace-debug",
+            "34-latency-cost-and-rollout-controls": "google-34-cost-rollout",
+            "35": "google-35-identity-pab",
+            "36": "google-36-model-armor",
+            "37": "google-37-governance-audit",
+            "38": "google-38-capstone-adk-mcp",
+            "30-google-cloud-product-selection": "google-30-product-selection",
+            "31-use-case-and-workflow-prioritization": "google-31-use-case-priority",
+            "32-adoption-and-change-management": "google-32-adoption-change",
+            "33-business-value-and-success-metrics": "google-33-business-value",
+            "34-leader-rollout-strategy-capstone": "google-34-leader-capstone",
+            "40": "google-40-project-setup",
+            "41": "google-41-compute-fit",
+            "42": "google-42-data-placement",
+            "43": "google-43-network-plan",
+            "44": "google-44-operations",
+            "45": "google-45-iam",
+            "46": "google-46-mcp-release",
+            "60": "google-60-architecture-requirements-and-tradeoffs",
+            "61": "google-61-hybrid-infrastructure-and-ai-workloads",
+            "62": "google-62-cloud-trust-boundaries-and-compliance",
+            "63": "google-63-process-optimization-and-cost",
+            "64": "google-64-migration-and-implementation-gates",
+            "65": "google-65-reliability-and-operations",
+            "66": "google-66-cloud-architecture-packet-capstone",
+            "80": "google-80-lifecycle",
+            "81": "google-81-low-code",
+            "82": "google-82-data-lineage",
+            "83": "google-83-training",
+            "84": "google-84-serving",
+            "85": "google-85-pipeline",
+            "86": "google-86-monitoring",
+            "87": "google-87-release",
+            "100": "google-100-org-policy",
+            "101": "google-101-supply-chain",
+            "102": "google-102-progressive-release",
+            "103": "google-103-error-budget",
+            "104": "google-104-correlated-telemetry",
+            "105": "google-105-unit-economics",
+            "119": "google-119-release-capstone",
+            "120": "google-120-data-system-design",
+            "121": "google-121-data-migration-validation",
+            "122": "google-122-batch-data-pipelines",
+            "123": "google-123-streaming-data-pipelines",
+            "124": "google-124-data-storage-selection",
+            "125": "google-125-warehouse-and-lake-design",
+            "126": "google-126-analytics-and-data-sharing",
+            "127": "google-127-data-for-ml-and-rag",
+            "128": "google-128-data-workload-operations",
+            "139": "google-139-data-platform-capstone",
+        },
+        "figureRuntime": "site/figures-google-certifications.js",
+        "lessonRefPrefix": "certifications/google/lessons/",
+    },
+    "aws": {
+        "entity": "aws",
+        "commonFacts": {},
+        "examFacts": {
+            "aws-mla-c02": {
+                "items": 85,
+                "timeLimitMinutes": 170,
+                "feeUsd": 75,
+                "validityMonths": 36,
+                "guideVersion": "MLA-C02",
+            },
+            "aws-aip": {
+                "items": 75,
+                "timeLimitMinutes": 180,
+                "feeUsd": 300,
+                "passingScaledScore": 750,
+                "scoreScale": "100-1000",
+                "validityMonths": 36,
+            },
+            "aws-aib-c01": {"items": 85, "timeLimitMinutes": 170, "feeUsd": 50},
+            "aws-saa-c03": {"items": 65, "timeLimitMinutes": 130, "feeUsd": 150, "passingScaledScore": 720, "validityMonths": 36},
+            "aws-soa-c03": {
+                "items": 65,
+                "scoredItems": 50,
+                "unscoredItems": 15,
+                "timeLimitMinutes": 130,
+                "passingScaledScore": 720,
+                "feeUsd": 150,
+            },
+            "aws-scs-c03": {"items": 65, "timeLimitMinutes": 170, "feeUsd": 300, "passingScaledScore": 750, "validityMonths": 36},
+            "aws-dea-c01": {
+                "items": 65,
+                "timeLimitMinutes": 130,
+                "feeUsd": 150,
+                "passingScaledScore": 720,
+                "scoreScale": "100-1000",
+                "validityMonths": 36,
+            },
+            "aws-dop-c02": {
+                "items": 75,
+                "scoredItems": 65,
+                "unscoredItems": 10,
+                "timeLimitMinutes": 180,
+                "feeUsd": 300,
+                "passingScaledScore": 750,
+                "guideVersion": "1.6",
+            },
+            "aws-dva-c03": {"items": 65, "timeLimitMinutes": 130, "feeUsd": 150, "passingScaledScore": 720, "validityMonths": 36},
+        },
+        "expectedFigures": {
+            "00": "aws-00-exam-guides-and-versions",
+            "01": "aws-01-aws-service-glossary",
+            "02": "aws-02-accounts-and-regions",
+            "03": "aws-03-iam-and-temporary-credentials",
+            "04": "aws-04-cost-guardrails",
+            "05": "aws-05-teardown-and-evidence",
+            "06": "aws-06-bedrock-fundamentals",
+            "07": "aws-07-model-selection",
+            "08": "aws-08-offline-simulator-harness",
+            "09": "aws-09-shared-responsibility",
+            "55": "aws-mla-55-batch-and-stream-ingestion",
+            "56": "aws-mla-56-data-layout-and-vector-stores",
+            "57": "aws-mla-57-feature-transforms-and-parity",
+            "58": "aws-mla-58-prepare-documents-and-embeddings",
+            "59": "aws-mla-59-foundation-model-training-data",
+            "60": "aws-mla-60-data-quality-leakage-and-bias",
+            "61": "aws-mla-61-choose-modeling-approaches",
+            "62": "aws-mla-62-training-and-hyperparameter-tuning",
+            "63": "aws-mla-63-prompting-and-model-customization",
+            "64": "aws-mla-64-retrieval-and-embedding-optimization",
+            "65": "aws-mla-65-model-evaluation-and-registry",
+            "66": "aws-mla-66-human-and-rag-evaluation",
+            "67": "aws-mla-67-inference-modes-and-rollouts",
+            "68": "aws-mla-68-foundation-model-hosting-and-capacity",
+            "69": "aws-mla-69-knowledge-base-indexing-and-refresh",
+            "70": "aws-mla-70-agent-deployment-and-state",
+            "71": "aws-mla-71-sagemaker-pipelines-and-orchestration",
+            "72": "aws-mla-72-release-gates-for-ml-and-ai",
+            "73": "aws-mla-73-drift-alerts-and-response",
+            "74": "aws-mla-74-agent-and-foundation-model-observability",
+            "75": "aws-mla-75-endpoint-scaling-and-training-cost",
+            "76": "aws-mla-76-agent-token-and-vector-cost",
+            "77": "aws-mla-77-workload-identity-and-networking",
+            "78": "aws-mla-78-guardrails-scans-and-audit-evidence",
+            "79": "aws-mla-79-operate-an-existing-ml-workflow",
+            "80": "aws-80-aib-exam-and-decision-brief",
+            "81": "aws-81-ai-literacy-and-solution-fit",
+            "82": "aws-82-genai-adaptation-and-evaluation",
+            "83": "aws-83-ai-portfolio-and-sourcing",
+            "84": "aws-84-ai-business-value-and-roi",
+            "85": "aws-85-responsible-ai-and-human-oversight",
+            "86": "aws-86-ai-governance-and-risk",
+            "87": "aws-87-ai-readiness-and-data-foundations",
+            "88": "aws-88-ai-adoption-and-scaling",
+            "89": "aws-89-ai-strategy-capstone",
+            "10": "aws-10-aip-exam-blueprint-and-route",
+            "11": "aws-11-genai-solution-design",
+            "12": "aws-12-dynamic-model-routing-and-switching",
+            "13": "aws-13-cross-region-resilience",
+            "14": "aws-14-custom-model-lifecycle",
+            "15": "aws-15-data-validation-and-multimodal-inputs",
+            "16": "aws-16-vector-store-design",
+            "17": "aws-17-chunking-embeddings-and-hybrid-search",
+            "18": "aws-18-query-handling-and-retrieval-access",
+            "19": "aws-19-prompt-management-and-governance",
+            "20": "aws-20-strands-agents-and-agent-squad",
+            "21": "aws-21-safeguarded-agent-workflows",
+            "22": "aws-22-mcp-servers-on-lambda-and-ecs",
+            "23": "aws-23-agentcore-runtime-gateway-memory",
+            "24": "aws-24-fm-api-integration-patterns",
+            "25": "aws-25-model-deployment-and-capacity",
+            "26": "aws-26-enterprise-integration-architecture",
+            "27": "aws-27-bedrock-guardrails",
+            "28": "aws-28-prompt-injection-and-output-validation",
+            "29": "aws-29-data-security-and-privacy",
+            "30": "aws-30-ai-governance-and-responsible-ai",
+            "31": "aws-31-genai-monitoring-and-observability",
+            "32": "aws-32-token-and-cost-optimization",
+            "33": "aws-33-latency-and-throughput-optimization",
+            "34": "aws-34-retrieval-and-pipeline-performance",
+            "35": "aws-35-genai-evaluation-systems",
+            "36": "aws-36-rag-and-agent-evaluation",
+            "37": "aws-37-troubleshooting-genai-applications",
+            "38": "aws-38-aip-scenario-strategy-and-review",
+            "39": "aws-39-agentcore-agent-capstone",
+            "100": "aws-100-architecture-decisions",
+            "101": "aws-101-federation-and-roles",
+            "102": "aws-102-private-network-paths",
+            "103": "aws-103-data-and-key-controls",
+            "104": "aws-104-ingress-and-edge-protection",
+            "105": "aws-105-queues-events-and-workflows",
+            "106": "aws-106-multi-az-availability",
+            "107": "aws-107-backup-and-disaster-recovery",
+            "108": "aws-108-scaling-and-load-distribution",
+            "109": "aws-109-storage-access-patterns",
+            "110": "aws-110-elastic-compute",
+            "111": "aws-111-relational-data-performance",
+            "112": "aws-112-key-value-and-cache",
+            "113": "aws-113-regional-and-global-networking",
+            "114": "aws-114-ingestion-and-transformation",
+            "115": "aws-115-storage-lifecycle-economics",
+            "116": "aws-116-compute-purchasing",
+            "117": "aws-117-database-cost-models",
+            "118": "aws-118-network-cost-models",
+            "119": "aws-119-observability-and-budget-guardrails",
+            "120": "aws-120-architecture-tradeoff-review",
+            "121": "aws-121-mcp-service-capstone",
+            "200": "aws-200-cloudops-operator-workflow",
+            "201": "aws-201-cloudwatch-metrics-logs-and-alarms",
+            "202": "aws-202-incident-remediation-and-performance",
+            "203": "aws-203-elasticity-and-high-availability",
+            "204": "aws-204-backup-restore-and-disaster-recovery",
+            "205": "aws-205-cloudformation-and-safe-provisioning",
+            "206": "aws-206-systems-manager-and-staged-rollouts",
+            "207": "aws-207-identity-and-compliance-evidence",
+            "208": "aws-208-data-protection-and-key-operations",
+            "209": "aws-209-vpc-connectivity-and-troubleshooting",
+            "210": "aws-210-dns-and-content-delivery",
+            "219": "aws-219-cloudops-incident-capstone",
+            "240": "aws-240-scs-c03-blueprint-and-study-plan",
+            "241": "aws-241-organization-logging-and-log-troubleshooting",
+            "242": "aws-242-threat-detection-and-findings",
+            "243": "aws-243-incident-response-readiness",
+            "244": "aws-244-forensics-containment-and-recovery",
+            "245": "aws-245-edge-protection-and-waf",
+            "246": "aws-246-compute-hardening-and-vulnerability-management",
+            "247": "aws-247-generative-ai-application-guardrails",
+            "248": "aws-248-network-security-controls",
+            "249": "aws-249-authentication-and-temporary-credentials",
+            "250": "aws-250-authorization-and-policy-evaluation",
+            "251": "aws-251-data-in-transit-and-private-access",
+            "252": "aws-252-kms-keys-and-encryption-at-rest",
+            "253": "aws-253-secrets-integrity-and-retention",
+            "254": "aws-254-multi-account-governance",
+            "255": "aws-255-secure-deployment-and-compliance-evidence",
+            "256": "aws-256-security-specialty-capstone",
+            "150": "aws-150-sap-c03-architecture-review",
+            "151": "aws-151-event-driven-and-container-platforms",
+            "152": "aws-152-bedrock-rag-and-inference",
+            "153": "aws-153-agentcore-and-human-approval",
+            "154": "aws-154-hybrid-connectivity-and-transit",
+            "155": "aws-155-storage-data-and-database-boundaries",
+            "156": "aws-156-identity-and-key-separation",
+            "157": "aws-157-organization-governance-and-audit",
+            "158": "aws-158-compliance-and-protection-controls",
+            "159": "aws-159-compute-and-inference-unit-economics",
+            "160": "aws-160-network-and-storage-economics",
+            "161": "aws-161-cost-allocation-and-lifecycle",
+            "162": "aws-162-migration-waves-and-cutover",
+            "163": "aws-163-disaster-recovery-and-backup",
+            "164": "aws-164-continuity-and-failure-experiments",
+            "165": "aws-165-infrastructure-delivery-and-rollback",
+            "166": "aws-166-observability-evaluation-and-remediation",
+            "167": "aws-167-solution-architecture-packet",
+            "175": "aws-175-dea-exam-blueprint",
+            "176": "aws-176-batch-ingestion-and-cdc",
+            "177": "aws-177-streaming-and-checkpoints",
+            "178": "aws-178-transform-and-publish",
+            "179": "aws-179-orchestration-and-recovery",
+            "180": "aws-180-data-store-selection",
+            "181": "aws-181-catalog-and-partitions",
+            "182": "aws-182-data-lifecycle-and-warehouse-loading",
+            "183": "aws-183-schema-evolution-and-lineage",
+            "184": "aws-184-sql-and-query-efficiency",
+            "185": "aws-185-pipeline-observability",
+            "186": "aws-186-data-quality-gates",
+            "187": "aws-187-data-access-and-encryption",
+            "188": "aws-188-audit-and-privacy",
+            "189": "aws-189-retrieval-ready-documents",
+            "199": "aws-199-rag-data-pipeline-capstone",
+            "220": "aws-220-dop-orientation-and-glossary",
+            "221": "aws-221-delivery-pipelines",
+            "222": "aws-222-test-gates-and-artifacts",
+            "223": "aws-223-progressive-deployments",
+            "224": "aws-224-infrastructure-lifecycle",
+            "225": "aws-225-multi-account-and-fleet-automation",
+            "226": "aws-226-availability-and-scaling",
+            "227": "aws-227-disaster-recovery",
+            "228": "aws-228-telemetry-and-log-analysis",
+            "229": "aws-229-alarms-and-observability",
+            "230": "aws-230-event-driven-remediation",
+            "231": "aws-231-incident-triage",
+            "232": "aws-232-security-and-compliance-automation",
+            "233": "aws-233-devops-release-capstone",
+            "130": "aws-130-dva-c03-exam-map",
+            "131": "aws-131-decoupling-and-event-patterns",
+            "132": "aws-132-sdk-retries-and-idempotency",
+            "133": "aws-133-api-gateway-validation-and-stages",
+            "134": "aws-134-streaming-data-with-kinesis",
+            "135": "aws-135-lambda-configuration-and-vpc",
+            "136": "aws-136-lambda-event-sources-and-failures",
+            "137": "aws-137-dynamodb-keys-and-access-patterns",
+            "138": "aws-138-caching-and-data-lifecycle",
+            "139": "aws-139-application-auth-and-federation",
+            "140": "aws-140-encryption-and-sensitive-data",
+            "141": "aws-141-securing-ai-service-integrations",
+            "142": "aws-142-packaging-and-environment-config",
+            "143": "aws-143-tests-events-and-ai-assisted-development",
+            "144": "aws-144-container-images-and-orchestration",
+            "145": "aws-145-iac-and-pipelines",
+            "146": "aws-146-deployment-strategies-and-rollback",
+            "147": "aws-147-root-cause-analysis",
+            "148": "aws-148-observability-and-alerts",
+            "149": "aws-149-performance-and-readiness-capstone",
+        },
+        "figureRuntime": "site/figures-aws.js",
+        "lessonRefPrefix": "certifications/aws/lessons/",
+    },
+}
+
+
+OFFICIAL_APPROXIMATE_DOMAIN_WEIGHTS = {
+    "google-pmle": {
+        "low-code-ai": 13,
+        "data-and-model-collaboration": 16,
+        "training-at-scale": 21,
+        "serving-and-scaling": 20,
+        "ml-orchestration": 18,
+        "ai-monitoring": 13,
     },
 }
 
@@ -278,14 +620,16 @@ def check_answer_quality(audit: Audit, path: Path, questions: list[Any]) -> None
             continue
         options = question.get("options")
         correct = normalized_correct(question)
-        if not isinstance(options, list) or len(options) != 4 or correct is None:
+        if not isinstance(options, list) or not 4 <= len(options) <= 6 or correct is None:
             continue
         if any(index < 0 or index >= len(options) for index in correct):
             continue
-        answer_sets[len(correct)][correct] += 1
+        answer_sets[(len(options), len(correct))][correct] += 1
         valid_count += 1
         correct_set = set(correct)
         incorrect = [index for index in range(len(options)) if index not in correct_set]
+        if not incorrect:
+            continue
         for metric, lengths in (
             ("characters", [len(str(option)) for option in options]),
             ("words", [len(re.findall(r"\w+", str(option))) for option in options]),
@@ -303,14 +647,14 @@ def check_answer_quality(audit: Audit, path: Path, questions: list[Any]) -> None
             if lengths.count(correct_length) == 1 and correct_length == max(lengths):
                 unique_longest_correct += 1
 
-    for correct_count, observed in sorted(answer_sets.items()):
-        possible = list(combinations(range(4), correct_count))
+    for (option_count, correct_count), observed in sorted(answer_sets.items()):
+        possible = list(combinations(range(option_count), correct_count))
         frequencies = [observed.get(answer_set, 0) for answer_set in possible]
         if frequencies and max(frequencies) - min(frequencies) > 1:
             audit.add(
                 "C066",
                 path,
-                f"answer positions for {correct_count}-answer items are imbalanced: {dict(observed)}",
+                f"answer positions for {correct_count}-answer items with {option_count} options are imbalanced: {dict(observed)}",
             )
 
     fixed_guess_hits = sum(max(counter.values(), default=0) for counter in answer_sets.values())
@@ -450,7 +794,7 @@ def check_lesson_quiz(audit: Audit, lesson_dir: Path) -> None:
 def check_lesson(audit: Audit, lesson_dir: Path) -> None:
     audit.lessons_checked += 1
     if not LESSON_NAME_RE.fullmatch(lesson_dir.name):
-        audit.add("C020", lesson_dir, "lesson directory must use NN-kebab-case")
+        audit.add("C020", lesson_dir, "lesson directory must use a two- or three-digit prefix and kebab-case")
     doc_path = lesson_dir / "docs" / "en.md"
     if not doc_path.is_file():
         audit.add("C020", doc_path, "missing docs/en.md")
@@ -466,7 +810,8 @@ def check_lesson(audit: Audit, lesson_dir: Path) -> None:
     for heading in PARITY_HEADINGS:
         if not re.search(rf"^##\s+{re.escape(heading)}\s*$", text, re.MULTILINE):
             audit.add("C029", doc_path, f"missing full-parity section '## {heading}'")
-    expected_figure = EXPECTED_FIGURES.get(lesson_dir.name[:2])
+    prefix = lesson_dir.name.partition("-")[0]
+    expected_figure = EXPECTED_FIGURES.get(lesson_dir.name) or EXPECTED_FIGURES.get(prefix)
     figure_ids = set(FIGURE_FENCE_RE.findall(text))
     if expected_figure and expected_figure not in figure_ids:
         audit.add("C029", doc_path, f"Interactive Lab must embed figure {expected_figure!r}")
@@ -523,8 +868,10 @@ def check_assessment_question(
         audit.add("C054", path, f"{location}.type must be single or multiple")
     options = question.get("options")
     correct = question.get("correct")
-    if not isinstance(options, list) or len(options) != 4 or not all(isinstance(item, str) and item.strip() for item in options):
-        audit.add("C055", path, f"{location}.options must contain exactly 4 non-empty strings")
+    sizes = range(4, 7) if question_type == "multiple" else range(4, 5)
+    if not isinstance(options, list) or len(options) not in sizes or not all(isinstance(item, str) and item.strip() for item in options):
+        expected = "4 to 6" if question_type == "multiple" else "exactly 4"
+        audit.add("C055", path, f"{location}.options must contain {expected} non-empty strings")
     elif len(set(options)) != len(options):
         audit.add("C055", path, f"{location}.options must be unique")
     if not isinstance(correct, list) or not correct or not all(isinstance(item, int) and not isinstance(item, bool) for item in correct):
@@ -575,8 +922,10 @@ def check_assessment(audit: Audit, path: Path, declaration: dict[str, Any], trac
         audit.add("C061", path, "assessment questions must be a non-empty array")
         return
     audit.questions_checked += len(questions)
-    if data.get("kind") == "mock" and len(questions) != track.get("exam", {}).get("items"):
-        audit.add("C062", path, f"full mock must match official item count {track.get('exam', {}).get('items')}; found {len(questions)}")
+    if data.get("kind") == "mock":
+        expected_count = declaration.get("questionCount", track.get("exam", {}).get("items"))
+        if len(questions) != expected_count:
+            audit.add("C062", path, f"full mock must match expected item count {expected_count}; found {len(questions)}")
     domain_ids = {domain.get("id") for domain in track.get("domains", []) if isinstance(domain, dict)}
     domain_objectives = {
         domain.get("id"): {
@@ -663,7 +1012,16 @@ def check_track(audit: Audit, path: Path, track: Any, global_ids: set[str]) -> t
         objectives = domain.get("objectives")
         if not isinstance(objectives, list) or not objectives or not all(isinstance(item, str) and item.strip() for item in objectives):
             audit.add("C015", path, f"domain[{index}].objectives must be a non-empty string array")
-    if abs(weight_total - 100.0) > 0.05:
+    guide_weights = OFFICIAL_APPROXIMATE_DOMAIN_WEIGHTS.get(track_id)
+    if guide_weights is not None:
+        actual_weights = {
+            domain.get("id"): domain.get("weight")
+            for domain in domains
+            if isinstance(domain, dict) and isinstance(domain.get("id"), str)
+        }
+        if actual_weights != guide_weights:
+            audit.add("C014", path, f"domain weights must match the approximate percentages published in the guide: {guide_weights}")
+    elif abs(weight_total - 100.0) > 0.05:
         audit.add("C014", path, f"domain weights must total 100; found {weight_total:g}")
     lesson_paths: set[str] = set()
     lessons = track.get("lessons")
@@ -924,10 +1282,16 @@ def run_provider_audit(audit: Audit, slug: str) -> None:
     disclaimer = str(program.get("disclaimer", "")).lower()
     if "not affiliated" not in disclaimer or "not" not in disclaimer or PROVIDER_ENTITY not in disclaimer:
         audit.add("C007", PROGRAM_PATH, f"disclaimer must state that the curriculum is not affiliated with {PROVIDER_ENTITY}")
+    if not FIGURE_RUNTIME_PATH.is_file():
+        audit.add("C029", FIGURE_RUNTIME_PATH, "missing certification figure runtime")
 
     declared_tracks = program.get("tracks")
-    if not isinstance(declared_tracks, list) or not declared_tracks:
+    if program.get("status") == "planned":
+        if declared_tracks != []:
+            audit.add("C005", PROGRAM_PATH, "planned programs must declare an empty tracks array")
+    elif not isinstance(declared_tracks, list) or not declared_tracks:
         audit.add("C005", PROGRAM_PATH, "tracks must be a non-empty array")
+    if not isinstance(declared_tracks, list):
         declared_tracks = []
     track_files = sorted(TRACKS_DIR.glob("*.json")) if TRACKS_DIR.is_dir() else []
     global_ids: set[str] = set()
@@ -961,9 +1325,23 @@ def run_provider_audit(audit: Audit, slug: str) -> None:
     check_prerequisite_graph(audit, program, tracks_by_id, actual_lesson_paths)
     if PROVIDER_AI_NATIVE_SURFACE:
         check_ai_native_learning_surface(audit, actual_lesson_paths)
-    orphaned = actual_lesson_paths - referenced_lessons
-    if orphaned:
-        audit.add("C018", LESSONS_DIR, f"orphan certification lessons are not referenced by any track: {sorted(orphaned)}")
+    program_lessons: set[str] = set()
+    for field in ("plannedLessons", "sharedLessons"):
+        paths = program.get(field)
+        if paths is None:
+            continue
+        if not isinstance(paths, list) or not all(isinstance(item, str) and item.strip() for item in paths):
+            audit.add("C018", PROGRAM_PATH, f"{field} must be an array of non-empty lesson paths when present")
+        else:
+            for item in paths:
+                if item not in actual_lesson_paths:
+                    audit.add("C018", PROGRAM_PATH, f"{field} path does not exist: {item!r}")
+                else:
+                    program_lessons.add(item)
+    if program.get("status") != "planned":
+        orphaned = actual_lesson_paths - referenced_lessons - program_lessons
+        if orphaned:
+            audit.add("C018", LESSONS_DIR, f"orphan certification lessons are not referenced by any track: {sorted(orphaned)}")
 
 
 def render(audit: Audit) -> str:

@@ -1,0 +1,79 @@
+{
+  "lesson": "100-architecture-decisions",
+  "answerOrder": "balanced-shuffle",
+  "title": "Architecture Decisions",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "For the inspection inference API, what should be evaluated before ranking acceptable designs?",
+      "options": [
+        "Vendor feature count",
+        "Team product preferences",
+        "Service pricing discounts",
+        "Hard workload constraints"
+      ],
+      "correct": 3,
+      "explanation": "A hard constraint eliminates candidates; preferences distinguish only the remaining options."
+    },
+    {
+      "stage": "check",
+      "question": "A permit service has strict residency and a zone failure target. Which change preserves both?",
+      "options": [
+        "Add a second AZ in the same Region",
+        "Move backups to the fastest Region",
+        "Add capacity in another AWS Region",
+        "Move standby to the same subnet"
+      ],
+      "correct": 0,
+      "explanation": "A second zone in the same approved Region gives a distinct failure boundary without moving data out."
+    },
+    {
+      "stage": "check",
+      "question": "What makes a decision review useful after launch?",
+      "options": [
+        "A list of every possible service",
+        "A record of the launch time only",
+        "A threshold for reopening the decision",
+        "A screenshot of the first deploy"
+      ],
+      "correct": 2,
+      "explanation": "The team needs to know which observed change would invalidate the assumptions of the decision."
+    },
+    {
+      "stage": "check",
+      "question": "What isolates a local facility failure within one Region?",
+      "options": [
+        "Separate roles on one host",
+        "Separate tags in one subnet",
+        "Separate Availability Zones",
+        "Separate tasks on one disk"
+      ],
+      "correct": 2,
+      "explanation": "AZs are separate failure boundaries; labels and identities do not create physical isolation."
+    },
+    {
+      "stage": "post",
+      "question": "What should an ADR record for a rejected proposal?",
+      "options": [
+        "The names of internal subnets",
+        "The violated workload requirement",
+        "The file count of the diagram",
+        "The newest service logo"
+      ],
+      "correct": 1,
+      "explanation": "A rejected alternative is useful when its disqualifying evidence is just as clear as the chosen design's."
+    },
+    {
+      "stage": "post",
+      "question": "A stakeholder says “prefer managed where possible.” What kind of input is it?",
+      "options": [
+        "A preference about design",
+        "A mandatory residence control",
+        "A verified recovery observation",
+        "A quantified downtime ceiling"
+      ],
+      "correct": 0,
+      "explanation": "The language expresses an ordering preference rather than a measurable condition that must always pass."
+    }
+  ]
+}

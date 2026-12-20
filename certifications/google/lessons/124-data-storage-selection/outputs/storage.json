@@ -1,0 +1,46 @@
+{
+  "pattern": "point",
+  "region": "eu",
+  "transactions": false,
+  "max_p95_ms": 12,
+  "services": [
+    {
+      "name": "Bigtable",
+      "patterns": [
+        "point"
+      ],
+      "regions": [
+        "eu"
+      ],
+      "transactions": false,
+      "p95_ms": 8,
+      "monthly": 75
+    },
+    {
+      "name": "Spanner",
+      "patterns": [
+        "point",
+        "sql"
+      ],
+      "regions": [
+        "eu"
+      ],
+      "transactions": true,
+      "p95_ms": 10,
+      "monthly": 160
+    },
+    {
+      "name": "BigQuery",
+      "patterns": [
+        "scan"
+      ],
+      "regions": [
+        "eu"
+      ],
+      "transactions": false,
+      "p95_ms": 500,
+      "monthly": 60
+    }
+  ],
+  "expected": "Bigtable"
+}

@@ -6,6 +6,8 @@ The ready line in the log says that the server started. It does not say that the
 
 When you finish this section, you can choose the right health endpoint for a script or a probe. You can also read the three startup lines that size the server, warm it up, and read its first metrics.
 
+**Measured on SGLang 1.0.0.** The logs and numbers in this section come from our L4 runs on SGLang 1.0.0.
+
 ## Wait until /health returns 200
 
 To wait for the server in a script, ask `/health` until it returns 200:
@@ -20,15 +22,15 @@ Our capture kit did the same, every 2 seconds. The server log shows the answer c
 title: /health during the start of our L4 server
 source: capture/gpu/out-l4/server-default.log
 lang: text
-note: Lines 36 to 43 of the log. The /model_info request and the first two prefill lines are cut.
+note: Lines 30 to 37 of the log. The /model_info request and the first two prefill lines are cut.
 ---
-[2026-10-17 14:43:37] INFO:     127.0.0.1:58250 - "GET /health HTTP/1.1" 503 Service Unavailable
+[2026-12-05 15:31:13] INFO:     127.0.0.1:53410 - "GET /health HTTP/1.1" 503 Service Unavailable
 …
-[2026-10-17 14:43:38] INFO:     127.0.0.1:58272 - "POST /generate HTTP/1.1" 200 OK
-[2026-10-17 14:43:38] INFO:     127.0.0.1:58288 - "POST /freeze_gc HTTP/1.1" 200 OK
-[2026-10-17 14:43:38] The server is fired up and ready to roll!
-[2026-10-17 14:43:40] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 0.58
-[2026-10-17 14:43:40] INFO:     127.0.0.1:58298 - "GET /health HTTP/1.1" 200 OK
+[2026-12-05 15:31:14] INFO:     127.0.0.1:53432 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-05 15:31:14] INFO:     127.0.0.1:53436 - "POST /freeze_gc HTTP/1.1" 200 OK
+[2026-12-05 15:31:14] The server is fired up and ready to roll!
+[2026-12-05 15:31:15 PID2560356] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 0.55
+[2026-12-05 15:31:16] INFO:     127.0.0.1:38546 - "GET /health HTTP/1.1" 200 OK
 ```
 
 Look at the line before the 200. The scheduler ran a one-token prefill for the health check. By default, `/health` does not only answer. It sends a one-token request through the model and waits for the result.
@@ -53,11 +55,11 @@ source: capture/gpu/out-l4/server-default.log
 lang: text
 note: Three lines from the startup log. The lines between them are cut.
 ---
-[2026-10-17 14:42:45] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 22939, K size: 1.58 GB, V size: 1.58 GB
+[2026-12-05 15:30:40 PID2560356] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 22939, K size: 1.58 GB, V size: 1.58 GB
 …
-[2026-10-17 14:43:36] max_total_num_tokens=22939, chunked_prefill_size=4096, max_prefill_tokens=16384, max_running_requests=2048, context_len=40960, available_gpu_mem=1.31 GB
+[2026-12-05 15:31:12 PID2560356] max_total_num_tokens=22939, chunked_prefill_size=4096, max_prefill_tokens=16384, max_running_requests=2048, context_len=40960, available_gpu_mem=1.39 GB
 …
-[2026-10-17 14:43:36] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=False hicache_attached=False
+[2026-12-05 15:31:12 PID2560356] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=False hicache_attached=False
 ```
 
 **KV pool:** the GPU memory that holds the keys and values of every token that the server keeps, for all requests together. Our pool holds 22,939 tokens.
@@ -94,7 +96,7 @@ note: Four lines from /metrics, read after the benchmark runs of the default ser
 ---
 sglang:num_running_reqs{engine_type="unified",model_name="Qwen/Qwen3-8B",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 0.0
 sglang:num_queue_reqs{engine_type="unified",model_name="Qwen/Qwen3-8B",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 0.0
-sglang:cache_hit_rate{engine_type="unified",model_name="Qwen/Qwen3-8B",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 0.956268221574344
+sglang:cache_hit_rate{engine_type="unified",model_name="Qwen/Qwen3-8B",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 0.9560117302052786
 sglang:token_usage{engine_type="unified",model_name="Qwen/Qwen3-8B",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 0.0
 ```
 
@@ -113,4 +115,4 @@ The endpoint is off by default. If the command prints nothing, start the server 
 - Read num_queue_reqs and token_usage before you blame the model for slow answers.
 ```
 
-Sources: capture/gpu/out-l4/server-default.log, capture/gpu/out-l4/metrics.txt, capture/gpu/out-l4/generate.txt, capture/gpu/run.py, capture/out/generate.txt; python/sglang/srt/entrypoints/http_server.py (health, health_generate, ready, _execute_server_warmup, _freeze_gc_after_server_warmup) at v0.5.22; LinkedIn Engineering, "Scaling LLM-based ranking systems with SGLang at LinkedIn" (https://www.linkedin.com/blog/engineering/ai/scaling-llm-based-ranking-systems-with-sglang-at-linkedin, 2026-02-20); pull request 9241 (https://github.com/sgl-project/sglang/pull/9241).
+Sources: capture/gpu/out-l4/server-default.log, capture/gpu/out-l4/metrics.txt, capture/gpu/out-l4/generate.txt, capture/gpu/run.py, capture/out/generate.txt; python/sglang/srt/entrypoints/http_server.py (health, health_generate, ready, _execute_server_warmup, _freeze_gc_after_server_warmup) at v1.0.0; LinkedIn Engineering, "Scaling LLM-based ranking systems with SGLang at LinkedIn" (https://www.linkedin.com/blog/engineering/ai/scaling-llm-based-ranking-systems-with-sglang-at-linkedin, 2026-02-20); pull request 9241 (https://github.com/sgl-project/sglang/pull/9241); capture files recorded on SGLang 1.0.0; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

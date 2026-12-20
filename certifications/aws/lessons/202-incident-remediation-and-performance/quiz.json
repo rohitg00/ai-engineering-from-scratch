@@ -1,0 +1,78 @@
+{
+  "lesson": "202-incident-remediation-and-performance",
+  "title": "Incident remediation and performance",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Embedding queue age rises and EBS reads are saturated. Where should triage start?",
+      "options": [
+        "Raise the DNS record TTL",
+        "Reduce database backup retention",
+        "Add more request log fields",
+        "Compare volume and EC2 limits"
+      ],
+      "correct": 3,
+      "explanation": "Both EBS and its instance impose limits; verify which one matches the measured saturation."
+    },
+    {
+      "stage": "check",
+      "question": "Which tool pools supported RDS database connections?",
+      "options": [
+        "RDS Proxy",
+        "EC2 Image Builder",
+        "AWS Backup",
+        "Traffic Mirroring"
+      ],
+      "correct": 0,
+      "explanation": "Connection reuse can reduce churn without altering database query plans."
+    },
+    {
+      "stage": "check",
+      "question": "What can execute a scoped remediation runbook?",
+      "options": [
+        "An EBS snapshot policy",
+        "An SSM Automation runbook",
+        "Route 53 health checks",
+        "A VPC peering request"
+      ],
+      "correct": 1,
+      "explanation": "Automation can apply bounded actions under scoped permissions and verify the result."
+    },
+    {
+      "stage": "check",
+      "question": "When two saturation signals rise at once, what should you do?",
+      "options": [
+        "Dismiss the earliest saturation signal",
+        "Scale both resources without a cap",
+        "Isolate the limiting resource first",
+        "Clear the last incident history"
+      ],
+      "correct": 2,
+      "explanation": "Co-occurring saturation does not establish which layer caused the backlog."
+    },
+    {
+      "stage": "post",
+      "question": "What verifies an I/O change helped the worker?",
+      "options": [
+        "Provisioned IOPS appears in the console",
+        "A different worker has idle CPU",
+        "The change event appears in CloudTrail",
+        "Queue age falls as completions recover"
+      ],
+      "correct": 3,
+      "explanation": "The user-facing backlog and useful throughput indicate recovery, not the configuration alone."
+    },
+    {
+      "stage": "post",
+      "question": "What makes automatic remediation safe to replay?",
+      "options": [
+        "Detect whether the action already succeeded",
+        "Increase the target count after failure",
+        "Repeat each mutation without checking",
+        "Grant new permissions at every retry"
+      ],
+      "correct": 0,
+      "explanation": "A precondition avoids making a second unnecessary or damaging change after a retry."
+    }
+  ]
+}

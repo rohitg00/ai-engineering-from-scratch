@@ -1,0 +1,78 @@
+{
+  "lesson": "20-strands-agents-and-agent-squad",
+  "title": "Build Agents with Strands and Route with Agent Squad",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In Strands Agents, what turns a Python function into a tool?",
+      "options": [
+        "A CloudFormation output",
+        "A Lambda layer",
+        "The @tool decorator",
+        "An IAM role tag"
+      ],
+      "correct": 2,
+      "explanation": "The @tool decorator exposes the function, using its type hints and docstring as the tool contract."
+    },
+    {
+      "stage": "check",
+      "question": "What does the Agent Squad classifier use to choose an agent?",
+      "options": [
+        "The cheapest model",
+        "Random selection",
+        "The agent's memory size and model price",
+        "Input, agent descriptions, and history"
+      ],
+      "correct": 3,
+      "explanation": "The classifier considers the user input, agent descriptions, and conversation history."
+    },
+    {
+      "stage": "check",
+      "question": "No agent matches a request and no default agent is set. What can the orchestrator do?",
+      "options": [
+        "Return a message asking for more detail",
+        "Crash the session",
+        "Retry forever",
+        "Call every agent and merge all of their answers"
+      ],
+      "correct": 0,
+      "explanation": "With no default agent, the orchestrator can return a configured no-selection message."
+    },
+    {
+      "stage": "check",
+      "question": "Your steps always run in the same order. Which Strands pattern fits best?",
+      "options": [
+        "Many independent peer agents",
+        "Workflow in your code",
+        "Swarm",
+        "Agents as tools"
+      ],
+      "correct": 1,
+      "explanation": "When order is fixed, your application should call agents in sequence and own the coordination."
+    },
+    {
+      "stage": "post",
+      "question": "Agent Squad runs on several containers behind a load balancer. Where should chat history live?",
+      "options": [
+        "In the system prompt",
+        "In CloudWatch metrics with a long retention",
+        "In a durable store such as DynamoDB",
+        "In process memory"
+      ],
+      "correct": 2,
+      "explanation": "Durable storage lets any container continue the conversation."
+    },
+    {
+      "stage": "post",
+      "question": "When is a second agent justified?",
+      "options": [
+        "Always, for safety",
+        "When you add any new tool to the agent at all",
+        "When latency is low",
+        "When a role needs its own prompt or context"
+      ],
+      "correct": 3,
+      "explanation": "Add agents when one prompt juggles roles, context must be isolated, or owners must iterate independently."
+    }
+  ]
+}

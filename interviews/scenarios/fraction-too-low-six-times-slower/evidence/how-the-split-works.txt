@@ -1,6 +1,6 @@
 title: how the engine turns the fraction into a pool
 source: manuals/sglang-101/sections/3-2-mem-fraction-static-and-startup-sizing.md
-lines: 55-59
+lines: 57-61
 lang: text
 note: The fraction covers the weights and the KV pool together, and the pool gets what is left after the weights load.
 ---

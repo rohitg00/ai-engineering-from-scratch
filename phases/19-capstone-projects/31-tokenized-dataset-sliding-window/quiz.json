@@ -6,7 +6,7 @@
       "stage": "pre",
       "question": "What is the shape contract for a causal LM training batch?",
       "options": [
-        "(B, T) input ids and (B, T) target ids where target is the input shifted left by one",
+        "(B, T) input ids and (B, T) targets shifted left by one",
         "(B, V) one-hot vectors over the vocabulary",
         "(B, T, T) attention masks with the input ids on the diagonal",
         "(B, 2) input id and label pairs"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why pass an explicit torch.Generator to the DataLoader?",
       "options": [
-        "It makes the shuffle deterministic across runs with the same seed",
-        "It removes the need for batch padding",
-        "It enables multi-GPU training",
-        "It speeds up data loading"
+        "It makes the shuffle repeatable for the same seed",
+        "It removes the need for batch padding on ragged tails",
+        "It enables multi-GPU data parallel training on one host",
+        "It speeds up data loading by prefetching the next batch"
       ],
       "correct": 0,
       "explanation": "A seeded generator reproduces the same shuffle. Reruns with the same seed see batches in the same order, which is required for fair hyperparameter comparison."
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Why does the dataset return (input[:-1], input[1:]) from each window of size T+1?",
       "options": [
-        "It throws away one id to save memory",
-        "It removes a special token from the input",
-        "It is a quirk of PyTorch tensor indexing",
-        "It implements the shift-by-one target so the loss measures next-token prediction"
+        "It throws away one id per window to save GPU memory",
+        "It removes a special token from the input window",
+        "It is a quirk of PyTorch tensor indexing and views",
+        "It builds the shift-by-one target for next-token loss"
       ],
       "correct": 3,
       "explanation": "The target at position t is the input at position t+1. Slicing the window into [:-1] and [1:] expresses that contract."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why does the lesson drop incomplete trailing windows rather than padding them?",
       "options": [
-        "Dropping keeps every example the same length so no loss mask is needed",
-        "Dropped data is recovered by the next epoch",
-        "Padding would change the vocabulary size",
-        "Padded tokens are not supported by the model"
+        "Dropping keeps examples the same length, so no loss mask is needed",
+        "Dropped data is recovered by the next epoch's shuffled windows",
+        "Padding would change the vocabulary size and the embedding table",
+        "Padded tokens are not supported by the model's embedding layer"
       ],
       "correct": 0,
       "explanation": "All examples are exactly T tokens long by construction, so the batch is a clean rectangular tensor and the loss applies uniformly without a mask."

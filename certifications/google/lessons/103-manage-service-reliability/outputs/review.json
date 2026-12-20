@@ -1,0 +1,9 @@
+{
+  "eligible_requests": 100000,
+  "bad_requests": 50,
+  "target_per_million": 999000,
+  "forecast_qps": 400,
+  "tested_qps": 500,
+  "quota_qps": 600,
+  "incident_owner": "rag-serving-oncall"
+}

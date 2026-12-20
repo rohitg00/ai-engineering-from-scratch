@@ -1,0 +1,78 @@
+{
+  "lesson": "179-orchestration-and-recovery",
+  "title": "Orchestration and Bounded Recovery",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What makes a scheduler different from an orchestrator?",
+      "options": [
+        "It triggers time-based work",
+        "It makes write retries idempotent",
+        "It determines data quality thresholds",
+        "It establishes every commit dependency"
+      ],
+      "correct": 0,
+      "explanation": "A schedule starts work; an orchestrator models dependent execution."
+    },
+    {
+      "stage": "check",
+      "question": "Which failure in an embedding-input build normally needs configuration review?",
+      "options": [
+        "A short service throttle",
+        "A persistent access denial",
+        "A documented transient response",
+        "A temporary downstream overload"
+      ],
+      "correct": 1,
+      "explanation": "Permission failures usually need a policy or identity change."
+    },
+    {
+      "stage": "check",
+      "question": "What follows a write timeout with an unknown outcome?",
+      "options": [
+        "Assume the first write failed",
+        "Always start a new logical run",
+        "Check the stable commit evidence",
+        "Increase destination write privileges"
+      ],
+      "correct": 2,
+      "explanation": "A timeout does not prove the write failed."
+    },
+    {
+      "stage": "check",
+      "question": "What should identify a retry at the sink?",
+      "options": [
+        "The latest worker process ID",
+        "The current retry counter value",
+        "The newly scheduled wall time",
+        "The original logical run and key"
+      ],
+      "correct": 3,
+      "explanation": "Retries share the identity of the original side effect."
+    },
+    {
+      "stage": "post",
+      "question": "Why limit backfill concurrency?",
+      "options": [
+        "Protect current traffic and spend",
+        "Guarantee every retry works instantly",
+        "Hide missing data from the alarm",
+        "Remove the need for source versions"
+      ],
+      "correct": 0,
+      "explanation": "Backfills compete with live processing for capacity."
+    },
+    {
+      "stage": "post",
+      "question": "What exposes a scheduled job that never started?",
+      "options": [
+        "The scheduler's last deployment tag",
+        "A downstream dataset freshness alarm",
+        "An eventual archive inventory report",
+        "The succeeded task retry metric"
+      ],
+      "correct": 1,
+      "explanation": "Observe the absence of a new valid output as well as task statuses."
+    }
+  ]
+}

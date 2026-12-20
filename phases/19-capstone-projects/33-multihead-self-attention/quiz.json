@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does an efficient self-attention block use a single linear layer that outputs 3*D features?",
       "options": [
-        "It is mathematically equivalent to three Linear(D, D) layers and runs as one matmul",
-        "It reduces the model parameter count",
-        "It enforces weight sharing between Q, K, and V",
-        "It avoids the need for a causal mask"
+        "It equals three Linear(D, D) layers but runs as one matmul",
+        "It reduces the model parameter count by sharing biases",
+        "It enforces weight sharing between Q, K, and V projections",
+        "It avoids the need for a causal mask in the softmax step"
       ],
       "correct": 0,
       "explanation": "Stacking three (D, D) projection matrices into one (3D, D) matrix produces the same outputs, but the forward pass is a single accelerator-friendly matmul."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "How does the causal mask enforce that position t cannot attend to position t+1?",
       "options": [
-        "By multiplying the keys at future positions by zero",
-        "By setting score entries above the diagonal to negative infinity before softmax",
-        "By removing future tokens from the input",
-        "By using a different attention head for the future"
+        "By multiplying the future position keys by zero before scoring",
+        "By setting scores above the diagonal to negative infinity",
+        "By removing future tokens from the input sequence per step",
+        "By using a different attention head for the future positions"
       ],
       "correct": 1,
       "explanation": "Setting future entries to -inf forces softmax to give them weight zero. Past and present positions retain a valid weight distribution."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What does an attention-weight matrix of shape (B, H, T, T) tell you?",
       "options": [
-        "Which key positions each query position attends to, per head, per batch element",
-        "The cosine similarity between query and value vectors",
-        "The output logits for the next token",
-        "How many parameters each head has"
+        "Which key positions each query attends to, per head and batch item",
+        "The cosine similarity between query and value vectors per head",
+        "The output logits for the next token at each position per head",
+        "How many parameters each head has in its Q, K, and V slices"
       ],
       "correct": 0,
       "explanation": "Row t of the per-head matrix is the distribution over key positions used by query position t. Inspecting it shows where each head looks."

@@ -1,0 +1,344 @@
+{
+  "id": "aws-dva-c03",
+  "slug": "dva-c03",
+  "examCode": "DVA-C03",
+  "credential": "AWS Certified Developer - Associate",
+  "shortName": "Developer Associate",
+  "level": "Associate",
+  "accent": "orange",
+  "summary": "Build, secure, test, deploy, and troubleshoot AWS applications, including Lambda, API Gateway, DynamoDB, messaging, CI/CD, and secure integration with managed AI services.",
+  "audience": "Developers with about one year of hands-on experience building and maintaining applications that use AWS services. Every lab here runs offline without an AWS account.",
+  "recommendedExperience": [
+    "One or more years building and maintaining applications that use AWS services",
+    "Proficiency in at least one high-level programming language",
+    "Working knowledge of IAM, the AWS SDKs, and application deployment"
+  ],
+  "exam": {
+    "items": 65,
+    "scoredItems": 50,
+    "unscoredItems": 15,
+    "questionCount": "65 (50 scored, 15 unscored)",
+    "timeLimitMinutes": 130,
+    "feeUsd": 150,
+    "validityMonths": 36,
+    "passingScaledScore": 720,
+    "format": "Multiple-choice and multiple-response",
+    "delivery": "Pearson VUE testing center or online proctored exam",
+    "guideVersion": "DVA-C03 exam guide",
+    "effective": "Delivery began December 1, 2026; verified December 13, 2026",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+  },
+  "domains": [
+    {
+      "id": "development-with-aws-services",
+      "name": "Development with AWS Services",
+      "weight": 30,
+      "objectives": [
+        "Develop code for applications that are hosted on AWS",
+        "Develop code for AWS Lambda",
+        "Use data stores during application development"
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "weight": 26,
+      "objectives": [
+        "Implement authentication and authorization mechanisms for applications and AWS services",
+        "Implement encryption and manage sensitive data by using AWS services",
+        "Identify and mitigate security risks associated with using and integrating AI services into application development"
+      ]
+    },
+    {
+      "id": "testing-and-deployment",
+      "name": "Testing and Deployment",
+      "weight": 22,
+      "objectives": [
+        "Prepare application artifacts to be deployed to AWS",
+        "Implement and automate application testing in AWS environments",
+        "Deploy code by using AWS continuous integration and continuous delivery (CI/CD) services"
+      ]
+    },
+    {
+      "id": "troubleshooting-and-optimization",
+      "name": "Troubleshooting and Optimization",
+      "weight": 22,
+      "objectives": [
+        "Assist in a root cause analysis",
+        "Apply logging, monitoring, and observability best practices",
+        "Optimize applications by using AWS services and features"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/00-exam-guides-and-versions",
+      "domains": [
+        "development-with-aws-services",
+        "security",
+        "testing-and-deployment",
+        "troubleshooting-and-optimization"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/01-aws-service-glossary",
+      "domains": [
+        "development-with-aws-services"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/02-accounts-and-regions",
+      "domains": [
+        "security"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "domains": [
+        "security"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/06-bedrock-fundamentals",
+      "domains": [
+        "development-with-aws-services",
+        "security"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/08-offline-simulator-harness",
+      "domains": [
+        "testing-and-deployment"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/130-dva-c03-exam-map",
+      "domains": [
+        "development-with-aws-services",
+        "security",
+        "testing-and-deployment",
+        "troubleshooting-and-optimization"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/131-decoupling-and-event-patterns",
+      "domains": [
+        "development-with-aws-services"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/132-sdk-retries-and-idempotency",
+      "domains": [
+        "development-with-aws-services"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/133-api-gateway-validation-and-stages",
+      "domains": [
+        "development-with-aws-services",
+        "testing-and-deployment"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/134-streaming-data-with-kinesis",
+      "domains": [
+        "development-with-aws-services"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/135-lambda-configuration-and-vpc",
+      "domains": [
+        "development-with-aws-services"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/136-lambda-event-sources-and-failures",
+      "domains": [
+        "development-with-aws-services"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/137-dynamodb-keys-and-access-patterns",
+      "domains": [
+        "development-with-aws-services"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/138-caching-and-data-lifecycle",
+      "domains": [
+        "development-with-aws-services",
+        "troubleshooting-and-optimization"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/139-application-auth-and-federation",
+      "domains": [
+        "security"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/140-encryption-and-sensitive-data",
+      "domains": [
+        "security"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/141-securing-ai-service-integrations",
+      "domains": [
+        "security",
+        "development-with-aws-services"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/142-packaging-and-environment-config",
+      "domains": [
+        "testing-and-deployment"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/143-tests-events-and-ai-assisted-development",
+      "domains": [
+        "testing-and-deployment",
+        "development-with-aws-services"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/144-container-images-and-orchestration",
+      "domains": [
+        "testing-and-deployment"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/145-iac-and-pipelines",
+      "domains": [
+        "testing-and-deployment"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/146-deployment-strategies-and-rollback",
+      "domains": [
+        "testing-and-deployment"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/147-root-cause-analysis",
+      "domains": [
+        "troubleshooting-and-optimization"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/148-observability-and-alerts",
+      "domains": [
+        "troubleshooting-and-optimization"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/149-performance-and-readiness-capstone",
+      "domains": [
+        "troubleshooting-and-optimization",
+        "development-with-aws-services",
+        "security",
+        "testing-and-deployment"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [],
+  "assessments": [
+    {
+      "id": "aws-dva-c03-diagnostic",
+      "path": "certifications/aws/assessments/dva-c03/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Developer Associate Diagnostic",
+      "timeLimitMinutes": 30
+    },
+    {
+      "id": "aws-dva-c03-mock-01",
+      "path": "certifications/aws/assessments/dva-c03/mock-01.json",
+      "kind": "mock",
+      "title": "Developer Associate Full Mock",
+      "timeLimitMinutes": 130
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "dva-c03-21-day",
+      "label": "21-day focused plan",
+      "durationDays": 21,
+      "hoursPerWeek": 10,
+      "milestones": [
+        "Days 1-2: diagnostic, exam map, and foundations (00-03, 06, 08, 130)",
+        "Days 3-8: integration, Lambda, data stores, and caching (131-138)",
+        "Days 9-11: authentication, encryption, and AI service security (139-141)",
+        "Days 12-16: packaging, tests, containers, pipelines, and releases (142-146)",
+        "Days 17-19: root cause analysis, observability, and tuning (147-149)",
+        "Days 20-21: take the 65-question mock and revisit missed lessons"
+      ]
+    },
+    {
+      "id": "dva-c03-42-day",
+      "label": "42-day steady plan",
+      "durationDays": 42,
+      "hoursPerWeek": 5,
+      "milestones": [
+        "Week 1: diagnostic, foundations, and the exam map (00-03, 06, 08, 130)",
+        "Week 2: integration patterns, retries, APIs, and streams (131-134)",
+        "Week 3: Lambda configuration, failures, and data stores (135-138)",
+        "Week 4: security for users, data, and AI integrations (139-141)",
+        "Week 5: artifacts, tests, containers, pipelines, and releases (142-146)",
+        "Week 6: troubleshooting, observability, tuning, and the full mock (147-149)"
+      ]
+    }
+  ]
+}

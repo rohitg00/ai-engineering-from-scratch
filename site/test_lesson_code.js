@@ -13,6 +13,19 @@ const { pageText } = require('./build-practice');
 const lessonApi = require('../api/lesson');
 
 const LESSON = 'phases/01-demo/01-blocks';
+test('PMLE lessons render artifact and route links as anchors', () => {
+  const lessons = path.join(__dirname, '../certifications/google/lessons');
+  const slugs = fs.readdirSync(lessons).filter(slug => /^8[0-7]-/.test(slug));
+  assert.equal(slugs.length, 8);
+  for (const slug of slugs) {
+    const html = markdown.parseMd(fs.readFileSync(path.join(lessons, slug, 'docs/en.md'), 'utf8'));
+    assert.ok(html.includes('href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/google/lessons/' + slug + '/outputs/'), slug);
+    if (!slug.startsWith('87-')) {
+      assert.match(html, /href="https:\/\/aiengineeringfromscratch\.com\/lesson\?path=certifications%2Fgoogle%2Flessons%2F87-ml-release-capstone&amp;track=google-pmle"/);
+    }
+  }
+});
+
 const CERT_LESSON = 'certifications/demo/lessons/01-intro';
 const PYTHON = 'def f(x):\n    return "a"  # note';
 const SESSION = '$ pip install numpy \\\n    --quiet\nInstalled numpy\n\n$ python3 main.py --steps 3\nloss 0.25';
@@ -135,7 +148,7 @@ test('the lesson page uses fragments when present and the regex highlighter when
   const render = readCode => new Promise(resolve => {
     const response = { headers: {}, setHeader(name, value) { this.headers[name] = value; }, end(body) { resolve(String(body)); } };
     const handler = lessonApi.createHandler({ loadAssets: () => Object.assign({}, assets, { readCode }) });
-    handler({ method: 'GET', url: `/lesson?path=${encodeURIComponent(lessonPath)}`, headers: {} }, response);
+    handler({ method: 'GET', url: '/learn/deep-learning-core/the-perceptron', headers: {} }, response);
   });
   const withCode = await render(() => ({ [markdown.codeKey(fenced[2], fenced[1])]: marker }));
   assert.match(withCode, /data-server-rendered="true"/);

@@ -18,12 +18,12 @@
       "stage": "pre",
       "question": "Which production problem does sleep-time compute target?",
       "options": [
-        "Lower embedding cost",
-        "Faster JSON parsing",
-        "Higher accuracy on math problems",
-        "Tail latency from doing memory consolidation on the critical path"
+        "Tail latency from doing memory consolidation on the critical path",
+        "Lower accuracy on math problems that need long chains of reasoning",
+        "Slow JSON parsing when memory blocks grow very large",
+        "The cost of embedding every new message with a hosted model"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Sleep-time moves prune/summarize/reconcile off the user-facing path, so primary responses stay fast."
     },
     {
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why can the sleep-time agent run a stronger model than the primary?",
       "options": [
-        "Memory ops cost half tokens",
-        "It receives a private API key",
+        "Memory ops cost half as many tokens, so a larger model is affordable",
+        "It receives a private API key with a higher rate limit tier",
         "It is off the critical path, so it is not latency-constrained",
-        "It is exempt from rate limits"
+        "It is exempt from rate limits that bind the primary agent"
       ],
       "correct": 2,
       "explanation": "Because it does not block user responses, the sleep-time agent can be slower and more expensive."
@@ -54,24 +54,24 @@
       "stage": "check",
       "question": "What pattern do the Human and Persona blocks generalize to?",
       "options": [
-        "OS processes",
-        "Arbitrary user-defined typed editable blocks (Task, Project, Safety, ...)",
-        "JSON-RPC channels",
-        "Vector embeddings"
+        "User-defined typed, editable blocks (Task, Project, Safety, ...)",
+        "JSON-RPC channels that connect the agent to its external tools",
+        "OS processes that each hold one agent and its private memory",
+        "Vector embeddings that index each stored conversation turn"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Letta generalizes the two MemGPT blocks to any user-defined block with id, label, value, limit, description."
     },
     {
       "stage": "post",
       "question": "What is silent drift in this pattern?",
       "options": [
-        "A primary agent never seeing that the sleep-time agent rewrote a block underneath it; fix with versioning and visible diffs",
-        "Embedding model upgrades",
-        "Slow disk writes",
-        "Rate-limit jitter"
+        "Embedding model upgrades that silently change which notes get recalled; pin the model",
+        "Rate-limit jitter that makes the sleep-time agent miss runs; add exponential retries",
+        "The primary agent missing a sleep-time rewrite of its block; fix with versions and diffs",
+        "Slow disk writes that delay each memory update by seconds; switch to faster storage"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Versioning blocks and surfacing diffs in the trace makes sleep-time rewrites visible to the primary loop."
     },
     {
@@ -79,9 +79,9 @@
       "question": "What replaced inline `Thought:` tokens and the send_message/heartbeat pattern in Letta V1?",
       "options": [
         "Native reasoning emitted on a separate channel and passed through turns",
-        "A second LLM dedicated to thoughts",
-        "A bigger system prompt",
-        "Manual user-typed thoughts"
+        "A second LLM dedicated to writing thoughts for the primary model",
+        "A bigger system prompt that tells the model to think first",
+        "Manual user-typed thoughts inserted before each model reply"
       ],
       "correct": 0,
       "explanation": "Letta V1 (letta_v1_agent) uses provider-level native reasoning, not prompt-shaped thoughts."

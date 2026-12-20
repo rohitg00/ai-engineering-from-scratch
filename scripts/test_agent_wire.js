@@ -32,9 +32,12 @@ test('served routing preserves HTML, negotiates every navigation page, and recov
   for (const route of ['/llms.txt','/developer.md','/sitemap.xml','/style.css?v=old','/header.js?v=old','/projects-data.js']) {
     const response = await fetch(base + route); assert.equal(response.status,200,route); assert.ok((await response.text()).length > 50);
   }
-  const lesson = '/lesson?path=phases%2F00-setup-and-tooling%2F01-dev-environment';
+  const lesson = '/learn/setup-and-tooling/dev-environment';
   assert.equal((await fetch(base + lesson)).status,200);
-  const legacy = await fetch(base + lesson.replace('/lesson?','/lesson.html?'), { redirect:'manual' }); assert.equal(legacy.status,308); assert.match(legacy.headers.get('location'),/^\/lesson\?/);
+  const legacyQuery = '?path=phases%2F00-setup-and-tooling%2F01-dev-environment';
+  for (const legacyRoute of ['/lesson','/lesson.html']) {
+    const legacy = await fetch(base + legacyRoute + legacyQuery, { redirect:'manual' }); assert.equal(legacy.status,308); assert.equal(legacy.headers.get('location'),lesson);
+  }
   const json = await fetch(base + '/api/v1/catalog?q=attention&limit=1'); assert.equal(json.status,200); const catalog = await json.json();
   const source = await fetch(base + '/api/v1/resource?path=' + encodeURIComponent(catalog.items[0].path)); assert.ok((await source.json()).markdown);
   const duplicate = await fetch(base + '/api/v1/catalog?limit=1&limit=2'); assert.equal(duplicate.status,400);
@@ -61,4 +64,27 @@ test('OpenAPI and MCP share typed contracts; descriptions, errors, identity and 
   const website = graph['@graph'].find(item => item['@type'] === 'WebSite'); assert.match(website.sameAs,/github.com\/rohitg00/);
   assert.ok(!graph['@graph'].some(item => item['@type'] === 'Organization'));
   const llms = fs.readFileSync(path.join(__dirname,'../site/llms.txt'),'utf8'); assert.match(llms,/\/mcp/); assert.match(llms,/\/openapi.json/);
+});
+
+test('served discovery exposes the ARD manifest, the MCP card icons, and the WebMCP script', async t => {
+  const server = createServer().listen(0, '127.0.0.1'); await once(server, 'listening'); t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+  for (const route of ['/.well-known/ard.json', '/ard.json']) {
+    const response = await fetch(base + route); assert.equal(response.status, 200, route);
+    assert.match(response.headers.get('content-type'), /^application\/json/, route); assert.equal(response.headers.get('access-control-allow-origin'), '*', route);
+    const manifest = await response.json(); assert.ok(manifest.entries.length >= 3, route);
+    for (const entry of manifest.entries) assert.match(entry.identifier, /^urn:air:aiengineeringfromscratch\.com:/);
+  }
+  const card = await (await fetch(base + '/.well-known/mcp.json')).json();
+  for (const icon of card.icons) {
+    const asset = await fetch(base + new URL(icon.src).pathname); assert.equal(asset.status, 200, icon.src); assert.equal(asset.headers.get('content-type'), icon.mimeType, icon.src);
+  }
+  for (const route of ['/', '/learn/setup-and-tooling/dev-environment']) {
+    const html = await (await fetch(base + route)).text();
+    const head = html.slice(0, html.indexOf('</head>'));
+    assert.ok(head.includes('<link rel="ard" href="/.well-known/ard.json">'), route);
+    const script = /<script src="(\/webmcp\.js[^"]*)" defer><\/script>/.exec(head); assert.ok(script, route);
+    const bundle = await fetch(base + script[1].replace(/&amp;/g, '&')); assert.equal(bundle.status, 200, route); assert.match(bundle.headers.get('content-type'), /javascript/);
+    assert.match(await bundle.text(), /document\.modelContext/);
+  }
 });

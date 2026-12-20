@@ -1,0 +1,18 @@
+== python -m sglang.launch_server --model-path Qwen/Qwen3-0.6B --host 127.0.0.1 --port 30001 --mem-fraction-static 0.5 --disable-cuda-graph
+/data/sglang/.venv-1.0/lib/python3.12/site-packages/sglang/launch_server.py:56: UserWarning: 'python -m sglang.launch_server' is still supported, but 'sglang serve' is the recommended entrypoint.
+sglang serve: error: --disable-cuda-graph was removed in SGLang 1.0; use --disable-decode-cuda-graph --disable-prefill-cuda-graph.
+== python -m sglang.launch_server --model-path Qwen/Qwen3-0.6B --host 127.0.0.1 --port 30001 --mem-fraction-static 0.5 --dp-size 2 --enable-dp-attention
+/data/sglang/.venv-1.0/lib/python3.12/site-packages/sglang/launch_server.py:56: UserWarning: 'python -m sglang.launch_server' is still supported, but 'sglang serve' is the recommended entrypoint.
+sglang serve: error: --enable-dp-attention was removed in SGLang 1.0; use --attn-dp-size <N> instead of --dp-size <N> --enable-dp-attention.
+== python -m sglang.launch_server --model-path Qwen/Qwen3-0.6B --host 127.0.0.1 --port 30001 --mem-fraction-static 0.5 --attention-backend nsa
+/data/sglang/.venv-1.0/lib/python3.12/site-packages/sglang/launch_server.py:56: UserWarning: 'python -m sglang.launch_server' is still supported, but 'sglang serve' is the recommended entrypoint.
+sglang serve: error: argument --attention-backend: nsa was removed in SGLang 1.0; use dsa
+== python -m sglang.launch_server --model-path Qwen/Qwen3-0.6B --host 127.0.0.1 --port 30001 --mem-fraction-static 0.5 --attention-backend compressed
+/data/sglang/.venv-1.0/lib/python3.12/site-packages/sglang/launch_server.py:56: UserWarning: 'python -m sglang.launch_server' is still supported, but 'sglang serve' is the recommended entrypoint.
+sglang serve: error: argument --attention-backend: compressed was removed in SGLang 1.0; use dsv4
+== python -m sglang.launch_server --model-path Qwen/Qwen3-0.6B --host 127.0.0.1 --port 30001 --mem-fraction-static 0.5 --attention-backend tokenspeed_mla
+/data/sglang/.venv-1.0/lib/python3.12/site-packages/sglang/launch_server.py:56: UserWarning: 'python -m sglang.launch_server' is still supported, but 'sglang serve' is the recommended entrypoint.
+sglang serve: error: argument --attention-backend: tokenspeed_mla was removed in SGLang 1.0; use cutedsl_mla with --kv-cache-dtype fp8_e4m3 (trtllm_mla for prefill), and --speculative-attention-mode decode with speculative decoding
+== SGL_FORCE_SHUTDOWN=1 python -m sglang.launch_server --model-path Qwen/Qwen3-0.6B --host 127.0.0.1 --port 30001 --mem-fraction-static 0.5
+/data/sglang/.venv-1.0/lib/python3.12/site-packages/sglang/launch_server.py:56: UserWarning: 'python -m sglang.launch_server' is still supported, but 'sglang serve' is the recommended entrypoint.
+ValueError: Environment variable SGL_FORCE_SHUTDOWN was removed in SGLang 1.0; use SGLANG_FORCE_SHUTDOWN.

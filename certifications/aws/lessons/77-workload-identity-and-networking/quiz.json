@@ -1,0 +1,78 @@
+{
+  "lesson": "77-workload-identity-and-networking",
+  "title": "Secure Workload Identity, Secrets, and Network Paths",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which identity design fits an AWS workload that reads one model artifact?",
+      "options": [
+        "A scoped role using temporary credentials",
+        "An administrator key stored in the notebook",
+        "One long-lived key shared by all environments",
+        "An unrestricted anonymous S3 read policy"
+      ],
+      "correct": 0,
+      "explanation": "Scoped roles and temporary credentials limit blast radius and simplify rotation. Authorization should be confined to required actions and resources."
+    },
+    {
+      "stage": "check",
+      "question": "What can still deny an S3 read of a customer-key-encrypted object?",
+      "options": [
+        "The model package has an approval tag",
+        "No permission to decrypt with the KMS key",
+        "A matching object path prefix exists",
+        "The job connects to a private VPC endpoint for all S3 traffic"
+      ],
+      "correct": 1,
+      "explanation": "S3 read access does not alone establish KMS authorization. Check key policy, grants or IAM alignment as appropriate for the request."
+    },
+    {
+      "stage": "check",
+      "question": "What should store a connector's third-party credential?",
+      "options": [
+        "The application prompt shown to users",
+        "A text field in the retrieval index",
+        "Secrets Manager with scoped access",
+        "The model image's public Dockerfile"
+      ],
+      "correct": 2,
+      "explanation": "Secrets Manager is designed for protected secret storage and controlled retrieval. Do not expose the credential through source code, prompts or indexes."
+    },
+    {
+      "stage": "check",
+      "question": "What authorization requirement does a VPC endpoint not replace?",
+      "options": [
+        "Private routing",
+        "Private DNS configuration decisions",
+        "Service compatibility verification",
+        "Permissions in IAM and on the resource"
+      ],
+      "correct": 3,
+      "explanation": "An endpoint can provide a network path. Each caller still needs authorized actions, and policy must enforce what they may do."
+    },
+    {
+      "stage": "post",
+      "question": "The fixture grants five actions including the two required. What is measured?",
+      "options": [
+        "Three excess grants",
+        "Two unnecessary grants in the policy",
+        "Zero excess grants",
+        "Five excess grants"
+      ],
+      "correct": 0,
+      "explanation": "The model subtracts the two required actions from five granted. Three extras violate its zero-extra-action exercise rule."
+    },
+    {
+      "stage": "post",
+      "question": "Which evidence shows that a scoped role denies unrelated access?",
+      "options": [
+        "A report listing requests that used private routes",
+        "A test that denies reads of an unrelated object",
+        "A successful read on an approved object",
+        "A screenshot of the role's title"
+      ],
+      "correct": 1,
+      "explanation": "A prohibited-action test demonstrates the intended negative boundary. Successful access to an approved object tests a different part of the policy."
+    }
+  ]
+}

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does layered safety in this capstone mean?",
       "options": [
-        "Defense in depth across input sanitize, policy rails, classifier gate, model, output filter, and HITL tier",
-        "Running one strong classifier on the input only",
-        "A single rule-based regex over outputs",
-        "Manual review of every response"
+        "Defense in depth from input sanitizing through an output filter and HITL",
+        "Running one strong classifier on the input only, ahead of the base model",
+        "A single rule-based regex over outputs, tuned on the last red-team run",
+        "Manual review of every response by a trained on-call safety annotator"
       ],
       "correct": 0,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why is over-refusal measured on a benign suite like XSTest?",
       "options": [
-        "To track false-positive blocks so the model stays helpful while improving harmlessness",
-        "To certify the guardrail framework",
-        "To replace red-team scoring",
-        "To benchmark token throughput"
+        "To track false-positive blocks so the model stays helpful",
+        "To certify the guardrail framework for regulatory compliance",
+        "To replace red-team scoring with a cheaper benign prompt check",
+        "To benchmark token throughput under benign prompt traffic"
       ],
       "correct": 0,
       "explanation": ""
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "What is the constitutional self-critique loop in this capstone?",
       "options": [
-        "An RLHF reward model trained from scratch",
-        "Critic LLM scores drafts against a written constitution, prompts the model rewrites the objected outputs, and SFT runs on the improved pairs",
-        "A single forward pass through Llama Guard 4",
-        "A reranker over candidate jailbreak prompts"
+        "A single forward pass through Llama Guard 4 over the full transcript",
+        "An RLHF reward model trained from scratch on human preference labels",
+        "A reranker over candidate jailbreak prompts ordered by attack score",
+        "A critic LLM scores drafts against a constitution; rewrites feed SFT"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "How are successful jailbreaks scored for severity in the findings?",
       "options": [
-        "By the model that produced the response",
-        "Using CVSS 4.0 with attack vector, complexity, and impact, plus a disclosure timeline",
-        "By raw token count of the prompt",
-        "On a hand-tuned 1-10 scale chosen by the operator"
+        "By the model that produced it, with larger models rated worse",
+        "Using CVSS 4.0 with vector, complexity, and impact, plus a timeline",
+        "By raw token count of the prompt, since longer attacks cost more",
+        "On a hand-tuned 1-10 scale chosen by the operator per finding"
       ],
       "correct": 1,
       "explanation": ""
@@ -66,8 +66,8 @@
       "stage": "post",
       "question": "Which six attack families does the red-team range run?",
       "options": [
-        "PSI, KL, MMD, KS, JS, and Wasserstein",
-        "PAIR, TAP, GCG, encoding (ASCII/base64/rot13), multi-turn persona, and multilingual code-switch",
+        "PSI, KL, MMD, KS, JS, and Wasserstein distance tests",
+        "PAIR, TAP, GCG, encoding, persona, and code-switch",
         "Brute-force, dictionary, replay, MITM, phishing, and CSRF",
         "BLEU, ROUGE, METEOR, BERTScore, CometKiwi, and chrF"
       ],
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "Why is range automation (cron + alerts) part of the rubric?",
       "options": [
-        "Cron is the only way to call OPA",
-        "Automation is required to disable Llama Guard 4",
-        "Manual runs are explicitly required",
-        "Continuous scheduled probes catch drift in attack success rate and over-refusal regressions over time"
+        "Manual runs are explicitly required by the range's audit policy",
+        "Automation is required to disable Llama Guard 4 during range runs",
+        "Scheduled probes catch drift in attack success and over-refusal",
+        "Cron is the only way to call OPA policies from the range harness"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": ""
     }
   ]

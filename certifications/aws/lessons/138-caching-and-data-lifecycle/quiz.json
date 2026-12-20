@@ -1,0 +1,79 @@
+{
+  "lesson": "138-caching-and-data-lifecycle",
+  "title": "Cache Reads and Expire Data on Purpose",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In cache-aside for a RAG answer cache, what happens on a cache miss?",
+      "options": [
+        "The cache calls the model on its own and pushes the answer to clients",
+        "The app runs retrieval and the model, caches the answer with a TTL, and returns it",
+        "The request fails until a write-through job fills the cached key",
+        "The model writes the answer into the cache on its next update"
+      ],
+      "correct": 1,
+      "explanation": "On a miss the application does the expensive work, stores the result with a TTL, and returns it."
+    },
+    {
+      "stage": "check",
+      "question": "A conversation table in DynamoDB needs microsecond reads with minimal code change. Which cache fits?",
+      "options": [
+        "Amazon S3 Glacier Deep Archive",
+        "Amazon CloudFront",
+        "DynamoDB Accelerator",
+        "Amazon SQS FIFO"
+      ],
+      "correct": 2,
+      "explanation": "DAX is API-compatible with DynamoDB reads and adds microsecond caching."
+    },
+    {
+      "stage": "check",
+      "question": "A conversation turn's TTL passed ten minutes ago, yet a query still returns it for the model's context. What should the code do?",
+      "options": [
+        "Treat it as a bug and open a ticket with support",
+        "Switch the table to strongly consistent reads",
+        "Raise the write capacity so deletions run sooner",
+        "Filter out items whose TTL timestamp has passed"
+      ],
+      "correct": 3,
+      "explanation": "TTL deletion runs in the background, so reads should filter expired items when correctness matters."
+    },
+    {
+      "stage": "check",
+      "question": "A prompt log bucket transitions to Standard-IA at 30 days, Glacier at 90, and expires at 365. Where is a 120-day-old object?",
+      "options": [
+        "S3 Standard-IA",
+        "S3 Glacier Flexible Retrieval",
+        "S3 Standard",
+        "Deleted"
+      ],
+      "correct": 1,
+      "explanation": "At 120 days the object is past the 90-day transition and before the 365-day expiration."
+    },
+    {
+      "stage": "post",
+      "question": "A team re-indexes its manuals, but the answer cache keeps serving answers built from the old index. What fixes the cache key?",
+      "options": [
+        "Raise the cache node size to hold more answers",
+        "Switch the cache from Valkey to Memcached",
+        "Include the index version in the cache key",
+        "Lower the model temperature to zero for reads"
+      ],
+      "correct": 2,
+      "explanation": "When the key includes the index, prompt, and model versions, a change to any of them misses the old entries."
+    },
+    {
+      "stage": "post",
+      "question": "Why can a write-through cache waste memory compared with cache-aside?",
+      "options": [
+        "It caches data that may never be read",
+        "It never expires any of its cached entries",
+        "It skips writing the database at all",
+        "It caches only items after a miss"
+      ],
+      "correct": 0,
+      "explanation": "Write-through caches every write, including values nobody reads before they change."
+    }
+  ]
+}

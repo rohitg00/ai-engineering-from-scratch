@@ -1,0 +1,34 @@
+{
+  "orchestrator_id": "procurement-orchestrator",
+  "agent_registry_enabled": true,
+  "max_delegation_depth": 2,
+  "handled_task_states": [
+    "submitted",
+    "working",
+    "input-required",
+    "completed",
+    "failed"
+  ],
+  "remote_agents": [
+    {
+      "name": "supplier-risk-agent",
+      "registry_id": "agent-registry/compliance/supplier-risk",
+      "agent_card_url": "https://risk-agent.internal/.well-known/agent.json",
+      "auth_scheme": "oauth2",
+      "required_scopes": ["a2a:risk.assess"],
+      "skills": ["assess_supplier_risk"],
+      "streaming": true,
+      "max_task_timeout_sec": 180
+    },
+    {
+      "name": "legal-redline-agent",
+      "registry_id": "agent-registry/legal/contract-redline",
+      "agent_card_url": "https://legal-agent.internal/.well-known/agent.json",
+      "auth_scheme": "oauth2",
+      "required_scopes": ["a2a:contracts.redline"],
+      "skills": ["redline_msa_clauses"],
+      "streaming": true,
+      "max_task_timeout_sec": 300
+    }
+  ]
+}

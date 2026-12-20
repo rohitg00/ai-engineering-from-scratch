@@ -1,0 +1,78 @@
+{
+  "lesson": "180-data-store-selection",
+  "title": "Data Store Selection by Access Pattern",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What drives initial storage choice?",
+      "options": [
+        "The service launch order",
+        "The billing report timezone",
+        "The dataset display name",
+        "The workload access pattern"
+      ],
+      "correct": 3,
+      "explanation": "Reads, writes and their constraints establish the fit."
+    },
+    {
+      "stage": "check",
+      "question": "What suits predictable key lookups of precomputed model features?",
+      "options": [
+        "Amazon DynamoDB",
+        "AWS Glue Data Catalog",
+        "Amazon Redshift Spectrum",
+        "Amazon Managed Grafana"
+      ],
+      "correct": 0,
+      "explanation": "DynamoDB supports targeted requests for known keys."
+    },
+    {
+      "stage": "check",
+      "question": "Where do multi-entity relational constraints fit?",
+      "options": [
+        "A stream sequence checkpoint",
+        "A relational database engine",
+        "An object archive inventory",
+        "A catalog crawler history"
+      ],
+      "correct": 1,
+      "explanation": "Use a relational engine where relational transactional semantics matter."
+    },
+    {
+      "stage": "check",
+      "question": "Which option fits occasional SQL over curated files?",
+      "options": [
+        "IAM over service roles",
+        "SQS over event records",
+        "Athena over S3 objects",
+        "CloudTrail over key policies"
+      ],
+      "correct": 2,
+      "explanation": "Athena can query structured lake data retained in S3."
+    },
+    {
+      "stage": "post",
+      "question": "What is the status of a vector index here?",
+      "options": [
+        "An immutable producer event log",
+        "The authoritative privacy registry",
+        "A complete source backup copy",
+        "A rebuildable derived representation"
+      ],
+      "correct": 3,
+      "explanation": "Index entries depend on source text, metadata, and versions."
+    },
+    {
+      "stage": "post",
+      "question": "Which store is specialized for analytics SQL?",
+      "options": [
+        "Amazon Redshift",
+        "AWS Transfer Family",
+        "AWS Secrets Manager",
+        "Amazon EventBridge"
+      ],
+      "correct": 0,
+      "explanation": "Redshift serves managed analytical SQL workloads."
+    }
+  ]
+}

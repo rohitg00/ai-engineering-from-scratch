@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What problem in seq2seq did Bahdanau attention solve?",
       "options": [
-        "Tokenization mismatch",
-        "Beam search latency",
-        "The fixed-size context-vector bottleneck where the decoder only saw the encoder's final state",
-        "Vanishing gradients in encoders"
+        "Tokenization mismatch between source and target text",
+        "Beam search latency when decoding long target sequences",
+        "The bottleneck of a single fixed-size context vector",
+        "Vanishing gradients in the encoder's recurrent layers"
       ],
       "correct": 2,
       "explanation": "Attention lets the decoder consult every encoder state, not just the last one."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What is the attention context vector at decoder step t?",
       "options": [
-        "The encoder's final hidden state",
-        "The decoder's input embedding",
-        "A random projection",
-        "A weighted average of encoder hidden states where the weights come from a query-key score"
+        "The encoder's final hidden state, copied to each decoder step",
+        "The decoder's input embedding, averaged with the last output",
+        "A random projection of the encoder states, frozen at init",
+        "A weighted average of encoder states using query-key scores"
       ],
       "correct": 3,
       "explanation": "Context = sum of alpha_i * h_i, a step-dependent weighted average of encoder states."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "In Bahdanau (additive) attention, what role does the vector v_a play?",
       "options": [
-        "It encodes positions",
-        "It biases the softmax",
-        "It controls dropout",
-        "It is the projection that turns the attention-dim hidden combination into a scalar score per encoder position"
+        "It encodes the positions of source tokens into the attention vector",
+        "It adds a learned bias term to the softmax over encoder positions",
+        "It controls the dropout rate applied to each attention layer's output",
+        "It projects the combined hidden state to a scalar score per position"
       ],
       "correct": 3,
       "explanation": "v_a dot-products with tanh(W_a s + U_a h) to collapse a d_attn vector into a scalar score."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "In Luong's 'dot' attention variant, what constraint must hold?",
       "options": [
-        "Beam search is required",
-        "Decoder state and encoder state must share the same dimensionality (d_s == d_h)",
-        "Softmax must be log-space",
-        "The encoder must be bidirectional"
+        "Beam search is required to compute the dot scores",
+        "Decoder and encoder states must have equal dimensions",
+        "Softmax must be computed in log-space for the dot scores",
+        "The encoder must be bidirectional to match the decoder"
       ],
       "correct": 1,
       "explanation": "dot uses s^T h with no projection, so dimensions must match exactly."
@@ -66,34 +66,34 @@
       "stage": "post",
       "question": "Why is reporting raw attention weights as 'explanation' considered fragile?",
       "options": [
-        "Research (e.g. Jain and Wallace, 2019) showed attention distributions can be permuted without changing predictions on some tasks",
-        "Attention weights are not differentiable",
-        "Attention weights leak labels",
-        "They are too small to plot"
+        "Attention weights leak labels from the training set to test inputs",
+        "Attention can be permuted without changing predictions on some tasks",
+        "Attention weights are not differentiable with respect to the query keys",
+        "They are too small to plot, since softmax flattens most of them to zero"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Attention weights are correlated with predictions but not faithful explanations without ablation/counterfactual checks."
     },
     {
       "stage": "post",
       "question": "Which step bridges Bahdanau attention to transformer self-attention?",
       "options": [
-        "Querying a sequence against itself with separately learned Q, K, and V projections, run in parallel heads",
-        "Dropping beam search",
-        "Replacing softmax with sigmoid",
-        "Adding more RNN layers"
+        "Replacing softmax with sigmoid so scores no longer sum to one",
+        "Dropping beam search in favor of greedy decoding at inference time",
+        "Self-querying with separate Q, K, V projections in parallel heads",
+        "Adding more stacked RNN layers to deepen the encoder hidden states"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Self-attention queries the same sequence, with split K and V projections, parallelized across heads."
     },
     {
       "stage": "post",
       "question": "What is one practical use case for masking in attention?",
       "options": [
-        "Replacing dropout",
-        "Encoding positions",
-        "Setting attention weight for padding tokens to zero so they do not contribute to the context vector",
-        "Reducing model size"
+        "Replacing dropout as a regularizer in attention layers",
+        "Encoding the positions of tokens into the query vectors",
+        "Zeroing attention on padding tokens so they add nothing",
+        "Reducing model size by pruning unused attention heads"
       ],
       "correct": 2,
       "explanation": "Masking padding (or future tokens in a decoder) prevents the softmax from spreading weight onto invalid positions."

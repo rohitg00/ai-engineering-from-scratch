@@ -1,0 +1,24 @@
+{
+  "deployer": "release-ci",
+  "caller": "policy-agent",
+  "runtime": "mcp-runtime",
+  "long_lived_keys": false,
+  "inherited_roles": [],
+  "bindings": [
+    {
+      "principal": "release-ci",
+      "role": "roles/iam.serviceAccountUser",
+      "resource": "serviceAccount/mcp-runtime"
+    },
+    {
+      "principal": "policy-agent",
+      "role": "roles/run.invoker",
+      "resource": "service/policy-retrieval"
+    },
+    {
+      "principal": "mcp-runtime",
+      "role": "roles/storage.objectViewer",
+      "resource": "bucket/policy-corpus"
+    }
+  ]
+}

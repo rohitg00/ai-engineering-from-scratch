@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What is the operational difference between early fusion and late fusion in vision-language modeling?",
       "options": [
-        "Late fusion uses more memory",
-        "Early fusion is illegal",
-        "Early fusion concatenates image and text tokens into one sequence; late fusion keeps them separate and bridges via cross-attention at each block",
-        "Early fusion runs first in wall-clock time"
+        "Late fusion concatenates image and text tokens at the final block alone; early fusion does it at the input",
+        "Early fusion is illegal in pretrained models because it changes the decoder's sequence length limit",
+        "Early fusion concatenates image and text tokens into one sequence; late fusion bridges them with cross-attention",
+        "Early fusion runs first in wall-clock time and late fusion runs after the whole decoder has finished"
       ],
       "correct": 2,
       "explanation": "Chameleon and Emu3 are early-fusion; Flamingo and BLIP-2 are late-fusion. The architectural choice changes mask shapes and KV caching."
@@ -18,9 +18,9 @@
       "stage": "pre",
       "question": "In a decoder block with both self-attention and cross-attention, which one uses a causal mask?",
       "options": [
-        "Neither",
-        "Both",
-        "Cross-attention only",
+        "Neither: masking is applied to the loss, not to either attention layer",
+        "Both: the decoder must stop text queries reading future image tokens",
+        "Cross-attention only, so text queries cannot read image tokens that come after them",
         "Self-attention only; the image is fully observed and cross-attention has no temporal order"
       ],
       "correct": 3,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why is the cross-attention KV cache built once per image?",
       "options": [
-        "Image keys and values do not change as text is decoded, so projecting memory once and reusing the K and V across all decode steps is the whole inference speedup",
-        "It avoids using the GPU",
-        "PyTorch requires caching",
-        "Caching saves disk space"
+        "Image keys and values do not change while text is decoded, so projecting them once saves work at every step",
+        "It avoids using the GPU for the image branch by keeping the cached encoder output in CPU memory",
+        "PyTorch requires caching because cross-attention modules raise an error without a cached key tensor",
+        "Caching saves disk space because the image features are not written to the checkpoint on save"
       ],
       "correct": 0,
       "explanation": "The vision encoder runs once. Its KV projection is computed once. Each text token reuses the cache for free."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Why is no mask used on cross-attention?",
       "options": [
-        "Masks always cause NaN",
-        "Masks are too expensive",
-        "The image is fully observed before text generation begins; every text position may attend to every patch",
-        "PyTorch does not support cross masks"
+        "Masks always cause NaN in cross-attention because the image has more positions than the text",
+        "Masks are too expensive to build for the long image key sequence on every decode step",
+        "The image is fully observed before decoding starts, so every text position attends to every patch",
+        "PyTorch does not support attention masks when the query and key sequence lengths differ in size"
       ],
       "correct": 2,
       "explanation": "There is no temporal order on image patches and no leakage to prevent, so cross-attention sees the whole image."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which extension would you add to recover Flamingo-style stability during training?",
       "options": [
-        "Remove the FFN",
-        "Insert a learned tanh gate on the cross-attention residual so the model can start from text-only behavior and grow into the image stream",
-        "Drop the self-attention layer",
-        "Use only one attention head"
+        "Remove the FFN from each cross-attention block so the image stream is not transformed twice per layer",
+        "Insert a learned tanh gate on the cross-attention residual so the model starts from text-only behavior",
+        "Drop the self-attention layer so every text token reads the image keys and values directly from step one",
+        "Use only one attention head so the cross-attention output has a single path into the residual"
       ],
       "correct": 1,
       "explanation": "Flamingo's tanh gate starts at zero, recovers text-only behavior at init, and gives the model a smooth ramp into cross-attention."

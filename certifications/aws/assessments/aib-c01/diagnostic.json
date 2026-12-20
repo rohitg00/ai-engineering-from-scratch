@@ -1,0 +1,271 @@
+{
+  "answerOrder": "balanced-shuffle",
+  "id": "aws-aib-c01-diagnostic",
+  "version": 1,
+  "track": "aws-aib-c01",
+  "kind": "diagnostic",
+  "title": "AI Business Strategist Diagnostic",
+  "timeLimitMinutes": 24,
+  "questions": [
+    {
+      "id": "aib-diagnostic-d1-01",
+      "domain": "ai-literacy",
+      "objective": "Describe core AI concepts and define terminology.",
+      "type": "single",
+      "prompt": "Which event creates a model artifact from examples?",
+      "options": [
+        "Collecting feedback but not using it yet",
+        "Writing a receipt after manual approval",
+        "Applying a fixed model to a new record",
+        "Fitting a procedure to training examples"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Training fits the model from recorded examples. Applying the resulting artifact to a new record is inference, and collecting feedback alone does not fit anything.",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d4-03",
+      "domain": "readiness-transformation",
+      "objective": "Lead enterprise-wide change and build AI-ready workforce capabilities.",
+      "type": "single",
+      "prompt": "Frontline staff will review AI drafts instead of creating each one. What should a training exercise test?",
+      "options": [
+        "Whether they can generate the longest draft possible",
+        "Whether they can spot weak evidence and escalate",
+        "Whether they can recite every vendor's price tier",
+        "Whether they can activate the maximum number of seats"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The new role requires independent judgment and an ability to intervene. Account activation and prompt length do not show that someone can review safely.",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d2-01",
+      "domain": "strategy-value",
+      "objective": "Develop AI strategies that align with business objectives.",
+      "type": "single",
+      "prompt": "A proposal says “use generative AI this year.” What must the business owner add first?",
+      "options": [
+        "A model name and seat count",
+        "A list of technical trends other teams use",
+        "A measurable outcome and comparator",
+        "A universal template for company prompts"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A workflow outcome and a comparator give the team a basis to decide whether AI creates value and whether a simpler change works better.",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d3-03",
+      "domain": "governance-responsible-ai",
+      "objective": "Identify enterprise AI risks and direct mitigation strategies.",
+      "type": "single",
+      "prompt": "An assistant reports a sudden jump in harmful output rate. What does a useful alert include?",
+      "options": [
+        "An incident owner and containment trigger",
+        "A count of enrolled employees",
+        "A history of chart colors shown during pilot training",
+        "A note suggesting more activity before it is reviewed"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The alert should initiate action within a known response window. Ownership and an established containment step make it an operational control rather than just a display.",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d1-02",
+      "domain": "ai-literacy",
+      "objective": "Identify and select appropriate AI solution types.",
+      "type": "single",
+      "prompt": "A finance team wants to block every purchase above a fixed cap. What should it start with?",
+      "options": [
+        "A model estimating average spend",
+        "A deterministic approval constraint",
+        "A generative purchase recommendation",
+        "An agent permitted to set the threshold"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A known cap is enforced exactly by a rule. Prediction and generation are useful for different tasks and should not replace this policy constraint.",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d2-02",
+      "domain": "strategy-value",
+      "objective": "Measure and demonstrate AI business value.",
+      "type": "single",
+      "prompt": "The AI trial saves USD 800 and costs USD 1,000 over one month. What is monthly ROI?",
+      "options": [
+        "positive 80%",
+        "negative 25%",
+        "negative 20%",
+        "positive 20%"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The loss is USD 200 after subtracting the full cost from the benefit. Divide that loss by the USD 1,000 investment, not by the benefit, to get negative 20 percent.",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d4-01",
+      "domain": "readiness-transformation",
+      "objective": "Assess AI business readiness and maturity.",
+      "type": "single",
+      "prompt": "A transformation plan has no funded support or owners. Which next step addresses readiness?",
+      "options": [
+        "Purchase accounts for all teams before choosing roles",
+        "Measure model knowledge among staff",
+        "Resource a bounded pilot with named owners",
+        "Retire current workflows to force executive agreement"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Readiness becomes concrete when roles and capacity exist. A bounded pilot tests that those commitments support the intended workflow without assuming enterprise scale.",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d4-02",
+      "domain": "readiness-transformation",
+      "objective": "Establish data and infrastructure foundations for AI.",
+      "type": "single",
+      "prompt": "Two departments label the same outcome differently. What should happen before pooling rows?",
+      "options": [
+        "Accept both labels without documenting the difference",
+        "Train on the larger set and call it representative",
+        "Ask end users to ignore inconsistent predictions",
+        "Agree a definition and validate the source mapping"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A common definition is needed to interpret the target. Verify that records map to it and that important cases are not systematically lost.",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d3-01",
+      "domain": "governance-responsible-ai",
+      "objective": "Apply responsible AI principles to business decisions.",
+      "type": "single",
+      "prompt": "A recommendation might deny a person a time-sensitive service. What review design fits that risk?",
+      "options": [
+        "Human review and override before the denial",
+        "Automatic denial followed by a usage report",
+        "A warning in the interface after denial",
+        "Escalation only if the model labels itself uncertain"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Consequential decisions need meaningful intervention before harm. A post-action notice and subjective model confidence do not reliably prevent an incorrect denial.",
+      "references": [
+        "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d4-04",
+      "domain": "readiness-transformation",
+      "objective": "Scale AI from pilots to enterprise-wide deployments.",
+      "type": "single",
+      "prompt": "A pilot's time savings look good but the manual fallback was never tested. What should happen before the next wave?",
+      "options": [
+        "Change the dashboard to display only time savings",
+        "Expand since the pilot found value",
+        "Retire the old procedure to eliminate duplication",
+        "Test fallback under realistic load"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The rollout needs continuity even if the AI fails. Rehearse returning work to a staffed path before more teams depend on it.",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d2-03",
+      "domain": "strategy-value",
+      "objective": "Position AI for competitive advantage.",
+      "type": "single",
+      "prompt": "A competitor can obtain the same model next week. What could still protect your AI-enabled service advantage?",
+      "options": [
+        "Higher token consumption in the reference workflow",
+        "A unique, validated service feedback dataset",
+        "A temporary pause in the competitor's product review",
+        "The name chosen for the assistant's interface"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Unique feedback can support ongoing improvement others cannot easily duplicate. A shared model and presentation choices generally do not provide the same protection.",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d1-03",
+      "domain": "ai-literacy",
+      "objective": "Apply GenAI concepts and techniques.",
+      "type": "single",
+      "prompt": "New procedures take effect daily. Which method best supplies current evidence at answer time?",
+      "options": [
+        "Fine-tuning once on old procedures",
+        "Using examples from a prior year",
+        "Increasing response length and randomness",
+        "Retrieval from current authorized procedures"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Retrieval can supply current authorized context at inference. It still needs effective-date controls, but does not rely on weights trained on past documents.",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d3-02",
+      "domain": "governance-responsible-ai",
+      "objective": "Establish AI governance structures and ensure regulatory compliance.",
+      "type": "single",
+      "prompt": "Which role should formally accept residual risk after controls are tested?",
+      "options": [
+        "The person with assigned risk acceptance authority",
+        "The provider's sales engineer by default",
+        "The person who wrote the initial description",
+        "Any user who clicked the pilot enrollment form"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Approval is an accountability decision, not implicit agreement. It belongs to the authority identified by the organization's governance model for that risk level.",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    }
+  ]
+}

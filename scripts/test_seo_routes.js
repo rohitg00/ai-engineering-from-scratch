@@ -13,11 +13,13 @@ const manuals = require('../site/build-manuals.js');
 const { buildData: buildProjectData } = require('../site/build-projects.js');
 const translations = require('../lib/lesson-translations');
 const build = require('../site/build.js');
+const { lessonCleanPath } = require('../lib/hub-routes');
 const { collectCoverage } = require('../site/fetch-translation-coverage.js');
 const { compareCoverage, compareBuildCoverage } = require('../scripts/check_translation_coverage.js');
 
 const ROOT = path.join(__dirname, '..');
 const PERCEPTRON = 'phases/03-deep-learning-core/01-the-perceptron';
+const PERCEPTRON_CLEAN = '/learn/deep-learning-core/the-perceptron';
 
 function makeAssets() {
   return {
@@ -45,7 +47,7 @@ function makeAssets() {
             learningPathIds: ['math', 'model-context-protocol'],
             fromTrackIds: ['claude-example'],
             sourceUrl: 'https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/01-math/01-vectors',
-            canonicalUrl: 'https://aiengineeringfromscratch.com/lesson?path=phases%2F01-math%2F01-vectors',
+            canonicalUrl: 'https://aiengineeringfromscratch.com/learn/math/vectors',
           },
           'phases/07-transformers/09-vectors': {
             path: 'phases/07-transformers/09-vectors',
@@ -58,7 +60,7 @@ function makeAssets() {
             next: null,
             learningPathIds: [],
             fromTrackIds: [],
-            canonicalUrl: 'https://aiengineeringfromscratch.com/lesson?path=phases%2F07-transformers%2F09-vectors',
+            canonicalUrl: 'https://aiengineeringfromscratch.com/learn/transformers/vectors',
           },
           'certifications/claude/lessons/01-models': {
             path: 'certifications/claude/lessons/01-models',
@@ -191,27 +193,54 @@ async function invokeAsync(handler, req) {
   return response;
 }
 
+test('lesson structured data states the type, time, and objectives when the lesson has them', function () {
+  const read = function (assets) {
+    const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
+    const response = invoke(handler, { method: 'GET', url: '/learn/math/vectors', query: {} });
+    assert.equal(response.statusCode, 200);
+    return JSON.parse(response.body.match(/<script type="application\/ld\+json" id="lessonJsonLd">([\s\S]*?)<\/script>/)[1])['@graph'][0];
+  };
+  const bare = read(makeAssets());
+  for (const field of ['learningResourceType', 'timeRequired', 'teaches', 'dateModified', 'author']) assert.equal(field in bare, false, field);
+  const assets = makeAssets();
+  const entry = assets.lesson.manifest.lessons['phases/01-math/01-vectors'];
+  entry.context.type = 'Learn';
+  entry.learningResourceType = 'Build';
+  entry.timeRequired = 'PT75M';
+  entry.dateModified = '2026-11-09';
+  entry.teaches = ['Add two vectors.', 'Explain </script> safely.'];
+  const full = read(assets);
+  assert.equal(full.learningResourceType, 'Build');
+  assert.equal(full.timeRequired, 'PT75M');
+  assert.equal(full.dateModified, '2026-11-09');
+  entry.dateModified = 'yesterday';
+  assert.equal('dateModified' in read(assets), false);
+  assert.deepEqual(full.teaches, entry.teaches);
+});
+
 test('lesson route renders unique crawlable HTML with a path-only canonical', function () {
   const assets = makeAssets();
   const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
   const response = invoke(handler, {
     method: 'GET',
-    url: '/lesson?path=phases%2F01-math%2F01-vectors&learningPath=math&lang=hi',
-    query: { path: 'phases/01-math/01-vectors', learningPath: 'math', lang: 'hi' },
+    url: '/learn/math/vectors?learningPath=math&lang=hi',
+    query: { learningPath: 'math', lang: 'hi' },
   });
 
   assert.equal(response.statusCode, 200);
   assert.match(response.headers['cache-control'], /s-maxage=86400/);
   assert.match(response.body, /<title>Vectors &amp; Matrices - AI Engineering from Scratch<\/title>/);
-  assert.match(response.body, /rel="canonical" href="https:\/\/aiengineeringfromscratch\.com\/lesson\?path=phases%2F01-math%2F01-vectors"/);
+  assert.match(response.body, /rel="canonical" href="https:\/\/aiengineeringfromscratch\.com\/learn\/math\/vectors"/);
   assert.doesNotMatch(response.body, /canonical"[^>]+learningPath=/);
+  assert.match(response.body, /<head>\n  <base href="\/">\n  <meta name="aifs-lesson-path" content="phases\/01-math\/01-vectors">/);
   assert.equal((response.body.match(/<h1(?:\s|>)/g) || []).length, 1);
   assert.match(response.body, /<h1>Vectors &amp; &lt;Matrices&gt; - Math Foundations<\/h1>/);
   assert.match(response.body, /"@type":"LearningResource"/);
   assert.match(response.body, /"@type":"BreadcrumbList"/);
   assert.doesNotMatch(response.body, /"@type":"Person"|#person|rohitghumare\.com/);
   assert.doesNotMatch(response.body, /<script>Vectors/);
-  assert.match(response.body, /path=phases%2F01-math%2F02-calculus/);
+  assert.match(response.body, /href="\/learn\/math\/calculus\?learningPath=math&amp;lang=hi"/);
+  assert.doesNotMatch(response.body, /path=phases%2F01-math%2F02-calculus/);
 });
 
 test('lesson route keeps certification navigation inside the selected track', function () {
@@ -246,8 +275,8 @@ test('lesson route serves every certification program and keeps its track naviga
 test('lesson route disambiguates duplicate H1 values across pages', function () {
   const assets = makeAssets();
   const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
-  const first = invoke(handler, { method: 'GET', query: { path: 'phases/01-math/01-vectors' } });
-  const second = invoke(handler, { method: 'GET', query: { path: 'phases/07-transformers/09-vectors' } });
+  const first = invoke(handler, { method: 'GET', url: '/learn/math/vectors' });
+  const second = invoke(handler, { method: 'GET', url: '/learn/transformers/vectors' });
   const firstHeading = first.body.match(/<h1>(.*?)<\/h1>/)[1];
   const secondHeading = second.body.match(/<h1>(.*?)<\/h1>/)[1];
 
@@ -291,7 +320,7 @@ test('legacy lesson route keeps one navigation mode plus language and local TTS 
   });
 
   assert.equal(response.statusCode, 308);
-  assert.equal(response.headers.location, '/lesson?path=phases%2F01-math%2F01-vectors&learningPath=math&lang=hi&ttsTest=silent');
+  assert.equal(response.headers.location, '/learn/math/vectors?learningPath=math&lang=hi&ttsTest=silent');
   assert.equal(response.body, '');
 });
 
@@ -303,13 +332,21 @@ test('lesson route normalizes unknown or unsupported query context before cachin
     url: '/lesson?path=phases%2F01-math%2F01-vectors&learningPath=math&lang=hi&ttsTest=silent&utm_source=random',
   });
   assert.equal(unknown.statusCode, 308);
-  assert.equal(unknown.headers.location, '/lesson?path=phases%2F01-math%2F01-vectors&learningPath=math&lang=hi');
+  assert.equal(unknown.headers.location, '/learn/math/vectors?learningPath=math&lang=hi');
   assert.equal(unknown.body, '');
+
+  const unknownClean = invoke(handler, {
+    method: 'GET',
+    url: '/learn/math/vectors?learningPath=math&lang=hi&ttsTest=silent&utm_source=random',
+  });
+  assert.equal(unknownClean.statusCode, 308);
+  assert.equal(unknownClean.headers.location, '/learn/math/vectors?learningPath=math&lang=hi');
+  assert.equal(unknownClean.body, '');
 
   const unsupported = invoke(handler, {
     method: 'GET',
+    url: '/learn/math/vectors?fromTrack=missing-track&learningPath=missing-path&lang=zz&ttsTest=verbose',
     query: {
-      path: 'phases/01-math/01-vectors',
       fromTrack: 'missing-track',
       learningPath: 'missing-path',
       lang: 'zz',
@@ -317,7 +354,7 @@ test('lesson route normalizes unknown or unsupported query context before cachin
     },
   });
   assert.equal(unsupported.statusCode, 308);
-  assert.equal(unsupported.headers.location, '/lesson?path=phases%2F01-math%2F01-vectors');
+  assert.equal(unsupported.headers.location, '/learn/math/vectors');
 
   const certificationLanguage = invoke(handler, {
     method: 'GET',
@@ -332,18 +369,27 @@ test('lesson route normalizes unknown or unsupported query context before cachin
 
   const silentTts = invoke(handler, {
     method: 'GET',
-    query: { path: 'phases/01-math/01-vectors', ttsTest: 'silent' },
+    url: '/learn/math/vectors?ttsTest=silent',
+    query: { ttsTest: 'silent' },
     headers: { host: 'localhost:4277' },
   });
   assert.equal(silentTts.statusCode, 200);
 
   const deployedTts = invoke(handler, {
     method: 'GET',
-    url: '/lesson?path=phases%2F01-math%2F01-vectors&ttsTest=silent',
+    url: '/learn/math/vectors?ttsTest=silent',
     headers: { host: 'aiengineeringfromscratch.com' },
   });
   assert.equal(deployedTts.statusCode, 308);
-  assert.equal(deployedTts.headers.location, '/lesson?path=phases%2F01-math%2F01-vectors');
+  assert.equal(deployedTts.headers.location, '/learn/math/vectors');
+
+  const legacyDeployedTts = invoke(handler, {
+    method: 'GET',
+    url: '/lesson?path=phases%2F01-math%2F01-vectors&ttsTest=silent',
+    headers: { host: 'aiengineeringfromscratch.com' },
+  });
+  assert.equal(legacyDeployedTts.statusCode, 308);
+  assert.equal(legacyDeployedTts.headers.location, '/learn/math/vectors');
 });
 
 test('lesson route canonicalizes valid query parameter order before caching HTML', function () {
@@ -351,12 +397,21 @@ test('lesson route canonicalizes valid query parameter order before caching HTML
   const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
   const response = invoke(handler, {
     method: 'GET',
-    url: '/lesson?lang=hi&path=phases/01-math/01-vectors&learningPath=math',
+    url: '/learn/math/vectors?lang=hi&learningPath=math',
   });
 
   assert.equal(response.statusCode, 308);
-  assert.equal(response.headers.location, '/lesson?path=phases%2F01-math%2F01-vectors&learningPath=math&lang=hi');
+  assert.equal(response.headers.location, '/learn/math/vectors?learningPath=math&lang=hi');
   assert.equal(response.body, '');
+
+  const legacy = invoke(handler, {
+    method: 'GET',
+    url: '/lesson?lang=hi&path=phases/01-math/01-vectors&learningPath=math',
+  });
+
+  assert.equal(legacy.statusCode, 308);
+  assert.equal(legacy.headers.location, '/learn/math/vectors?learningPath=math&lang=hi');
+  assert.equal(legacy.body, '');
 });
 
 test('lesson route keeps certification return context on supplemental course lessons', function () {
@@ -364,7 +419,7 @@ test('lesson route keeps certification return context on supplemental course les
   const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
   const response = invoke(handler, {
     method: 'GET',
-    url: '/lesson?path=phases%2F01-math%2F01-vectors&fromTrack=claude-example&lang=hi',
+    url: '/learn/math/vectors?fromTrack=claude-example&lang=hi',
   });
 
   assert.equal(response.statusCode, 200);
@@ -376,11 +431,11 @@ test('lesson route rejects certification return context outside its actual suppl
   const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
   const response = invoke(handler, {
     method: 'GET',
-    url: '/lesson?path=phases%2F07-transformers%2F09-vectors&fromTrack=claude-example',
+    url: '/learn/transformers/vectors?fromTrack=claude-example',
   });
 
   assert.equal(response.statusCode, 308);
-  assert.equal(response.headers.location, '/lesson?path=phases%2F07-transformers%2F09-vectors');
+  assert.equal(response.headers.location, '/learn/transformers/vectors');
 });
 
 test('lesson route rejects learning paths that do not contain the lesson', function () {
@@ -388,11 +443,11 @@ test('lesson route rejects learning paths that do not contain the lesson', funct
   const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
   const response = invoke(handler, {
     method: 'GET',
-    url: '/lesson?path=phases%2F01-math%2F01-vectors&learningPath=using-coding-agents',
+    url: '/learn/math/vectors?learningPath=using-coding-agents',
   });
 
   assert.equal(response.statusCode, 308);
-  assert.equal(response.headers.location, '/lesson?path=phases%2F01-math%2F01-vectors');
+  assert.equal(response.headers.location, '/learn/math/vectors');
 });
 
 test('lesson route redirects the former MCP path name to the canonical path ID', function () {
@@ -400,11 +455,11 @@ test('lesson route redirects the former MCP path name to the canonical path ID',
   const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
   const response = invoke(handler, {
     method: 'GET',
-    url: '/lesson?path=phases%2F01-math%2F01-vectors&learningPath=mcp-engineering',
+    url: '/learn/math/vectors?learningPath=mcp-engineering',
   });
 
   assert.equal(response.statusCode, 308);
-  assert.equal(response.headers.location, '/lesson?path=phases%2F01-math%2F01-vectors&learningPath=model-context-protocol');
+  assert.equal(response.headers.location, '/learn/math/vectors?learningPath=model-context-protocol');
 });
 
 test('lesson route redirects equivalent raw path encodings to one cache key', function () {
@@ -416,19 +471,82 @@ test('lesson route redirects equivalent raw path encodings to one cache key', fu
       url: `/lesson?path=${encodedPath}`,
     });
     assert.equal(response.statusCode, 308);
-    assert.equal(response.headers.location, '/lesson?path=phases%2F01-math%2F01-vectors');
+    assert.equal(response.headers.location, '/learn/math/vectors');
+  }
+});
+
+test('clean lesson route accepts every request shape the host rewrite can produce', function () {
+  const assets = makeAssets();
+  const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
+  const query = { cleanPhase: 'math', cleanLesson: 'vectors' };
+  const shapes = [
+    { url: '/learn/math/vectors' },
+    { url: '/learn/math/vectors', query },
+    { url: '/learn/math/vectors?cleanPhase=math&cleanLesson=vectors', query },
+    { url: '/api/lesson?cleanPhase=math&cleanLesson=vectors', query },
+    { url: '/learn/math/vectors', query: { cleanPhase: ['math', 'math'], cleanLesson: ['vectors', 'vectors'] } },
+  ];
+  for (const shape of shapes) {
+    const response = invoke(handler, Object.assign({ method: 'GET' }, shape));
+    assert.equal(response.statusCode, 200, JSON.stringify(shape));
+  }
+  const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  const rewrite = config.rewrites.find(function (rule) { return rule.source.startsWith('/learn/'); });
+  assert.equal(rewrite.source, '/learn/:cleanPhase([a-z0-9-]+)/:cleanLesson([a-z0-9-]+)');
+  assert.equal(rewrite.destination, '/api/lesson?cleanPhase=:cleanPhase&cleanLesson=:cleanLesson');
+  const spoofed = invoke(handler, { method: 'GET', url: '/lesson?cleanPhase=math&cleanLesson=vectors', query });
+  assert.equal(spoofed.statusCode, 404);
+});
+
+test('the playground query survives both rewrite shapes and every redirect ends on a page', function () {
+  const assets = makeAssets();
+  const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
+  const request = function (location, destination) {
+    const url = new URL(location, 'https://aiengineeringfromscratch.com');
+    const clean = /^\/learn\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(url.pathname);
+    const params = new URLSearchParams(url.search);
+    if (clean) {
+      params.append('cleanPhase', clean[1]);
+      params.append('cleanLesson', clean[2]);
+    }
+    const query = {};
+    for (const name of new Set(params.keys())) {
+      const values = params.getAll(name);
+      query[name] = values.length === 1 ? values[0] : values;
+    }
+    return { method: 'GET', url: clean && destination ? `/api/lesson?${params}` : location, query };
+  };
+  const land = function (location, destination) {
+    const hops = [];
+    let response = invoke(handler, request(location, destination));
+    while (response.statusCode === 308 && hops.length < 3) {
+      hops.push(response.headers.location);
+      response = invoke(handler, request(response.headers.location, destination));
+    }
+    return { status: response.statusCode, hops };
+  };
+  for (const destination of [false, true]) {
+    assert.deepEqual(land('/learn/math/vectors?playground=1', destination), { status: 200, hops: [] });
+    assert.deepEqual(land('/learn/math/vectors?learningPath=math&playground=1', destination), { status: 200, hops: [] });
+    assert.deepEqual(land('/learn/math/vectors?playground=1&learningPath=math', destination), { status: 200, hops: ['/learn/math/vectors?learningPath=math&playground=1'] });
+    assert.deepEqual(land('/lesson?path=phases%2F01-math%2F01-vectors&playground=1', destination), { status: 200, hops: ['/learn/math/vectors?playground=1'] });
+    assert.deepEqual(land('/api/lesson?legacy=1&path=phases%2F01-math%2F01-vectors&playground=1', destination), { status: 200, hops: ['/learn/math/vectors?playground=1'] });
+    assert.deepEqual(land('/learn/math/vectors?playground=1&utm_source=feed', destination), { status: 200, hops: ['/learn/math/vectors?playground=1'] });
+    for (const value of ['yes', '', '0', '1&playground=1']) {
+      assert.deepEqual(land(`/learn/math/vectors?playground=${value}`, destination), { status: 200, hops: ['/learn/math/vectors'] }, value);
+    }
   }
 });
 
 test('lesson route supports HEAD and rejects unsupported methods', function () {
   const assets = makeAssets();
   const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
-  const head = invoke(handler, { method: 'HEAD', query: { path: 'phases/01-math/01-vectors' } });
+  const head = invoke(handler, { method: 'HEAD', url: '/learn/math/vectors' });
   assert.equal(head.statusCode, 200);
   assert.equal(head.body, '');
   assert.ok(Number(head.headers['content-length']) > 0);
 
-  const post = invoke(handler, { method: 'POST', query: { path: 'phases/01-math/01-vectors' } });
+  const post = invoke(handler, { method: 'POST', url: '/learn/math/vectors' });
   assert.equal(post.statusCode, 405);
   assert.equal(post.headers.allow, 'GET, HEAD');
   assert.equal(post.headers['cache-control'], 'no-store');
@@ -443,7 +561,7 @@ test('lesson route returns recoverable 404s and reloads injected fixture assets'
       return assets.lesson;
     },
   });
-  const missing = invoke(handler, { method: 'GET', query: { path: 'phases/01-math/99-missing' } });
+  const missing = invoke(handler, { method: 'GET', url: '/learn/math/missing' });
   assert.equal(missing.statusCode, 404);
   assert.equal(missing.headers['cache-control'], 'no-store');
   assert.match(missing.body, /href="\/sitemap\.xml"/);
@@ -452,11 +570,11 @@ test('lesson route returns recoverable 404s and reloads injected fixture assets'
   const traversal = invoke(handler, { method: 'GET', query: { path: '../site/lesson' } });
   assert.equal(traversal.statusCode, 404);
 
-  const initial = invoke(handler, { method: 'GET', query: { path: 'phases/01-math/01-vectors' } });
+  const initial = invoke(handler, { method: 'GET', url: '/learn/math/vectors' });
   assert.equal(initial.statusCode, 200);
 
   assets.lesson.template = '<!DOCTYPE html><html><body>marker missing</body></html>';
-  const broken = invoke(handler, { method: 'GET', query: { path: 'phases/01-math/01-vectors' } });
+  const broken = invoke(handler, { method: 'GET', url: '/learn/math/vectors' });
   assert.equal(broken.statusCode, 500);
   assert.equal(broken.headers['cache-control'], 'no-store');
   assert.equal(loadCount, 3);
@@ -486,7 +604,7 @@ function productionAssets(readMarkdown) {
 }
 
 test('lesson route serves the full lesson body, headings, and code to crawlers', function () {
-  const lessonUrl = '/lesson?path=' + encodeURIComponent(PERCEPTRON);
+  const lessonUrl = PERCEPTRON_CLEAN;
   const full = invoke(lessonApi, { method: 'GET', url: lessonUrl, headers: { host: 'aiengineeringfromscratch.com' } });
   const summary = invoke(lessonApi.createHandler({ loadAssets: function () { return productionAssets(); } }), { method: 'GET', url: lessonUrl });
   assert.equal(full.statusCode, 200);
@@ -509,7 +627,7 @@ test('lesson route serves the full lesson body, headings, and code to crawlers',
   assert.ok(visibleWords(region) > 1500, 'full lesson text');
   assert.ok(visibleWords(region) > 5 * visibleWords(fallbackRegion(summary.body)), 'much longer than the summary fallback');
   assert.deepEqual(JSON.parse(embeddedMarkdown(full.body)), { path: PERCEPTRON, lang: 'en', markdown });
-  assert.match(full.body, /<link rel="canonical" href="https:\/\/aiengineeringfromscratch\.com\/lesson\?path=phases%2F03-deep-learning-core%2F01-the-perceptron">/);
+  assert.match(full.body, /<link rel="canonical" href="https:\/\/aiengineeringfromscratch\.com\/learn\/deep-learning-core\/the-perceptron">/);
   assert.match(full.body, /"@type":"LearningResource"/);
 });
 
@@ -520,10 +638,10 @@ test('lesson route keeps the summary fallback when Markdown is unreadable', func
       reads.push(lessonPath);
       throw new Error('ENOENT');
     });
-  } }), { method: 'GET', url: '/lesson?path=' + encodeURIComponent(PERCEPTRON) });
+  } }), { method: 'GET', url: PERCEPTRON_CLEAN });
   const summary = invoke(lessonApi.createHandler({ loadAssets: function () { return productionAssets(); } }), {
     method: 'GET',
-    url: '/lesson?path=' + encodeURIComponent(PERCEPTRON),
+    url: PERCEPTRON_CLEAN,
   });
   assert.deepEqual(reads, [PERCEPTRON]);
   assert.equal(unreadable.statusCode, 200);
@@ -531,9 +649,13 @@ test('lesson route keeps the summary fallback when Markdown is unreadable', func
   assert.equal(embeddedMarkdown(unreadable.body), null);
   assert.match(fallbackRegion(unreadable.body), /<p class="motto">/);
 
-  const english = invoke(lessonApi, { method: 'GET', url: '/lesson?path=' + encodeURIComponent(PERCEPTRON) + '&lang=en' });
+  const english = invoke(lessonApi, { method: 'GET', url: PERCEPTRON_CLEAN + '?lang=en' });
   assert.equal(english.statusCode, 308);
-  assert.equal(english.headers.location, '/lesson?path=' + encodeURIComponent(PERCEPTRON));
+  assert.equal(english.headers.location, PERCEPTRON_CLEAN);
+
+  const legacy = invoke(lessonApi, { method: 'GET', url: '/lesson?path=' + encodeURIComponent(PERCEPTRON) + '&lang=en' });
+  assert.equal(legacy.statusCode, 308);
+  assert.equal(legacy.headers.location, PERCEPTRON_CLEAN);
 });
 
 test('lesson route never reads Markdown for paths outside the manifest', function () {
@@ -575,7 +697,7 @@ test('embedded lesson Markdown cannot close its script tag', function () {
   ].join('\n');
   assets.lesson.readMarkdown = function () { return markdown; };
   const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
-  const response = invoke(handler, { method: 'GET', url: '/lesson?path=phases%2F01-math%2F01-vectors' });
+  const response = invoke(handler, { method: 'GET', url: '/learn/math/vectors' });
   assert.equal(response.statusCode, 200);
 
   const embedded = embeddedMarkdown(response.body);
@@ -643,13 +765,19 @@ test('sitemap lists ready manuals at their canonical URLs and every ready projec
 
   const projectIds = buildProjectData().projects.map(function (project) { return project.id; }).sort();
   const sitemapProjects = Array.from(locs)
-    .filter(function (loc) { return loc.startsWith('https://aiengineeringfromscratch.com/project?id='); })
-    .map(function (loc) { return decodeURIComponent(loc.split('=')[1]); })
+    .filter(function (loc) { return loc.startsWith('https://aiengineeringfromscratch.com/projects/'); })
+    .map(function (loc) { return loc.split('/').pop(); })
     .sort();
   assert.ok(projectIds.length > 0);
   assert.deepEqual(sitemapProjects, projectIds);
-  assert.doesNotMatch(sitemap, /<lastmod>/);
-  assert.doesNotMatch(sitemap, /project\.html\?id=/);
+  const today = new Date().toISOString().slice(0, 10);
+  for (const entry of sitemap.split('<url>').slice(1)) {
+    const date = (entry.match(/<lastmod>([^<]*)<\/lastmod>/) || [])[1];
+    if (date === undefined) continue;
+    assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(date <= today, date);
+  }
+  assert.doesNotMatch(sitemap, /project(?:\.html)?\?id=/);
 });
 
 test('certification route renders a crawlable track with an id-only canonical', function () {
@@ -860,7 +988,7 @@ test('server and browser source links honor generated repository identity', func
   const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
   const response = invoke(handler, {
     method: 'GET',
-    url: '/lesson?path=phases%2F01-math%2F01-vectors',
+    url: '/learn/math/vectors',
   });
   assert.equal(response.statusCode, 200);
   assert.match(response.body, /https:\/\/github\.com\/preview-owner\/preview-repo\/tree\/0123456789abcdef/);
@@ -905,9 +1033,28 @@ function alternateLinks(html) {
   });
 }
 
-const PERCEPTRON_URL = 'https://aiengineeringfromscratch.com/lesson?path=phases%2F03-deep-learning-core%2F01-the-perceptron';
+const PERCEPTRON_URL = 'https://aiengineeringfromscratch.com' + PERCEPTRON_CLEAN;
 
-test('translated lesson pages render the translation with a self canonical, hreflang, lang, and dir', async function () {
+test('a lesson date is stated on the English page and left off its translation', async function () {
+  const assets = withTranslations(['hi']);
+  assets.manifest.lessons[PERCEPTRON].dateModified = '2026-11-09';
+  const handler = lessonApi.createHandler({
+    loadAssets: function () { return assets; },
+    readTranslation: function () { return Promise.resolve(HINDI); },
+  });
+  const resource = function (response) {
+    assert.equal(response.statusCode, 200);
+    return JSON.parse(response.body.match(/<script type="application\/ld\+json" id="lessonJsonLd">([\s\S]*?)<\/script>/)[1])['@graph'][0];
+  };
+  const english = resource(await invokeAsync(handler, { method: 'GET', url: PERCEPTRON_CLEAN }));
+  assert.equal(english.inLanguage, 'en');
+  assert.equal(english.dateModified, '2026-11-09');
+  const hindi = resource(await invokeAsync(handler, { method: 'GET', url: `${PERCEPTRON_CLEAN}?lang=hi` }));
+  assert.equal(hindi.inLanguage, 'hi');
+  assert.equal('dateModified' in hindi, false);
+});
+
+test('unreviewed translated lesson pages render with a self canonical, noindex, lang, and dir, and stay out of hreflang', async function () {
   const reads = [];
   const handler = lessonApi.createHandler({
     loadAssets: function () { return withTranslations(['hi', 'ar']); },
@@ -916,19 +1063,19 @@ test('translated lesson pages render the translation with a self canonical, href
       return Promise.resolve(lang === 'ar' ? ARABIC : HINDI);
     },
   });
-  const hindi = await invokeAsync(handler, { method: 'GET', url: `/lesson?path=${encodeURIComponent(PERCEPTRON)}&lang=hi` });
+  const hindi = await invokeAsync(handler, { method: 'GET', url: `${PERCEPTRON_CLEAN}?lang=hi` });
   assert.equal(hindi.statusCode, 200);
   assert.match(hindi.body, /<html lang="hi" dir="ltr" data-theme="light">/);
-  assert.match(hindi.body, /<link rel="canonical" href="https:\/\/aiengineeringfromscratch\.com\/lesson\?path=phases%2F03-deep-learning-core%2F01-the-perceptron&amp;lang=hi">/);
-  assert.match(hindi.body, /<meta property="og:url" content="[^"]+&amp;lang=hi">/);
+  assert.match(hindi.body, /<link rel="canonical" href="https:\/\/aiengineeringfromscratch\.com\/learn\/deep-learning-core\/the-perceptron\?lang=hi">/);
+  assert.match(hindi.body, /<meta property="og:url" content="[^"]+\?lang=hi">/);
   assert.match(hindi.body, /<meta property="og:locale" content="hi_IN">/);
   assert.match(hindi.body, /<title>पर्सेप्ट्रोन \| AI Engineering from Scratch<\/title>/);
   assert.match(hindi.body, /<meta name="description" content="पर्सेप्ट्रोन: पर्सेप्ट्रॉन तंत्रिका नेटवर्क का परमाणु है।/);
+  assert.equal((hindi.body.match(/<link rel="canonical"/g) || []).length, 1);
+  assert.equal((hindi.body.match(/<meta name="robots" content="noindex">/g) || []).length, 1);
   assert.deepEqual(alternateLinks(hindi.body), [
     ['en', PERCEPTRON_URL],
     ['x-default', PERCEPTRON_URL],
-    ['hi', PERCEPTRON_URL + '&lang=hi'],
-    ['ar', PERCEPTRON_URL + '&lang=ar'],
   ]);
   const jsonLd = JSON.parse(hindi.body.match(/<script type="application\/ld\+json" id="lessonJsonLd">([\s\S]*?)<\/script>/)[1]);
   assert.equal(jsonLd['@graph'][0].inLanguage, 'hi');
@@ -937,19 +1084,27 @@ test('translated lesson pages render the translation with a self canonical, href
   assert.equal((region.match(/<h1(?:\s|>)/g) || []).length, 1);
   assert.match(region, /<h1>पर्सेप्ट्रोन<\/h1>/);
   assert.match(region, /<h2 id="[^"]*" class="">अवधारणा<\/h2>/);
-  assert.match(region, /<a href="\/lesson\?path=phases%2F03-deep-learning-core%2F01-the-perceptron&amp;lang=hi" hreflang="hi" lang="hi" aria-current="page">हिन्दी<\/a>/);
-  assert.match(region, /<a href="\/lesson\?path=phases%2F03-deep-learning-core%2F01-the-perceptron" hreflang="en" lang="en">English<\/a>/);
+  assert.match(region, /<a href="\/learn\/deep-learning-core\/the-perceptron\?lang=hi" hreflang="hi" lang="hi" aria-current="page">हिन्दी<\/a>/);
+  assert.match(region, /<a href="\/learn\/deep-learning-core\/the-perceptron" hreflang="en" lang="en">English<\/a>/);
   assert.doesNotMatch(region, /XOR was unsolvable/);
   assert.deepEqual(JSON.parse(embeddedMarkdown(hindi.body)), { path: PERCEPTRON, lang: 'hi', markdown: HINDI });
   assert.equal(hindi.headers['cache-control'], 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800');
   assert.equal(hindi.headers['content-language'], 'hi');
   assert.equal(hindi.headers.vary, 'Accept, Accept-Encoding');
 
-  const arabic = await invokeAsync(handler, { method: 'GET', url: `/lesson?path=${encodeURIComponent(PERCEPTRON)}&lang=ar` });
+  const arabic = await invokeAsync(handler, { method: 'GET', url: `${PERCEPTRON_CLEAN}?lang=ar` });
   assert.match(arabic.body, /<html lang="ar" dir="rtl" data-theme="light">/);
   assert.match(arabic.body, /<meta property="og:locale" content="ar_AR">/);
+  assert.match(arabic.body, /<meta name="robots" content="noindex">/);
   assert.match(fallbackRegion(arabic.body), /<h1>البيرسبترون<\/h1>/);
   assert.deepEqual(reads, [`hi:${PERCEPTRON}`, `ar:${PERCEPTRON}`]);
+
+  const english = await invokeAsync(handler, { method: 'GET', url: PERCEPTRON_CLEAN });
+  assert.equal(english.statusCode, 200);
+  assert.match(english.body, /<link rel="canonical" href="https:\/\/aiengineeringfromscratch\.com\/learn\/deep-learning-core\/the-perceptron">/);
+  assert.doesNotMatch(english.body, /<meta name="robots"/);
+  assert.deepEqual(alternateLinks(english.body), [['en', PERCEPTRON_URL], ['x-default', PERCEPTRON_URL]]);
+  assert.doesNotMatch(fallbackRegion(english.body), /class="lesson-languages"|\?lang=/);
 });
 
 test('translated lesson URLs fall back to the English page and canonical', async function () {
@@ -960,7 +1115,7 @@ test('translated lesson URLs fall back to the English page and canonical', async
     function () { return Promise.reject(new Error('network')); },
   ]) {
     const handler = lessonApi.createHandler({ loadAssets: function () { return withTranslations(['hi']); }, readTranslation: reader });
-    const response = await invokeAsync(handler, { method: 'GET', url: `/lesson?path=${encodeURIComponent(PERCEPTRON)}&lang=hi` });
+    const response = await invokeAsync(handler, { method: 'GET', url: `${PERCEPTRON_CLEAN}?lang=hi` });
     assert.equal(response.statusCode, 200);
     assert.match(response.body, /<html lang="en" data-theme="light">/);
     assert.ok(response.body.includes(`<link rel="canonical" href="${PERCEPTRON_URL}">`));
@@ -975,7 +1130,7 @@ test('translated lesson URLs fall back to the English page and canonical', async
     loadAssets: function () { return withTranslations(['hi']); },
     readTranslation: function (lang) { reads.push(lang); return Promise.resolve(HINDI); },
   });
-  const french = await invokeAsync(uncovered, { method: 'GET', url: `/lesson?path=${encodeURIComponent(PERCEPTRON)}&lang=fr` });
+  const french = await invokeAsync(uncovered, { method: 'GET', url: `${PERCEPTRON_CLEAN}?lang=fr` });
   assert.equal(french.statusCode, 200);
   assert.deepEqual(reads, []);
   assert.match(french.body, /<html lang="en" data-theme="light">/);
@@ -988,17 +1143,32 @@ test('lesson URLs return Markdown when Accept prefers text/markdown', async func
     loadAssets: function () { return withTranslations(['hi']); },
     readTranslation: function () { return Promise.resolve(HINDI); },
   });
-  const url = `/lesson?path=${encodeURIComponent(PERCEPTRON)}`;
+  const url = PERCEPTRON_CLEAN;
   const markdown = invoke(handler, { method: 'GET', url, headers: { accept: 'text/markdown, text/html;q=0.8' } });
   assert.equal(markdown.statusCode, 200);
   assert.equal(markdown.headers['content-type'], 'text/markdown; charset=utf-8');
   assert.equal(markdown.headers.vary, 'Accept, Accept-Encoding');
-  assert.equal(markdown.body, english);
+  assert.equal(markdown.headers['x-robots-tag'], undefined);
+  const served = markdown.body.split('\n');
+  assert.equal(served[0], english.split('\n')[0]);
+  assert.match(served[2], /^> For AI agents: the index of this site is \[\/llms\.txt\]/);
+  assert.equal(served[4], 'Phase 03: Deep Learning Core  ');
+  assert.equal(served[5], 'Canonical page: ' + PERCEPTRON_URL);
+  assert.equal(served.slice(0, 2).concat(served.slice(7)).join('\n'), english);
+  assert.ok(markdown.body.indexOf('/llms.txt') / markdown.body.length < 0.1);
+  const suffix = invoke(handler, { method: 'GET', url: url + '.md', headers: { accept: '*/*' } });
+  assert.equal(suffix.statusCode, 200);
+  assert.equal(suffix.headers['content-type'], 'text/markdown; charset=utf-8');
+  assert.equal(suffix.headers['x-robots-tag'], 'noindex');
+  assert.equal(suffix.headers.link, '<' + PERCEPTRON_URL + '>; rel="alternate"; type="text/html"');
+  assert.equal(suffix.body, markdown.body);
 
-  const translated = await invokeAsync(handler, { method: 'GET', url: url + '&lang=hi', headers: { accept: 'text/markdown' } });
+  const translated = await invokeAsync(handler, { method: 'GET', url: url + '?lang=hi', headers: { accept: 'text/markdown' } });
   assert.equal(translated.headers['content-type'], 'text/markdown; charset=utf-8');
   assert.equal(translated.headers['content-language'], 'hi');
-  assert.equal(translated.body, HINDI);
+  const hindi = translated.body.split('\n');
+  assert.equal(hindi[5], 'Canonical page: ' + PERCEPTRON_URL + '?lang=hi');
+  assert.equal(hindi.slice(0, 2).concat(hindi.slice(7)).join('\n'), HINDI);
 
   const html = invoke(handler, { method: 'GET', url, headers: { accept: 'text/html,application/xhtml+xml,*/*;q=0.8' } });
   assert.match(html.headers['content-type'], /^text\/html/);
@@ -1007,7 +1177,7 @@ test('lesson URLs return Markdown when Accept prefers text/markdown', async func
 test('hreflang alternates appear only on course lessons, never on English-only pages', function () {
   const assets = makeAssets();
   const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
-  const course = invoke(handler, { method: 'GET', query: { path: 'phases/01-math/01-vectors' } });
+  const course = invoke(handler, { method: 'GET', url: '/learn/math/vectors' });
   assert.deepEqual(alternateLinks(course.body).map(function (link) { return link[0]; }), ['en', 'x-default']);
   assert.doesNotMatch(course.body, /class="lesson-languages"/);
   const certification = invoke(handler, { method: 'GET', query: { path: 'certifications/claude/lessons/01-models' } });
@@ -1067,7 +1237,8 @@ test('translation reader builds allowlisted URLs, caps size, and caches results'
   time += 11 * 60 * 1000;
   assert.equal(await flaky('hi', PERCEPTRON), HINDI, 'keeps the last good translation when a refresh fails');
   assert.equal(translations.translationSourceUrl('hi', PERCEPTRON), `https://github.com/rohitg00/ai-engineering-from-scratch/blob/translations/i18n/hi/${PERCEPTRON}/docs/hi.md`);
-  assert.equal(translations.lessonUrl(PERCEPTRON, 'pt-BR'), PERCEPTRON_URL + '&lang=pt-BR');
+  assert.equal(translations.lessonUrl(PERCEPTRON, 'pt-BR'), PERCEPTRON_URL + '?lang=pt-BR');
+  assert.equal(translations.lessonUrl('certifications/claude/lessons/01-models', 'pt-BR'), 'https://aiengineeringfromscratch.com/lesson?path=certifications%2Fclaude%2Flessons%2F01-models&lang=pt-BR');
   assert.equal(translations.lessonUrl(PERCEPTRON, 'en'), PERCEPTRON_URL);
 });
 
@@ -1116,15 +1287,13 @@ test('translation coverage comes from translation records and never fails the bu
   const site = path.join(root, 'site');
   fs.mkdirSync(site);
   fs.writeFileSync(path.join(site, 'sitemap-lessons-fa.xml'), 'stale');
-  assert.deepEqual(build.writeLanguageSitemaps(manifest, site), ['sitemap-lessons-hi.xml', 'sitemap-lessons-ar.xml']);
+  assert.deepEqual(build.writeLanguageSitemaps(manifest, site), []);
   assert.equal(fs.existsSync(path.join(site, 'sitemap-lessons-fa.xml')), false);
-  assert.match(fs.readFileSync(path.join(site, 'sitemap-lessons-hi.xml'), 'utf8'), /<loc>https:\/\/aiengineeringfromscratch\.com\/lesson\?path=phases%2F01-a%2F01-x&amp;lang=hi<\/loc>/);
   const index = fs.readFileSync(path.join(site, 'sitemap-index.xml'), 'utf8');
   assert.deepEqual(Array.from(index.matchAll(/<loc>([^<]+)<\/loc>/g), function (match) { return match[1]; }), [
     'https://aiengineeringfromscratch.com/sitemap.xml',
-    'https://aiengineeringfromscratch.com/sitemap-lessons-hi.xml',
-    'https://aiengineeringfromscratch.com/sitemap-lessons-ar.xml',
   ]);
+  assert.equal(build.translationLlms(manifest), '');
 
   build.annotateTranslations(manifest, {});
   assert.deepEqual(build.writeLanguageSitemaps(manifest, site), []);
@@ -1144,36 +1313,34 @@ test('translation coverage check fails when records, published files, or the bui
   assert.match(compareBuildCoverage({ hi: set(['phases/01-a/01-x']) }, { languages: {} })[0], /hi: build coverage lists 0 lessons/);
 });
 
-test('llms.txt and the API docs state the translation languages and URL pattern', function () {
+test('llms.txt leaves out unreviewed translations and the API docs state the translation languages and URL pattern', function () {
   const manifest = { lessons: { [PERCEPTRON]: { path: PERCEPTRON, context: { kind: 'course' }, translations: ['hi', 'ar'] } } };
-  const section = build.translationLlms(manifest);
-  assert.match(section, /in 2 languages: hi \(हिन्दी, 1 lessons\), ar \(العربية, 1 lessons\)/);
-  assert.match(section, /\/lesson\?path=<lesson path>&lang=<code>/);
-  assert.match(section, /\/api\/v1\/resource\?path=<lesson path>&lang=<code>/);
-  assert.match(section, /translations\/i18n\/<code>\/<lesson path>\/docs\/<code>\.md/);
+  assert.equal(build.translationLlms(manifest), '');
   const docs = fs.readFileSync(path.join(ROOT, 'site', 'developer.md'), 'utf8');
   const listed = docs.match(/besides English: ([^.]+)\./)[1].replace(/\s+/g, ' ').replace(', and ', ', ').split(', ');
   assert.deepEqual(listed, translations.TRANSLATION_LANGUAGES);
   const html = fs.readFileSync(path.join(ROOT, 'site', 'developer.html'), 'utf8');
   assert.deepEqual(html.match(/also published in ([^.]+) at/)[1].replace(', and ', ', ').split(', '), translations.TRANSLATION_LANGUAGES);
   const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'openapi.json'), 'utf8'));
-  for (const route of ['/lesson', '/api/v1/resource']) {
-    const lang = spec.paths[route].parameters.find(function (parameter) { return parameter.name === 'lang'; });
+  for (const route of ['/learn/{phase}/{lesson}', '/lesson', '/api/v1/resource']) {
+    const lang = spec.paths[route].get.parameters.find(function (parameter) { return parameter.name === 'lang'; });
     assert.deepEqual(lang.schema.enum, ['en'].concat(translations.TRANSLATION_LANGUAGES), route);
   }
-  assert.match(docs, /`\/lesson\?path=<lesson path>&lang=<code>`/);
+  assert.match(docs, /`\/learn\/<phase>\/<lesson>\?lang=<code>`/);
+  assert.doesNotMatch(docs, /\/lesson\?path=<lesson path>/);
   const robots = fs.readFileSync(path.join(ROOT, 'site', 'robots.txt'), 'utf8');
   assert.match(robots, /^Sitemap: https:\/\/aiengineeringfromscratch\.com\/sitemap-index\.xml$/m);
 });
 
-test('a language with index false stays out of hreflang and the lesson sitemaps, and its pages are noindex', async function (t) {
+test('a reviewed language gets hreflang, a lesson sitemap and an llms.txt entry while index false languages stay noindex', async function (t) {
   const registry = require('../languages.json');
-  const arabic = registry.languages.find(function (language) { return language.code === 'ar'; });
+  const reviewed = registry.languages.find(function (language) { return language.code === 'hi'; });
   const fresh = ['../lib/lesson-translations', '../api/lesson', '../site/build.js'].map(function (name) { return require.resolve(name); });
   const reload = function () { for (const file of fresh) delete require.cache[file]; };
-  arabic.index = false;
+  assert.equal(reviewed.index, false);
+  delete reviewed.index;
   reload();
-  t.after(function () { delete arabic.index; reload(); });
+  t.after(function () { reviewed.index = false; reload(); });
   assert.equal(require('../lib/lesson-translations').isIndexedLanguage('ar'), false);
   assert.equal(require('../lib/lesson-translations').isIndexedLanguage('hi'), true);
 
@@ -1181,14 +1348,23 @@ test('a language with index false stays out of hreflang and the lesson sitemaps,
     loadAssets: function () { return withTranslations(['hi', 'ar']); },
     readTranslation: function (lang) { return Promise.resolve(lang === 'ar' ? ARABIC : HINDI); },
   });
-  const hindi = await invokeAsync(handler, { method: 'GET', url: `/lesson?path=${encodeURIComponent(PERCEPTRON)}&lang=hi` });
-  assert.deepEqual(alternateLinks(hindi.body).map(function (link) { return link[0]; }), ['en', 'x-default', 'hi']);
+  const alternates = [['en', PERCEPTRON_URL], ['x-default', PERCEPTRON_URL], ['hi', PERCEPTRON_URL + '?lang=hi']];
+  const english = await invokeAsync(handler, { method: 'GET', url: PERCEPTRON_CLEAN });
+  assert.deepEqual(alternateLinks(english.body), alternates);
+  assert.doesNotMatch(english.body, /<meta name="robots"/);
+  assert.match(fallbackRegion(english.body), /<a href="\/learn\/deep-learning-core\/the-perceptron\?lang=hi" hreflang="hi" lang="hi">हिन्दी<\/a>/);
+  assert.doesNotMatch(fallbackRegion(english.body), /\?lang=ar/);
+  const hindi = await invokeAsync(handler, { method: 'GET', url: `${PERCEPTRON_CLEAN}?lang=hi` });
+  assert.deepEqual(alternateLinks(hindi.body), alternates);
   assert.doesNotMatch(hindi.body, /<meta name="robots"/);
-  const arabicPage = await invokeAsync(handler, { method: 'GET', url: `/lesson?path=${encodeURIComponent(PERCEPTRON)}&lang=ar` });
+  const arabicPage = await invokeAsync(handler, { method: 'GET', url: `${PERCEPTRON_CLEAN}?lang=ar` });
   assert.equal(arabicPage.statusCode, 200);
   assert.match(arabicPage.body, /<html lang="ar" dir="rtl"/);
   assert.match(arabicPage.body, /<meta name="robots" content="noindex">/);
+  assert.match(arabicPage.body, /<link rel="canonical" href="https:\/\/aiengineeringfromscratch\.com\/learn\/deep-learning-core\/the-perceptron\?lang=ar">/);
+  assert.deepEqual(alternateLinks(arabicPage.body), alternates);
   assert.match(fallbackRegion(arabicPage.body), /<h1>البيرسبترون<\/h1>/);
+  assert.match(fallbackRegion(arabicPage.body), /<a href="\/learn\/deep-learning-core\/the-perceptron" hreflang="en" lang="en">English<\/a>/);
 
   const site = fs.mkdtempSync(path.join(os.tmpdir(), 'aiefs-unindexed-'));
   t.after(function () { fs.rmSync(site, { recursive: true, force: true }); });
@@ -1197,6 +1373,17 @@ test('a language with index false stays out of hreflang and the lesson sitemaps,
   isolatedBuild.annotateTranslations(manifest, { hi: ['phases/01-a/01-x'], ar: ['phases/01-a/01-x'] });
   assert.deepEqual(manifest.lessons['phases/01-a/01-x'].translations, ['hi', 'ar']);
   assert.deepEqual(isolatedBuild.writeLanguageSitemaps(manifest, site), ['sitemap-lessons-hi.xml']);
+  assert.match(fs.readFileSync(path.join(site, 'sitemap-lessons-hi.xml'), 'utf8'), /<loc>https:\/\/aiengineeringfromscratch\.com\/learn\/a\/x\?lang=hi<\/loc>/);
+  assert.deepEqual(Array.from(fs.readFileSync(path.join(site, 'sitemap-index.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g), function (match) { return match[1]; }), [
+    'https://aiengineeringfromscratch.com/sitemap.xml',
+    'https://aiengineeringfromscratch.com/sitemap-lessons-hi.xml',
+  ]);
+  const section = isolatedBuild.translationLlms(manifest);
+  assert.match(section, /in 1 languages: hi \(हिन्दी, 1 lessons\)\./);
+  assert.match(section, /\/learn\/<phase>\/<lesson>\?lang=<code>/);
+  assert.doesNotMatch(section, /\/lesson\?path=/);
+  assert.match(section, /\/api\/v1\/resource\?path=<lesson path>&lang=<code>/);
+  assert.match(section, /translations\/i18n\/<code>\/<lesson path>\/docs\/<code>\.md/);
 });
 
 function metaTags(html) {
@@ -1319,7 +1506,7 @@ test('social card route redirects stale URLs and refuses unknown or forged input
 test('lesson and certification heads point at their own versioned cards', async function () {
   const assets = makeAssets();
   const lessons = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
-  const english = metaTags(invoke(lessons, { method: 'GET', url: '/lesson?path=phases%2F01-math%2F01-vectors', query: { path: 'phases/01-math/01-vectors' } }).body);
+  const english = metaTags(invoke(lessons, { method: 'GET', url: '/learn/math/vectors' }).body);
   assert.match(english['og:image'], /^https:\/\/aiengineeringfromscratch\.com\/og\/lesson\/phases\/01-math\/01-vectors\.png\?v=[0-9a-f]{12}$/);
   assert.equal(english['twitter:image'], english['og:image']);
   assert.equal(english['og:image:width'], '1200');
@@ -1331,7 +1518,7 @@ test('lesson and certification heads point at their own versioned cards', async 
     loadAssets: function () { return withTranslations(['hi']); },
     readTranslation: function () { return Promise.resolve(HINDI); },
   });
-  const hindi = metaTags((await invokeAsync(translated, { method: 'GET', url: `/lesson?path=${encodeURIComponent(PERCEPTRON)}&lang=hi` })).body);
+  const hindi = metaTags((await invokeAsync(translated, { method: 'GET', url: `${PERCEPTRON_CLEAN}?lang=hi` })).body);
   assert.match(hindi['og:image'], /\/og\/lesson\/phases\/03-deep-learning-core\/01-the-perceptron\.png\?lang=hi&v=[0-9a-f]{12}$/);
   assert.equal(hindi['twitter:image'], hindi['og:image']);
 
@@ -1351,12 +1538,21 @@ test('every page type in the sitemap carries full social card tags that resolve 
   manuals.writeWeb(manuals.loadAll().filter(function (manual) { return manual.status === 'ready'; }), site);
   const sitemap = fs.readFileSync(path.join(ROOT, 'site', 'sitemap.xml'), 'utf8');
   const seen = {};
+  const lessonPathsByCleanPath = new Map(Object.keys(lessonApi.loadProductionAssets().manifest.lessons).filter(function (lessonPath) { return lessonCleanPath(lessonPath); }).map(function (lessonPath) { return [lessonCleanPath(lessonPath), lessonPath]; }));
+  assert.doesNotMatch(sitemap, /\/lesson\?path=phases/);
   for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const url = new URL(match[1].replace(/&amp;/g, '&'));
     const name = url.pathname.slice(1).replace(/\.html$/, '') || 'index';
     let html;
     let card;
-    if (name === 'lesson') {
+    if (name.startsWith('learn/')) {
+      const lessonPath = lessonPathsByCleanPath.get(url.pathname);
+      assert.ok(lessonPath, url.href);
+      html = invoke(lessons, { method: 'GET', url: url.pathname + url.search }).body;
+      assert.ok(html.includes(`<meta name="aifs-lesson-path" content="${lessonPath}">`), url.href);
+      card = `lesson/${lessonPath}`;
+    } else if (name === 'lesson') {
+      assert.match(url.searchParams.get('path'), /^certifications\//, url.href);
       html = invoke(lessons, { method: 'GET', url: url.pathname + url.search }).body;
       card = `lesson/${url.searchParams.get('path')}`;
     } else if (name === 'certification') {
@@ -1365,6 +1561,9 @@ test('every page type in the sitemap carries full social card tags that resolve 
     } else if (name.startsWith('manual')) {
       html = fs.readFileSync(path.join(site, `${name}.html`), 'utf8');
       card = name === 'manuals' ? 'page/manuals' : `manual/${name.slice('manual-'.length)}`;
+    } else if (name.startsWith('projects/')) {
+      html = fs.readFileSync(path.join(ROOT, 'site', 'hubs', 'project', `${name.slice('projects/'.length)}.html`), 'utf8');
+      card = `project/${name.slice('projects/'.length)}`;
     } else {
       html = fs.readFileSync(path.join(ROOT, 'site', `${name}.html`), 'utf8');
       card = `page/${name === 'index' ? 'home' : name}`;
@@ -1391,7 +1590,7 @@ test('every page type in the sitemap carries full social card tags that resolve 
       seen[type] = (seen[type] || 0) + 1;
     }
   }
-  assert.deepEqual(Object.keys(seen).sort(), ['lesson', 'manual', 'page', 'phase', 'term', 'track']);
+  assert.deepEqual(Object.keys(seen).sort(), ['lesson', 'manual', 'page', 'phase', 'project', 'term', 'track']);
 });
 
 test('the home card counts and page labels come from the build inventory', function () {
@@ -1418,15 +1617,16 @@ function hubsFromSource() {
   const { lessonMinutes } = build.annotateLessonMeta(phases);
   const { lessonManifest } = build.buildSeoManifests(phases, build.parseCertifications(), build.parseLearningPaths(ROOT, phases));
   const glossary = build.parseGlossary(fs.readFileSync(path.join(ROOT, 'glossary', 'terms.md'), 'utf8'));
-  const hubs = hubBuilder.buildHubs({
+  const args = {
     phases,
     prerequisites: build.parseCurriculumPrereqs(readme, phases),
     glossary,
     categories: build.GLOSSARY_CATEGORY_ORDER,
     lessonManifest,
     minutes: lessonMinutes,
-  });
-  sourceHubs = { glossary, lessonManifest, hubs };
+  };
+  const hubs = hubBuilder.buildHubs(args);
+  sourceHubs = { glossary, lessonManifest, hubs, args };
   return sourceHubs;
 }
 
@@ -1446,7 +1646,7 @@ function hubGraph(html) {
 
 function assertVisibleFaq(html, faq) {
   const headings = Array.from(html.matchAll(/<h([1-3])[^>]*>([\s\S]*?)<\/h\1>/g), function (match) { return textOf(match[2]); });
-  const paragraphs = Array.from(html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g), function (match) { return textOf(match[1]); });
+  const paragraphs = Array.from(html.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/g), function (match) { return textOf(match[1]); });
   assert.ok(faq.mainEntity.length >= 1);
   for (const question of faq.mainEntity) {
     assert.ok(headings.includes(question.name), 'FAQ question is not a visible heading: ' + question.name);
@@ -1455,16 +1655,16 @@ function assertVisibleFaq(html, faq) {
 }
 
 function assertHubLinksResolve(html, hubs, lessonManifest) {
-  const termPages = new Set(hubs.termPages.map(function (page) { return page.name; }));
+  const pages = new Map([...hubs.termPages, ...hubs.phasePages].map(page => [page.href, page.html]));
   const anchors = new Set(hubs.termModels.filter(function (model) { return !model.page; }).map(function (model) { return model.slug; }));
-  const phases = new Set(hubs.phasePages.map(function (page) { return page.name; }));
   for (const match of html.matchAll(/href="(\/(?:glossary|phase|lesson)[^"#]*(?:#[^"]*)?)"/g)) {
     const href = decodeHtml(match[1]);
-    if (/#main$/.test(href)) continue;
     let found;
-    if ((found = /^\/glossary\/([a-z0-9-]+)$/.exec(href))) assert.ok(termPages.has(found[1]), href);
-    else if ((found = /^\/glossary#([a-z0-9-]+)$/.exec(href))) assert.ok(anchors.has(found[1]), href);
-    else if ((found = /^\/phase\/([a-z0-9-]+)$/.exec(href))) assert.ok(phases.has(found[1]), href);
+    if ((found = /^(\/(?:glossary|phase)\/[a-z0-9-]+)(?:#([a-z0-9-]+))?$/.exec(href))) {
+      const target = pages.get(found[1]);
+      assert.ok(target, href);
+      if (found[2]) assert.ok(target.includes(' id="' + found[2] + '"'), href);
+    } else if ((found = /^\/glossary#([a-z0-9-]+)$/.exec(href))) assert.ok(anchors.has(found[1]), href);
     else if ((found = /^\/lesson\?path=([^&]+)$/.exec(href))) assert.ok(lessonManifest.lessons[decodeURIComponent(found[1])], href);
     else assert.match(href, /^\/glossary(?:\?category=[a-z0-9-]+)?$/, href);
   }
@@ -1479,8 +1679,12 @@ test('glossary term pages lead with the question, mirror visible FAQ text, and l
   assert.equal(new Set(names).size, names.length);
   assert.ok(names.includes('adam-optimizer') && names.includes('rag-retrieval-augmented-generation'));
   const titles = new Set();
+  const termData = JSON.parse(fs.readFileSync(path.join(ROOT, 'glossary', 'pages.json'), 'utf8'));
+  const leadKey = function (text) { return text.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim(); };
   for (const page of hubs.termPages) {
     const canonical = 'https://aiengineeringfromscratch.com/glossary/' + page.name;
+    const data = termData[page.name];
+    const term = hubs.termModels.find(function (model) { return model.slug === page.name; }).term;
     const title = decodeHtml(page.html.match(/<title>([^<]+)<\/title>/)[1]);
     assert.ok(title.length <= 60 && !titles.has(title), title);
     titles.add(title);
@@ -1490,13 +1694,23 @@ test('glossary term pages lead with the question, mirror visible FAQ text, and l
     assert.equal((page.html.match(/<h1[\s>]/g) || []).length, 1);
     const heading = textOf(page.html.match(/<h1>([\s\S]*?)<\/h1>/)[1]);
     assert.match(heading, /^What (?:is|are) .+\?$/);
-    assert.ok(title.startsWith(heading.replace(/^What (?:is|are) /, '').replace(/\?$/, '').replace(/\s*\([^)]*\)$/, '')), title);
+    if (data) assert.equal(title, data.title);
+    else assert.ok(title.startsWith(heading.replace(/^What (?:is|are) /, '').replace(/\?$/, '').replace(/\s*\([^)]*\)$/, '')), title);
+    const lede = leadKey(textOf(page.html.match(/<\/h1><p class="hub-lede">([\s\S]*?)<\/p>/)[1])).replace(/^(?:an?|the) /, '');
+    const names = [term.term, term.term.replace(/\s*\([^)]*\)/g, ''), (/\(([^)]+)\)/.exec(term.term) || [])[1]].concat(term.aliases).filter(Boolean).map(leadKey);
+    assert.ok(names.some(function (name) { return lede.startsWith(name); }), page.name + ' does not open with the term: ' + lede.slice(0, 80));
     const graph = hubGraph(page.html);
     assert.deepEqual(graph.map(function (node) { return node['@type']; }), ['DefinedTerm', 'BreadcrumbList', 'FAQPage']);
     assert.equal(graph[0].url, canonical);
     assert.equal(graph[0].inDefinedTermSet.url, 'https://aiengineeringfromscratch.com/glossary');
     assert.deepEqual(graph[1].itemListElement.map(function (item) { return item.item; }), ['https://aiengineeringfromscratch.com/', 'https://aiengineeringfromscratch.com/glossary', canonical]);
-    assert.equal(graph[2].mainEntity[0].name, heading);
+    if (data) {
+      assert.deepEqual(graph[2].mainEntity.map(function (item) { return item.name; }), data.faq.map(function (item) { return item.question; }));
+      assert.match(page.html, /<h2 id="faq">Frequently asked questions<\/h2>/);
+    } else {
+      assert.equal(graph[2].mainEntity[0].name, heading);
+      assert.doesNotMatch(page.html, /<h2 id="faq">/);
+    }
     assertVisibleFaq(page.html, graph[2]);
     assertHubLinksResolve(page.html, hubs, lessonManifest);
     assert.match(page.html, /<base href="\/">/);
@@ -1506,7 +1720,7 @@ test('glossary term pages lead with the question, mirror visible FAQ text, and l
     assert.doesNotMatch(page.markdown, /<script|<!DOCTYPE/i);
   }
   const adamw = hubs.termPages.find(function (page) { return page.name === 'adamw'; });
-  assert.match(adamw.html, /<title>AdamW: Definition and Common Confusion<\/title>/);
+  assert.match(adamw.html, /<title>AdamW: Meaning and Definition<\/title>/);
   assert.match(adamw.html, /href="\/glossary\/adam-optimizer">Adam \(Optimizer\)<\/a>/);
   const adam = hubs.termModels.find(function (model) { return model.slug === 'adam-optimizer'; });
   assert.ok(adam.related.some(function (model) { return model.slug === 'adamw'; }), 'related terms link both ways');
@@ -1525,6 +1739,88 @@ test('glossary term pages lead with the question, mirror visible FAQ text, and l
   assert.ok(unlinked.length < 61, unlinked.length + ' term pages link to no lesson');
 });
 
+test('glossary term pages show the formula, the comparisons, the reviewed FAQ and the entry date', function () {
+  const { hubs, args } = hubsFromSource();
+  const termData = JSON.parse(fs.readFileSync(path.join(ROOT, 'glossary', 'pages.json'), 'utf8'));
+  for (const [slug, data] of Object.entries(termData)) {
+    assert.ok(hubs.termPages.some(function (page) { return page.name === slug; }), slug);
+    assert.ok(data.title.length <= 60, data.title);
+    assert.ok(data.faq.length >= 4, slug);
+    for (const item of data.faq) {
+      const words = item.answer.split(/\s+/).length;
+      assert.match(item.question, /\?$/);
+      assert.ok(words >= 40 && words <= 60, slug + ': ' + words + ' words answer "' + item.question + '"');
+    }
+  }
+  const sgd = hubs.termPages.find(function (page) { return page.name === 'stochastic-gradient-descent-sgd'; });
+  assert.match(sgd.html, /<title>Stochastic Gradient Descent \(SGD\): Definition and Formula<\/title>/);
+  assert.match(sgd.html, /<h2 id="in-practice">Example: Stochastic Gradient Descent \(SGD\) in practice<\/h2><p>The update is <code>w = w - lr \* g<\/code>/);
+  assert.match(sgd.html, /<p class="hub-label">Formula<\/p><pre class="hub-code"><code>w = w - lr \* g\nv = momentum \* v \+ g<\/code><\/pre>/);
+  assert.match(sgd.html, /<h2 id="compare-1">Gradient descent vs stochastic gradient descent<\/h2><p>Batch gradient descent computes/);
+  assert.match(sgd.html, /<h2 id="compare-2">SGD vs Adam<\/h2><p>SGD applies one learning rate/);
+  assert.match(sgd.html, /<h2 id="common-confusion">[^<]+<\/h2><p>In current practice, SGD usually means minibatch SGD/);
+  assert.match(sgd.markdown, /\nFormula:\n\n```text\nw = w - lr \* g\nv = momentum \* v \+ g\n```\n/);
+  assert.match(sgd.markdown, /\n## Frequently asked questions\n\n### What is stochastic gradient descent\?\n/);
+  assert.doesNotMatch(sgd.html, /Last updated|"WebPage"/);
+  const adamw = hubs.termPages.find(function (page) { return page.name === 'adamw'; });
+  assert.doesNotMatch(adamw.html, /id="compared-with"/);
+  assert.doesNotMatch(adamw.markdown, /## Compared with/);
+  const compared = hubBuilder.buildHubs({ ...args, comparisons: { adamw: [
+    { href: '/compare/adam-vs-adamw', title: 'Adam vs AdamW: Which & When', type: 'comparison' },
+    { href: 'https://evil.test/compare/x', title: 'Unsafe comparison', type: 'comparison' },
+  ] } }).termPages;
+  const comparedAdamw = compared.find(function (page) { return page.name === 'adamw'; });
+  assert.match(comparedAdamw.html, /<h2 id="compared-with">Compared with<\/h2><ul class="hub-columns"><li><a href="\/compare\/adam-vs-adamw">Adam vs AdamW: Which &amp; When<\/a><\/li><\/ul>/);
+  assert.match(comparedAdamw.markdown, /## Compared with\n\n- \[Adam vs AdamW: Which & When\]\(https:\/\/aiengineeringfromscratch\.com\/compare\/adam-vs-adamw\)\n/);
+  assert.doesNotMatch(comparedAdamw.html + comparedAdamw.markdown, /evil\.test|Unsafe comparison/);
+  assert.equal(compared.filter(function (page) { return page.html.includes('id="compared-with"'); }).length, 1);
+  const worktree = hubs.termPages.find(function (page) { return page.name === 'worktree'; });
+  assert.match(worktree.html, /<p class="hub-label">Code<\/p><pre class="hub-code"><code>git worktree add \.\.\/app-login -b feature\/login\n/);
+
+  assert.equal(hubBuilder.directAnswer({ term: 'Batch Size', aliases: [], means: 'The number of examples in one update.' }), 'Batch Size is the number of examples in one update.');
+  assert.equal(hubBuilder.directAnswer({ term: 'Underfitting', aliases: [], means: 'A model has too little capacity.' }), 'Underfitting: A model has too little capacity.');
+  assert.equal(hubBuilder.directAnswer({ term: 'Chunking', aliases: [], means: 'Dividing source material into units.' }), 'Chunking: Dividing source material into units.');
+  assert.equal(hubBuilder.directAnswer({ term: 'Worktree', aliases: ['Git worktree'], means: 'A Git worktree is an extra directory.' }), 'A Git worktree is an extra directory.');
+  assert.deepEqual(hubBuilder.splitConfusion('Top-k vs top-p: top-k uses a count. It is `a. B` here. Adam vs SGD: the first adapts.'), {
+    comparisons: [{ label: 'Top-k vs top-p', text: 'Top-k uses a count. It is `a. B` here.' }, { label: 'Adam vs SGD', text: 'The first adapts.' }],
+    rest: '',
+  });
+  assert.deepEqual(hubBuilder.splitConfusion('It is not a loss. Softmax vs sigmoid: softmax sums to one. Neither is a loss.', ['Softmax']), {
+    comparisons: [{ label: 'Softmax vs sigmoid', text: 'Softmax sums to one. Neither is a loss.' }],
+    rest: 'It is not a loss.',
+  });
+  assert.deepEqual(hubBuilder.splitConfusion('SGD vs Adam: SGD uses one rate. Embeddings differ. In practice, SGD means minibatch SGD. It still needs a schedule. Both SGD and Adam need tuning.', ['Stochastic Gradient Descent (SGD)', 'SGD']), {
+    comparisons: [{ label: 'SGD vs Adam', text: 'SGD uses one rate. Embeddings differ.' }],
+    rest: 'In practice, SGD means minibatch SGD. It still needs a schedule. Both SGD and Adam need tuning.',
+  });
+  const blocks = function (example) { return hubBuilder.termBlocks({ means: '', example: example }).example; };
+  assert.deepEqual(blocks('An average of 2.0 gives `exp(2.0)`, about 7.4. Check `torch.cuda.is_available()` first. The weight is `0.03 * ln(100)`.'), []);
+  assert.deepEqual(blocks('The update is `w = w - lr * g` and you run `pip install torch` first.'), ['w = w - lr * g', 'pip install torch']);
+
+  const dated = hubBuilder.buildHubs({ ...args, dates: function () { return '2026-08-23'; } }).termPages.find(function (page) { return page.name === 'optimizer'; });
+  assert.match(dated.html, /<p class="hub-updated">Last updated <time datetime="2026-08-23">23 August 2026<\/time><\/p>/);
+  assert.ok(dated.html.indexOf('hub-updated') > dated.html.indexOf('class="hub-lede"'), 'the answer comes before the date');
+  const page = hubGraph(dated.html).find(function (node) { return node['@type'] === 'WebPage'; });
+  assert.equal(page.dateModified, '2026-08-23');
+  assert.equal(page.mainEntity['@id'], 'https://aiengineeringfromscratch.com/glossary/optimizer#term');
+  assert.match(dated.markdown, /\nLast updated: 2026-08-23\n/);
+  const perTerm = hubBuilder.buildHubs({ ...args, dates: function () { return '2026-08-23'; }, termDates: new Map([['optimizer', '2026-09-30'], ['adamw', '2026-02-01']]) }).termPages;
+  const termDate = function (name) { return perTerm.find(function (page) { return page.name === name; }); };
+  assert.match(termDate('adamw').html, /Last updated <time datetime="2026-02-01">1 February 2026<\/time>/);
+  assert.equal(termDate('adamw').updated, '2026-02-01');
+  assert.equal(hubGraph(termDate('adamw').html).find(function (node) { return node['@type'] === 'WebPage'; }).dateModified, '2026-02-01');
+  assert.equal(termDate('optimizer').updated, '2026-09-30', 'an entry with page data takes the later of its own date and the page data date');
+  assert.equal(termDate('agent').updated, '2026-08-23', 'an entry with no date of its own falls back to the file date');
+  const sitemapDir = fs.mkdtempSync(path.join(os.tmpdir(), 'aiefs-term-sitemap-'));
+  build.writeHubSitemaps({ phasePages: [], termPages: [termDate('adamw'), termDate('agent')] }, sitemapDir, function () { return '2026-08-23'; });
+  const glossarySitemap = fs.readFileSync(path.join(sitemapDir, 'sitemap-glossary.xml'), 'utf8');
+  fs.rmSync(sitemapDir, { recursive: true, force: true });
+  assert.deepEqual(Array.from(glossarySitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g), function (match) { return match[1]; }), ['2026-02-01', '2026-08-23']);
+
+  assert.throws(function () { hubBuilder.buildHubs({ ...args, termData: { 'no-such-term': { title: 'No Such Term' } } }); }, /no term page: no-such-term/);
+  assert.throws(function () { hubBuilder.buildHubs({ ...args, termData: { optimizer: { title: 'AdamW: Meaning and Definition' } } }); }, /share the title/);
+});
+
 test('phase hubs state real lesson counts, link every lesson, and answer a visible FAQ from data', function () {
   const { lessonManifest, hubs } = hubsFromSource();
   const coursePaths = Object.values(lessonManifest.lessons)
@@ -1541,7 +1837,8 @@ test('phase hubs state real lesson counts, link every lesson, and answer a visib
     titles.add(title);
     assert.equal(textOf(page.html.match(/<h1>([\s\S]*?)<\/h1>/)[1]), title);
     assert.equal(page.html.match(/<link rel="canonical" href="([^"]+)">/)[1], canonical);
-    for (const lessonPath of lessons) assert.ok(page.html.includes('href="/lesson?path=' + encodeURIComponent(lessonPath) + '"'), lessonPath);
+    assert.ok(page.html.includes('href="/phase/' + page.name + '#lessons"'), page.name);
+    for (const lessonPath of lessons) assert.ok(page.html.includes('href="' + lessonCleanPath(lessonPath) + '"'), lessonPath);
     const graph = hubGraph(page.html);
     assert.deepEqual(graph.map(function (node) { return node['@type']; }), ['Course', 'BreadcrumbList', 'FAQPage']);
     assert.equal(graph[0].hasPart.length, lessons.length);
@@ -1596,8 +1893,8 @@ test('translated lesson pages keep the hub breadcrumb but leave out the English 
     loadAssets: function () { return withTranslations(['hi']); },
     readTranslation: function () { return Promise.resolve(HINDI); },
   });
-  const english = await invokeAsync(handler, { method: 'GET', url: `/lesson?path=${encodeURIComponent(PERCEPTRON)}` });
-  const hindi = await invokeAsync(handler, { method: 'GET', url: `/lesson?path=${encodeURIComponent(PERCEPTRON)}&lang=hi` });
+  const english = await invokeAsync(handler, { method: 'GET', url: PERCEPTRON_CLEAN });
+  const hindi = await invokeAsync(handler, { method: 'GET', url: `${PERCEPTRON_CLEAN}?lang=hi` });
   assert.match(english.body, /<nav class="lesson-hub-links"/);
   assert.match(hindi.body, /<html lang="hi"/);
   assert.doesNotMatch(hindi.body, /<nav class="lesson-hub-links"/);
@@ -1612,17 +1909,37 @@ test('lesson route breadcrumbs point to the phase hub and list the terms the les
       { term: 'Unsafe', href: 'javascript:alert(1)' },
     ],
   };
+  assets.lesson.interviews = {
+    'phases/01-math/01-vectors': Array.from({ length: 8 }, function (_, index) {
+      return { id: `math/question-${index + 1}`, title: `Question ${index + 1}`, href: `/interviews/math/question-${index + 1}` };
+    }).concat([{ title: 'Unsafe question', href: 'https://evil.test/interviews/math/x' }]),
+  };
+  assets.lesson.comparisons = {
+    'phases/01-math/01-vectors': [{ title: 'How to Learn Vectors', href: '/how-to/learn-vectors', type: 'guide' }].concat(Array.from({ length: 5 }, function (_, index) {
+      return { title: `Vectors vs Thing ${index + 1}`, href: `/compare/vectors-vs-thing-${index + 1}`, type: 'comparison' };
+    }), [{ title: 'Unsafe comparison', href: 'https://evil.test/compare/x', type: 'comparison' }]),
+  };
   const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
   const breadcrumbs = function (body) {
     const graph = JSON.parse(body.match(/<script type="application\/ld\+json" id="lessonJsonLd">([\s\S]*?)<\/script>/)[1])['@graph'];
     return graph.find(function (node) { return node['@type'] === 'BreadcrumbList'; }).itemListElement;
   };
-  const course = invoke(handler, { method: 'GET', url: '/lesson?path=phases%2F01-math%2F01-vectors', query: { path: 'phases/01-math/01-vectors' } });
+  const course = invoke(handler, { method: 'GET', url: '/learn/math/vectors' });
   assert.equal(course.statusCode, 200);
   assert.deepEqual(breadcrumbs(course.body)[1], { '@type': 'ListItem', position: 2, name: 'Phase 01: Math Foundations', item: 'https://aiengineeringfromscratch.com/phase/math' });
   assert.match(course.body, /<nav class="lesson-hub-links"[^>]*>[\s\S]*<a href="\/phase\/math">Phase 01: Math Foundations<\/a>/);
   assert.match(course.body, /Terms in this lesson:<\/span> <a href="\/glossary\/vector-space">Vector &lt;Space&gt;<\/a>/);
   assert.doesNotMatch(course.body, /javascript:alert/);
+  assert.match(course.body, /Interview questions:<\/span> <a href="\/interviews\/math\/question-1">Question 1<\/a>/);
+  assert.equal((course.body.match(/<a href="\/interviews\/math\/question-\d+">/g) || []).length, 6, 'at most six interview links per lesson');
+  assert.doesNotMatch(course.body, /evil\.test|Unsafe question/);
+  assert.match(course.body, /<p class="lesson-hub-terms lesson-comparisons"><span>Comparisons:<\/span> <a href="\/compare\/vectors-vs-thing-1">Vectors vs Thing 1<\/a>, /);
+  assert.equal((course.body.match(/<a href="\/compare\/vectors-vs-thing-\d+">/g) || []).length, 3, 'at most three comparison links per lesson');
+  assert.doesNotMatch(course.body, /\/how-to\/learn-vectors|Unsafe comparison/);
+  assert.ok(course.body.indexOf('lesson-comparisons') > course.body.indexOf('lesson-interviews'), 'comparisons follow the interview links');
+  const partOf = JSON.parse(course.body.match(/<script type="application\/ld\+json" id="lessonJsonLd">([\s\S]*?)<\/script>/)[1])['@graph'][0].isPartOf;
+  assert.deepEqual(partOf, { '@type': 'Course', name: 'Phase 01: Math Foundations', url: 'https://aiengineeringfromscratch.com/phase/math' });
+  assert.doesNotMatch(course.body.match(/<script type="application\/ld\+json" id="lessonJsonLd">([\s\S]*?)<\/script>/)[1], /\.html/);
   assert.ok(course.body.indexOf('lesson-hub-links') > course.body.indexOf('<!-- AIFS:LESSON-FALLBACK:END -->'), 'the hub block sits outside the client-rendered region');
 
   const certification = invoke(handler, {
@@ -1634,7 +1951,7 @@ test('lesson route breadcrumbs point to the phase hub and list the terms the les
   assert.equal(breadcrumbs(certification.body)[1].name, 'Certifications');
   assert.doesNotMatch(certification.body, /<nav class="lesson-hub-links"/);
 
-  const withoutTerms = invoke(lessonApi.createHandler({ loadAssets: function () { return makeAssets().lesson; } }), { method: 'GET', url: '/lesson?path=phases%2F01-math%2F01-vectors', query: { path: 'phases/01-math/01-vectors' } });
+  const withoutTerms = invoke(lessonApi.createHandler({ loadAssets: function () { return makeAssets().lesson; } }), { method: 'GET', url: '/learn/math/vectors' });
   assert.equal(withoutTerms.statusCode, 200);
   assert.match(withoutTerms.body, /<a href="\/phase\/math">/);
   assert.doesNotMatch(withoutTerms.body, /Terms in this lesson/);
@@ -1644,4 +1961,305 @@ test('lesson route breadcrumbs point to the phase hub and list the terms the les
   assert.match(template, /item: ORIGIN \+ hubPhase\.hub/);
   const functions = require('../vercel.json').functions['api/lesson.js'].includeFiles;
   assert.ok(functions.includes('site/lesson-terms.json'));
+});
+
+const { programmingLanguages, licenseName, automaticTranslations, courseFacts, syncFacts } = require('../site/course-facts');
+const readSite = function (name) { return fs.readFileSync(path.join(ROOT, 'site', name), 'utf8'); };
+const homePage = readSite('index.html');
+
+function factValues(html, key) {
+  return Array.from(html.matchAll(new RegExp(`data-fact="${key}"[^>]*>([^<]*)<`, 'g')), match => match[1]);
+}
+
+const facts = courseFacts({ lessons: Number(factValues(homePage, 'lessons')[0]), phases: Number(factValues(homePage, 'phases')[0]), updated: '2026-11-09' });
+
+test('the language list comes from the main files of the lessons', () => {
+  const languages = programmingLanguages();
+  const names = languages.map(language => language.name);
+  assert.deepEqual(names.slice().sort(), ['Go', 'Julia', 'Python', 'Rust', 'TypeScript']);
+  for (const language of languages) assert.ok(language.lessons > 0, language.name);
+  assert.deepEqual(languages.map(language => language.lessons), languages.map(language => language.lessons).sort((a, b) => b - a));
+  assert.equal(facts.languages, names.join(', '));
+  assert.equal(facts['language-count'], 'five');
+  assert.equal(licenseName(), 'MIT');
+  assert.match(fs.readFileSync(path.join(ROOT, 'LICENSE'), 'utf8'), /^MIT License/);
+  assert.equal(Number(facts.translations), automaticTranslations());
+  assert.ok(automaticTranslations() > 0);
+});
+
+test('facts are written into marked elements, code sentences and the course date', () => {
+  const html = '<p><span data-fact="lessons">1</span> <b data-fact="languages">Python</b> <i data-fact="updated">1 May 2026</i> <span data-fact="unknown">x</span></p>'
+    + '<meta content="Code in Python."><script>{"dateModified": "2026-01-01"}</script>';
+  const synced = syncFacts(html, facts);
+  assert.ok(synced.includes(`<span data-fact="lessons">${facts.lessons}</span>`));
+  assert.match(synced, /<b data-fact="languages">Python, TypeScript, Rust, Julia, Go<\/b>/);
+  assert.match(synced, /<i data-fact="updated">9 November 2026<\/i>/);
+  assert.match(synced, /<span data-fact="unknown">x<\/span>/);
+  assert.match(synced, /content="Code in Python, TypeScript, Rust, Julia and Go\."/);
+  assert.match(synced, /"dateModified": "2026-11-09"/);
+  const undated = syncFacts(html, courseFacts({ lessons: 1, phases: 1 }));
+  assert.match(undated, /<i data-fact="updated">1 May 2026<\/i>/);
+  assert.match(undated, /"dateModified": "2026-01-01"/);
+  assert.equal(syncFacts(synced, facts), synced);
+});
+
+test('the home page answers what AI engineering is and states one set of course facts in its HTML', () => {
+  assert.match(homePage, /<title>AI Engineering from Scratch \| Free AI Engineering Course<\/title>/);
+  const section = homePage.slice(homePage.indexOf('id="what-is-ai-engineering"'), homePage.indexOf('id="contents"'));
+  assert.ok(homePage.indexOf('id="what-is-ai-engineering"') > homePage.indexOf('<main id="main">'));
+  assert.ok(homePage.indexOf('id="what-is-ai-engineering"') < homePage.indexOf('id="contents"'));
+  assert.match(section, /<h2 [^>]*>What is AI engineering\?<\/h2>/);
+  const answer = section.match(/<p>(AI engineering is [^<]+)<\/p>/)[1];
+  const words = answer.split(/\s+/).length;
+  assert.ok(words >= 40 && words <= 60, `${words} words`);
+  for (const key of ['lessons', 'phases', 'languages', 'license', 'translations', 'updated']) {
+    assert.equal(factValues(section, key).length, 1, key);
+  }
+  assert.match(section, /Price: free/);
+  assert.doesNotMatch(section, /hours/i);
+  const dated = { ...facts, updated: factValues(homePage, 'updated')[0] };
+  for (const key of ['languages', 'languages-or', 'language-count', 'license', 'translations']) {
+    for (const value of factValues(homePage, key)) assert.equal(value, dated[key], key);
+  }
+  assert.doesNotMatch(homePage, /four languages|Rust, or Julia|Rust, Julia\./);
+  assert.equal(syncFacts(homePage, { ...facts, updated: '', updatedIso: '' }), homePage, 'the tracked page already holds the synced facts');
+});
+
+test('the course markup, the about page, the catalog and llms.txt take the same language list', () => {
+  const graph = JSON.parse(homePage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const course = graph.find(node => node['@type'] === 'Course');
+  assert.ok(course.description.endsWith(`Code in ${facts['languages-and']}.`));
+  assert.match(course.license, /\/LICENSE$/);
+  assert.match(course.dateModified, /^\d{4}-\d{2}-\d{2}$/);
+  assert.match(homePage, new RegExp(`<meta property="og:description" content="[^"]*Code in ${facts['languages-and']}\\.">`));
+  assert.deepEqual(factValues(readSite('about.html'), 'languages-and'), [facts['languages-and']]);
+  assert.match(readSite('catalog.html'), new RegExp(`<meta property="og:description" content="[^"]*Code in ${facts['languages-and']}\\.">`));
+  const llms = readSite('llms.txt');
+  assert.ok(llms.includes(`from linear algebra to autonomous agents. ${facts.languages}.\n`));
+  assert.ok(llms.includes(`\nLicense: ${facts.license} (`));
+  assert.ok(llms.includes(`\nProgramming languages: ${facts.languages}`));
+});
+
+test('the roadmap title leads with the search phrase and its counts are ones the build syncs', () => {
+  const roadmap = readSite('roadmap.html');
+  const title = roadmap.match(/<title>([^<]+)<\/title>/)[1];
+  assert.match(title, /^AI Engineer Roadmap: \d+ Phases, \d+ Free Lessons$/);
+  assert.ok(title.length <= 60);
+  const lessons = homePage.match(/data-fact="lessons">(\d+)</)[1];
+  const phases = homePage.match(/data-fact="phases">(\d+)</)[1];
+  assert.equal(title, `AI Engineer Roadmap: ${phases} Phases, ${lessons} Free Lessons`);
+});
+
+function lessonSeoPage({ lang = 'en', canonical = '', alternates = {}, block = null, lessonPath = PERCEPTRON, globals = {} } = {}) {
+  const lesson = readSite('lesson.html');
+  const source = lesson.slice(lesson.indexOf('function updateLessonSeo('), lesson.indexOf('var headingHashRestoreFrame'));
+  const node = function (values) {
+    const attrs = Object.assign({}, values);
+    return { attrs, textContent: '', setAttribute(name, value) { attrs[name] = value; this[name] = value; }, hasAttribute(name) { return name in attrs; }, remove() { if (page.block === this) page.block = null; }, ...values };
+  };
+  const metas = {};
+  const page = { block: block ? Object.assign(node({ id: 'lessonJsonLd' }), { textContent: JSON.stringify(block) }) : null, canonical: canonical ? node({ href: canonical }) : null, metas };
+  const document = {
+    documentElement: { lang },
+    head: { appendChild(child) { if (child.id === 'lessonJsonLd') page.block = child; } },
+    createElement() { return node({}); },
+    getElementById(id) { return id === 'lessonJsonLd' ? page.block : null; },
+    querySelector(selector) {
+      if (selector === 'link[rel="canonical"]') return page.canonical;
+      if (selector === 'meta[name="aifs-lesson-path"]') return { content: lessonPath };
+      const alternate = /^link\[rel="alternate"\]\[hreflang="([^"]+)"\]$/.exec(selector);
+      if (alternate) return alternates[alternate[1]] ? { href: alternates[alternate[1]] } : null;
+      return (metas[selector] = metas[selector] || node({}));
+    },
+  };
+  const scope = Object.assign({
+    document, location: { search: '' }, URL, URLSearchParams, encodeURIComponent,
+    window: { AIFSLessonUrl: require('../site/progress.js').lessonUrl },
+    certificationLesson: false, learningPathMode: false, learningPath: null,
+    certificationContextTrack() { return null; },
+    lessonDescription() { return 'A description.'; },
+    phaseLessonForPath() { return { phase: { id: 3, name: 'Deep Learning Core', hub: '/phase/deep-learning-core' } }; },
+  }, globals);
+  page.update = new Function(...Object.keys(scope), `${source}; return updateLessonSeo;`)(...Object.values(scope));
+  page.graph = function () { return JSON.parse(page.block.textContent)['@graph']; };
+  page.setLang = function (value) { document.documentElement.lang = value; };
+  return page;
+}
+
+test('the lesson page keeps server-rendered structured data, refreshes its own, and keeps a translated canonical', () => {
+  const serverGraph = { '@context': 'https://schema.org', '@graph': [{ '@type': 'LearningResource', name: 'Server title' }] };
+  const served = lessonSeoPage({ canonical: PERCEPTRON_URL, alternates: { en: PERCEPTRON_URL }, block: serverGraph });
+  const serverBlock = served.block;
+  served.update('Client title', '# Client title');
+  assert.equal(served.block, serverBlock);
+  assert.deepEqual(JSON.parse(served.block.textContent), serverGraph);
+  assert.equal(served.canonical.href, PERCEPTRON_URL);
+
+  const client = lessonSeoPage({ canonical: 'https://aiengineeringfromscratch.com/lesson' });
+  client.update('First title', '# First title');
+  assert.equal(client.canonical.href, PERCEPTRON_URL);
+  assert.equal(client.metas['meta[property="og:url"]'].attrs.content, PERCEPTRON_URL);
+  assert.equal(client.graph()[0].name, 'First title');
+  assert.deepEqual(client.graph()[0].isPartOf, { '@type': 'Course', name: 'Phase 03: Deep Learning Core', url: 'https://aiengineeringfromscratch.com/phase/deep-learning-core' });
+  assert.deepEqual(client.graph()[1].itemListElement.map(item => item.item), ['https://aiengineeringfromscratch.com', 'https://aiengineeringfromscratch.com/phase/deep-learning-core', PERCEPTRON_URL]);
+  client.update('Second title', '# Second title');
+  assert.equal(client.graph()[0].name, 'Second title', 'a block the page wrote itself is replaced on the next render');
+  assert.doesNotMatch(client.block.textContent, /\.html/);
+
+  const noHub = lessonSeoPage({ globals: { phaseLessonForPath() { return null; } } });
+  noHub.update('Title', '# Title');
+  assert.deepEqual(noHub.graph()[1].itemListElement[1], { '@type': 'ListItem', position: 2, name: 'Course catalog', item: 'https://aiengineeringfromscratch.com/catalog' });
+  const certificationPath = 'certifications/claude/lessons/01-models';
+  const certification = lessonSeoPage({ lessonPath: certificationPath, globals: { certificationLesson: true } });
+  certification.update('Models', '# Models');
+  assert.equal(certification.graph()[0].isPartOf.url, 'https://aiengineeringfromscratch.com/certifications');
+  assert.equal(certification.graph()[1].itemListElement[1].item, 'https://aiengineeringfromscratch.com/certifications');
+  assert.doesNotMatch(certification.block.textContent, /\.html/);
+
+  const translatedUrl = PERCEPTRON_URL + '?lang=hi';
+  const translated = lessonSeoPage({ lang: 'hi', canonical: translatedUrl, alternates: { en: PERCEPTRON_URL } });
+  translated.update('पर्सेप्ट्रोन', '# पर्सेप्ट्रोन');
+  assert.equal(translated.canonical.href, translatedUrl, 'an unreviewed translation keeps its own canonical after the page script runs');
+  assert.equal(translated.metas['meta[property="og:url"]'].attrs.content, translatedUrl);
+  assert.equal(translated.graph()[0].url, translatedUrl);
+  assert.equal(translated.graph()[0].inLanguage, 'hi');
+
+  const servedEnglish = function () {
+    return { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'LearningResource', name: 'The Perceptron', headline: 'The Perceptron', description: 'English description.', url: PERCEPTRON_URL, mainEntityOfPage: PERCEPTRON_URL, inLanguage: 'en', isAccessibleForFree: true, timeRequired: 'PT60M', dateModified: '2026-11-09', teaches: ['Perceptron'], isPartOf: { '@type': 'Course', name: 'Phase 03: Deep Learning Core', url: 'https://aiengineeringfromscratch.com/phase/deep-learning-core' } },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://aiengineeringfromscratch.com' }, { '@type': 'ListItem', position: 2, name: 'Phase 03: Deep Learning Core', item: 'https://aiengineeringfromscratch.com/phase/deep-learning-core' }, { '@type': 'ListItem', position: 3, name: 'The Perceptron', item: PERCEPTRON_URL }] },
+    ] };
+  };
+  const same = lessonSeoPage({ canonical: PERCEPTRON_URL, alternates: { en: PERCEPTRON_URL }, block: servedEnglish() });
+  same.update('The Perceptron', '# The Perceptron');
+  assert.deepEqual(JSON.parse(same.block.textContent), servedEnglish(), 'the same lesson in the same language keeps the server graph');
+
+  const switched = lessonSeoPage({ lang: 'hi', canonical: translatedUrl, alternates: { en: PERCEPTRON_URL }, block: servedEnglish() });
+  const switchedBlock = switched.block;
+  switched.update('पर्सेप्ट्रोन', '# पर्सेप्ट्रोन');
+  assert.equal(switched.block, switchedBlock, 'the server block is updated in place');
+  assert.equal(switched.block.hasAttribute('data-client'), false);
+  const hindiResource = switched.graph()[0];
+  assert.deepEqual([hindiResource.inLanguage, hindiResource.name, hindiResource.headline, hindiResource.description, hindiResource.url, hindiResource.mainEntityOfPage],
+    ['hi', 'पर्सेप्ट्रोन', 'पर्सेप्ट्रोन', 'A description.', translatedUrl, translatedUrl]);
+  assert.deepEqual(hindiResource.translationOfWork, { '@type': 'LearningResource', url: PERCEPTRON_URL });
+  assert.deepEqual([hindiResource.timeRequired, hindiResource.isAccessibleForFree, hindiResource.isPartOf], ['PT60M', true, servedEnglish()['@graph'][0].isPartOf], 'server fields that do not depend on the language stay');
+  assert.equal('dateModified' in hindiResource || 'teaches' in hindiResource, false, 'the English revision date and topic list do not describe a translation');
+  assert.deepEqual(switched.graph()[1].itemListElement[2], { '@type': 'ListItem', position: 3, name: 'पर्सेप्ट्रोन', item: translatedUrl });
+  assert.deepEqual(switched.graph()[1].itemListElement.slice(0, 2), servedEnglish()['@graph'][1].itemListElement.slice(0, 2));
+  const afterSwitch = switched.block.textContent;
+  switched.update('पर्सेप्ट्रोन', '# पर्सेप्ट्रोन');
+  assert.equal(switched.block.textContent, afterSwitch);
+
+  const otherLesson = lessonSeoPage({ canonical: 'https://aiengineeringfromscratch.com/learn/deep-learning-core/backpropagation', lessonPath: 'phases/03-deep-learning-core/03-backpropagation', block: servedEnglish() });
+  otherLesson.update('Backpropagation', '# Backpropagation');
+  assert.equal(otherLesson.block.hasAttribute('data-client'), true, 'a graph for another lesson is replaced');
+  assert.equal(otherLesson.graph()[0].name, 'Backpropagation');
+  assert.equal('timeRequired' in otherLesson.graph()[0], false);
+});
+
+test('the home page resumes the latest published lesson at its canonical URL', () => {
+  const vm = require('node:vm');
+  const saved = JSON.stringify({ schemaVersion: 2, lessons: {
+    [PERCEPTRON]: { visitedAt: 1 },
+    'phases/03-deep-learning-core/99-removed': { visitedAt: 2 },
+    'certifications/claude/lessons/01-models': { visitedAt: 3 },
+  } });
+  const link = { getAttribute(name) { return this[name]; }, setAttribute(name, value) { this[name] = value; } };
+  const label = { textContent: 'Start the Course' };
+  const elements = { mastheadStart: link, mastheadStartLabel: label };
+  const context = vm.createContext({
+    document: {
+      getElementById: id => elements[id] || null,
+      addEventListener(name, listener) { if (name === 'DOMContentLoaded') this.ready = listener; },
+    },
+    window: { addEventListener() {} },
+    localStorage: { getItem: key => key === 'aifs:progress:v2' ? saved : null },
+    PHASES: [{ lessons: [{ url: PERCEPTRON }] }],
+  });
+  const scripts = [...homePage.matchAll(/<script src="(progress|start-guide|next-step|app)\.js[^"]*"([^>]*)>/g)];
+  assert.equal(scripts.length, 4);
+  for (const deferred of [false, true]) {
+    for (const [, name, attrs] of scripts) {
+      if (attrs.includes('defer') === deferred) vm.runInContext(readSite(name + '.js'), context);
+    }
+  }
+  context.document.ready();
+  assert.equal(label.textContent, 'Resume lesson');
+  assert.equal(link.href, PERCEPTRON_CLEAN);
+});
+
+test('a language switch gives each language its own lesson URL and brings the served structured data back', () => {
+  const hindiUrl = PERCEPTRON_URL + '?lang=hi';
+  const arabicUrl = PERCEPTRON_URL + '?lang=ar';
+  const course = { '@type': 'Course', name: 'Phase 03: Deep Learning Core', url: 'https://aiengineeringfromscratch.com/phase/deep-learning-core' };
+  const trail = function (name, item) {
+    return { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://aiengineeringfromscratch.com' }, { '@type': 'ListItem', position: 2, name: course.name, item: course.url }, { '@type': 'ListItem', position: 3, name, item }] };
+  };
+  const servedEnglish = function () {
+    return { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'LearningResource', name: 'The Perceptron - Deep Learning Core', headline: 'The Perceptron - Deep Learning Core', description: 'English description.', url: PERCEPTRON_URL, mainEntityOfPage: PERCEPTRON_URL, inLanguage: 'en', isAccessibleForFree: true, timeRequired: 'PT60M', dateModified: '2026-11-09', teaches: ['Perceptron'], isPartOf: course },
+      trail('The Perceptron - Deep Learning Core', PERCEPTRON_URL),
+    ] };
+  };
+  const servedHindi = function () {
+    return { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'LearningResource', name: 'पर्सेप्ट्रोन', headline: 'पर्सेप्ट्रोन', description: 'हिंदी विवरण।', url: hindiUrl, mainEntityOfPage: hindiUrl, inLanguage: 'hi', translationOfWork: { '@type': 'LearningResource', url: PERCEPTRON_URL }, isAccessibleForFree: true, timeRequired: 'PT60M', isPartOf: course },
+      trail('पर्सेप्ट्रोन', hindiUrl),
+    ] };
+  };
+
+  const page = lessonSeoPage({ canonical: PERCEPTRON_URL, alternates: { en: PERCEPTRON_URL, 'x-default': PERCEPTRON_URL }, block: servedEnglish() });
+  page.update('The Perceptron', '# The Perceptron');
+  assert.deepEqual(JSON.parse(page.block.textContent), servedEnglish());
+
+  page.setLang('hi');
+  page.update('पर्सेप्ट्रोन', '# पर्सेप्ट्रोन');
+  assert.equal(page.canonical.href, hindiUrl, 'a translation with no hreflang link still gets its own canonical');
+  assert.equal(page.metas['meta[property="og:url"]'].attrs.content, hindiUrl);
+  assert.deepEqual([page.graph()[0].inLanguage, page.graph()[0].url, page.graph()[0].mainEntityOfPage], ['hi', hindiUrl, hindiUrl]);
+  assert.deepEqual(page.graph()[0].translationOfWork, { '@type': 'LearningResource', url: PERCEPTRON_URL });
+  assert.notEqual(page.graph()[0].url, page.graph()[0].translationOfWork.url);
+  assert.equal(page.graph()[1].itemListElement[2].item, hindiUrl);
+  assert.equal('dateModified' in page.graph()[0] || 'teaches' in page.graph()[0], false);
+
+  page.setLang('ar');
+  page.update('بيرسبترون', '# بيرسبترون');
+  assert.equal(page.canonical.href, arabicUrl);
+  assert.deepEqual([page.graph()[0].inLanguage, page.graph()[0].url, page.graph()[0].name], ['ar', arabicUrl, 'بيرسبترون']);
+  assert.deepEqual(page.graph()[0].translationOfWork, { '@type': 'LearningResource', url: PERCEPTRON_URL });
+
+  page.setLang('en');
+  page.update('The Perceptron', '# The Perceptron');
+  assert.equal(page.canonical.href, PERCEPTRON_URL);
+  assert.equal(page.metas['meta[property="og:url"]'].attrs.content, PERCEPTRON_URL);
+  assert.deepEqual(JSON.parse(page.block.textContent), servedEnglish(), 'English gets the served graph back, with its revision date, topics and heading');
+  assert.equal(page.block.hasAttribute('data-client'), false);
+
+  const translated = lessonSeoPage({ lang: 'hi', canonical: hindiUrl, alternates: { en: PERCEPTRON_URL, 'x-default': PERCEPTRON_URL }, block: servedHindi() });
+  translated.update('पर्सेप्ट्रोन', '# पर्सेप्ट्रोन');
+  assert.deepEqual(JSON.parse(translated.block.textContent), servedHindi());
+  translated.setLang('en');
+  translated.update('The Perceptron', '# The Perceptron');
+  const english = translated.graph()[0];
+  assert.deepEqual([english.inLanguage, english.name, english.headline, english.url, english.mainEntityOfPage], ['en', 'The Perceptron', 'The Perceptron', PERCEPTRON_URL, PERCEPTRON_URL]);
+  assert.equal('translationOfWork' in english || 'dateModified' in english || 'teaches' in english, false, 'a page served as a translation holds no English revision date or topics to show');
+  assert.equal(translated.canonical.href, PERCEPTRON_URL);
+  translated.setLang('hi');
+  translated.update('पर्सेप्ट्रोन', '# पर्सेप्ट्रोन');
+  assert.deepEqual(JSON.parse(translated.block.textContent), servedHindi(), 'the served translation comes back unchanged');
+  assert.equal(translated.canonical.href, hindiUrl);
+});
+
+test('built glossary pages link the comparisons that the compare map names for their term', () => {
+  const map = JSON.parse(readSite('compare-map.json'));
+  assert.ok(Object.keys(map.terms).length > 0);
+  for (const [slug, links] of Object.entries(map.terms)) {
+    const html = readSite(`hubs/glossary/${slug}.html`);
+    const section = /<h2 id="compared-with">Compared with<\/h2>([\s\S]*?)<\/section>/.exec(html);
+    assert.ok(section, slug);
+    assert.deepEqual(Array.from(section[1].matchAll(/<a href="([^"]+)">/g), match => match[1]), links.map(link => link.href), slug);
+  }
+  const lessons = JSON.parse(readSite('lesson-terms.json')).comparisons;
+  assert.deepEqual(lessons, map.lessons);
 });

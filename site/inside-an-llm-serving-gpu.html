@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Caveat:wght@600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261015a">
+  <link rel="stylesheet" href="style.css?v=20261208a">
   <script>
     (function () {
       var root = document.documentElement;
@@ -599,6 +599,42 @@
 :root[data-poster] .gm-center { right: 16px; top: 150px; width: 720px; }
 :root[data-poster="m"] .gm-center { right: auto; left: 50%; transform: translateX(-50%); width: 1180px; top: 50px; }
 :root[data-poster] .gm-figure { min-height: 0; }
+.mi-dialog { width: min(640px, calc(100vw - 24px)); max-height: min(90dvh, 760px); padding: 0; border: 1px solid var(--ink); background: var(--modal-bg); color: var(--ink); }
+.mi-dialog[open] { display: flex; flex-direction: column; }
+.mi-dialog::backdrop { background: var(--overlay-bg); }
+.mi-head, .mi-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--bg-surface); }
+.mi-head { border-bottom: 1px solid var(--rule-soft); }
+.mi-foot { justify-content: flex-end; border-top: 1px solid var(--rule-soft); }
+.mi-head h2 { margin: 0; font-size: 1.15rem; }
+.mi-body { display: grid; gap: 10px; padding: 14px 16px; overflow-y: auto; }
+.mi-intro, .mi-note { margin: 0; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.5; }
+.mi-formats { margin: 0; padding-left: 18px; font-size: 0.86rem; line-height: 1.5; }
+.mi-label { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
+.mi-drop { display: grid; gap: 6px; padding: 12px; border: 1px dashed var(--blueprint); background: var(--bg-surface); }
+.mi-drop.is-over { border-style: solid; }
+.mi-body textarea { width: 100%; min-height: 110px; padding: 8px; border: 1px solid var(--rule-soft); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.76rem; resize: vertical; }
+.mi-samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.mi-sample { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--rule-soft); background: var(--bg); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.mi-sample strong { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500; }
+.mi-sample span { font-size: 0.8rem; color: var(--ink-soft); }
+.mi-sample:hover, .mi-sample:focus-visible { border-color: var(--blueprint); }
+.mi-status { margin: 0; min-height: 1.2em; font-family: var(--font-mono); font-size: 0.76rem; }
+.mi-error { margin: 0; padding: 8px 10px; border: 1px solid var(--warn); color: var(--warn); font-family: var(--font-mono); font-size: 0.78rem; overflow-wrap: anywhere; }
+.mi-error[hidden] { display: none; }
+.mi-btn { min-height: 36px; padding: 6px 14px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.76rem; cursor: pointer; }
+.mi-btn--primary { background: var(--blueprint); border-color: var(--blueprint); color: #fff; }
+.mi-btn--small { min-height: 28px; padding: 3px 9px; font-size: 0.7rem; }
+.mi-btn:disabled, .mi-sample:disabled { opacity: 0.5; cursor: progress; }
+.mi-close { width: 36px; height: 36px; border: 1px solid var(--rule-soft); background: var(--bg); color: var(--ink); font-size: 1.2rem; cursor: pointer; }
+.mi-banner { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--blueprint); background: var(--bg-surface); }
+.mi-banner-head strong { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; overflow-wrap: anywhere; }
+.mi-banner-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.mi-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin: 0; font-family: var(--font-mono); font-size: 0.74rem; }
+.mi-facts dt { font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.mi-facts dd { margin: 0; overflow-wrap: anywhere; }
+.mi-warnings { margin: 8px 0 0; padding-left: 18px; font-size: 0.8rem; color: var(--warn); }
+.mi-banner-note { margin: 8px 0 0; font-size: 0.82rem; color: var(--ink-soft); }
+:root[data-poster] .mi-dialog, :root[data-poster] .mi-banner { display: none !important; }
 </style>
 </head>
 <body>
@@ -637,6 +673,7 @@
           <button type="button" class="gm-btn" data-gm-repair>Repair</button>
           <button type="button" class="gm-btn" data-gm-explode aria-pressed="false">Explode</button>
           <button type="button" class="gm-btn" data-gm-reset>Reset</button>
+          <button type="button" class="gm-btn" data-gm-import aria-haspopup="dialog">Load a benchmark</button>
           <div class="gm-speed" role="group" aria-label="Animation speed">
             <span>Speed</span>
             <button type="button" data-gm-speed="0.5" aria-pressed="false">½×</button>
@@ -665,7 +702,7 @@
         <a href="#" class="gm-restart" data-gm-restart>Start over</a>
         <h2 class="gm-gap">Try to break it</h2>
         <p class="gm-muted">Each one sets the switches and runs one request again. Every number comes from a measured run.</p>
-        <div class="gm-scenarios"><button type="button" class="gm-scenario" data-gm-scenario='{}'><strong>Healthy L4</strong><span>BF16, 8 users, 112.62 tok/s.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;users&quot;:1}'><strong>One user</strong><span>The weight read sets the step: 60.16 ms.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;users&quot;:64}'><strong>Pool full</strong><span>64 users, 37 fit, 27 wait.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;dtype&quot;:&quot;fp8&quot;,&quot;users&quot;:64}'><strong>FP8 at 64 users</strong><span>142,369-token pool, 735.91 tok/s.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;workload&quot;:&quot;shared&quot;,&quot;shared&quot;:2048,&quot;frac&quot;:&quot;0.74&quot;}'><strong>Small pool, long prefix</strong><span>0.74, 2,048 shared tokens: the prefixes fall out.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;workload&quot;:&quot;shared&quot;,&quot;shared&quot;:2048,&quot;frac&quot;:&quot;0.74&quot;,&quot;dtype&quot;:&quot;fp8&quot;}'><strong>Same, with FP8</strong><span>107,299 tokens keep every prefix.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;workload&quot;:&quot;shared&quot;,&quot;shared&quot;:4096,&quot;radix&quot;:false}'><strong>Radix cache off</strong><span>4,096 shared tokens computed again.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;graphs&quot;:false,&quot;users&quot;:1}'><strong>CUDA graphs off</strong><span>Launch gaps: 0.47 ms of 60.63.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;clock&quot;:&quot;hot&quot;,&quot;users&quot;:1}'><strong>Hot card</strong><span>Throttled clock: 103.38 ms per step.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;gpu&quot;:&quot;gb10&quot;,&quot;users&quot;:1}'><strong>GB10, one user</strong><span>Unified memory, 32.52 ms per step.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;gpu&quot;:&quot;gb10&quot;,&quot;dtype&quot;:&quot;fp8&quot;,&quot;users&quot;:1}'><strong>GB10 with FP8</strong><span>Half the bytes: 18.41 ms per step.</span></button></div>
+        <div class="gm-scenarios"><button type="button" class="gm-scenario" data-gm-scenario='{}'><strong>Healthy L4</strong><span>BF16, 8 users, 112.48 tok/s.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;users&quot;:1}'><strong>One user</strong><span>The weight read sets the step: 60.16 ms.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;users&quot;:64}'><strong>Pool full</strong><span>64 users, 37 fit, 27 wait.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;dtype&quot;:&quot;fp8&quot;,&quot;users&quot;:64}'><strong>FP8 at 64 users</strong><span>142,369-token pool, 736.22 tok/s.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;workload&quot;:&quot;shared&quot;,&quot;shared&quot;:2048,&quot;frac&quot;:&quot;0.74&quot;}'><strong>Small pool, long prefix</strong><span>0.74, 2,048 shared tokens: the prefixes fall out.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;workload&quot;:&quot;shared&quot;,&quot;shared&quot;:2048,&quot;frac&quot;:&quot;0.74&quot;,&quot;dtype&quot;:&quot;fp8&quot;}'><strong>Same, with FP8</strong><span>107,299 tokens keep every prefix.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;workload&quot;:&quot;shared&quot;,&quot;shared&quot;:4096,&quot;radix&quot;:false}'><strong>Radix cache off</strong><span>4,096 shared tokens computed again.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;graphs&quot;:false,&quot;users&quot;:1}'><strong>CUDA graphs off</strong><span>Launch gaps: 0.49 ms of 60.65.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;clock&quot;:&quot;hot&quot;,&quot;users&quot;:1}'><strong>Hot card</strong><span>Throttled clock: 103.38 ms per step.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;gpu&quot;:&quot;gb10&quot;,&quot;users&quot;:1}'><strong>GB10, one user</strong><span>Unified memory, 32.52 ms per step.</span></button><button type="button" class="gm-scenario" data-gm-scenario='{&quot;gpu&quot;:&quot;gb10&quot;,&quot;dtype&quot;:&quot;fp8&quot;,&quot;users&quot;:1}'><strong>GB10 with FP8</strong><span>Half the bytes: 18.41 ms per step.</span></button></div>
         <div class="gm-look gm-look--side" role="group" aria-label="Figure style">
           <label>Hand-drawn wobble <input type="range" id="gm-wobble" min="0" max="5" step="0.1" value="1.6"></label>
           <span class="gm-swatches" role="group" aria-label="Solder mask colour">Board <button type="button" class="gm-sw" data-gm-pal="green" aria-label="green" aria-pressed="true"></button><button type="button" class="gm-sw" data-gm-pal="blue" aria-label="blue" aria-pressed="false"></button><button type="button" class="gm-sw" data-gm-pal="black" aria-label="black" aria-pressed="false"></button><button type="button" class="gm-sw" data-gm-pal="red" aria-label="red" aria-pressed="false"></button><button type="button" class="gm-sw" data-gm-pal="purple" aria-label="purple" aria-pressed="false"></button></span>
@@ -704,6 +741,7 @@
           <button type="button" role="tab" id="gm-tab-specs" aria-controls="gm-panel-specs" aria-selected="false" tabindex="-1" data-gm-tab="specs">Specs</button>
         </div>
         <div class="gm-panel" id="gm-panel-run" role="tabpanel" aria-labelledby="gm-tab-run" data-gm-panel="run">
+          <div data-gm-import-banner hidden></div>
           <p class="gm-label">Machine</p>
           <p class="gm-work" data-gm-model></p>
           <p class="gm-label">Workload</p>
@@ -711,7 +749,7 @@
           <p class="gm-label">Outcome <span class="gm-status" data-gm-status data-status="served">served</span></p>
           <p class="gm-truth" data-gm-outcome></p>
           <p class="gm-muted" data-gm-measured></p>
-          <p class="gm-honest">This is a simulation. The page does not run a model in your browser. The pool sizes, weight sizes, chunk sizes, step times, first-token times and throughputs are medians of three seeds from the SGLang 101 runs on one NVIDIA L4 and one NVIDIA GB10. The admission count and the weight-read share are arithmetic on those numbers and the published bandwidth. Where a setting was not measured, the page says so. The motion is paced for reading, not to scale.</p>
+          <p class="gm-honest" data-gm-honest>This is a simulation. The page does not run a model in your browser. The pool sizes, weight sizes, chunk sizes, step times, first-token times and throughputs are medians of three seeds from the SGLang 101 runs on one NVIDIA L4, on SGLang 1.0.0 except the hot-card run, and one NVIDIA GB10, on SGLang 0.5.22. The admission count and the weight-read share are arithmetic on those numbers and the published bandwidth. Where a setting was not measured, the page says so. The motion is paced for reading, not to scale.</p>
           <div class="gm-share">
             <button type="button" class="gm-btn" data-gm-copy>Copy link to this setup</button>
           </div>
@@ -747,14 +785,14 @@
       <h2>What the machine shows</h2>
       <div class="gm-why-grid">
         <p><strong>Decode is a memory read.</strong> On the L4, one decode step of Qwen3-8B in BF16 reads 16.41 GB of weights. At the peak 300 GB/s that takes 54.7 ms, and the measured step at one user took 60.16 ms. The SMs wait for the bytes.</p>
-        <p><strong>Fewer bytes, faster steps.</strong> FP8 weights are 8.81 GB on the L4. The step at one user fell to 39.66 ms, and the freed memory grew the KV pool from 24,094 to 142,369 tokens. At 64 users the output went from 250.85 to 735.91 tok/s.</p>
-        <p><strong>The pool decides who runs.</strong> The scheduler admits a request only when the pool has room. At 64 users the BF16 pool holds 37 requests and the rest wait. At a memory fraction of 0.74, four 2,048-token prefixes no longer fit, and the median first token took 12.6 s, against 0.47 s at 1,024 shared tokens.</p>
-        <p><strong>Launch gaps are small.</strong> Without CUDA graphs, each kernel launch crosses from the host. On the L4 that added 0.47 ms to a 60 ms step at one user. Next to the weight read, the launch path barely matters.</p>
+        <p><strong>Fewer bytes, faster steps.</strong> FP8 weights are 8.81 GB on the L4. The step at one user fell to 39.65 ms, and the freed memory grew the KV pool from 24,094 to 142,369 tokens. At 64 users the output went from 255.40 to 736.22 tok/s.</p>
+        <p><strong>The pool decides who runs.</strong> The scheduler admits a request only when the pool has room. At 64 users the BF16 pool holds 37 requests and the rest wait. At a memory fraction of 0.74, four 2,048-token prefixes no longer fit, and the median first token took 12.2 s, against 0.49 s at 1,024 shared tokens.</p>
+        <p><strong>Launch gaps are small.</strong> Without CUDA graphs, each kernel launch crosses from the host. On the L4 that added 0.49 ms to a 60 ms step at one user. Next to the weight read, the launch path barely matters.</p>
       </div>
       <div class="gm-cta">
         <p>Measure it on your own GPU.</p>
         <a class="gm-btn gm-btn--primary" href="manual-sglang-101.html">Read the SGLang 101 manual</a>
-        <a class="gm-btn" href="/lesson?path=phases%2F17-infrastructure-and-production%2F09-production-quantization">Production quantization</a>
+        <a class="gm-btn" href="/learn/infrastructure-and-production/production-quantization">Production quantization</a>
       </div>
     </section>
   </main>
@@ -767,7 +805,7 @@
         <a href="about.html">About</a>
         <a href="catalog.html">Catalog</a>
         <a href="glossary.html">Glossary</a>
-        <a href="https://github.com/rohitg00/ai-engineering-from-scratch/issues/new/choose" target="_blank" rel="noopener">Report</a>
+        <a href="https://github.com/rohitg00/ai-engineering-from-scratch/issues/new?template=bug_report.yml&amp;title=%5Bbug%5D%20inside-an-llm-serving-gpu%3A%20" target="_blank" rel="noopener">Report</a>
         <a href="sponsors.html">Sponsor us</a>
       </div>
     </div>
@@ -786,7 +824,7 @@
       });
     })();
   </script>
-  <script src="header.js?v=20261103a" defer></script>
+  <script src="header.js?v=20261207a" defer></script>
   <script>(() => {
 const K = (() => {
 const AZIMUTH = 45;
@@ -1584,7 +1622,7 @@ const INK_CSS = `
 return { PALETTES, LIGHT, inkSolid, hull, silhouetteSvg, castShadowSvg, glassSvg, pillSvg, wobbleFilter, blend, INK_CSS };
 })();
 const C = (() => {
-const lesson = (path, title) => ({ href: `/lesson?path=${encodeURIComponent(path)}`, title });
+const lesson = (path, title) => ({ href: "/learn/" + path.split("/").slice(1).map(part => part.replace(/^\d+-/, "")).join("/"), path, title });
 const manual = (anchor, title) => ({ href: `manual-sglang-101.html#${anchor}`, title });
 const P17 = "phases/17-infrastructure-and-production/";
 
@@ -1699,14 +1737,14 @@ const INFO = {
 };
 
 const SCENARIOS = [
-  { label: "Healthy L4", note: "BF16, 8 users, 112.62 tok/s.", config: {} },
+  { label: "Healthy L4", note: "BF16, 8 users, 112.48 tok/s.", config: {} },
   { label: "One user", note: "The weight read sets the step: 60.16 ms.", config: { users: 1 } },
   { label: "Pool full", note: "64 users, 37 fit, 27 wait.", config: { users: 64 } },
-  { label: "FP8 at 64 users", note: "142,369-token pool, 735.91 tok/s.", config: { dtype: "fp8", users: 64 } },
+  { label: "FP8 at 64 users", note: "142,369-token pool, 736.22 tok/s.", config: { dtype: "fp8", users: 64 } },
   { label: "Small pool, long prefix", note: "0.74, 2,048 shared tokens: the prefixes fall out.", config: { workload: "shared", shared: 2048, frac: "0.74" } },
   { label: "Same, with FP8", note: "107,299 tokens keep every prefix.", config: { workload: "shared", shared: 2048, frac: "0.74", dtype: "fp8" } },
   { label: "Radix cache off", note: "4,096 shared tokens computed again.", config: { workload: "shared", shared: 4096, radix: false } },
-  { label: "CUDA graphs off", note: "Launch gaps: 0.47 ms of 60.63.", config: { graphs: false, users: 1 } },
+  { label: "CUDA graphs off", note: "Launch gaps: 0.49 ms of 60.65.", config: { graphs: false, users: 1 } },
   { label: "Hot card", note: "Throttled clock: 103.38 ms per step.", config: { clock: "hot", users: 1 } },
   { label: "GB10, one user", note: "Unified memory, 32.52 ms per step.", config: { gpu: "gb10", users: 1 } },
   { label: "GB10 with FP8", note: "Half the bytes: 18.41 ms per step.", config: { gpu: "gb10", dtype: "fp8", users: 1 } },
@@ -1804,9 +1842,9 @@ return { SOURCES, SPECS, ABSTRACT };
 })();
 const Dt = (() => {
 const SOURCES = {"l4":"manuals/sglang-101/capture/gpu/summary/l4.json","l4-hot":"manuals/sglang-101/capture/gpu/summary/l4-throttled.json","gb10":"manuals/sglang-101/capture/gpu/summary/gb10.json"};
-const ENV = {"l4":{"gpu":"NVIDIA L4","cc":"8.9","memoryGiB":22.1,"sglang":"0.5.22","machine":"x86_64","models":["Qwen/Qwen3-8B","Qwen/Qwen3-8B-FP8"]},"l4-hot":{"gpu":"NVIDIA L4","cc":"8.9","memoryGiB":22.1,"sglang":"0.5.22","machine":"x86_64","models":["Qwen/Qwen3-8B","Qwen/Qwen3-8B-FP8"]},"gb10":{"gpu":"NVIDIA GB10","cc":"12.1","memoryGiB":121.7,"sglang":"0.5.22","machine":"aarch64","models":["Qwen/Qwen3-30B-A3B-Instruct-2507","Qwen/Qwen3-30B-A3B-Instruct-2507-FP8"]}};
-const RUNS = {"l4":{"load.default":{"pool":24094,"points":[{"x":1,"tokS":13.42,"tokMin":13.4,"tokMax":13.6,"ttft":189.16,"p99ttft":696.1,"tpot":60.16,"p99tpot":103.39,"goodput":0.09,"smMhz":1275,"maxTemp":89,"thermal":0.491},{"x":2,"tokS":31.2,"tokMin":31.2,"tokMax":31.2,"ttft":115.43,"p99ttft":133.75,"tpot":63.66,"p99tpot":63.88,"goodput":0.24,"smMhz":1507.5,"maxTemp":87,"thermal":0},{"x":4,"tokS":61.54,"tokMin":58.26,"tokMax":61.56,"ttft":137.53,"p99ttft":139.33,"tpot":64.36,"p99tpot":64.8,"goodput":0.48,"smMhz":1515,"maxTemp":82,"thermal":0},{"x":8,"tokS":112.62,"tokMin":112.5,"tokMax":112.67,"ttft":170.43,"p99ttft":1275.48,"tpot":66.01,"p99tpot":74.43,"goodput":0.63,"smMhz":1500,"maxTemp":83,"thermal":0},{"x":16,"tokS":201.09,"tokMin":201.04,"tokMax":201.65,"ttft":211.78,"p99ttft":2461.58,"tpot":70.11,"p99tpot":87.2,"goodput":0.98,"smMhz":1455,"maxTemp":84,"thermal":0},{"x":32,"tokS":270.11,"tokMin":269.9,"tokMax":272.31,"ttft":2969.61,"p99ttft":4901.04,"tpot":96.18,"p99tpot":118.02,"goodput":0,"smMhz":1320,"maxTemp":87,"thermal":0},{"x":64,"tokS":250.85,"tokMin":250.79,"tokMax":252.85,"ttft":18348.57,"p99ttft":33395.92,"tpot":107.42,"p99tpot":163.24,"goodput":0,"smMhz":1080,"maxTemp":88,"thermal":0.408}]},"load.fp8":{"pool":142369,"points":[{"x":1,"tokS":24.53,"tokMin":24.52,"tokMax":24.59,"ttft":140.72,"p99ttft":255.79,"tpot":39.66,"p99tpot":43.06,"goodput":0.19,"smMhz":1215,"maxTemp":88,"thermal":0.087},{"x":2,"tokS":49.96,"tokMin":49.93,"tokMax":49.96,"ttft":107.51,"p99ttft":110.09,"tpot":39.48,"p99tpot":39.57,"goodput":0.39,"smMhz":1305,"maxTemp":83,"thermal":0},{"x":4,"tokS":98.8,"tokMin":98.74,"tokMax":98.84,"ttft":101.18,"p99ttft":102.56,"tpot":39.96,"p99tpot":40.18,"goodput":0.77,"smMhz":1365,"maxTemp":79,"thermal":0},{"x":8,"tokS":177.43,"tokMin":177.36,"tokMax":178.19,"ttft":128.01,"p99ttft":1055.25,"tpot":40.93,"p99tpot":47.91,"goodput":1.17,"smMhz":1342.5,"maxTemp":81,"thermal":0},{"x":16,"tokS":313.92,"tokMin":313.42,"tokMax":313.98,"ttft":147.52,"p99ttft":2019.22,"tpot":43.11,"p99tpot":57.29,"goodput":1.49,"smMhz":1290,"maxTemp":82,"thermal":0},{"x":32,"tokS":507.2,"tokMin":505.99,"tokMax":507.54,"ttft":199.09,"p99ttft":3946.51,"tpot":47.73,"p99tpot":76.1,"goodput":2.23,"smMhz":1185,"maxTemp":83,"thermal":0},{"x":64,"tokS":735.91,"tokMin":731.55,"tokMax":739.02,"ttft":296.42,"p99ttft":7903.44,"tpot":56.31,"p99tpot":113.81,"goodput":2.87,"smMhz":1185,"maxTemp":85,"thermal":0}]},"load.no-cuda-graph":{"pool":24094,"points":[{"x":1,"tokS":13.81,"tokMin":13.73,"tokMax":13.86,"ttft":201,"p99ttft":686.89,"tpot":60.63,"p99tpot":102.51,"goodput":0.1,"smMhz":1320,"maxTemp":89,"thermal":0.442},{"x":2,"tokS":30.82,"tokMin":30.82,"tokMax":30.84,"ttft":125.78,"p99ttft":155.54,"tpot":64.37,"p99tpot":64.68,"goodput":0.24,"smMhz":1515,"maxTemp":87,"thermal":0},{"x":4,"tokS":60.86,"tokMin":60.85,"tokMax":60.86,"ttft":158.39,"p99ttft":160.54,"tpot":64.95,"p99tpot":65.42,"goodput":0.48,"smMhz":1560,"maxTemp":82,"thermal":0},{"x":8,"tokS":111.6,"tokMin":111.48,"tokMax":111.74,"ttft":187.21,"p99ttft":1266.97,"tpot":66.64,"p99tpot":74.92,"goodput":0.63,"smMhz":1515,"maxTemp":83,"thermal":0},{"x":16,"tokS":200.27,"tokMin":199.35,"tokMax":200.45,"ttft":234.3,"p99ttft":2397.54,"tpot":70.77,"p99tpot":87.43,"goodput":0.83,"smMhz":1470,"maxTemp":84,"thermal":0},{"x":32,"tokS":270.8,"tokMin":269.47,"tokMax":272.06,"ttft":3240.62,"p99ttft":4795.72,"tpot":94.11,"p99tpot":118.05,"goodput":0,"smMhz":1335,"maxTemp":87,"thermal":0},{"x":64,"tokS":256.41,"tokMin":254.76,"tokMax":258.04,"ttft":18342.99,"p99ttft":31627.55,"tpot":106.7,"p99tpot":155.2,"goodput":0,"smMhz":1230,"maxTemp":88,"thermal":0.349}]},"prefix.default":{"pool":24094,"points":[{"x":0,"tokS":113.56,"tokMin":113.25,"tokMax":113.56,"ttft":349.39,"p99ttft":486.41,"tpot":66.12,"p99tpot":70.11,"goodput":1.77,"smMhz":1470,"maxTemp":83,"thermal":0},{"x":256,"tokS":110.83,"tokMin":110.59,"tokMax":111.06,"ttft":474.02,"p99ttft":770.57,"tpot":67.26,"p99tpot":73.15,"goodput":1.73,"smMhz":1455,"maxTemp":83,"thermal":0},{"x":1024,"tokS":105.76,"tokMin":103.04,"tokMax":105.95,"ttft":461.82,"p99ttft":1904.82,"tpot":66.71,"p99tpot":89.75,"goodput":1.47,"smMhz":1455,"maxTemp":83,"thermal":0},{"x":2048,"tokS":100.29,"tokMin":99.5,"tokMax":102.42,"ttft":440.47,"p99ttft":2326.02,"tpot":70.56,"p99tpot":98.06,"goodput":1.4,"smMhz":1455,"maxTemp":84,"thermal":0},{"x":4096,"tokS":88.87,"tokMin":88.21,"tokMax":89.64,"ttft":478.78,"p99ttft":4287.82,"tpot":75.53,"p99tpot":123.69,"goodput":1.21,"smMhz":1440,"maxTemp":85,"thermal":0}]},"prefix.no-radix-cache":{"pool":24094,"points":[{"x":0,"tokS":113.33,"tokMin":113.27,"tokMax":113.35,"ttft":378.82,"p99ttft":480.01,"tpot":65.53,"p99tpot":70.15,"goodput":1.77,"smMhz":1500,"maxTemp":83,"thermal":0},{"x":256,"tokS":99.38,"tokMin":98.96,"tokMax":99.83,"ttft":985.22,"p99ttft":1053.19,"tpot":65.5,"p99tpot":79.14,"goodput":0.99,"smMhz":1455,"maxTemp":84,"thermal":0},{"x":1024,"tokS":70.15,"tokMin":69.91,"tokMax":70.61,"ttft":2201.78,"p99ttft":2977.57,"tpot":80.85,"p99tpot":109.44,"goodput":0,"smMhz":1425,"maxTemp":87,"thermal":0},{"x":2048,"tokS":46.69,"tokMin":46.17,"tokMax":47.91,"ttft":4346.21,"p99ttft":9308.48,"tpot":107.94,"p99tpot":187.71,"goodput":0,"smMhz":1297.5,"maxTemp":90,"thermal":0.189},{"x":4096,"tokS":20.8,"tokMin":20.23,"tokMax":21.17,"ttft":14706.12,"p99ttft":30158.53,"tpot":119.48,"p99tpot":217.41,"goodput":0,"smMhz":930,"maxTemp":89,"thermal":0.618}]},"prefix.small-pool":{"pool":6559,"points":[{"x":0,"tokS":113.46,"tokMin":113.4,"tokMax":114.16,"ttft":354.05,"p99ttft":477.34,"tpot":66.13,"p99tpot":70.17,"goodput":1.77,"smMhz":1500,"maxTemp":83,"thermal":0},{"x":256,"tokS":111,"tokMin":110.83,"tokMax":111.05,"ttft":470.24,"p99ttft":790.14,"tpot":67.18,"p99tpot":72.71,"goodput":1.73,"smMhz":1485,"maxTemp":83,"thermal":0},{"x":1024,"tokS":94.97,"tokMin":94.95,"tokMax":95.86,"ttft":469.5,"p99ttft":5769.23,"tpot":66.79,"p99tpot":78.48,"goodput":1.37,"smMhz":1470,"maxTemp":84,"thermal":0},{"x":2048,"tokS":25.87,"tokMin":24.69,"tokMax":29.49,"ttft":12576.16,"p99ttft":24833.24,"tpot":66.11,"p99tpot":89.04,"goodput":0.01,"smMhz":1275,"maxTemp":89,"thermal":0.508},{"x":4096,"tokS":10.87,"tokMin":10.82,"tokMax":11.08,"ttft":40126.15,"p99ttft":67558.17,"tpot":66.33,"p99tpot":93.33,"goodput":0,"smMhz":390,"maxTemp":90,"thermal":0.79}]},"prefix.fp8-small-pool":{"pool":107299,"points":[{"x":0,"tokS":180.12,"tokMin":180.01,"tokMax":180.29,"ttft":255.34,"p99ttft":330.98,"tpot":41.07,"p99tpot":44.01,"goodput":2.81,"smMhz":1260,"maxTemp":80,"thermal":0},{"x":256,"tokS":175.23,"tokMin":174.89,"tokMax":175.52,"ttft":323.34,"p99ttft":698.28,"tpot":40.35,"p99tpot":46.55,"goodput":2.74,"smMhz":1260,"maxTemp":80,"thermal":0},{"x":1024,"tokS":164.11,"tokMin":159.11,"tokMax":164.95,"ttft":348.54,"p99ttft":1565.27,"tpot":41.44,"p99tpot":55.44,"goodput":2.28,"smMhz":1260,"maxTemp":81,"thermal":0},{"x":2048,"tokS":155.07,"tokMin":153.64,"tokMax":158,"ttft":380.11,"p99ttft":1916.66,"tpot":43.33,"p99tpot":62.04,"goodput":2.2,"smMhz":1245,"maxTemp":81,"thermal":0},{"x":4096,"tokS":134.81,"tokMin":133.54,"tokMax":136.45,"ttft":371.7,"p99ttft":3482.57,"tpot":47.65,"p99tpot":88.21,"goodput":1.83,"smMhz":1200,"maxTemp":82,"thermal":0}]}},"l4-hot":{"load.default":{"pool":24094,"points":[{"x":1,"tokS":10.11,"tokMin":10.02,"tokMax":14.9,"ttft":679.37,"p99ttft":701.93,"tpot":103.38,"p99tpot":103.39,"goodput":0.02},{"x":2,"tokS":25.12,"tokMin":24.61,"tokMax":26.76,"ttft":130.15,"p99ttft":204.88,"tpot":81.17,"p99tpot":87.56,"goodput":0.2},{"x":4,"tokS":57.43,"tokMin":55.77,"tokMax":59.31,"ttft":140.68,"p99ttft":150.88,"tpot":67.2,"p99tpot":71.58,"goodput":0.45},{"x":8,"tokS":93.57,"tokMin":92.38,"tokMax":94.45,"ttft":313.36,"p99ttft":3876.19,"tpot":72.09,"p99tpot":98.26,"goodput":0.42},{"x":16,"tokS":159.13,"tokMin":157.39,"tokMax":162.85,"ttft":332.12,"p99ttft":6492.19,"tpot":79.01,"p99tpot":123.29,"goodput":0.62},{"x":32,"tokS":194.16,"tokMin":193.3,"tokMax":195.69,"ttft":6474.17,"p99ttft":11379.32,"tpot":113.18,"p99tpot":173.11,"goodput":0},{"x":64,"tokS":199.52,"tokMin":198.92,"tokMax":200.39,"ttft":27303.19,"p99ttft":36022.18,"tpot":123.91,"p99tpot":172.56,"goodput":0}]},"load.fp8":{"pool":46228,"points":[{"x":1,"tokS":7.93,"tokMin":7.84,"tokMax":7.94,"ttft":689.74,"p99ttft":944.05,"tpot":124.39,"p99tpot":137.22,"goodput":0},{"x":2,"tokS":15.99,"tokMin":15.69,"tokMax":16.29,"ttft":232.78,"p99ttft":368.88,"tpot":127.63,"p99tpot":145.1,"goodput":0.02},{"x":4,"tokS":35.04,"tokMin":33.09,"tokMax":36,"ttft":224.46,"p99ttft":373.3,"tpot":117.57,"p99tpot":129.96,"goodput":0.07},{"x":8,"tokS":57.86,"tokMin":57.61,"tokMax":58.65,"ttft":424.55,"p99ttft":6180.01,"tpot":120.39,"p99tpot":164.62,"goodput":0.11},{"x":16,"tokS":98.74,"tokMin":96.2,"tokMax":100.24,"ttft":598.16,"p99ttft":11975.09,"tpot":134.76,"p99tpot":197.74,"goodput":0.19},{"x":32,"tokS":154.99,"tokMin":154.31,"tokMax":156.73,"ttft":517.39,"p99ttft":19625.23,"tpot":156.5,"p99tpot":272.12,"goodput":0},{"x":64,"tokS":155.06,"tokMin":154.48,"tokMax":156.28,"ttft":19862.63,"p99ttft":37460.16,"tpot":253.45,"p99tpot":413.91,"goodput":0}]},"load.no-cuda-graph":{"pool":24094,"points":[{"x":1,"tokS":10.24,"tokMin":10.18,"tokMax":12.26,"ttft":713.05,"p99ttft":723.63,"tpot":103.41,"p99tpot":103.47,"goodput":0.03},{"x":2,"tokS":26.62,"tokMin":25.62,"tokMax":27.33,"ttft":141.11,"p99ttft":226.22,"tpot":73.9,"p99tpot":92.88,"goodput":0.2},{"x":4,"tokS":55.49,"tokMin":55.35,"tokMax":58.68,"ttft":161.64,"p99ttft":241.11,"tpot":68,"p99tpot":81.67,"goodput":0.43},{"x":8,"tokS":92,"tokMin":91.18,"tokMax":92.76,"ttft":312.08,"p99ttft":3892.12,"tpot":75.36,"p99tpot":99.57,"goodput":0.4},{"x":16,"tokS":160.77,"tokMin":157.69,"tokMax":160.84,"ttft":339.57,"p99ttft":6402.25,"tpot":75.69,"p99tpot":122.69,"goodput":0.63},{"x":32,"tokS":193.24,"tokMin":189.21,"tokMax":194.53,"ttft":5785.29,"p99ttft":11451.14,"tpot":117.94,"p99tpot":174.91,"goodput":0},{"x":64,"tokS":200.98,"tokMin":193.35,"tokMax":201.84,"ttft":26858.23,"p99ttft":36753.71,"tpot":120.85,"p99tpot":173.38,"goodput":0}]}},"gb10":{"load.default":{"pool":234600,"points":[{"x":1,"tokS":29.14,"tokMin":28.48,"tokMax":29.27,"ttft":272.26,"p99ttft":339.83,"tpot":32.52,"p99tpot":34.08,"goodput":0.23},{"x":2,"tokS":43.83,"tokMin":43.65,"tokMax":44.86,"ttft":69.19,"p99ttft":78.22,"tpot":45.42,"p99tpot":47.28,"goodput":0.34},{"x":4,"tokS":56.89,"tokMin":56.58,"tokMax":57.47,"ttft":113.49,"p99ttft":115.79,"tpot":71.01,"p99tpot":73.16,"goodput":0.44},{"x":8,"tokS":74.11,"tokMin":70.55,"tokMax":77.57,"ttft":209.98,"p99ttft":1164.8,"tpot":102.21,"p99tpot":113.31,"goodput":0},{"x":16,"tokS":101.09,"tokMin":99.5,"tokMax":103.9,"ttft":238.47,"p99ttft":1721.73,"tpot":154.24,"p99tpot":162.18,"goodput":0},{"x":32,"tokS":150.66,"tokMin":148.01,"tokMax":151.22,"ttft":416.37,"p99ttft":3061.6,"tpot":201.91,"p99tpot":224.81,"goodput":0},{"x":64,"tokS":235.38,"tokMin":232.77,"tokMax":241.17,"ttft":557.43,"p99ttft":5769.85,"tpot":254.06,"p99tpot":292.33,"goodput":0}]},"load.fp8":{"pool":1084458,"points":[{"x":1,"tokS":51.5,"tokMin":51.49,"tokMax":51.86,"ttft":140.78,"p99ttft":153.97,"tpot":18.41,"p99tpot":19.88,"goodput":0.4},{"x":2,"tokS":75.82,"tokMin":75.78,"tokMax":78,"ttft":74.88,"p99ttft":77.51,"tpot":25.86,"p99tpot":27.16,"goodput":0.59},{"x":4,"tokS":103.03,"tokMin":100.99,"tokMax":104.8,"ttft":84.25,"p99ttft":85.35,"tpot":38.6,"p99tpot":41.69,"goodput":0.8},{"x":8,"tokS":137,"tokMin":130.76,"tokMax":144.57,"ttft":125.89,"p99ttft":673.58,"tpot":54.96,"p99tpot":60.59,"goodput":1.07},{"x":16,"tokS":189.22,"tokMin":188.08,"tokMax":195.48,"ttft":140.52,"p99ttft":1136.71,"tpot":81.9,"p99tpot":86.94,"goodput":1.1},{"x":32,"tokS":283.19,"tokMin":281.47,"tokMax":286.07,"ttft":220.03,"p99ttft":2141.11,"tpot":104.12,"p99tpot":123.4,"goodput":0},{"x":64,"tokS":440.86,"tokMin":434.98,"tokMax":445.07,"ttft":318.36,"p99ttft":4068.67,"tpot":131.78,"p99tpot":158.33,"goodput":0}]},"load.no-cuda-graph":{"pool":235589,"points":[{"x":1,"tokS":28.72,"tokMin":28.27,"tokMax":29.06,"ttft":291.75,"p99ttft":321.82,"tpot":33.09,"p99tpot":33.16,"goodput":0.22},{"x":2,"tokS":43.15,"tokMin":43.02,"tokMax":44.11,"ttft":80.08,"p99ttft":98.58,"tpot":46.18,"p99tpot":47.54,"goodput":0.34},{"x":4,"tokS":56.2,"tokMin":55.71,"tokMax":56.23,"ttft":121.78,"p99ttft":125.65,"tpot":71.49,"p99tpot":74.53,"goodput":0.44},{"x":8,"tokS":73.46,"tokMin":70.35,"tokMax":76.17,"ttft":233,"p99ttft":1051.1,"tpot":104.77,"p99tpot":115.14,"goodput":0},{"x":16,"tokS":100.89,"tokMin":99.05,"tokMax":101.12,"ttft":251.96,"p99ttft":1702.44,"tpot":157.39,"p99tpot":164.51,"goodput":0},{"x":32,"tokS":148.92,"tokMin":148.7,"tokMax":150.36,"ttft":395.26,"p99ttft":3189.57,"tpot":203.06,"p99tpot":222.1,"goodput":0},{"x":64,"tokS":235.79,"tokMin":233.14,"tokMax":237.97,"ttft":564.89,"p99ttft":5769.61,"tpot":253.77,"p99tpot":283.65,"goodput":0}]},"load.default-kv-max":{"pool":383065,"points":[{"x":1,"tokS":29.22,"tokMin":28.89,"tokMax":29.42,"ttft":272.86,"p99ttft":306.17,"tpot":32.12,"p99tpot":34.1,"goodput":0.23,"smMhz":2411,"maxTemp":80,"thermal":0},{"x":2,"tokS":44.02,"tokMin":43.98,"tokMax":45.07,"ttft":69.58,"p99ttft":82.91,"tpot":44.77,"p99tpot":46.13,"goodput":0.34,"smMhz":2411,"maxTemp":78,"thermal":0},{"x":4,"tokS":57.28,"tokMin":56.71,"tokMax":57.8,"ttft":113.88,"p99ttft":116.3,"tpot":70.08,"p99tpot":73.23,"goodput":0.45,"smMhz":2411,"maxTemp":77,"thermal":0},{"x":8,"tokS":73.79,"tokMin":71.01,"tokMax":78.23,"ttft":211.08,"p99ttft":1042.79,"tpot":102.42,"p99tpot":113.5,"goodput":0,"smMhz":2411,"maxTemp":84,"thermal":0},{"x":16,"tokS":101.02,"tokMin":100.22,"tokMax":105.18,"ttft":261.45,"p99ttft":1726.44,"tpot":153.4,"p99tpot":160.81,"goodput":0,"smMhz":2411,"maxTemp":87,"thermal":0.011},{"x":32,"tokS":151.77,"tokMin":149.23,"tokMax":152.34,"ttft":432.09,"p99ttft":3207.42,"tpot":198.65,"p99tpot":225.87,"goodput":0,"smMhz":2411,"maxTemp":85,"thermal":0},{"x":64,"tokS":238.72,"tokMin":237.93,"tokMax":241.79,"ttft":588.14,"p99ttft":5491.19,"tpot":252.57,"p99tpot":282.9,"goodput":0,"smMhz":2411,"maxTemp":86,"thermal":0}]},"load.fp8-kv-max":{"pool":1378545,"points":[{"x":1,"tokS":51.63,"tokMin":51.41,"tokMax":51.65,"ttft":141.33,"p99ttft":169.25,"tpot":18.31,"p99tpot":20.87,"goodput":0.4,"smMhz":2411,"maxTemp":81,"thermal":0},{"x":2,"tokS":76.62,"tokMin":74.99,"tokMax":77.58,"ttft":70.21,"p99ttft":73.13,"tpot":25.68,"p99tpot":26.37,"goodput":0.6,"smMhz":2411,"maxTemp":78,"thermal":0},{"x":4,"tokS":103.81,"tokMin":101.42,"tokMax":104.92,"ttft":80.87,"p99ttft":82.65,"tpot":38.34,"p99tpot":39.5,"goodput":0.81,"smMhz":2411,"maxTemp":78,"thermal":0},{"x":8,"tokS":137.35,"tokMin":134.2,"tokMax":144.16,"ttft":126.25,"p99ttft":678.42,"tpot":55.54,"p99tpot":60.28,"goodput":1.07,"smMhz":2411,"maxTemp":81,"thermal":0},{"x":16,"tokS":189.07,"tokMin":188.77,"tokMax":193.57,"ttft":139.34,"p99ttft":1228.67,"tpot":81.04,"p99tpot":90.95,"goodput":0.92,"smMhz":2411,"maxTemp":83,"thermal":0},{"x":32,"tokS":284.12,"tokMin":281.53,"tokMax":287.93,"ttft":176.21,"p99ttft":2120.05,"tpot":104.92,"p99tpot":120.63,"goodput":0,"smMhz":2411,"maxTemp":86,"thermal":0},{"x":64,"tokS":442.71,"tokMin":440.94,"tokMax":447.09,"ttft":328.41,"p99ttft":4010.74,"tpot":130.69,"p99tpot":156.21,"goodput":0,"smMhz":2411,"maxTemp":87,"thermal":0.023}]},"prefix.default":{"pool":240466,"points":[{"x":0,"tokS":121.01,"tokMin":116.52,"tokMax":124.85,"ttft":487.18,"p99ttft":738.64,"tpot":58.09,"p99tpot":72.32,"goodput":1.89,"smMhz":2496,"maxTemp":80,"thermal":0},{"x":256,"tokS":127.71,"tokMin":123.85,"tokMax":147.2,"ttft":583.39,"p99ttft":695.14,"tpot":50.39,"p99tpot":70.03,"goodput":2,"smMhz":2496,"maxTemp":80,"thermal":0},{"x":1024,"tokS":136.83,"tokMin":135.2,"tokMax":137.28,"ttft":545.85,"p99ttft":1181.72,"tpot":50.95,"p99tpot":65.55,"goodput":1.88,"smMhz":2496,"maxTemp":82,"thermal":0},{"x":2048,"tokS":138.65,"tokMin":134.06,"tokMax":141.54,"ttft":564.06,"p99ttft":1879.27,"tpot":47.97,"p99tpot":64.88,"goodput":1.93,"smMhz":2496,"maxTemp":83,"thermal":0},{"x":4096,"tokS":120.66,"tokMin":118.44,"tokMax":120.85,"ttft":589.45,"p99ttft":3850.89,"tpot":53.76,"p99tpot":104.06,"goodput":1.62,"smMhz":2496,"maxTemp":85,"thermal":0.022}]},"prefix.no-radix-cache":{"pool":238414,"points":[{"x":0,"tokS":122.11,"tokMin":117.57,"tokMax":122.9,"ttft":564.63,"p99ttft":762.84,"tpot":55.28,"p99tpot":76.62,"goodput":1.84,"smMhz":2411,"maxTemp":80,"thermal":0},{"x":256,"tokS":122.58,"tokMin":122.18,"tokMax":130.86,"ttft":867.9,"p99ttft":1016.19,"tpot":50.82,"p99tpot":70.74,"goodput":1.88,"smMhz":2411,"maxTemp":85,"thermal":0},{"x":1024,"tokS":102.13,"tokMin":99.76,"tokMax":102.21,"ttft":1675.28,"p99ttft":1949.74,"tpot":52.78,"p99tpot":81.1,"goodput":0.22,"smMhz":2411,"maxTemp":87,"thermal":0.078},{"x":2048,"tokS":79.07,"tokMin":77.83,"tokMax":79.98,"ttft":2577.17,"p99ttft":3290.51,"tpot":65.37,"p99tpot":100.75,"goodput":0.14,"smMhz":2405,"maxTemp":88,"thermal":0.175},{"x":4096,"tokS":49.73,"tokMin":48.83,"tokMax":49.84,"ttft":5208.24,"p99ttft":6880.54,"tpot":83.16,"p99tpot":152.42,"goodput":0,"smMhz":2375.5,"maxTemp":89,"thermal":0.37}]}}};
-const LOGS = {"l4":{"weights":{"bf16":{"file":"out-l4/server-load-default.log","line":"Load weight end. elapsed=3.92 s, type=Qwen3ForCausalLM, avail mem=6.59 GB, mem usage=15.28 GB.","gib":15.28},"fp8":{"file":"out-l4/server-load-fp8.log","line":"Load weight end. elapsed=2.54 s, type=Qwen3ForCausalLM, quant=fp8, fmt=e4m3, avail mem=13.06 GB, mem usage=8.81 GB.","gib":8.81}},"kv":{"bf16":{"file":"out-l4/server-load-default.log","line":"KV Cache is allocated. dtype: torch.bfloat16, #tokens: 24094, K size: 1.65 GB, V size: 1.65 GB","tokens":24094,"kGiB":1.65,"vGiB":1.65},"fp8":{"file":"out-l4/server-load-fp8.log","line":"KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 142369, K size: 4.89 GB, V size: 4.89 GB","tokens":142369,"kGiB":4.89,"vGiB":4.89},"bf16-small":{"file":"out-l4/server-small-pool-bf16-fp8.log","line":"KV Cache is allocated. dtype: torch.bfloat16, #tokens: 6559, K size: 0.45 GB, V size: 0.45 GB","tokens":6559,"kGiB":0.45,"vGiB":0.45},"fp8-small":{"file":"out-l4/server-small-pool-bf16-fp8.log","line":"KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 107299, K size: 3.68 GB, V size: 3.68 GB","tokens":107299,"kGiB":3.68,"vGiB":3.68}},"chunk":{"file":"out-l4/server-default.log","tokens":4096}},"gb10":{"weights":{"bf16":{"file":"out-gb10/server-default.log","line":"Load weight end. elapsed=323.61 s, type=Qwen3MoeForCausalLM, avail mem=54.84 GB, mem usage=57.75 GB.","gib":57.75},"fp8":{"file":"out-gb10/server-fp8.log","line":"Load weight end. elapsed=152.29 s, type=Qwen3MoeForCausalLM, quant=fp8, fmt=e4m3, avail mem=83.63 GB, mem usage=29.75 GB.","gib":29.75}},"kv":{"bf16":{"file":"out-gb10/server-default.log","line":"KV Cache is allocated. dtype: torch.bfloat16, #tokens: 227243, K size: 10.40 GB, V size: 10.40 GB","tokens":227243,"kGiB":10.4,"vGiB":10.4},"fp8":{"file":"out-gb10/server-fp8.log","line":"KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 1083008, K size: 24.79 GB, V size: 24.79 GB","tokens":1083008,"kGiB":24.79,"vGiB":24.79},"bf16-max":{"file":"out-gb10/server-load-default-kv-max.log","line":"KV Cache is allocated. dtype: torch.bfloat16, #tokens: 383065, K size: 17.54 GB, V size: 17.54 GB","tokens":383065,"kGiB":17.54,"vGiB":17.54}},"chunk":{"file":"out-gb10/server-default.log","tokens":8192}}};
+const ENV = {"l4":{"gpu":"NVIDIA L4","cc":"8.9","memoryGiB":22.1,"sglang":"1.0.0","machine":"x86_64","models":["Qwen/Qwen3-8B","Qwen/Qwen3-8B-FP8"]},"l4-hot":{"gpu":"NVIDIA L4","cc":"8.9","memoryGiB":22.1,"sglang":"0.5.22","machine":"x86_64","models":["Qwen/Qwen3-8B","Qwen/Qwen3-8B-FP8"]},"gb10":{"gpu":"NVIDIA GB10","cc":"12.1","memoryGiB":121.7,"sglang":"0.5.22","machine":"aarch64","models":["Qwen/Qwen3-30B-A3B-Instruct-2507","Qwen/Qwen3-30B-A3B-Instruct-2507-FP8"]}};
+const RUNS = {"l4":{"load.default":{"pool":24094,"points":[{"x":1,"tokS":13.62,"tokMin":13.58,"tokMax":13.73,"ttft":188.24,"p99ttft":607.17,"tpot":60.16,"p99tpot":103.37,"goodput":0.08,"smMhz":1260,"maxTemp":88,"thermal":0.482},{"x":2,"tokS":31.2,"tokMin":31.2,"tokMax":31.21,"ttft":116.57,"p99ttft":133.74,"tpot":63.65,"p99tpot":63.85,"goodput":0.24,"smMhz":1500,"maxTemp":87,"thermal":0},{"x":4,"tokS":61.54,"tokMin":61.52,"tokMax":61.56,"ttft":138.06,"p99ttft":139.8,"tpot":64.35,"p99tpot":64.77,"goodput":0.48,"smMhz":1560,"maxTemp":82,"thermal":0},{"x":8,"tokS":112.48,"tokMin":112.37,"tokMax":112.83,"ttft":166.89,"p99ttft":1307.04,"tpot":66.01,"p99tpot":74.62,"goodput":0.63,"smMhz":1500,"maxTemp":83,"thermal":0},{"x":16,"tokS":201.45,"tokMin":200.89,"tokMax":201.5,"ttft":214.71,"p99ttft":2467.7,"tpot":69.96,"p99tpot":87.17,"goodput":0.96,"smMhz":1440,"maxTemp":84,"thermal":0},{"x":32,"tokS":271.17,"tokMin":270.71,"tokMax":272.28,"ttft":2931.3,"p99ttft":4808.35,"tpot":96.04,"p99tpot":117.72,"goodput":0,"smMhz":1312.5,"maxTemp":87,"thermal":0},{"x":64,"tokS":255.4,"tokMin":254.99,"tokMax":257.06,"ttft":18328.23,"p99ttft":32015.32,"tpot":106.98,"p99tpot":156.42,"goodput":0,"smMhz":1162.5,"maxTemp":88,"thermal":0.358}]},"load.fp8":{"pool":142369,"points":[{"x":1,"tokS":24.62,"tokMin":24.61,"tokMax":24.65,"ttft":140.99,"p99ttft":147.85,"tpot":39.65,"p99tpot":42.42,"goodput":0.19,"smMhz":1230,"maxTemp":88,"thermal":0.059},{"x":2,"tokS":49.93,"tokMin":49.9,"tokMax":49.93,"ttft":111.06,"p99ttft":115.12,"tpot":39.47,"p99tpot":39.56,"goodput":0.39,"smMhz":1290,"maxTemp":83,"thermal":0},{"x":4,"tokS":98.73,"tokMin":98.73,"tokMax":98.81,"ttft":104.53,"p99ttft":108.6,"tpot":39.94,"p99tpot":40.14,"goodput":0.77,"smMhz":1275,"maxTemp":79,"thermal":0},{"x":8,"tokS":177.81,"tokMin":177.45,"tokMax":178.35,"ttft":130.71,"p99ttft":1021.46,"tpot":40.9,"p99tpot":47.75,"goodput":1.26,"smMhz":1305,"maxTemp":81,"thermal":0},{"x":16,"tokS":315.23,"tokMin":314.82,"tokMax":315.37,"ttft":150.28,"p99ttft":2011.7,"tpot":42.95,"p99tpot":56.99,"goodput":1.54,"smMhz":1230,"maxTemp":82,"thermal":0},{"x":32,"tokS":508.7,"tokMin":508.24,"tokMax":509.53,"ttft":201.08,"p99ttft":3952.78,"tpot":47.45,"p99tpot":76.09,"goodput":2.24,"smMhz":1185,"maxTemp":83,"thermal":0},{"x":64,"tokS":736.22,"tokMin":732.54,"tokMax":738.79,"ttft":307.02,"p99ttft":7909.62,"tpot":56.29,"p99tpot":113.53,"goodput":2.88,"smMhz":1185,"maxTemp":85,"thermal":0}]},"load.no-cuda-graph":{"pool":24094,"points":[{"x":1,"tokS":13.71,"tokMin":13.52,"tokMax":13.97,"ttft":208.67,"p99ttft":688.88,"tpot":60.65,"p99tpot":102.79,"goodput":0.1,"smMhz":1290,"maxTemp":88,"thermal":0.474},{"x":2,"tokS":30.8,"tokMin":30.8,"tokMax":30.81,"ttft":129.64,"p99ttft":158.16,"tpot":64.37,"p99tpot":64.69,"goodput":0.24,"smMhz":1515,"maxTemp":87,"thermal":0},{"x":4,"tokS":60.79,"tokMin":60.79,"tokMax":60.85,"ttft":162.19,"p99ttft":163.64,"tpot":64.97,"p99tpot":65.46,"goodput":0.47,"smMhz":1560,"maxTemp":82,"thermal":0},{"x":8,"tokS":111.45,"tokMin":111.41,"tokMax":111.49,"ttft":194.83,"p99ttft":1269.9,"tpot":66.64,"p99tpot":74.95,"goodput":0.49,"smMhz":1515,"maxTemp":83,"thermal":0},{"x":16,"tokS":200.03,"tokMin":199.81,"tokMax":200.14,"ttft":238.5,"p99ttft":2419.23,"tpot":70.48,"p99tpot":87.49,"goodput":0.83,"smMhz":1485,"maxTemp":84,"thermal":0},{"x":32,"tokS":270.88,"tokMin":269.78,"tokMax":272,"ttft":3102.36,"p99ttft":4762.39,"tpot":94.17,"p99tpot":117.82,"goodput":0,"smMhz":1320,"maxTemp":87,"thermal":0},{"x":64,"tokS":255.26,"tokMin":255.21,"tokMax":255.93,"ttft":18338.29,"p99ttft":31859.22,"tpot":106.95,"p99tpot":156.25,"goodput":0,"smMhz":1170,"maxTemp":88,"thermal":0.372}]},"prefix.default":{"pool":24094,"points":[{"x":0,"tokS":113.16,"tokMin":113.09,"tokMax":113.17,"ttft":361.42,"p99ttft":491.27,"tpot":66.2,"p99tpot":70.36,"goodput":1.77,"smMhz":1432.5,"maxTemp":82,"thermal":0},{"x":256,"tokS":110.55,"tokMin":110.54,"tokMax":110.78,"ttft":481.09,"p99ttft":874.14,"tpot":64.95,"p99tpot":73.33,"goodput":1.73,"smMhz":1455,"maxTemp":82,"thermal":0},{"x":1024,"tokS":105.39,"tokMin":103.07,"tokMax":105.4,"ttft":473.19,"p99ttft":1885.61,"tpot":66.81,"p99tpot":90.42,"goodput":1.52,"smMhz":1440,"maxTemp":83,"thermal":0},{"x":2048,"tokS":100.3,"tokMin":99.7,"tokMax":102.14,"ttft":489.76,"p99ttft":2344,"tpot":69.35,"p99tpot":98.34,"goodput":1.4,"smMhz":1425,"maxTemp":83,"thermal":0},{"x":4096,"tokS":88.13,"tokMin":87.77,"tokMax":88.39,"ttft":486.11,"p99ttft":4358.28,"tpot":75.69,"p99tpot":124.97,"goodput":1.2,"smMhz":1410,"maxTemp":83,"thermal":0}]},"prefix.no-radix-cache":{"pool":24094,"points":[{"x":0,"tokS":112.88,"tokMin":112.83,"tokMax":113.03,"ttft":443.78,"p99ttft":491.98,"tpot":64.31,"p99tpot":70.43,"goodput":1.76,"smMhz":1455,"maxTemp":81,"thermal":0},{"x":256,"tokS":98.48,"tokMin":98.4,"tokMax":99.06,"ttft":1055.35,"p99ttft":1103.77,"tpot":65.51,"p99tpot":80.02,"goodput":0.58,"smMhz":1425,"maxTemp":83,"thermal":0},{"x":1024,"tokS":69.82,"tokMin":69.55,"tokMax":69.82,"ttft":2092.15,"p99ttft":3058.51,"tpot":81.22,"p99tpot":110.46,"goodput":0,"smMhz":1410,"maxTemp":86,"thermal":0},{"x":2048,"tokS":49.1,"tokMin":49.08,"tokMax":49.24,"ttft":3886.89,"p99ttft":6154.86,"tpot":103.65,"p99tpot":156.46,"goodput":0,"smMhz":1252.5,"maxTemp":88,"thermal":0.032},{"x":4096,"tokS":23.59,"tokMin":23.43,"tokMax":23.62,"ttft":14537.19,"p99ttft":24385.68,"tpot":109.57,"p99tpot":189.7,"goodput":0,"smMhz":975,"maxTemp":89,"thermal":0.371}]},"prefix.small-pool":{"pool":6559,"points":[{"x":0,"tokS":113.05,"tokMin":113.05,"tokMax":113.4,"ttft":362.7,"p99ttft":499.82,"tpot":66.23,"p99tpot":70.47,"goodput":1.77,"smMhz":1455,"maxTemp":81,"thermal":0},{"x":256,"tokS":110.56,"tokMin":110.43,"tokMax":110.78,"ttft":485.76,"p99ttft":792.91,"tpot":67.32,"p99tpot":72.99,"goodput":1.73,"smMhz":1440,"maxTemp":81,"thermal":0},{"x":1024,"tokS":95.07,"tokMin":94.63,"tokMax":95.5,"ttft":486.67,"p99ttft":5791.28,"tpot":66.79,"p99tpot":79.45,"goodput":1.37,"smMhz":1425,"maxTemp":83,"thermal":0},{"x":2048,"tokS":28.68,"tokMin":27.01,"tokMax":31,"ttft":12219.76,"p99ttft":20390.8,"tpot":65.84,"p99tpot":74.88,"goodput":0.01,"smMhz":1395,"maxTemp":90,"thermal":0.215},{"x":4096,"tokS":12.72,"tokMin":12.64,"tokMax":13.02,"ttft":35582.44,"p99ttft":52129.67,"tpot":62.9,"p99tpot":66.52,"goodput":0,"smMhz":1110,"maxTemp":89,"thermal":0.599}]},"prefix.fp8-small-pool":{"pool":107299,"points":[{"x":0,"tokS":179.19,"tokMin":179.11,"tokMax":180.07,"ttft":262.2,"p99ttft":338.32,"tpot":41.13,"p99tpot":44.2,"goodput":2.8,"smMhz":1230,"maxTemp":79,"thermal":0},{"x":256,"tokS":174.42,"tokMin":174.15,"tokMax":175.4,"ttft":296.53,"p99ttft":706.75,"tpot":40.49,"p99tpot":46.74,"goodput":2.73,"smMhz":1215,"maxTemp":80,"thermal":0},{"x":1024,"tokS":163.66,"tokMin":158.51,"tokMax":164.14,"ttft":353.94,"p99ttft":1593.07,"tpot":41.52,"p99tpot":55.61,"goodput":2.28,"smMhz":1230,"maxTemp":79,"thermal":0},{"x":2048,"tokS":154.07,"tokMin":152.56,"tokMax":157.16,"ttft":371.82,"p99ttft":1939.84,"tpot":44.34,"p99tpot":62.48,"goodput":2.14,"smMhz":1215,"maxTemp":80,"thermal":0},{"x":4096,"tokS":132.77,"tokMin":132.47,"tokMax":133.69,"ttft":405.36,"p99ttft":3660.43,"tpot":47.9,"p99tpot":89.04,"goodput":1.81,"smMhz":1170,"maxTemp":82,"thermal":0}]}},"l4-hot":{"load.default":{"pool":24094,"points":[{"x":1,"tokS":10.11,"tokMin":10.02,"tokMax":14.9,"ttft":679.37,"p99ttft":701.93,"tpot":103.38,"p99tpot":103.39,"goodput":0.02},{"x":2,"tokS":25.12,"tokMin":24.61,"tokMax":26.76,"ttft":130.15,"p99ttft":204.88,"tpot":81.17,"p99tpot":87.56,"goodput":0.2},{"x":4,"tokS":57.43,"tokMin":55.77,"tokMax":59.31,"ttft":140.68,"p99ttft":150.88,"tpot":67.2,"p99tpot":71.58,"goodput":0.45},{"x":8,"tokS":93.57,"tokMin":92.38,"tokMax":94.45,"ttft":313.36,"p99ttft":3876.19,"tpot":72.09,"p99tpot":98.26,"goodput":0.42},{"x":16,"tokS":159.13,"tokMin":157.39,"tokMax":162.85,"ttft":332.12,"p99ttft":6492.19,"tpot":79.01,"p99tpot":123.29,"goodput":0.62},{"x":32,"tokS":194.16,"tokMin":193.3,"tokMax":195.69,"ttft":6474.17,"p99ttft":11379.32,"tpot":113.18,"p99tpot":173.11,"goodput":0},{"x":64,"tokS":199.52,"tokMin":198.92,"tokMax":200.39,"ttft":27303.19,"p99ttft":36022.18,"tpot":123.91,"p99tpot":172.56,"goodput":0}]},"load.fp8":{"pool":46228,"points":[{"x":1,"tokS":7.93,"tokMin":7.84,"tokMax":7.94,"ttft":689.74,"p99ttft":944.05,"tpot":124.39,"p99tpot":137.22,"goodput":0},{"x":2,"tokS":15.99,"tokMin":15.69,"tokMax":16.29,"ttft":232.78,"p99ttft":368.88,"tpot":127.63,"p99tpot":145.1,"goodput":0.02},{"x":4,"tokS":35.04,"tokMin":33.09,"tokMax":36,"ttft":224.46,"p99ttft":373.3,"tpot":117.57,"p99tpot":129.96,"goodput":0.07},{"x":8,"tokS":57.86,"tokMin":57.61,"tokMax":58.65,"ttft":424.55,"p99ttft":6180.01,"tpot":120.39,"p99tpot":164.62,"goodput":0.11},{"x":16,"tokS":98.74,"tokMin":96.2,"tokMax":100.24,"ttft":598.16,"p99ttft":11975.09,"tpot":134.76,"p99tpot":197.74,"goodput":0.19},{"x":32,"tokS":154.99,"tokMin":154.31,"tokMax":156.73,"ttft":517.39,"p99ttft":19625.23,"tpot":156.5,"p99tpot":272.12,"goodput":0},{"x":64,"tokS":155.06,"tokMin":154.48,"tokMax":156.28,"ttft":19862.63,"p99ttft":37460.16,"tpot":253.45,"p99tpot":413.91,"goodput":0}]},"load.no-cuda-graph":{"pool":24094,"points":[{"x":1,"tokS":10.24,"tokMin":10.18,"tokMax":12.26,"ttft":713.05,"p99ttft":723.63,"tpot":103.41,"p99tpot":103.47,"goodput":0.03},{"x":2,"tokS":26.62,"tokMin":25.62,"tokMax":27.33,"ttft":141.11,"p99ttft":226.22,"tpot":73.9,"p99tpot":92.88,"goodput":0.2},{"x":4,"tokS":55.49,"tokMin":55.35,"tokMax":58.68,"ttft":161.64,"p99ttft":241.11,"tpot":68,"p99tpot":81.67,"goodput":0.43},{"x":8,"tokS":92,"tokMin":91.18,"tokMax":92.76,"ttft":312.08,"p99ttft":3892.12,"tpot":75.36,"p99tpot":99.57,"goodput":0.4},{"x":16,"tokS":160.77,"tokMin":157.69,"tokMax":160.84,"ttft":339.57,"p99ttft":6402.25,"tpot":75.69,"p99tpot":122.69,"goodput":0.63},{"x":32,"tokS":193.24,"tokMin":189.21,"tokMax":194.53,"ttft":5785.29,"p99ttft":11451.14,"tpot":117.94,"p99tpot":174.91,"goodput":0},{"x":64,"tokS":200.98,"tokMin":193.35,"tokMax":201.84,"ttft":26858.23,"p99ttft":36753.71,"tpot":120.85,"p99tpot":173.38,"goodput":0}]}},"gb10":{"load.default":{"pool":234600,"points":[{"x":1,"tokS":29.14,"tokMin":28.48,"tokMax":29.27,"ttft":272.26,"p99ttft":339.83,"tpot":32.52,"p99tpot":34.08,"goodput":0.23},{"x":2,"tokS":43.83,"tokMin":43.65,"tokMax":44.86,"ttft":69.19,"p99ttft":78.22,"tpot":45.42,"p99tpot":47.28,"goodput":0.34},{"x":4,"tokS":56.89,"tokMin":56.58,"tokMax":57.47,"ttft":113.49,"p99ttft":115.79,"tpot":71.01,"p99tpot":73.16,"goodput":0.44},{"x":8,"tokS":74.11,"tokMin":70.55,"tokMax":77.57,"ttft":209.98,"p99ttft":1164.8,"tpot":102.21,"p99tpot":113.31,"goodput":0},{"x":16,"tokS":101.09,"tokMin":99.5,"tokMax":103.9,"ttft":238.47,"p99ttft":1721.73,"tpot":154.24,"p99tpot":162.18,"goodput":0},{"x":32,"tokS":150.66,"tokMin":148.01,"tokMax":151.22,"ttft":416.37,"p99ttft":3061.6,"tpot":201.91,"p99tpot":224.81,"goodput":0},{"x":64,"tokS":235.38,"tokMin":232.77,"tokMax":241.17,"ttft":557.43,"p99ttft":5769.85,"tpot":254.06,"p99tpot":292.33,"goodput":0}]},"load.fp8":{"pool":1084458,"points":[{"x":1,"tokS":51.5,"tokMin":51.49,"tokMax":51.86,"ttft":140.78,"p99ttft":153.97,"tpot":18.41,"p99tpot":19.88,"goodput":0.4},{"x":2,"tokS":75.82,"tokMin":75.78,"tokMax":78,"ttft":74.88,"p99ttft":77.51,"tpot":25.86,"p99tpot":27.16,"goodput":0.59},{"x":4,"tokS":103.03,"tokMin":100.99,"tokMax":104.8,"ttft":84.25,"p99ttft":85.35,"tpot":38.6,"p99tpot":41.69,"goodput":0.8},{"x":8,"tokS":137,"tokMin":130.76,"tokMax":144.57,"ttft":125.89,"p99ttft":673.58,"tpot":54.96,"p99tpot":60.59,"goodput":1.07},{"x":16,"tokS":189.22,"tokMin":188.08,"tokMax":195.48,"ttft":140.52,"p99ttft":1136.71,"tpot":81.9,"p99tpot":86.94,"goodput":1.1},{"x":32,"tokS":283.19,"tokMin":281.47,"tokMax":286.07,"ttft":220.03,"p99ttft":2141.11,"tpot":104.12,"p99tpot":123.4,"goodput":0},{"x":64,"tokS":440.86,"tokMin":434.98,"tokMax":445.07,"ttft":318.36,"p99ttft":4068.67,"tpot":131.78,"p99tpot":158.33,"goodput":0}]},"load.no-cuda-graph":{"pool":235589,"points":[{"x":1,"tokS":28.72,"tokMin":28.27,"tokMax":29.06,"ttft":291.75,"p99ttft":321.82,"tpot":33.09,"p99tpot":33.16,"goodput":0.22},{"x":2,"tokS":43.15,"tokMin":43.02,"tokMax":44.11,"ttft":80.08,"p99ttft":98.58,"tpot":46.18,"p99tpot":47.54,"goodput":0.34},{"x":4,"tokS":56.2,"tokMin":55.71,"tokMax":56.23,"ttft":121.78,"p99ttft":125.65,"tpot":71.49,"p99tpot":74.53,"goodput":0.44},{"x":8,"tokS":73.46,"tokMin":70.35,"tokMax":76.17,"ttft":233,"p99ttft":1051.1,"tpot":104.77,"p99tpot":115.14,"goodput":0},{"x":16,"tokS":100.89,"tokMin":99.05,"tokMax":101.12,"ttft":251.96,"p99ttft":1702.44,"tpot":157.39,"p99tpot":164.51,"goodput":0},{"x":32,"tokS":148.92,"tokMin":148.7,"tokMax":150.36,"ttft":395.26,"p99ttft":3189.57,"tpot":203.06,"p99tpot":222.1,"goodput":0},{"x":64,"tokS":235.79,"tokMin":233.14,"tokMax":237.97,"ttft":564.89,"p99ttft":5769.61,"tpot":253.77,"p99tpot":283.65,"goodput":0}]},"load.default-kv-max":{"pool":383065,"points":[{"x":1,"tokS":29.22,"tokMin":28.89,"tokMax":29.42,"ttft":272.86,"p99ttft":306.17,"tpot":32.12,"p99tpot":34.1,"goodput":0.23,"smMhz":2411,"maxTemp":80,"thermal":0},{"x":2,"tokS":44.02,"tokMin":43.98,"tokMax":45.07,"ttft":69.58,"p99ttft":82.91,"tpot":44.77,"p99tpot":46.13,"goodput":0.34,"smMhz":2411,"maxTemp":78,"thermal":0},{"x":4,"tokS":57.28,"tokMin":56.71,"tokMax":57.8,"ttft":113.88,"p99ttft":116.3,"tpot":70.08,"p99tpot":73.23,"goodput":0.45,"smMhz":2411,"maxTemp":77,"thermal":0},{"x":8,"tokS":73.79,"tokMin":71.01,"tokMax":78.23,"ttft":211.08,"p99ttft":1042.79,"tpot":102.42,"p99tpot":113.5,"goodput":0,"smMhz":2411,"maxTemp":84,"thermal":0},{"x":16,"tokS":101.02,"tokMin":100.22,"tokMax":105.18,"ttft":261.45,"p99ttft":1726.44,"tpot":153.4,"p99tpot":160.81,"goodput":0,"smMhz":2411,"maxTemp":87,"thermal":0.011},{"x":32,"tokS":151.77,"tokMin":149.23,"tokMax":152.34,"ttft":432.09,"p99ttft":3207.42,"tpot":198.65,"p99tpot":225.87,"goodput":0,"smMhz":2411,"maxTemp":85,"thermal":0},{"x":64,"tokS":238.72,"tokMin":237.93,"tokMax":241.79,"ttft":588.14,"p99ttft":5491.19,"tpot":252.57,"p99tpot":282.9,"goodput":0,"smMhz":2411,"maxTemp":86,"thermal":0}]},"load.fp8-kv-max":{"pool":1378545,"points":[{"x":1,"tokS":51.63,"tokMin":51.41,"tokMax":51.65,"ttft":141.33,"p99ttft":169.25,"tpot":18.31,"p99tpot":20.87,"goodput":0.4,"smMhz":2411,"maxTemp":81,"thermal":0},{"x":2,"tokS":76.62,"tokMin":74.99,"tokMax":77.58,"ttft":70.21,"p99ttft":73.13,"tpot":25.68,"p99tpot":26.37,"goodput":0.6,"smMhz":2411,"maxTemp":78,"thermal":0},{"x":4,"tokS":103.81,"tokMin":101.42,"tokMax":104.92,"ttft":80.87,"p99ttft":82.65,"tpot":38.34,"p99tpot":39.5,"goodput":0.81,"smMhz":2411,"maxTemp":78,"thermal":0},{"x":8,"tokS":137.35,"tokMin":134.2,"tokMax":144.16,"ttft":126.25,"p99ttft":678.42,"tpot":55.54,"p99tpot":60.28,"goodput":1.07,"smMhz":2411,"maxTemp":81,"thermal":0},{"x":16,"tokS":189.07,"tokMin":188.77,"tokMax":193.57,"ttft":139.34,"p99ttft":1228.67,"tpot":81.04,"p99tpot":90.95,"goodput":0.92,"smMhz":2411,"maxTemp":83,"thermal":0},{"x":32,"tokS":284.12,"tokMin":281.53,"tokMax":287.93,"ttft":176.21,"p99ttft":2120.05,"tpot":104.92,"p99tpot":120.63,"goodput":0,"smMhz":2411,"maxTemp":86,"thermal":0},{"x":64,"tokS":442.71,"tokMin":440.94,"tokMax":447.09,"ttft":328.41,"p99ttft":4010.74,"tpot":130.69,"p99tpot":156.21,"goodput":0,"smMhz":2411,"maxTemp":87,"thermal":0.023}]},"prefix.default":{"pool":240466,"points":[{"x":0,"tokS":121.01,"tokMin":116.52,"tokMax":124.85,"ttft":487.18,"p99ttft":738.64,"tpot":58.09,"p99tpot":72.32,"goodput":1.89,"smMhz":2496,"maxTemp":80,"thermal":0},{"x":256,"tokS":127.71,"tokMin":123.85,"tokMax":147.2,"ttft":583.39,"p99ttft":695.14,"tpot":50.39,"p99tpot":70.03,"goodput":2,"smMhz":2496,"maxTemp":80,"thermal":0},{"x":1024,"tokS":136.83,"tokMin":135.2,"tokMax":137.28,"ttft":545.85,"p99ttft":1181.72,"tpot":50.95,"p99tpot":65.55,"goodput":1.88,"smMhz":2496,"maxTemp":82,"thermal":0},{"x":2048,"tokS":138.65,"tokMin":134.06,"tokMax":141.54,"ttft":564.06,"p99ttft":1879.27,"tpot":47.97,"p99tpot":64.88,"goodput":1.93,"smMhz":2496,"maxTemp":83,"thermal":0},{"x":4096,"tokS":120.66,"tokMin":118.44,"tokMax":120.85,"ttft":589.45,"p99ttft":3850.89,"tpot":53.76,"p99tpot":104.06,"goodput":1.62,"smMhz":2496,"maxTemp":85,"thermal":0.022}]},"prefix.no-radix-cache":{"pool":238414,"points":[{"x":0,"tokS":122.11,"tokMin":117.57,"tokMax":122.9,"ttft":564.63,"p99ttft":762.84,"tpot":55.28,"p99tpot":76.62,"goodput":1.84,"smMhz":2411,"maxTemp":80,"thermal":0},{"x":256,"tokS":122.58,"tokMin":122.18,"tokMax":130.86,"ttft":867.9,"p99ttft":1016.19,"tpot":50.82,"p99tpot":70.74,"goodput":1.88,"smMhz":2411,"maxTemp":85,"thermal":0},{"x":1024,"tokS":102.13,"tokMin":99.76,"tokMax":102.21,"ttft":1675.28,"p99ttft":1949.74,"tpot":52.78,"p99tpot":81.1,"goodput":0.22,"smMhz":2411,"maxTemp":87,"thermal":0.078},{"x":2048,"tokS":79.07,"tokMin":77.83,"tokMax":79.98,"ttft":2577.17,"p99ttft":3290.51,"tpot":65.37,"p99tpot":100.75,"goodput":0.14,"smMhz":2405,"maxTemp":88,"thermal":0.175},{"x":4096,"tokS":49.73,"tokMin":48.83,"tokMax":49.84,"ttft":5208.24,"p99ttft":6880.54,"tpot":83.16,"p99tpot":152.42,"goodput":0,"smMhz":2375.5,"maxTemp":89,"thermal":0.37}]}}};
+const LOGS = {"l4":{"weights":{"bf16":{"file":"out-l4/server-load-default.log","line":"Load weight end. elapsed=3.69 s, type=Qwen3ForCausalLM, avail mem=6.59 GB, mem usage=15.28 GB.","gib":15.28},"fp8":{"file":"out-l4/server-load-fp8.log","line":"Load weight end. elapsed=2.24 s, type=Qwen3ForCausalLM, quant=fp8, fmt=e4m3, avail mem=13.06 GB, mem usage=8.81 GB.","gib":8.81}},"kv":{"bf16":{"file":"out-l4/server-load-default.log","line":"KV Cache is allocated. dtype: torch.bfloat16, #tokens: 24094, K size: 1.65 GB, V size: 1.65 GB","tokens":24094,"kGiB":1.65,"vGiB":1.65},"fp8":{"file":"out-l4/server-load-fp8.log","line":"KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 142369, K size: 4.89 GB, V size: 4.89 GB","tokens":142369,"kGiB":4.89,"vGiB":4.89},"bf16-small":{"file":"out-l4/server-small-pool-bf16-fp8.log","line":"KV Cache is allocated. dtype: torch.bfloat16, #tokens: 6559, K size: 0.45 GB, V size: 0.45 GB","tokens":6559,"kGiB":0.45,"vGiB":0.45},"fp8-small":{"file":"out-l4/server-small-pool-bf16-fp8.log","line":"KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 107299, K size: 3.68 GB, V size: 3.68 GB","tokens":107299,"kGiB":3.68,"vGiB":3.68}},"chunk":{"file":"out-l4/server-default.log","tokens":4096}},"gb10":{"weights":{"bf16":{"file":"out-gb10/server-default.log","line":"Load weight end. elapsed=323.61 s, type=Qwen3MoeForCausalLM, avail mem=54.84 GB, mem usage=57.75 GB.","gib":57.75},"fp8":{"file":"out-gb10/server-fp8.log","line":"Load weight end. elapsed=152.29 s, type=Qwen3MoeForCausalLM, quant=fp8, fmt=e4m3, avail mem=83.63 GB, mem usage=29.75 GB.","gib":29.75}},"kv":{"bf16":{"file":"out-gb10/server-default.log","line":"KV Cache is allocated. dtype: torch.bfloat16, #tokens: 227243, K size: 10.40 GB, V size: 10.40 GB","tokens":227243,"kGiB":10.4,"vGiB":10.4},"fp8":{"file":"out-gb10/server-fp8.log","line":"KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 1083008, K size: 24.79 GB, V size: 24.79 GB","tokens":1083008,"kGiB":24.79,"vGiB":24.79},"bf16-max":{"file":"out-gb10/server-load-default-kv-max.log","line":"KV Cache is allocated. dtype: torch.bfloat16, #tokens: 383065, K size: 17.54 GB, V size: 17.54 GB","tokens":383065,"kGiB":17.54,"vGiB":17.54}},"chunk":{"file":"out-gb10/server-default.log","tokens":8192}}};
 
 return { SOURCES, ENV, RUNS, LOGS };
 })();
@@ -2128,7 +2166,7 @@ function serve(input = {}) {
 
 function selfCheck() {
   const s = serve(DEFAULTS);
-  const ok = s.kvPagesTotal === 24094 && s.model === "Qwen/Qwen3-8B" && s.source === `${SUMMARY.l4} load.default` && s.tokS === 112.62;
+  const ok = s.kvPagesTotal === 24094 && s.model === "Qwen/Qwen3-8B" && s.source === `${SUMMARY.l4} load.default` && s.tokS === 112.48;
   return `${ok ? "self-check ok" : "self-check FAILED"}: L4 ${s.model} BF16, ${s.running} users, KV pool ${s.kvPagesTotal.toLocaleString("en-US")} tokens, ${s.kvPagesUsed.toLocaleString("en-US")} used, step ${s.stepMs} ms, weight read ${Math.round(s.weightReadShare * 100)}%, ${s.tokS} tok/s, from ${s.source}`;
 }
 
@@ -2205,6 +2243,528 @@ function allConfigs() {
 return { GPUS, DTYPES, FRACTIONS, USERS, SHARED, WORKLOADS, CLOCKS, DEFAULTS, WORK, SHOWN_STEPS, CELLS, GIB, MACHINE, KV_BYTES, POOLS, configOf, runOf, memoryOf, admissionOf, decodeOf, launchOf, simulate, STEPS, stepOf, serveOf, SUMMARY, serve, selfCheck, encode, decode, BREAKS, allConfigs };
 })();
 const D = {"rigs":{"l4":{"items":[{"id":"plate","asm":"base","key":-1050},{"id":"port","asm":"ingress","key":-9.887},{"id":"socket","asm":"cpu","key":-53.001},{"id":"hostdie","asm":"hostdie","key":-50.851},{"id":"ihs","asm":"ihs","key":-47.751},{"id":"lanes","asm":"link","key":-73.78},{"id":"riser","asm":"link","key":-29.062},{"id":"card","asm":"card","key":-293.75},{"id":"vrm","asm":"card","key":-19.945},{"id":"bracket","asm":"card","key":49.538},{"id":"balls","asm":"balls","key":9.048},{"id":"substrate","asm":"gpu","key":11.598},{"id":"bumps","asm":"bumps","key":12.948},{"id":"die","asm":"die","key":15.098},{"id":"chip-balls0","asm":"membase","key":-22.305},{"id":"chip0","asm":"mem","key":-19.905},{"id":"chip-balls1","asm":"membase","key":-10.305},{"id":"chip1","asm":"mem","key":-7.905},{"id":"chip-balls2","asm":"membase","key":1.695},{"id":"chip2","asm":"mem","key":4.095},{"id":"chip-balls3","asm":"membase","key":12.336},{"id":"chip3","asm":"mem","key":14.736},{"id":"chip-balls4","asm":"membase","key":24.336},{"id":"chip4","asm":"mem","key":26.736},{"id":"chip-balls5","asm":"membase","key":36.336},{"id":"chip5","asm":"mem","key":38.736},{"id":"cooler","asm":"cooler","key":516.732},{"id":"shadows","asm":"base","key":-945},{"id":"card-shadow","asm":"card","key":-814.9},{"id":"lamp-ingress","asm":"ingress","key":0.082},{"id":"lamp-tokenizer","asm":"cpu","key":-45.292},{"id":"lamp-scheduler","asm":"cpu","key":-40.792},{"id":"lamp-detok","asm":"cpu","key":-36.292},{"id":"lamp-link","asm":"link","key":-3.586},{"id":"lamp-sms","asm":"gpu","key":37.875},{"id":"lamp-weights","asm":"mem","key":-16.94},{"id":"lamp-pool","asm":"mem","key":17.701},{"id":"req","asm":"req","key":420.8},{"id":"queue","asm":"queue","key":-63.919},{"id":"display","asm":"base","key":-117.321},{"id":"flow","asm":"flow","key":409},{"id":"launch","asm":"flow","key":383}],"EXPLODE":{"base":[0,0,0],"ingress":[0,0,0],"cpu":[0,0,0],"hostdie":[0,0,6],"ihs":[0,-8,26],"link":[0,0,0],"card":[0,0,0],"balls":[0,-6,10],"gpu":[0,-10,16],"bumps":[0,-13,22],"die":[0,-16,28],"membase":[0,0,0],"mem":[0,-6,12],"cooler":[0,-20,34],"req":[0,0,0],"queue":[0,0,0],"flow":[0,0,0]},"ASSEMBLIES":["base","ingress","cpu","hostdie","ihs","link","card","balls","gpu","bumps","die","membase","mem","cooler","req","queue","flow"],"LABELS":[{"id":"ingress","text":"PROMPT IN","stations":["ingress"],"asm":"ingress","at":[124,-86,7],"dx":195,"dy":-40},{"id":"tokenizer","text":"TOKENIZER","stations":["tokenizer"],"asm":"ihs","at":[50,-110,7.4],"dx":327,"dy":-40},{"id":"scheduler","text":"SCHEDULER","stations":["scheduler"],"asm":"ihs","at":[62,-110,7.4],"dx":301,"dy":-24},{"id":"detok","text":"DETOKENIZER","stations":["detok"],"asm":"ihs","at":[56,-97,7.4],"dx":324,"dy":-10},{"id":"link","text":"PCIE GEN4 X16","stations":["link"],"asm":"link","at":[30,-47,24],"dx":-449,"dy":-40},{"id":"sms","text":"58 SMs · TENSOR CORES","stations":["sms"],"asm":"die","at":[-2,-10,16.4],"dx":-306,"dy":-27},{"id":"l2","text":"L2 · 48 MB","stations":["weights"],"asm":"die","at":[16,-2,16.4],"dx":-371,"dy":-24},{"id":"weights","text":"WEIGHTS","stations":["weights"],"asm":"mem","at":[-35,-4,15.1],"dx":-272,"dy":-40},{"id":"pool","text":"KV POOL","stations":["pool"],"asm":"mem","at":[45,12,15.1],"dx":-427,"dy":-12},{"id":"mem","text":"GDDR6 · 300 GB/s","stations":[],"asm":"mem","at":[45,-20,15.1],"dx":-438,"dy":-1}],"WAYPOINTS":{"port":[114,-86,14.2],"tokenizer":[50,-110,7.6],"scheduler":[62,-110,7.6],"detok":[56,-97,7.6],"queue":[-46,-88,0.2],"riser":[-14,-43,18.2],"fingers":[-14,-38,13.8],"io":[13.8,6,16.599999999999998],"die":[6,-8,16.599999999999998]},"FLOWS":[[[-35,-20,15.6],[-28,-20,14.4],[-16,-13,15.9],[-7.1,-11.2,17],[6,-2,17],[6,-9,17]],[[-35,-4,15.6],[-28,-4,14.4],[-16,-3.4,15.9],[-7.1,-3,17],[6,-2,17],[6,-9,17]],[[-35,12,15.6],[-28,12,14.4],[-16,6.199999999999999,15.9],[-7.1,6.2,17],[6,-2,17],[6,5,17]],[[45,-20,15.6],[38,-20,14.4],[28,-13,15.9],[19.1,-11.2,17],[6,-2,17],[6,-9,17]],[[45,-4,15.6],[38,-4,14.4],[28,-3.4,15.9],[19.1,-3,17],[6,-2,17],[6,-9,17]],[[45,12,15.6],[38,12,14.4],[28,6.199999999999999,15.9],[19.1,6.2,17],[6,-2,17],[6,5,17]]],"LAUNCH":[[56,-104,7.6],[44,-78,0.6],[44,-70,0.6],[-20,-58,0.6],[-20,-50,0.6],[-14,-43,18.2],[-14,-38,13.8],[13.8,6,16.599999999999998]],"HOT":{"ingress":["port"],"tokenizer":["ihs","hostdie"],"scheduler":["ihs","hostdie"],"detok":["ihs","hostdie"],"link":["riser","lanes"],"sms":["die"],"l2":["die"],"weights":["die"],"pool":[]},"P":{"origin":[380.6381593736188,294.1124116551108],"scale":1.9998040450120258,"azimuth":60,"elevation":30},"V":[0.43301270189221946,0.75,0.49999999999999994],"CHIPS":6,"SM_COUNT":58},"gb10":{"items":[{"id":"plate","asm":"base","key":-1050},{"id":"port","asm":"ingress","key":3.918},{"id":"balls","asm":"balls","key":-3.3},{"id":"substrate","asm":"gpu","key":-0.5},{"id":"sdie","asm":"die","key":-9.307},{"id":"c2c","asm":"link","key":4.05},{"id":"gdie","asm":"die","key":15.807},{"id":"chip-balls0","asm":"membase","key":-93.591},{"id":"chip0","asm":"mem","key":-91.291},{"id":"chip-balls1","asm":"membase","key":-70.641},{"id":"chip1","asm":"mem","key":-68.341},{"id":"chip-balls2","asm":"membase","key":-47.259},{"id":"chip2","asm":"mem","key":-44.959},{"id":"chip-balls3","asm":"membase","key":-24.309},{"id":"chip3","asm":"mem","key":-22.009},{"id":"chip-balls4","asm":"membase","key":3.909},{"id":"chip4","asm":"mem","key":6.209},{"id":"chip-balls5","asm":"membase","key":26.859},{"id":"chip5","asm":"mem","key":29.159},{"id":"chip-balls6","asm":"membase","key":50.241},{"id":"chip6","asm":"mem","key":52.541},{"id":"chip-balls7","asm":"membase","key":73.191},{"id":"chip7","asm":"mem","key":75.491},{"id":"traces","asm":"base","key":-399.975},{"id":"cooler","asm":"cooler","key":509.5},{"id":"shadows","asm":"base","key":-945},{"id":"lamp-ingress","asm":"ingress","key":11.382},{"id":"lamp-tokenizer","asm":"gpu","key":-46.566},{"id":"lamp-scheduler","asm":"gpu","key":5.934},{"id":"lamp-detok","asm":"gpu","key":8.532},{"id":"lamp-link","asm":"gpu","key":29.75},{"id":"lamp-sms","asm":"gpu","key":53.566},{"id":"lamp-weights","asm":"mem","key":-88.261},{"id":"lamp-pool","asm":"mem","key":89.021},{"id":"req","asm":"req","key":421},{"id":"queue","asm":"queue","key":-74.899},{"id":"display","asm":"base","key":85.646},{"id":"flow","asm":"flow","key":409},{"id":"launch","asm":"flow","key":383}],"EXPLODE":{"base":[0,0,0],"ingress":[0,0,0],"balls":[0,-8,10],"gpu":[0,-14,20],"die":[0,-22,32],"link":[0,-22,32],"membase":[0,0,0],"mem":[0,-6,10],"cooler":[0,-24,36],"req":[0,0,0],"queue":[0,0,0],"flow":[0,0,0]},"ASSEMBLIES":["base","ingress","balls","gpu","die","link","membase","mem","cooler","req","queue","flow"],"LABELS":[{"id":"ingress","text":"PROMPT IN","stations":["ingress"],"asm":"ingress","at":[-107,68,7],"dx":-166,"dy":-25},{"id":"tokenizer","text":"TOKENIZER","stations":["tokenizer"],"asm":"die","at":[-45,-33,3.9],"dx":-404,"dy":-38},{"id":"scheduler","text":"SCHEDULER","stations":["scheduler"],"asm":"die","at":[-40,13,3.9],"dx":-362,"dy":-39},{"id":"detok","text":"DETOKENIZER","stations":["detok"],"asm":"die","at":[-30,-26,3.9],"dx":-420,"dy":-30},{"id":"link","text":"NVLINK-C2C","stations":["link"],"asm":"link","at":[0,-14,3.1],"dx":437,"dy":-33},{"id":"sms","text":"SM FIELD · TENSOR CORES","stations":["sms"],"asm":"die","at":[40,-30,3.9],"dx":298,"dy":-14},{"id":"l2","text":"L2 · 24 MB","stations":["weights"],"asm":"die","at":[44,-6,3.9],"dx":359,"dy":-16},{"id":"weights","text":"WEIGHTS","stations":["weights"],"asm":"mem","at":[-27,-80,1.6],"dx":425,"dy":-40},{"id":"pool","text":"KV POOL","stations":["pool"],"asm":"mem","at":[80,50,1.6],"dx":362,"dy":-67},{"id":"mem","text":"LPDDR5X · 273 GB/s","stations":[],"asm":"mem","at":[80,-80,1.6],"dx":177,"dy":-40}],"WAYPOINTS":{"port":[-107,60,14.2],"tokenizer":[-45,-33,4.1],"scheduler":[-40,13,4.1],"detok":[-30,-26,4.1],"queue":[-106,-68,0.2],"riser":[-4,-6,4.1],"fingers":[4,-6,4.1],"io":[14,-6,4.1],"die":[30,-6,4.1]},"FLOWS":[[[-80,-80,2.4],[-80,-60,0.8],[-50,-44,3.4],[-50.5,-33,4.5],[-15,-6,4.5],[0,-6,4.5],[30,-6,4.5],[30,-22,4.5]],[[-27,-80,2.4],[-27,-60,0.8],[-46,-44,3.4],[-50.5,-25.4,4.5],[-15,-6,4.5],[0,-6,4.5],[30,-6,4.5],[30,-22,4.5]],[[27,-80,2.4],[27,-60,0.8],[-42,-44,3.4],[-50.5,-17.8,4.5],[-15,-6,4.5],[0,-6,4.5],[30,-6,4.5],[30,-22,4.5]],[[80,-80,2.4],[80,-60,0.8],[-38,-44,3.4],[-50.5,-10.200000000000003,4.5],[-15,-6,4.5],[0,-6,4.5],[30,-6,4.5],[30,-22,4.5]],[[-80,50,2.4],[-80,40,0.8],[-50,32,3.4],[-50.5,-2.6000000000000014,4.5],[-15,-6,4.5],[0,-6,4.5],[30,-6,4.5],[30,10,4.5]],[[-27,50,2.4],[-27,40,0.8],[-46,32,3.4],[-50.5,5,4.5],[-15,-6,4.5],[0,-6,4.5],[30,-6,4.5],[30,10,4.5]],[[27,50,2.4],[27,40,0.8],[-42,32,3.4],[-50.5,12.599999999999998,4.5],[-15,-6,4.5],[0,-6,4.5],[30,-6,4.5],[30,10,4.5]],[[80,50,2.4],[80,40,0.8],[-38,32,3.4],[-50.5,20.199999999999996,4.5],[-15,-6,4.5],[0,-6,4.5],[30,-6,4.5],[30,10,4.5]]],"LAUNCH":[[-40,13,4.1],[-15,-6,4.5],[0,-6,4.5],[30,-6,4.5]],"HOT":{"ingress":["port"],"tokenizer":["sdie"],"scheduler":["sdie"],"detok":["sdie"],"link":["c2c"],"sms":["gdie"],"l2":["gdie"],"weights":["gdie","c2c"],"pool":[]},"P":{"origin":[499.61119412212736,254.49945232416567],"scale":1.8094580638099582,"azimuth":60,"elevation":30},"V":[0.43301270189221946,0.75,0.49999999999999994],"CHIPS":8,"SM_COUNT":36}},"STATIONS":["ingress","tokenizer","scheduler","detok","link","sms","weights","pool"],"PALETTES":{"green":["#6fbf7c","#4a9a5a","#163a22"],"blue":["#6f9fd8","#4a78b8","#142a4a"],"black":["#6a6e76","#45484f","#141518"],"red":["#e07a6a","#c0503f","#4a1a12"],"purple":["#a98bd6","#8461b8","#2e1a48"]},"dense":{"l4":true,"gb10":false},"specs":{"l4":{"name":"NVIDIA L4"},"gb10":{"name":"NVIDIA GB10"}},"machine":{"l4":{"model":"Qwen/Qwen3-8B"},"gb10":{"model":"Qwen/Qwen3-30B-A3B-Instruct-2507"}}};
+const MIC = (() => {
+const LIMITS = { bytes: 4 * 1024 * 1024, records: 50000, depth: 64, text: 160 };
+
+function fail(message) {
+  const error = new Error(message);
+  error.name = "ImportError";
+  return error;
+}
+
+function byteLength(text) {
+  if (typeof TextEncoder === "function") return new TextEncoder().encode(text).length;
+  return text.length;
+}
+
+function normalize(raw, limits = LIMITS) {
+  if (typeof raw !== "string") throw fail("The input is not text.");
+  if (raw.length > limits.bytes || byteLength(raw) > limits.bytes) throw fail(`The input is larger than ${mib(limits.bytes)}. Trim it to one run and try again.`);
+  const text = raw.replace(/^﻿/, "").replace(/\r\n?/g, "\n");
+  if (!text.trim()) throw fail("The input is empty. Choose a file, paste text or load a sample.");
+  return text;
+}
+
+function mib(bytes) {
+  return `${Math.round((bytes / 1048576) * 10) / 10} MB`;
+}
+
+function lineOf(text, position) {
+  let line = 1;
+  for (let i = 0; i < position && i < text.length; i++) if (text.charCodeAt(i) === 10) line++;
+  return line;
+}
+
+function depthOk(value, limit) {
+  const stack = [[value, 0]];
+  while (stack.length) {
+    const [item, depth] = stack.pop();
+    if (item === null || typeof item !== "object") continue;
+    if (depth > limit) return false;
+    for (const key of Object.keys(item)) stack.push([item[key], depth + 1]);
+  }
+  return true;
+}
+
+function parseJson(text, label = "The input", limits = LIMITS) {
+  let value;
+  try {
+    value = JSON.parse(text);
+  } catch (error) {
+    const at = /position (\d+)/.exec(String(error && error.message));
+    throw fail(`${label} is not valid JSON${at ? ` (line ${lineOf(text, Number(at[1]))})` : ""}.`);
+  }
+  if (!depthOk(value, limits.depth)) throw fail(`${label} nests deeper than ${limits.depth} levels.`);
+  return value;
+}
+
+function parseJsonLines(text, limits = LIMITS) {
+  const lines = text.split("\n");
+  const records = [];
+  const lastFilled = lines.reduce((last, line, i) => (line.trim() ? i : last), -1);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
+    if (records.length >= limits.records) throw fail(`More than ${limits.records.toLocaleString("en-US")} records. Trim the file to one run.`);
+    let value;
+    try {
+      value = JSON.parse(line);
+    } catch {
+      const cut = i === lastFilled && !text.endsWith("\n");
+      throw fail(cut ? `Line ${i + 1} is cut off: the last line is not complete JSON.` : `Line ${i + 1} is not valid JSON.`);
+    }
+    if (!depthOk(value, limits.depth)) throw fail(`Line ${i + 1} nests deeper than ${limits.depth} levels.`);
+    records.push({ line: i + 1, value });
+  }
+  if (!records.length) throw fail("No records found.");
+  return records;
+}
+
+function parseAny(text, limits = LIMITS) {
+  const head = text.trimStart();
+  if (!head.startsWith("{") && !head.startsWith("[")) throw fail("The input does not start with { or [, so it is not JSON or JSON Lines.");
+  const body = head.trimEnd();
+  const cut = body.indexOf("\n");
+  if (cut < 0) return { kind: "document", value: parseJson(text, "The input", limits) };
+  try {
+    JSON.parse(body.slice(0, cut));
+  } catch {
+    return { kind: "document", value: parseJson(text, "The input", limits) };
+  }
+  return { kind: "lines", records: parseJsonLines(text, limits) };
+}
+
+const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+
+function own(object, key) {
+  return isObject(object) && Object.prototype.hasOwnProperty.call(object, key) ? object[key] : undefined;
+}
+
+function clip(value, max = LIMITS.text) {
+  const text = String(value === undefined || value === null ? "" : value).replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
+  return text.length > max ? text.slice(0, max - 1) + "…" : text;
+}
+
+function finite(value) {
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  if (typeof value === "string" && /^-?\d+(\.\d+)?([eE][-+]?\d+)?$/.test(value.trim())) return Number(value);
+  return null;
+}
+
+function bigIntOf(value) {
+  if (typeof value === "string" && /^\d{1,20}$/.test(value.trim())) return { value: BigInt(value.trim()), exact: true };
+  if (typeof value === "number" && Number.isInteger(value) && value >= 0) return { value: BigInt(value), exact: Number.isSafeInteger(value) };
+  return null;
+}
+
+function msBetween(from, to) {
+  return Number(to - from) / 1e6;
+}
+
+function round(value, places = 2) {
+  const k = 10 ** places;
+  return Math.round(value * k) / k;
+}
+
+function plural(count, one, many = one + "s") {
+  return `${count.toLocaleString("en-US")} ${count === 1 ? one : many}`;
+}
+
+const NON_FINITE_WORDS = ["-Infinity", "Infinity", "NaN"];
+
+function nonFiniteToNull(text) {
+  let out = "";
+  let from = 0;
+  let inString = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text.charCodeAt(i);
+    if (inString) {
+      if (ch === 92) i++;
+      else if (ch === 34) inString = false;
+      continue;
+    }
+    if (ch === 34) {
+      inString = true;
+      continue;
+    }
+    const word = NON_FINITE_WORDS.find((candidate) => text.startsWith(candidate, i)) || "";
+    if (word) {
+      out += text.slice(from, i) + "null";
+      i += word.length - 1;
+      from = i + 1;
+    }
+  }
+  return from ? out + text.slice(from) : text;
+}
+
+return { LIMITS, fail, byteLength, normalize, mib, lineOf, parseJson, parseJsonLines, parseAny, isObject, own, clip, finite, bigIntOf, msBetween, round, plural, nonFiniteToNull };
+})();
+const MIA = (() => {
+const C = MIC;
+
+const SHOWN_STEPS = 3;
+const REQUIRED = ["completed", "total_input_tokens", "total_output_tokens", "output_throughput", "median_ttft_ms", "median_tpot_ms"];
+
+const n = (value) => Math.round(value).toLocaleString("en-US");
+const ms = (value) => `${value.toLocaleString("en-US", { maximumFractionDigits: 2 })} ms`;
+
+function runOf(record, line) {
+  const where = line ? `Line ${line}` : "The record";
+  if (!C.isObject(record)) throw C.fail(`${where} is not a JSON object.`);
+  const missing = REQUIRED.filter((key) => C.finite(C.own(record, key)) === null);
+  if (missing.length) throw C.fail(`${where} has no ${missing.join(", ")}. Expected one result record from the SGLang serving benchmark (--output-file).`);
+  const info = C.own(record, "server_info");
+  if (!C.isObject(info)) throw C.fail(`${where} has no server_info object, so the KV pool size is unknown. Run the benchmark against a live SGLang server.`);
+  const pool = C.finite(C.own(info, "max_total_num_tokens"));
+  if (!pool || pool <= 0) throw C.fail(`${where}: server_info has no max_total_num_tokens, the KV pool size in tokens.`);
+  const completed = C.finite(record.completed);
+  if (!(completed > 0)) throw C.fail(`${where}: completed is ${record.completed}, so no request finished.`);
+  const warnings = [];
+  const fixed = C.finite(C.own(record, "max_concurrency"));
+  const measured = C.finite(C.own(record, "concurrency"));
+  let users = fixed !== null && fixed > 0 ? Math.round(fixed) : null;
+  if (users === null) {
+    if (!(measured > 0)) throw C.fail(`${where} has neither max_concurrency nor a measured concurrency.`);
+    users = Math.max(1, Math.round(measured));
+    warnings.push(`The run set a request rate, not a fixed number of users. The replay uses the measured average concurrency, ${users}.`);
+  }
+  const chunk = C.finite(C.own(info, "chunked_prefill_size"));
+  const ttft = C.finite(record.median_ttft_ms);
+  const tpot = C.finite(record.median_tpot_ms);
+  const tokS = C.finite(record.output_throughput);
+  if (ttft < 0 || tpot < 0 || tokS < 0) throw C.fail(`${where} has a negative time or throughput.`);
+  const input = Math.round(record.total_input_tokens / completed);
+  const output = Math.round(record.total_output_tokens / completed);
+  if (input < 1 || output < 1) throw C.fail(`${where}: fewer than one input or output token per request.`);
+  if (input + output > pool) warnings.push(`The average request needs ${n(input + output)} tokens, more than the ${n(pool)}-token pool. Request lengths must have varied, so the replay shows no admission estimate; the measured numbers still hold.`);
+  const range = C.finite(C.own(record, "random_range_ratio"));
+  if (C.own(record, "dataset_name") !== "random" || range !== 1) warnings.push(`Requests in this run had different lengths. The replay uses the averages: ${n(input)} tokens in, ${n(output)} out.`);
+  if (String(C.own(record, "dataset_name") || "").includes("prefix")) warnings.push("The record does not say how many prompt tokens the radix cache matched, so the replay shows no match step.");
+  return {
+    line: line || 1,
+    model: C.clip(C.own(info, "served_model_name") || C.own(info, "model_path") || "model not named", 64),
+    version: C.clip(C.own(info, "version") || "", 16),
+    kvDtype: C.clip(C.own(info, "kv_cache_dtype") || "auto", 24),
+    frac: C.finite(C.own(info, "mem_fraction_static")),
+    radix: C.own(info, "disable_radix_cache") !== true,
+    graphs: C.own(info, "disable_cuda_graph") !== true,
+    pool: Math.round(pool),
+    chunk: chunk && chunk > 0 ? Math.round(chunk) : null,
+    users,
+    completed: Math.round(completed),
+    input,
+    output,
+    ttft: C.round(ttft, 2),
+    tpot: C.round(tpot, 2),
+    p99ttft: C.finite(C.own(record, "p99_ttft_ms")),
+    tokS: C.round(tokS, 2),
+    duration: C.finite(C.own(record, "duration")),
+    warnings,
+  };
+}
+
+function simulateRun(run, gpu, cells, bandwidth) {
+  const need = run.input + run.output;
+  const estimated = run.pool >= need;
+  const fits = estimated ? Math.floor(run.pool / need) : null;
+  const running = estimated ? Math.min(run.users, fits) : run.users;
+  const queued = run.users - running;
+  const others = Math.max(0, running - 1);
+  const events = [];
+  const state = { tokens: 0, poolUsed: 0, mine: 0, reused: 0, step: 0, out: 0, chunk: 0, waiting: 0, clock: null };
+  const push = (type, station, trace, fields = {}) => events.push({ index: events.length, type, station, trace, ...state, ...fields });
+  push("arrive", "ingress", "a request from your benchmark run arrives", { lamp: "ok" });
+  state.tokens = run.input;
+  push("tokenize", "tokenizer", `the tokenizer turns the text into ${n(run.input)} token ids (the run's average)`, { lamp: "ok" });
+  const othersUsed = others * need;
+  state.poolUsed = othersUsed;
+  if (queued > 0) {
+    state.waiting = queued;
+    state.poolUsed = running * need;
+    push("queue", "scheduler", `the ${n(run.pool)}-token pool holds ${n(fits)} requests of ${n(need)} tokens, so ${n(running)} run and ${n(queued)} wait: this request waits for a slot`, { lamp: "bad", poolFull: true });
+    state.poolUsed = othersUsed;
+  }
+  state.waiting = 0;
+  state.mine = Math.min(need, run.pool);
+  state.poolUsed = estimated ? Math.min(run.pool, othersUsed + need) : run.pool;
+  if (estimated) push("admit", "scheduler", `admitted: ${n(need)} tokens reserved, ${n(state.poolUsed)} of ${n(run.pool)} pool tokens in use (${Math.round((state.poolUsed / run.pool) * 100)}%), ${n(Math.max(1, running))} running`, { lamp: queued > 0 ? "bad" : "ok" });
+  else push("admit", "scheduler", `admitted: the average request needs ${n(need)} tokens, more than the ${n(run.pool)}-token pool, yet the run completed, so the page does not estimate how many ran at once`, { lamp: "bad" });
+  push("send", "link", `the ${n(run.input)} token ids go to the GPU`, { lamp: "ok" });
+  const chunks = run.chunk ? Math.max(1, Math.ceil(run.input / run.chunk)) : 1;
+  for (let i = 0; i < chunks; i++) {
+    const size = run.chunk ? Math.min(run.chunk, run.input - i * run.chunk) : run.input;
+    state.chunk = i + 1;
+    push("prefill", "sms", `prefill ${chunks > 1 ? `chunk ${i + 1} of ${chunks}` : "pass"}: ${n(size)} tokens; their keys and values go to the pool`, { chunks, size, lamp: "ok" });
+  }
+  state.chunk = 0;
+  state.out = 1;
+  state.clock = run.ttft;
+  push("first", "sms", `the first token came after ${ms(run.ttft)} (median, your run)`, { lamp: queued > 0 ? "bad" : "ok" });
+  const shown = Math.min(SHOWN_STEPS, run.output - 1);
+  for (let k = 1; k <= shown; k++) {
+    state.step = k;
+    state.out = k + 1;
+    state.clock = C.round(run.ttft + k * run.tpot, 2);
+    push("decode", "weights", `decode step ${k}: ${n(Math.max(1, running))} token${running === 1 ? "" : "s"}, one per running request; ${ms(run.tpot)} per step (median, your run)`, { lamp: "ok" });
+  }
+  if (run.output - 1 > shown) {
+    state.step = run.output - 1;
+    state.out = run.output;
+    state.clock = C.round(run.ttft + (run.output - 1) * run.tpot, 2);
+    push("decode-rest", "weights", `decode steps ${shown + 1} to ${run.output - 1}: the same step ${n(run.output - 1 - shown)} more times`, { lamp: "ok" });
+  }
+  push("detok", "detok", `the detokenizer turns ${n(run.output)} token ids back into text`, { lamp: "ok" });
+  const status = queued > 0 ? "queued" : "served";
+  let summary = "Served without a wait.";
+  if (!estimated) summary = "The average request is larger than the pool, so the page does not estimate admission.";
+  else if (status === "queued") summary = `The pool of ${n(run.pool)} tokens holds ${n(fits)} requests, so ${n(queued)} of ${n(run.users)} waited.`;
+  const text = `${summary} Your run: ${run.tokS.toLocaleString("en-US")} output tok/s, median first token ${ms(run.ttft)}, median ${ms(run.tpot)} per token, ${n(run.completed)} requests.`;
+  const outcome = { status, flags: status === "queued" ? ["queued"] : [], measured: true, text };
+  state.poolUsed = othersUsed;
+  state.mine = 0;
+  push("exit", "ingress", `exit: ${status}, ${run.tokS.toLocaleString("en-US")} output tok/s for all ${n(run.users)} users`, { outcome, lamp: status === "served" ? "ok" : "bad" });
+  const point = { x: run.users, tokS: run.tokS, ttft: run.ttft, tpot: run.tpot };
+  const admission = { need, fits, running, queued, users: run.users, matched: 0, prefixFits: null, used: Math.min(run.pool, running * need), input: run.input, output: run.output, own: need };
+  const decode = { tokensPerStep: Math.max(1, running), weightsGB: null, kvGB: null, readGB: null, floorMs: null, tpot: run.tpot, share: null, effectiveGBs: null, basis: "the record has no weight size, so the page does not split the step into weight read and compute", bandwidth };
+  const memory = { totalGiB: null, weightsGiB: null, kvGiB: null, restGiB: null, cells, weightCells: 0, kvCells: cells, restCells: 0 };
+  const sim = {
+    config: { gpu, dtype: run.kvDtype, frac: run.frac === null ? "" : String(run.frac), graphs: run.graphs, workload: "unique", users: run.users, shared: 0, radix: run.radix, clock: "cool" },
+    events,
+    outcome,
+    run: null,
+    point,
+    pool: run.pool,
+    memory,
+    admission,
+    decode,
+    launch: null,
+    imported: run,
+    totals: { steps: events.length, chunks, prefill: run.input, pool: run.pool, running, queued, usage: C.round(admission.used / run.pool, 3), tokS: run.tokS, ttft: run.ttft, tpot: run.tpot, share: null },
+  };
+  sim.serve = { machine: gpu, model: run.model, prefillTokens: run.input, prefillChunks: chunks, decodeTokens: run.output, tokensPerStep: decode.tokensPerStep, kvPagesUsed: admission.used, kvPagesTotal: run.pool, kvPageTokens: 1, running, waiting: queued, weightReadShare: null, computeShare: null, bandwidthGBs: null, peakGBs: bandwidth, stepMs: run.tpot, firstTokenMs: run.ttft, tokS: run.tokS, source: `your file, line ${run.line}` };
+  return sim;
+}
+
+function parse(raw) {
+  const parsed = C.parseAny(C.nonFiniteToNull(C.normalize(raw)));
+  let records;
+  if (parsed.kind === "lines") records = parsed.records;
+  else if (Array.isArray(parsed.value)) records = parsed.value.map((value, i) => ({ line: null, value, item: i + 1 }));
+  else records = [{ line: null, value: parsed.value }];
+  if (!records.length) throw C.fail("The file holds an empty list.");
+  if (C.isObject(records[0].value) && Array.isArray(C.own(records[0].value, "resourceSpans"))) throw C.fail("This is an OpenTelemetry trace. Load it on the agent machine; this machine reads serving benchmark results.");
+  const runs = records.map((record) => runOf(record.value, record.line));
+  const chosen = runs[runs.length - 1];
+  const warnings = chosen.warnings.slice();
+  if (runs.length > 1) warnings.unshift(`The file holds ${runs.length} benchmark records. Replaying the last one (concurrency ${chosen.users}).`);
+  return { kind: "gpu-run", runs: runs.length, run: chosen, warnings };
+}
+
+return { SHOWN_STEPS, REQUIRED, runOf, simulateRun, parse };
+})();
+const MI_WORKER = "const MIC = (() => {\nconst LIMITS = { bytes: 4 * 1024 * 1024, records: 50000, depth: 64, text: 160 };\n\nfunction fail(message) {\n  const error = new Error(message);\n  error.name = \"ImportError\";\n  return error;\n}\n\nfunction byteLength(text) {\n  if (typeof TextEncoder === \"function\") return new TextEncoder().encode(text).length;\n  return text.length;\n}\n\nfunction normalize(raw, limits = LIMITS) {\n  if (typeof raw !== \"string\") throw fail(\"The input is not text.\");\n  if (raw.length > limits.bytes || byteLength(raw) > limits.bytes) throw fail(`The input is larger than ${mib(limits.bytes)}. Trim it to one run and try again.`);\n  const text = raw.replace(/^﻿/, \"\").replace(/\\r\\n?/g, \"\\n\");\n  if (!text.trim()) throw fail(\"The input is empty. Choose a file, paste text or load a sample.\");\n  return text;\n}\n\nfunction mib(bytes) {\n  return `${Math.round((bytes / 1048576) * 10) / 10} MB`;\n}\n\nfunction lineOf(text, position) {\n  let line = 1;\n  for (let i = 0; i < position && i < text.length; i++) if (text.charCodeAt(i) === 10) line++;\n  return line;\n}\n\nfunction depthOk(value, limit) {\n  const stack = [[value, 0]];\n  while (stack.length) {\n    const [item, depth] = stack.pop();\n    if (item === null || typeof item !== \"object\") continue;\n    if (depth > limit) return false;\n    for (const key of Object.keys(item)) stack.push([item[key], depth + 1]);\n  }\n  return true;\n}\n\nfunction parseJson(text, label = \"The input\", limits = LIMITS) {\n  let value;\n  try {\n    value = JSON.parse(text);\n  } catch (error) {\n    const at = /position (\\d+)/.exec(String(error && error.message));\n    throw fail(`${label} is not valid JSON${at ? ` (line ${lineOf(text, Number(at[1]))})` : \"\"}.`);\n  }\n  if (!depthOk(value, limits.depth)) throw fail(`${label} nests deeper than ${limits.depth} levels.`);\n  return value;\n}\n\nfunction parseJsonLines(text, limits = LIMITS) {\n  const lines = text.split(\"\\n\");\n  const records = [];\n  const lastFilled = lines.reduce((last, line, i) => (line.trim() ? i : last), -1);\n  for (let i = 0; i < lines.length; i++) {\n    const line = lines[i].trim();\n    if (!line) continue;\n    if (records.length >= limits.records) throw fail(`More than ${limits.records.toLocaleString(\"en-US\")} records. Trim the file to one run.`);\n    let value;\n    try {\n      value = JSON.parse(line);\n    } catch {\n      const cut = i === lastFilled && !text.endsWith(\"\\n\");\n      throw fail(cut ? `Line ${i + 1} is cut off: the last line is not complete JSON.` : `Line ${i + 1} is not valid JSON.`);\n    }\n    if (!depthOk(value, limits.depth)) throw fail(`Line ${i + 1} nests deeper than ${limits.depth} levels.`);\n    records.push({ line: i + 1, value });\n  }\n  if (!records.length) throw fail(\"No records found.\");\n  return records;\n}\n\nfunction parseAny(text, limits = LIMITS) {\n  const head = text.trimStart();\n  if (!head.startsWith(\"{\") && !head.startsWith(\"[\")) throw fail(\"The input does not start with { or [, so it is not JSON or JSON Lines.\");\n  const body = head.trimEnd();\n  const cut = body.indexOf(\"\\n\");\n  if (cut < 0) return { kind: \"document\", value: parseJson(text, \"The input\", limits) };\n  try {\n    JSON.parse(body.slice(0, cut));\n  } catch {\n    return { kind: \"document\", value: parseJson(text, \"The input\", limits) };\n  }\n  return { kind: \"lines\", records: parseJsonLines(text, limits) };\n}\n\nconst isObject = (value) => value !== null && typeof value === \"object\" && !Array.isArray(value);\n\nfunction own(object, key) {\n  return isObject(object) && Object.prototype.hasOwnProperty.call(object, key) ? object[key] : undefined;\n}\n\nfunction clip(value, max = LIMITS.text) {\n  const text = String(value === undefined || value === null ? \"\" : value).replace(/[\\u0000-\\u001f\\u007f]+/g, \" \").replace(/\\s+/g, \" \").trim();\n  return text.length > max ? text.slice(0, max - 1) + \"…\" : text;\n}\n\nfunction finite(value) {\n  if (typeof value === \"number\") return Number.isFinite(value) ? value : null;\n  if (typeof value === \"string\" && /^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$/.test(value.trim())) return Number(value);\n  return null;\n}\n\nfunction bigIntOf(value) {\n  if (typeof value === \"string\" && /^\\d{1,20}$/.test(value.trim())) return { value: BigInt(value.trim()), exact: true };\n  if (typeof value === \"number\" && Number.isInteger(value) && value >= 0) return { value: BigInt(value), exact: Number.isSafeInteger(value) };\n  return null;\n}\n\nfunction msBetween(from, to) {\n  return Number(to - from) / 1e6;\n}\n\nfunction round(value, places = 2) {\n  const k = 10 ** places;\n  return Math.round(value * k) / k;\n}\n\nfunction plural(count, one, many = one + \"s\") {\n  return `${count.toLocaleString(\"en-US\")} ${count === 1 ? one : many}`;\n}\n\nconst NON_FINITE_WORDS = [\"-Infinity\", \"Infinity\", \"NaN\"];\n\nfunction nonFiniteToNull(text) {\n  let out = \"\";\n  let from = 0;\n  let inString = false;\n  for (let i = 0; i < text.length; i++) {\n    const ch = text.charCodeAt(i);\n    if (inString) {\n      if (ch === 92) i++;\n      else if (ch === 34) inString = false;\n      continue;\n    }\n    if (ch === 34) {\n      inString = true;\n      continue;\n    }\n    const word = NON_FINITE_WORDS.find((candidate) => text.startsWith(candidate, i)) || \"\";\n    if (word) {\n      out += text.slice(from, i) + \"null\";\n      i += word.length - 1;\n      from = i + 1;\n    }\n  }\n  return from ? out + text.slice(from) : text;\n}\n\nreturn { LIMITS, fail, byteLength, normalize, mib, lineOf, parseJson, parseJsonLines, parseAny, isObject, own, clip, finite, bigIntOf, msBetween, round, plural, nonFiniteToNull };\n})();\nconst MIA = (() => {\nconst C = MIC;\n\nconst SHOWN_STEPS = 3;\nconst REQUIRED = [\"completed\", \"total_input_tokens\", \"total_output_tokens\", \"output_throughput\", \"median_ttft_ms\", \"median_tpot_ms\"];\n\nconst n = (value) => Math.round(value).toLocaleString(\"en-US\");\nconst ms = (value) => `${value.toLocaleString(\"en-US\", { maximumFractionDigits: 2 })} ms`;\n\nfunction runOf(record, line) {\n  const where = line ? `Line ${line}` : \"The record\";\n  if (!C.isObject(record)) throw C.fail(`${where} is not a JSON object.`);\n  const missing = REQUIRED.filter((key) => C.finite(C.own(record, key)) === null);\n  if (missing.length) throw C.fail(`${where} has no ${missing.join(\", \")}. Expected one result record from the SGLang serving benchmark (--output-file).`);\n  const info = C.own(record, \"server_info\");\n  if (!C.isObject(info)) throw C.fail(`${where} has no server_info object, so the KV pool size is unknown. Run the benchmark against a live SGLang server.`);\n  const pool = C.finite(C.own(info, \"max_total_num_tokens\"));\n  if (!pool || pool <= 0) throw C.fail(`${where}: server_info has no max_total_num_tokens, the KV pool size in tokens.`);\n  const completed = C.finite(record.completed);\n  if (!(completed > 0)) throw C.fail(`${where}: completed is ${record.completed}, so no request finished.`);\n  const warnings = [];\n  const fixed = C.finite(C.own(record, \"max_concurrency\"));\n  const measured = C.finite(C.own(record, \"concurrency\"));\n  let users = fixed !== null && fixed > 0 ? Math.round(fixed) : null;\n  if (users === null) {\n    if (!(measured > 0)) throw C.fail(`${where} has neither max_concurrency nor a measured concurrency.`);\n    users = Math.max(1, Math.round(measured));\n    warnings.push(`The run set a request rate, not a fixed number of users. The replay uses the measured average concurrency, ${users}.`);\n  }\n  const chunk = C.finite(C.own(info, \"chunked_prefill_size\"));\n  const ttft = C.finite(record.median_ttft_ms);\n  const tpot = C.finite(record.median_tpot_ms);\n  const tokS = C.finite(record.output_throughput);\n  if (ttft < 0 || tpot < 0 || tokS < 0) throw C.fail(`${where} has a negative time or throughput.`);\n  const input = Math.round(record.total_input_tokens / completed);\n  const output = Math.round(record.total_output_tokens / completed);\n  if (input < 1 || output < 1) throw C.fail(`${where}: fewer than one input or output token per request.`);\n  if (input + output > pool) warnings.push(`The average request needs ${n(input + output)} tokens, more than the ${n(pool)}-token pool. Request lengths must have varied, so the replay shows no admission estimate; the measured numbers still hold.`);\n  const range = C.finite(C.own(record, \"random_range_ratio\"));\n  if (C.own(record, \"dataset_name\") !== \"random\" || range !== 1) warnings.push(`Requests in this run had different lengths. The replay uses the averages: ${n(input)} tokens in, ${n(output)} out.`);\n  if (String(C.own(record, \"dataset_name\") || \"\").includes(\"prefix\")) warnings.push(\"The record does not say how many prompt tokens the radix cache matched, so the replay shows no match step.\");\n  return {\n    line: line || 1,\n    model: C.clip(C.own(info, \"served_model_name\") || C.own(info, \"model_path\") || \"model not named\", 64),\n    version: C.clip(C.own(info, \"version\") || \"\", 16),\n    kvDtype: C.clip(C.own(info, \"kv_cache_dtype\") || \"auto\", 24),\n    frac: C.finite(C.own(info, \"mem_fraction_static\")),\n    radix: C.own(info, \"disable_radix_cache\") !== true,\n    graphs: C.own(info, \"disable_cuda_graph\") !== true,\n    pool: Math.round(pool),\n    chunk: chunk && chunk > 0 ? Math.round(chunk) : null,\n    users,\n    completed: Math.round(completed),\n    input,\n    output,\n    ttft: C.round(ttft, 2),\n    tpot: C.round(tpot, 2),\n    p99ttft: C.finite(C.own(record, \"p99_ttft_ms\")),\n    tokS: C.round(tokS, 2),\n    duration: C.finite(C.own(record, \"duration\")),\n    warnings,\n  };\n}\n\nfunction simulateRun(run, gpu, cells, bandwidth) {\n  const need = run.input + run.output;\n  const estimated = run.pool >= need;\n  const fits = estimated ? Math.floor(run.pool / need) : null;\n  const running = estimated ? Math.min(run.users, fits) : run.users;\n  const queued = run.users - running;\n  const others = Math.max(0, running - 1);\n  const events = [];\n  const state = { tokens: 0, poolUsed: 0, mine: 0, reused: 0, step: 0, out: 0, chunk: 0, waiting: 0, clock: null };\n  const push = (type, station, trace, fields = {}) => events.push({ index: events.length, type, station, trace, ...state, ...fields });\n  push(\"arrive\", \"ingress\", \"a request from your benchmark run arrives\", { lamp: \"ok\" });\n  state.tokens = run.input;\n  push(\"tokenize\", \"tokenizer\", `the tokenizer turns the text into ${n(run.input)} token ids (the run's average)`, { lamp: \"ok\" });\n  const othersUsed = others * need;\n  state.poolUsed = othersUsed;\n  if (queued > 0) {\n    state.waiting = queued;\n    state.poolUsed = running * need;\n    push(\"queue\", \"scheduler\", `the ${n(run.pool)}-token pool holds ${n(fits)} requests of ${n(need)} tokens, so ${n(running)} run and ${n(queued)} wait: this request waits for a slot`, { lamp: \"bad\", poolFull: true });\n    state.poolUsed = othersUsed;\n  }\n  state.waiting = 0;\n  state.mine = Math.min(need, run.pool);\n  state.poolUsed = estimated ? Math.min(run.pool, othersUsed + need) : run.pool;\n  if (estimated) push(\"admit\", \"scheduler\", `admitted: ${n(need)} tokens reserved, ${n(state.poolUsed)} of ${n(run.pool)} pool tokens in use (${Math.round((state.poolUsed / run.pool) * 100)}%), ${n(Math.max(1, running))} running`, { lamp: queued > 0 ? \"bad\" : \"ok\" });\n  else push(\"admit\", \"scheduler\", `admitted: the average request needs ${n(need)} tokens, more than the ${n(run.pool)}-token pool, yet the run completed, so the page does not estimate how many ran at once`, { lamp: \"bad\" });\n  push(\"send\", \"link\", `the ${n(run.input)} token ids go to the GPU`, { lamp: \"ok\" });\n  const chunks = run.chunk ? Math.max(1, Math.ceil(run.input / run.chunk)) : 1;\n  for (let i = 0; i < chunks; i++) {\n    const size = run.chunk ? Math.min(run.chunk, run.input - i * run.chunk) : run.input;\n    state.chunk = i + 1;\n    push(\"prefill\", \"sms\", `prefill ${chunks > 1 ? `chunk ${i + 1} of ${chunks}` : \"pass\"}: ${n(size)} tokens; their keys and values go to the pool`, { chunks, size, lamp: \"ok\" });\n  }\n  state.chunk = 0;\n  state.out = 1;\n  state.clock = run.ttft;\n  push(\"first\", \"sms\", `the first token came after ${ms(run.ttft)} (median, your run)`, { lamp: queued > 0 ? \"bad\" : \"ok\" });\n  const shown = Math.min(SHOWN_STEPS, run.output - 1);\n  for (let k = 1; k <= shown; k++) {\n    state.step = k;\n    state.out = k + 1;\n    state.clock = C.round(run.ttft + k * run.tpot, 2);\n    push(\"decode\", \"weights\", `decode step ${k}: ${n(Math.max(1, running))} token${running === 1 ? \"\" : \"s\"}, one per running request; ${ms(run.tpot)} per step (median, your run)`, { lamp: \"ok\" });\n  }\n  if (run.output - 1 > shown) {\n    state.step = run.output - 1;\n    state.out = run.output;\n    state.clock = C.round(run.ttft + (run.output - 1) * run.tpot, 2);\n    push(\"decode-rest\", \"weights\", `decode steps ${shown + 1} to ${run.output - 1}: the same step ${n(run.output - 1 - shown)} more times`, { lamp: \"ok\" });\n  }\n  push(\"detok\", \"detok\", `the detokenizer turns ${n(run.output)} token ids back into text`, { lamp: \"ok\" });\n  const status = queued > 0 ? \"queued\" : \"served\";\n  let summary = \"Served without a wait.\";\n  if (!estimated) summary = \"The average request is larger than the pool, so the page does not estimate admission.\";\n  else if (status === \"queued\") summary = `The pool of ${n(run.pool)} tokens holds ${n(fits)} requests, so ${n(queued)} of ${n(run.users)} waited.`;\n  const text = `${summary} Your run: ${run.tokS.toLocaleString(\"en-US\")} output tok/s, median first token ${ms(run.ttft)}, median ${ms(run.tpot)} per token, ${n(run.completed)} requests.`;\n  const outcome = { status, flags: status === \"queued\" ? [\"queued\"] : [], measured: true, text };\n  state.poolUsed = othersUsed;\n  state.mine = 0;\n  push(\"exit\", \"ingress\", `exit: ${status}, ${run.tokS.toLocaleString(\"en-US\")} output tok/s for all ${n(run.users)} users`, { outcome, lamp: status === \"served\" ? \"ok\" : \"bad\" });\n  const point = { x: run.users, tokS: run.tokS, ttft: run.ttft, tpot: run.tpot };\n  const admission = { need, fits, running, queued, users: run.users, matched: 0, prefixFits: null, used: Math.min(run.pool, running * need), input: run.input, output: run.output, own: need };\n  const decode = { tokensPerStep: Math.max(1, running), weightsGB: null, kvGB: null, readGB: null, floorMs: null, tpot: run.tpot, share: null, effectiveGBs: null, basis: \"the record has no weight size, so the page does not split the step into weight read and compute\", bandwidth };\n  const memory = { totalGiB: null, weightsGiB: null, kvGiB: null, restGiB: null, cells, weightCells: 0, kvCells: cells, restCells: 0 };\n  const sim = {\n    config: { gpu, dtype: run.kvDtype, frac: run.frac === null ? \"\" : String(run.frac), graphs: run.graphs, workload: \"unique\", users: run.users, shared: 0, radix: run.radix, clock: \"cool\" },\n    events,\n    outcome,\n    run: null,\n    point,\n    pool: run.pool,\n    memory,\n    admission,\n    decode,\n    launch: null,\n    imported: run,\n    totals: { steps: events.length, chunks, prefill: run.input, pool: run.pool, running, queued, usage: C.round(admission.used / run.pool, 3), tokS: run.tokS, ttft: run.ttft, tpot: run.tpot, share: null },\n  };\n  sim.serve = { machine: gpu, model: run.model, prefillTokens: run.input, prefillChunks: chunks, decodeTokens: run.output, tokensPerStep: decode.tokensPerStep, kvPagesUsed: admission.used, kvPagesTotal: run.pool, kvPageTokens: 1, running, waiting: queued, weightReadShare: null, computeShare: null, bandwidthGBs: null, peakGBs: bandwidth, stepMs: run.tpot, firstTokenMs: run.ttft, tokS: run.tokS, source: `your file, line ${run.line}` };\n  return sim;\n}\n\nfunction parse(raw) {\n  const parsed = C.parseAny(C.nonFiniteToNull(C.normalize(raw)));\n  let records;\n  if (parsed.kind === \"lines\") records = parsed.records;\n  else if (Array.isArray(parsed.value)) records = parsed.value.map((value, i) => ({ line: null, value, item: i + 1 }));\n  else records = [{ line: null, value: parsed.value }];\n  if (!records.length) throw C.fail(\"The file holds an empty list.\");\n  if (C.isObject(records[0].value) && Array.isArray(C.own(records[0].value, \"resourceSpans\"))) throw C.fail(\"This is an OpenTelemetry trace. Load it on the agent machine; this machine reads serving benchmark results.\");\n  const runs = records.map((record) => runOf(record.value, record.line));\n  const chosen = runs[runs.length - 1];\n  const warnings = chosen.warnings.slice();\n  if (runs.length > 1) warnings.unshift(`The file holds ${runs.length} benchmark records. Replaying the last one (concurrency ${chosen.users}).`);\n  return { kind: \"gpu-run\", runs: runs.length, run: chosen, warnings };\n}\n\nreturn { SHOWN_STEPS, REQUIRED, runOf, simulateRun, parse };\n})();\nself.onmessage = (event) => {\n  try {\n    self.postMessage({ ok: true, value: MIA.parse(event.data) });\n  } catch (error) {\n    self.postMessage({ ok: false, message: error && error.name === \"ImportError\" ? error.message : \"The input could not be read: \" + String((error && error.message) || error).slice(0, 200) });\n  }\n};\n";
+function miMake(tag, attrs, text) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function miErrorText(error) {
+  if (error && error.name === "ImportError") return error.message;
+  return `The input could not be read: ${String((error && error.message) || error).slice(0, 200)}`;
+}
+
+function miRun(text, options) {
+  const limit = options.timeoutMs || 10000;
+  let worker = null;
+  try {
+    const url = URL.createObjectURL(new Blob([options.workerSource], { type: "text/javascript" }));
+    worker = new Worker(url);
+    URL.revokeObjectURL(url);
+  } catch {
+    worker = null;
+  }
+  if (!worker) {
+    return new Promise((resolve, reject) => {
+      try {
+        resolve(options.parseHere(text));
+      } catch (error) {
+        reject(new Error(miErrorText(error)));
+      }
+    });
+  }
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      worker.terminate();
+      reject(new Error(`Reading took longer than ${Math.round(limit / 1000)} seconds and was stopped. Trim the file and try again.`));
+    }, limit);
+    worker.onmessage = (event) => {
+      clearTimeout(timer);
+      worker.terminate();
+      const data = event.data || {};
+      if (data.ok) resolve(data.value);
+      else reject(new Error(String(data.message || "The input could not be read.")));
+    };
+    worker.onerror = (event) => {
+      clearTimeout(timer);
+      worker.terminate();
+      event.preventDefault();
+      reject(new Error("The reader stopped with an error. Check that the file is the expected format."));
+    };
+    worker.postMessage(text);
+  });
+}
+
+function mountImport(options) {
+  const id = options.id;
+  const dialog = miMake("dialog", { class: "mi-dialog", "aria-labelledby": `${id}-title`, "aria-describedby": `${id}-intro` });
+  const head = miMake("div", { class: "mi-head" });
+  head.append(miMake("h2", { id: `${id}-title` }, options.title));
+  const close = miMake("button", { type: "button", class: "mi-close", "aria-label": "Close" }, "×");
+  head.append(close);
+  const body = miMake("div", { class: "mi-body" });
+  body.append(miMake("p", { id: `${id}-intro`, class: "mi-intro" }, options.intro));
+  const formats = miMake("ul", { class: "mi-formats" });
+  for (const line of options.formats) formats.append(miMake("li", {}, line));
+  body.append(formats);
+  const zone = miMake("div", { class: "mi-drop" });
+  const fileLabel = miMake("label", { for: `${id}-file`, class: "mi-label" }, `Choose a file (up to ${Math.round(options.maxBytes / 1048576)} MB) or drop it here`);
+  const file = miMake("input", { type: "file", id: `${id}-file`, accept: options.accept });
+  zone.append(fileLabel, file);
+  body.append(zone);
+  const pasteLabel = miMake("label", { for: `${id}-paste`, class: "mi-label" }, "Or paste the text");
+  const paste = miMake("textarea", { id: `${id}-paste`, rows: "6", spellcheck: "false", autocomplete: "off" });
+  body.append(pasteLabel, paste);
+  const sampleRow = miMake("div", { class: "mi-samples", role: "group", "aria-label": "Samples" });
+  for (const sample of options.samples) {
+    const button = miMake("button", { type: "button", class: "mi-sample" });
+    button.append(miMake("strong", {}, sample.label), miMake("span", {}, sample.note));
+    button.addEventListener("click", () => submit(sample.text, sample.name));
+    sampleRow.append(button);
+  }
+  body.append(miMake("p", { class: "mi-label" }, "Or load a sample"), sampleRow);
+  const status = miMake("p", { class: "mi-status", role: "status", "aria-live": "polite" });
+  const error = miMake("p", { class: "mi-error", role: "alert" });
+  error.hidden = true;
+  body.append(status, error);
+  body.append(miMake("p", { class: "mi-note" }, "Everything is read in this tab. Nothing is uploaded."));
+  const foot = miMake("div", { class: "mi-foot" });
+  const cancel = miMake("button", { type: "button", class: "mi-btn" }, "Cancel");
+  const go = miMake("button", { type: "button", class: "mi-btn mi-btn--primary" }, "Load pasted text");
+  foot.append(cancel, go);
+  dialog.append(head, body, foot);
+  document.body.append(dialog);
+  let busy = false;
+
+  const setError = (message) => {
+    error.textContent = message || "";
+    error.hidden = !message;
+  };
+  const setBusy = (on, message) => {
+    busy = on;
+    status.textContent = message || "";
+    for (const node of dialog.querySelectorAll("button, input, textarea")) if (node !== close && node !== cancel) node.disabled = on;
+  };
+  async function submit(text, name) {
+    if (busy) return;
+    setError("");
+    if (!text || !text.trim()) return setError("Nothing to load. Choose a file, paste text or load a sample.");
+    if (text.length > options.maxBytes || new Blob([text]).size > options.maxBytes) return setError(`The input is larger than ${Math.round(options.maxBytes / 1048576)} MB. Trim it to one run and try again.`);
+    setBusy(true, "Reading…");
+    try {
+      const value = await miRun(text, options);
+      setBusy(false, "");
+      dialog.close();
+      options.onLoad(value, name || "pasted text");
+    } catch (failure) {
+      setBusy(false, "");
+      setError(failure.message);
+    }
+  }
+  async function readFile(picked) {
+    if (!picked) return;
+    if (picked.size > options.maxBytes) return setError(`${picked.name} is ${(picked.size / 1048576).toFixed(1)} MB, over the ${Math.round(options.maxBytes / 1048576)} MB limit. Trim it to one run.`);
+    setBusy(true, `Opening ${picked.name}…`);
+    let text = "";
+    try {
+      text = await picked.text();
+    } catch {
+      setBusy(false, "");
+      return setError(`${picked.name} could not be opened.`);
+    }
+    setBusy(false, "");
+    submit(text, picked.name);
+  }
+  file.addEventListener("change", () => {
+    const picked = file.files && file.files[0];
+    file.value = "";
+    readFile(picked);
+  });
+  zone.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    zone.classList.add("is-over");
+  });
+  zone.addEventListener("dragleave", () => zone.classList.remove("is-over"));
+  zone.addEventListener("drop", (event) => {
+    event.preventDefault();
+    zone.classList.remove("is-over");
+    readFile(event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0]);
+  });
+  go.addEventListener("click", () => submit(paste.value, "pasted text"));
+  close.addEventListener("click", () => dialog.close());
+  cancel.addEventListener("click", () => dialog.close());
+  options.trigger.addEventListener("click", () => {
+    setError("");
+    dialog.showModal();
+  });
+  return { dialog, submit };
+}
+
+function renderImportBanner(container, banner) {
+  const box = miMake("div", { class: "mi-banner", role: "region", "aria-label": banner.heading });
+  const top = miMake("div", { class: "mi-banner-head" });
+  top.append(miMake("strong", {}, banner.heading));
+  const exit = miMake("button", { type: "button", class: "mi-btn mi-btn--small" }, banner.exitLabel);
+  exit.addEventListener("click", banner.onExit);
+  top.append(exit);
+  box.append(top);
+  const facts = miMake("dl", { class: "mi-facts" });
+  for (const [term, value] of banner.facts) {
+    const row = miMake("div");
+    row.append(miMake("dt", {}, term), miMake("dd", {}, value));
+    facts.append(row);
+  }
+  box.append(facts);
+  if (banner.warnings.length) {
+    const list = miMake("ul", { class: "mi-warnings" });
+    for (const warning of banner.warnings) list.append(miMake("li", {}, warning));
+    box.append(list);
+  }
+  if (banner.note) box.append(miMake("p", { class: "mi-banner-note" }, banner.note));
+  container.replaceChildren(box);
+  container.hidden = false;
+}
+
+function clearImportBanner(container) {
+  container.replaceChildren();
+  container.hidden = true;
+}
+
+function renderTraceList(list, items, describe) {
+  const rows = items.map((item) => {
+    const row = miMake("li", { "data-type": item.type });
+    for (const [className, text, em] of describe(item)) {
+      const cell = miMake("span", { class: className }, text);
+      if (em) cell.append(" ", miMake("em", {}, em));
+      row.append(cell);
+    }
+    return row;
+  });
+  list.replaceChildren(...rows);
+}
+
+const MI_SAMPLES = [{"label":"Two L4 benchmark records","note":"8 and 64 users on Qwen3-8B with SGLang 1.0.0, trimmed from the SGLang 101 captures","name":"sglang-bench-l4.jsonl","text":"{\"backend\": \"sglang\", \"dataset_name\": \"random\", \"request_rate\": Infinity, \"max_concurrency\": 8, \"random_input_len\": 512, \"random_output_len\": 128, \"random_range_ratio\": 1.0, \"duration\": 119.05518430564553, \"completed\": 64, \"total_input_tokens\": 32768, \"total_output_tokens\": 8192, \"request_throughput\": 0.5375658386760832, \"input_throughput\": 275.2337094021546, \"output_throughput\": 68.80842735053865, \"mean_ttft_ms\": 2887.131895739003, \"median_ttft_ms\": 2609.934966545552, \"p99_ttft_ms\": 5563.455065526068, \"mean_tpot_ms\": 94.400677816231, \"median_tpot_ms\": 98.59054235330835, \"p99_tpot_ms\": 117.32237006185619, \"median_itl_ms\": 73.15922435373068, \"median_e2e_latency_ms\": 14772.049030754715, \"concurrency\": 7.996839080719272, \"server_info\": {\"model_path\": \"Qwen/Qwen3-8B\", \"served_model_name\": \"Qwen/Qwen3-8B\", \"version\": \"1.0.0\", \"dtype\": \"auto\", \"kv_cache_dtype\": \"auto\", \"mem_fraction_static\": 0.85, \"max_total_num_tokens\": 22939, \"chunked_prefill_size\": 4096, \"page_size\": 1, \"disable_radix_cache\": false, \"disable_cuda_graph\": false}}\n{\"backend\": \"sglang\", \"dataset_name\": \"random\", \"request_rate\": Infinity, \"max_concurrency\": 64, \"random_input_len\": 512, \"random_output_len\": 128, \"random_range_ratio\": 1.0, \"duration\": 188.23102389648557, \"completed\": 256, \"total_input_tokens\": 131072, \"total_output_tokens\": 32768, \"request_throughput\": 1.3600308530478102, \"input_throughput\": 696.3357967604788, \"output_throughput\": 174.0839491901197, \"mean_ttft_ms\": 25057.5698319808, \"median_ttft_ms\": 29557.655333075672, \"p99_ttft_ms\": 38158.85220337659, \"mean_tpot_ms\": 132.28316346611268, \"median_tpot_ms\": 128.41683975970886, \"p99_tpot_ms\": 176.30715191173624, \"median_itl_ms\": 107.10555221885443, \"median_e2e_latency_ms\": 49932.86092532799, \"concurrency\": 56.9275343977843, \"server_info\": {\"model_path\": \"Qwen/Qwen3-8B\", \"served_model_name\": \"Qwen/Qwen3-8B\", \"version\": \"1.0.0\", \"dtype\": \"auto\", \"kv_cache_dtype\": \"auto\", \"mem_fraction_static\": 0.85, \"max_total_num_tokens\": 22939, \"chunked_prefill_size\": 4096, \"page_size\": 1, \"disable_radix_cache\": false, \"disable_cuda_graph\": false}}\n"}];
 const svg = document.querySelector("[data-gm-svg]");
 const stage = document.querySelector("[data-gm-stage]");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -2367,7 +2927,7 @@ function badgeOf(timing) {
   return ratio >= 1 ? `x1/${Math.round(ratio).toLocaleString("en-US")}` : `x${Math.round(1 / ratio).toLocaleString("en-US")}`;
 }
 
-const state = { config: M.decode(location.search), sim: null, beats: [], bi: 0, bt: 0, pose: null, playing: false, stopAt: -1, shown: -1, done: false, speed: 1, selected: null, rigName: "", explode: { target: 0, shares: {} } };
+const state = { config: M.decode(location.search), sim: null, imported: null, beats: [], bi: 0, bt: 0, pose: null, playing: false, stopAt: -1, shown: -1, done: false, speed: 1, selected: null, rigName: "", explode: { target: 0, shares: {} } };
 
 function rig() {
   return RIGS[state.config.gpu];
@@ -2375,7 +2935,25 @@ function rig() {
 
 function load(config, { autoplay = false } = {}) {
   state.config = M.configOf(config);
+  state.imported = null;
   state.sim = M.simulate(state.config);
+  start(autoplay);
+  writeUrl();
+}
+
+function loadImported(result, name, { autoplay = true } = {}) {
+  const gpu = state.config.gpu;
+  state.imported = { result, name };
+  state.sim = MIA.simulateRun(result.run, gpu, RIGS[gpu].cells.length, M.MACHINE[gpu].bandwidth);
+  start(autoplay);
+}
+
+function restart() {
+  if (state.imported) loadImported(state.imported.result, state.imported.name, { autoplay: false });
+  else load(state.config);
+}
+
+function start(autoplay) {
   if (state.rigName !== state.config.gpu) {
     state.rigName = state.config.gpu;
     for (const [name, r] of Object.entries(RIGS)) r.layer.style.display = name === state.rigName ? "" : "none";
@@ -2391,7 +2969,7 @@ function load(config, { autoplay = false } = {}) {
   Object.assign(state, { pose: freshPose(rig()), bi: 0, bt: 0, shown: -1, done: false, stopAt: -1, time: 0 });
   lastCells = "";
   syncControls();
-  writeUrl();
+  renderImport();
   render(-1);
   draw();
   autoplay ? play() : pause();
@@ -2769,7 +3347,7 @@ new IntersectionObserver((entries) => {
 }, { rootMargin: "120px 0px" }).observe(stage);
 
 function play() {
-  if (state.done) load(state.config);
+  if (state.done) restart();
   state.stopAt = -1;
   state.playing = true;
   state.explode.target = 0;
@@ -2782,7 +3360,7 @@ function pause() {
   kick();
 }
 function step() {
-  if (state.done) load(state.config);
+  if (state.done) restart();
   state.explode.target = 0;
   state.stopAt = state.shown + 1;
   state.playing = true;
@@ -2858,6 +3436,7 @@ function flash(text) {
 
 const ms = (value) => (value === null || value === undefined ? "not measured" : `${value.toLocaleString("en-US", { maximumFractionDigits: 2 })} ms`);
 function renderStatic() {
+  if (state.imported) return renderImportedStatic();
   const sim = state.sim;
   const c = sim.config;
   const dec = sim.decode;
@@ -2888,6 +3467,68 @@ function renderStatic() {
   status.textContent = outcome.status;
   status.dataset.status = outcome.status;
   $("[data-gm-measured]").textContent = point ? `Measured run: ${sim.run.set === "l4-hot" ? "the hot L4 sweep" : sim.run.set === "l4" ? "the cooled L4 sweep" : "the GB10 sweep"}, ${sim.run.key}, three seeds, median shown.` : "No run matches this setting. The pool and the arithmetic still come from the logs.";
+}
+
+const SIM_HONEST = $("[data-gm-honest]").textContent;
+const IMPORT_HONEST = "This is your benchmark record, read in this tab and not uploaded. First-token time, step time and throughput are the medians your run measured. The KV pool and the chunk size come from the server settings in the record. The queue and the prefill chunks are arithmetic on those numbers and on the average request lengths. The record does not name the GPU or the weight size, so the drawing keeps the rig you had selected and the page does not split a step into weight read and compute.";
+
+function renderImportedStatic() {
+  const sim = state.sim;
+  const run = sim.imported;
+  const c = sim.config;
+  $("[data-gm-model]").textContent = `${run.model} · KV cache ${run.kvDtype}${run.version ? ` · SGLang ${run.version}` : ""} · drawn on the ${D.specs[c.gpu].name} rig`;
+  $("[data-gm-work]").textContent = `${n(run.users)} user${run.users === 1 ? "" : "s"}, ${n(run.input)} tokens in, ${n(run.output)} out (averages over ${n(run.completed)} requests)`;
+  $("[data-step-text]").textContent = `One decode step: ${ms(run.tpot)} measured in your run. ${sim.decode.basis[0].toUpperCase() + sim.decode.basis.slice(1)}.`;
+  $("[data-step-read]").style.width = "0%";
+  $("[data-step-rest]").style.width = "100%";
+  $("[data-gauge-peak]").textContent = `of ${sim.decode.bandwidth} GB/s peak`;
+  const rows = [["kv", "KV pool", `${n(sim.pool)} tokens`, `${sim.memory.kvCells} cells, about ${n(sim.pool / sim.memory.kvCells)} tokens each`]];
+  $("[data-gm-memory]").replaceChildren(
+    ...rows.map(([key, name, size, cells]) => {
+      const li = document.createElement("li");
+      const swatch = document.createElement("i");
+      swatch.className = "gm-key";
+      swatch.dataset.c = key;
+      const label = document.createElement("span");
+      const strong = document.createElement("strong");
+      strong.textContent = name;
+      label.append(strong, ` ${size}`);
+      const count = document.createElement("span");
+      count.textContent = cells;
+      li.append(swatch, label, count);
+      return li;
+    }),
+  );
+  $("[data-gm-memory-note]").textContent = "The record gives the KV pool in tokens but not the weight size or the card's memory, so every cell here stands for the KV pool.";
+  $("[data-gm-outcome]").textContent = sim.outcome.text;
+  const status = $("[data-gm-status]");
+  status.textContent = sim.outcome.status;
+  status.dataset.status = sim.outcome.status;
+  $("[data-gm-measured]").textContent = `Your run: ${state.imported.name}, record on line ${run.line}, median shown.`;
+}
+
+function renderImport() {
+  const box = $("[data-gm-import-banner]");
+  const imported = state.imported;
+  $("[data-gm-honest]").textContent = imported ? IMPORT_HONEST : SIM_HONEST;
+  $("[data-gm-copy]").hidden = Boolean(imported);
+  if (!imported) return clearImportBanner(box);
+  const run = imported.result.run;
+  renderImportBanner(box, {
+    heading: `SGLang benchmark · ${imported.name}`,
+    exitLabel: "Back to the simulation",
+    onExit: () => {
+      load(state.config);
+      flash("Back to the measured SGLang 101 runs.");
+    },
+    facts: [
+      ["KV pool", `${n(run.pool)} tokens`],
+      ["Users", n(run.users)],
+      ["First token", ms(run.ttft)],
+      ["Output", `${run.tokS.toLocaleString("en-US")} tok/s`],
+    ],
+    warnings: imported.result.warnings,
+  });
 }
 
 const stepButtons = $$("[data-gm-stepbtn]");
@@ -2924,7 +3565,7 @@ function syncSteps() {
   $$("[data-gm-mode]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.gmMode === mode)));
 }
 function playStep(index) {
-  if (state.done) load(state.config);
+  if (state.done) restart();
   state.explode.target = 0;
   state.stopAt = stepLast(index);
   state.playing = true;
@@ -2946,7 +3587,7 @@ $$("[data-gm-mode]").forEach((button) =>
 $("[data-gm-restart]").addEventListener("click", (event) => {
   event.preventDefault();
   state.explode.target = 0;
-  load(state.config);
+  restart();
   mode === "auto" ? play() : syncSteps();
 });
 
@@ -2969,7 +3610,11 @@ function render(index) {
   $("[data-gm-ttft]").textContent = ms(sv.firstTokenMs);
   $("[data-gm-clock]").textContent = point && point.smMhz ? `${n(point.smMhz)} MHz SM · ${point.maxTemp} C` : c.clock === "hot" ? "360 MHz SM · 87 C (nvidia-smi)" : "not recorded";
   const list = $("[data-gm-trace]");
-  list.innerHTML = sim.events.slice(0, index + 1).map((item) => `<li data-type="${item.type}"><span class="gm-n">${String(item.index + 1).padStart(2, "0")}</span><span class="gm-t">${item.type}</span><span class="gm-d">${escapeHtml(item.trace)}${item.clock !== null && item.clock !== undefined ? ` <em>at ${n(item.clock)} ms</em>` : ""}</span></li>`).join("");
+  renderTraceList(list, sim.events.slice(0, index + 1), (item) => [
+    ["gm-n", String(item.index + 1).padStart(2, "0")],
+    ["gm-t", item.type],
+    ["gm-d", item.trace, item.clock !== null && item.clock !== undefined ? `at ${n(item.clock)} ms` : ""],
+  ]);
   list.scrollTop = list.scrollHeight;
   syncSteps();
 }
@@ -3104,9 +3749,31 @@ function setLabels(on) {
 $("#gm-labels").addEventListener("change", (event) => setLabels(event.target.checked));
 if (query.get("labels") === "0") document.documentElement.classList.add("iso-nolabels"), ($("#gm-labels").checked = false);
 
+mountImport({
+  id: "gm-import",
+  trigger: $("[data-gm-import]"),
+  title: "Replay your own serving benchmark",
+  intro: "Run the SGLang serving benchmark against your own server with --output-file, then load that file. The machine replays one request with your measured first-token time, step time and throughput, and the pool and chunk size your server reported.",
+  formats: [
+    "SGLang benchmark results: JSON Lines from python -m sglang.bench_serving --output-file, one record per run. The page reads completed, total_input_tokens, total_output_tokens, max_concurrency, median_ttft_ms, median_tpot_ms, output_throughput and, from server_info, max_total_num_tokens and chunked_prefill_size. With several records it replays the last one.",
+  ],
+  accept: ".jsonl,.json,.ndjson,application/json",
+  maxBytes: MIC.LIMITS.bytes,
+  samples: MI_SAMPLES,
+  workerSource: MI_WORKER,
+  parseHere: MIA.parse,
+  onLoad: (result, name) => {
+    $$("[data-gm-scenario]").forEach((other) => other.setAttribute("aria-pressed", "false"));
+    loadImported(result, name);
+    showTab("run");
+    flash(`Loaded ${name}: ${result.run.users} users, ${result.run.tokS.toLocaleString("en-US")} tok/s. Replaying.`);
+  },
+});
+
 window.__machine = {
   state,
   load,
+  loadImported,
   play,
   pause,
   step,
@@ -3136,7 +3803,7 @@ window.__machine = {
 window.__steps = M.stepOf;
 window.__configs = M.allConfigs;
 window.seek = (t) => {
-  load(state.config);
+  restart();
   state.playing = true;
   advance(Math.max(0, Number(t) || 0));
   state.playing = false;

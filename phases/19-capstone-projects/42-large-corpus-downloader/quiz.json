@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does the downloader keep a separate .partial.json checkpoint per shard?",
       "options": [
-        "To make the cache directory look organized",
-        "So a resumed download can verify the sha256 prefix over the verified bytes before appending, making silent corruption impossible",
-        "To store the URL in case the shard file moves",
-        "Because urllib requires it"
+        "To make the cache directory look organized for human operators",
+        "So a resume can verify the sha256 prefix before it appends",
+        "To store the URL in case the shard file moves or is renamed",
+        "Because urllib requires it to follow redirects across mirrors"
       ],
       "correct": 1,
       "explanation": "The checkpoint records verified_bytes and the sha256 of those bytes; resume only proceeds when the on-disk hash matches."
@@ -18,9 +18,9 @@
       "stage": "check",
       "question": "What does the LSH band scheme buy that exact-hash dedup does not?",
       "options": [
-        "Constant memory usage",
-        "Lossless compression",
-        "Sub-linear lookup that flags near-duplicates with high Jaccard similarity even when the documents differ by a few tokens",
+        "Constant memory usage as the corpus grows, since signatures are kept",
+        "Lossless compression of the shingle sets stored for each document band",
+        "Sub-linear lookup that flags near-duplicates with high Jaccard similarity",
         "Faster sha256 computation"
       ],
       "correct": 2,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why is the checkpoint written before the bytes are appended, not after?",
       "options": [
-        "If the process dies between the write and the checkpoint update, the next resume reads a checkpoint that is behind the bytes and silently re-appends, corrupting the file",
-        "It saves disk space",
-        "It is convenient",
-        "It is faster"
+        "If it dies between writes, the checkpoint lags and resume re-appends",
+        "It saves disk space, as the checkpoint file stays smaller on disk",
+        "It is convenient: the checkpoint API needs the byte count first",
+        "It is faster because the checkpoint write is batched with the read"
       ],
       "correct": 0,
       "explanation": "Checkpoint-first matches a write-ahead log: a crash leaves the verified offset trailing or equal to the file, never ahead."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is the role of the manifest sha256 lock file?",
       "options": [
-        "It speeds up reads",
-        "It is a backup of the manifest",
-        "Downstream stages refuse to start unless the manifest content matches the pinned hash, closing the silent attack surface where an attacker edits one file",
-        "It records the date"
+        "It speeds up reads by letting stages skip rehashing the shard files",
+        "It is a backup of the manifest kept for disaster recovery in storage",
+        "Downstream stages refuse to start unless the manifest matches the hash",
+        "It records the date and time at which each shard was last fetched"
       ],
       "correct": 2,
       "explanation": "Pinning the manifest hash makes the link between code and data a content-addressed contract."
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Why is dedup placed upstream of tokenization rather than after?",
       "options": [
-        "Tokenizers reject duplicates",
-        "Tokenization is expensive; running it twice on the same document doubles cost for no loss-curve benefit, so dropping duplicates first is strictly cheaper",
-        "The tokenizer needs a vocabulary first",
-        "The tokenizer cannot read JSONL"
+        "Tokenizers reject duplicates and raise an error when a repeated input is seen",
+        "Tokenization is costly, so dropping duplicates first saves tokenizing twice",
+        "The tokenizer needs a vocabulary first, and dedup output defines its merges",
+        "The tokenizer cannot read JSONL, so records must be converted to text first"
       ],
       "correct": 1,
       "explanation": "Dedup is the first stage where each duplicate-dropped document saves the tokenizer one pass."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What does tombstoning a dropped duplicate preserve that a silent delete does not?",
       "options": [
-        "Compression ratio",
-        "Disk space",
+        "Compression ratio of the stored shards after each dedup pass",
+        "Disk space freed by removing the duplicate text from shards",
         "Manifest sha256 stability",
-        "The link between the duplicate and the keeper it collided with, plus an audit trail that survives a later threshold change"
+        "The link between a duplicate and its keeper, plus an audit trail"
       ],
       "correct": 3,
       "explanation": "Tombstones let a future pass revisit the dedup threshold; deletes lose the evidence."

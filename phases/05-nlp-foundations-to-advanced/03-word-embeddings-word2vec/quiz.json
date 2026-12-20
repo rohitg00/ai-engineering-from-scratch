@@ -18,22 +18,22 @@
       "stage": "pre",
       "question": "Why is plain softmax over the vocabulary impractical in Word2Vec?",
       "options": [
-        "Softmax cannot model probabilities",
-        "Softmax has no gradient",
-        "Computing softmax over 100k+ vocabulary terms is prohibitively expensive per training step",
-        "It causes vanishing gradients"
+        "Softmax outputs stop summing to one once the vocabulary is large",
+        "Softmax over 100k+ words is too expensive at every training step",
+        "It causes vanishing gradients in the shared hidden layer weights",
+        "Softmax gradients are undefined once the center word is sampled"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Full-vocabulary softmax is too expensive; negative sampling reformulates it as binary classification."
     },
     {
       "stage": "check",
       "question": "What is the difference between skip-gram and CBOW?",
       "options": [
-        "Skip-gram predicts context words from the center; CBOW predicts the center from context",
+        "Skip-gram predicts context words from the center; CBOW the reverse",
         "Skip-gram predicts the center word from context; CBOW does the reverse",
-        "Skip-gram trains a deep network; CBOW is shallow",
-        "Skip-gram uses bigrams; CBOW uses unigrams"
+        "Skip-gram trains a deep network, while CBOW trains a shallow one",
+        "Skip-gram trains on bigram units; CBOW trains on unigram units"
       ],
       "correct": 0,
       "explanation": "Skip-gram: center -> context. CBOW: context -> center."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "In negative sampling, what is the objective for the positive pair (center, context)?",
       "options": [
-        "Minimize their dot product",
-        "Force them to be orthogonal",
-        "Maximize sigmoid(W[center] dot W'[context]) so it is close to 1",
-        "Decorrelate the vectors"
+        "Push their dot product toward negative infinity",
+        "Force the center and context vectors to be orthogonal",
+        "Push sigmoid(W[center] dot W'[context]) toward 1",
+        "Decorrelate the two vectors using a whitening step"
       ],
       "correct": 2,
       "explanation": "Positive pairs train sigmoid near 1; sampled negatives train sigmoid near 0."
@@ -54,9 +54,9 @@
       "stage": "check",
       "question": "After training Word2Vec, which weight matrix becomes the word embeddings?",
       "options": [
-        "A separate post-training projection",
-        "Both, multiplied together",
-        "The hidden-to-output W' matrix",
+        "A separate projection learned after training ends",
+        "Both matrices, multiplied together after training",
+        "The hidden-to-output W' matrix (context-word table)",
         "The input-to-hidden W matrix (center-word table)"
       ],
       "correct": 3,
@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "Why does Word2Vec fail on polysemy (e.g. 'bank')?",
       "options": [
-        "Negative sampling drops rare meanings",
-        "It ignores rare words",
-        "The window size is too small",
-        "It assigns one static vector per word, so 'river bank' and 'financial bank' share the same vector"
+        "Negative sampling discards the rarer meanings of ambiguous words",
+        "It gives each word one static vector, so both senses of 'bank' share it",
+        "The context window is too small to cover a full sentence of text",
+        "It filters out every word seen fewer than five times in training"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Static embeddings cannot disambiguate senses; contextual embeddings (ELMo/BERT) fix this."
     },
     {
       "stage": "post",
       "question": "When would you still reach for Word2Vec over a transformer in 2026?",
       "options": [
-        "When dialog quality matters",
-        "When you need contextual disambiguation",
-        "Lightweight, on-device, domain-specific retrieval where a single row lookup is the latency budget",
-        "When inputs are very long"
+        "When fluent multi-turn dialog generation is the main product requirement",
+        "When you need contextual disambiguation of words like 'bank' in a sentence",
+        "Lightweight, on-device retrieval where one row lookup fits the latency budget",
+        "When inputs are very long and need attention across the whole document"
       ],
       "correct": 2,
       "explanation": "Word2Vec wins on tiny latency budgets, on-device inference, or fast domain-specific training."
@@ -90,12 +90,12 @@
       "stage": "post",
       "question": "What enables the famous analogy 'king - man + woman ~ queen'?",
       "options": [
-        "Skip-gram trains on royal vocabularies",
-        "Vector arithmetic captures linear directions like 'royal' that transfer across genders",
-        "The model encodes royalty as a flag bit",
-        "Cosine similarity is invariant to gender"
+        "Linear directions like 'royal' and gender are captured in vector offsets",
+        "The model reserves a flag dimension that marks royalty for each word",
+        "Skip-gram is trained on a dedicated corpus of royalty vocabulary lists",
+        "Cosine similarity ignores gender since it normalizes vector length away"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Directions in embedding space encode relational features, so adding/subtracting moves systematically."
     }
   ]

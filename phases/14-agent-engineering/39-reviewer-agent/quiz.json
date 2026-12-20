@@ -6,12 +6,12 @@
       "stage": "pre",
       "question": "Why cannot the builder reliably grade its own work?",
       "options": [
-        "It runs out of tokens",
-        "The model rejects self-grading",
-        "Acceptance is necessary but not sufficient; problem-fit, scope discipline, documented assumptions, and handoff readiness need a different role with different inputs",
-        "It loses authentication"
+        "Passing acceptance is not enough; problem-fit, scope, assumptions, and handoff need a different role",
+        "The model rejects self-grading, because providers block prompts that ask it to score its output",
+        "It loses authentication to the repo after each commit, so it cannot read what it wrote back",
+        "It runs out of tokens before it can reread its own diff, the rule set, and the full task history"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "The gap between builder and reviewer is where reliability lives; acceptance only proves a weaker version."
     },
     {
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What does role separation require?",
       "options": [
-        "A different system prompt and different inputs; the same model can play both roles if posture changes and the reviewer has no write access to the diff",
-        "A different model",
-        "A new account",
-        "Different physical hardware"
+        "A different prompt and inputs; one model can play both roles if the reviewer cannot write the diff",
+        "A different model vendor for the reviewer, since two roles on one model share all blind spots",
+        "A new account with separate billing for the reviewer",
+        "Different physical hardware for the reviewer"
       ],
       "correct": 0,
       "explanation": "Discipline is in posture and inputs, not in the model identity."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does Cloudflare's 2026 review architecture look like?",
       "options": [
-        "Round-robin two reviewers",
-        "Up to seven specialist reviewers in parallel under a Review Coordinator that deduplicates findings; top-tier model only for the coordinator, cheaper tiers for specialists",
-        "One big reviewer",
-        "Single sequential LLM"
+        "One big reviewer on the top-tier model that reads the full diff and all rules at once",
+        "Up to seven specialist reviewers in parallel under a coordinator that deduplicates findings",
+        "A single sequential LLM pass that checks each concern one after another and merges at the end",
+        "Round-robin between two reviewers, each handling every other pull request in sequence"
       ],
       "correct": 1,
       "explanation": "Cloudflare ran 131,246 review runs in 30 days using specialist + coordinator architecture."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What is a calibration set?",
       "options": [
-        "A new training corpus",
-        "10-20 historical task close-outs with known correct verdicts; rerun on every prompt change; if reviewer agreement falls below 80%, fix the rubric before shipping",
+        "A new training corpus built from the reviewer's past comments and the final verdicts",
+        "10-20 closed tasks with known verdicts, rerun on each prompt change; fix the rubric below 80%",
         "An A/B test fixture",
-        "A vector index"
+        "A vector index of past reviews that the reviewer queries to retrieve similar findings"
       ],
       "correct": 1,
       "explanation": "Calibration sets keep the reviewer honest; if agreement drifts you fix the rubric, not the data."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Where does the reviewer's report integrate with the rest of the workbench?",
       "options": [
-        "It replaces verification",
-        "It only goes to the manager",
-        "It bundles into the handoff packet (Lesson 40); human review starts from the report, not from a blank page",
-        "It overrides the gate"
+        "It replaces verification, so the gate is skipped whenever the reviewer approves the diff",
+        "It only goes to the manager, who forwards the relevant pieces to each engineer by email",
+        "It goes into the handoff packet (Lesson 40); human review starts from the report, not a blank page",
+        "It overrides the gate, so a passing report can ship a task that failed verification"
       ],
       "correct": 2,
       "explanation": "The review report feeds the handoff so the next session and the human reviewer start from a written verdict."

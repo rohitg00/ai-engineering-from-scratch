@@ -38,6 +38,7 @@
   var CSS = [
     '.theme-toggle[data-theme-menu] svg{display:block}',
     '.theme-menu{position:fixed;z-index:1000;width:208px;background:var(--modal-bg,var(--bg,#fafaf5));border:1px solid var(--rule,rgba(26,26,26,.32));box-shadow:var(--shadow-hard,3px 3px 0 #1a1a1a);font-family:var(--font-mono,ui-monospace,monospace);opacity:1;transform:translateY(0);transition:opacity 180ms cubic-bezier(.23,1,.32,1),transform 180ms cubic-bezier(.23,1,.32,1)}',
+    '.theme-menu{max-width:calc(100vw - 16px);overflow-y:auto;overscroll-behavior:contain}',
     '.theme-menu[hidden]{display:none}',
     '@starting-style{.theme-menu{opacity:0;transform:translateY(-4px)}.theme-menu[data-side="top"]{transform:translateY(4px)}}',
     '.theme-menu-head{margin:0;padding:12px 14px 8px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute,#7a7a78);border-bottom:1px solid var(--rule-soft,rgba(26,26,26,.16))}',
@@ -151,16 +152,25 @@
 
     function place() {
       var r = button.getBoundingClientRect();
+      var nav = button.closest('.header-nav');
+      var bounds = nav && nav.getBoundingClientRect();
+      if (bounds && (r.top >= bounds.bottom || r.bottom <= bounds.top)) {
+        setOpen(false, false);
+        return;
+      }
       var w = panel.offsetWidth;
-      var h = panel.offsetHeight;
+      var h = panel.scrollHeight + panel.offsetHeight - panel.clientHeight;
       var vw = root.innerWidth || html.clientWidth;
       var vh = root.innerHeight || html.clientHeight;
       var rtl = (html.getAttribute('dir') || '').toLowerCase() === 'rtl';
       var left = Math.min(Math.max(8, rtl ? r.left : r.right - w), vw - w - 8);
-      var top = r.bottom + 8;
-      var above = top + h > vh - 8 && r.top - h - 8 >= 8;
-      if (above) top = r.top - h - 8;
+      var spaceAbove = r.top - 16;
+      var spaceBelow = vh - r.bottom - 16;
+      var above = h > spaceBelow && spaceAbove > spaceBelow;
+      var height = Math.min(h, above ? spaceAbove : spaceBelow);
+      var top = above ? r.top - height - 8 : r.bottom + 8;
       panel.setAttribute('data-side', above ? 'top' : 'bottom');
+      panel.style.maxHeight = Math.floor(height) + 'px';
       panel.style.left = Math.round(left) + 'px';
       panel.style.top = Math.round(top) + 'px';
     }
@@ -172,7 +182,7 @@
       if (next) {
         emit('aifs:overlayopen', { source: 'theme-menu' });
         place();
-        if (moveFocus) {
+        if (open && moveFocus) {
           var current = items.filter(function (item) { return item.getAttribute('aria-checked') === 'true'; })[0] || items[0];
           current.focus();
         }

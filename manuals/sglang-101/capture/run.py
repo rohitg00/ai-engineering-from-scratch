@@ -16,7 +16,7 @@ MODEL = "mlx-community/Qwen3-0.6B-4bit"
 PORT = 30000
 BASE = f"http://127.0.0.1:{PORT}"
 PYTHON = sys.executable
-COMMON = ["--model-path", MODEL, "--disable-cuda-graph", "--host", "127.0.0.1", "--port", str(PORT), "--enable-cache-report", "--enable-metrics", "--mem-fraction-static", "0.4"]
+COMMON = ["--model-path", MODEL, "--disable-decode-cuda-graph", "--disable-prefill-cuda-graph", "--host", "127.0.0.1", "--port", str(PORT), "--enable-cache-report", "--enable-metrics", "--mem-fraction-static", "0.4"]
 
 
 def bench(name, *args):
@@ -118,8 +118,8 @@ def missing_requirement():
         import sglang
     except ImportError as error:
         return f"SGLang with the MLX extra is not installed ({error.name})"
-    if sglang.__version__ != "0.5.22":
-        return f"needs SGLang 0.5.22, found {sglang.__version__}"
+    if sglang.__version__ != "1.0.0":
+        return f"needs SGLang 1.0.0, found {sglang.__version__}"
     if not shutil.which("sglang"):
         return "the sglang command is not on PATH"
     return None

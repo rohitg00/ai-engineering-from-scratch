@@ -1,0 +1,49 @@
+{
+  "as_of": "2026-12-13",
+  "justification": {
+    "goal": "consistent-claims-format",
+    "prompting_result": "0.71 rubric with 5-shot prompt",
+    "retrieval_result": "0.74 rubric with Knowledge Base context"
+  },
+  "candidate": "3",
+  "previous_version": "2",
+  "versions": [
+    {
+      "version": "2",
+      "base_model": "base-text-model-v1",
+      "adapter_uri": "s3://example-models/claims/lora-v2/",
+      "adapter_sha256": "9f2c",
+      "dataset_version": "claims-train-2026-10",
+      "dataset_pii_reviewed": true,
+      "eval_report": "s3://example-models/claims/eval-v2.json",
+      "eval_score": 0.84,
+      "approval": "Approved"
+    },
+    {
+      "version": "3",
+      "base_model": "base-text-model-v1",
+      "adapter_uri": "s3://example-models/claims/lora-v3/",
+      "adapter_sha256": "41ab",
+      "dataset_version": "claims-train-2026-12",
+      "dataset_pii_reviewed": true,
+      "eval_report": "s3://example-models/claims/eval-v3.json",
+      "eval_score": 0.86,
+      "approval": "PendingManualApproval"
+    }
+  ],
+  "gate": {
+    "baseline_score": 0.84,
+    "tolerance": 0.01
+  },
+  "rollout": {
+    "strategy": "canary",
+    "canary_percent": 10,
+    "alarms": [
+      "error-rate",
+      "p95-latency",
+      "online-quality"
+    ]
+  },
+  "base_model_retirement": "2027-09-30",
+  "migration_owner": "ml-platform-team"
+}

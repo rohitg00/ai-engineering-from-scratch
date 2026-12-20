@@ -2,17 +2,17 @@
 
 > The manual ranks its sources by authority, and this page lists every external source the sections cite, with the sections that use each one.
 
-The ranks match [how this manual was made](#s-ref-how-this-manual-was-made). When two sources disagree, the higher one wins and the section says so. The SGLang source files each section used are recorded in the manual source and checked by the audit. They are not listed here. Every page below was read on 2026-10-16. The studies and reports added for the research update were read on 2026-10-22.
+The ranks match [how this manual was made](#s-ref-how-this-manual-was-made). When two sources disagree, the higher one wins and the section says so. The SGLang source files each section used are recorded in the manual source and checked by the audit. They are not listed here. Every page below was read on 2026-10-16, except the SGLang v1.0.0 release notes and the 1.0.0 source, which we checked on 2026-12-05. The studies and reports added for the research update were read on 2026-10-22.
 
 ## The ranked sources
 
 | Rank | Source | What the manual takes from it | Source key |
 |---|---|---|---|
-| 1 | the SGLang source at the tag, `baa9befa` | every default and every mechanism | the source files of each section, in the manual source |
+| 1 | the SGLang source at the tag, `168f85b3`, and the v1.0.0 release notes | every default and every mechanism | the source files of each section, in the manual source |
 | 2 | the captured runs [on the Mac](manuals/sglang-101/capture/out) and [on the GPUs](manuals/sglang-101/capture/gpu) | every listing and every number marked as measured | the capture file name |
 | 3 | SGLang issues and pull requests | incidents and the design history of each feature | `issue` and its number |
 | 4 | papers | the original design of RadixAttention and the methods SGLang implements | `paper` and a title |
-| 5 | the SGLang documentation at the tag | documented behaviour, checked against the code | `docs` and a heading |
+| 5 | the SGLang documentation at the tag `v1.0.0` | documented behaviour, checked against the code | `docs` and a heading |
 | 6 | independent field reports | GPUs and scales that this manual could not run | `field`, the author, and the month |
 | 7 | SGLang team and vendor reports | claims, always labeled as the claim of the author | `team` or the vendor, and the month |
 
@@ -20,10 +20,13 @@ The ranks match [how this manual was made](#s-ref-how-this-manual-was-made). Whe
 
 | Source | Used in |
 |---|---|
-| SGLang 0.5.22, tag `v0.5.22`, commit `baa9befa381511cd4d56f83980951e5a45fffc6d`, [github.com/sgl-project/sglang](https://github.com/sgl-project/sglang) | every section |
+| SGLang 1.0.0, tag `v1.0.0`, commit `168f85b3a1d85935da845cef2dd7fdd777329db1`, [github.com/sgl-project/sglang](https://github.com/sgl-project/sglang), with `sgl-router` 0.1.0 | every section |
+| The [SGLang v1.0.0 release notes](https://github.com/sgl-project/sglang/releases/tag/v1.0.0), 2026-12-04 | every section that names a change in 1.0 |
+| SGLang 0.5.22, tag `v0.5.22`, commit `baa9befa381511cd4d56f83980951e5a45fffc6d`, the version of the Mac, GB10, vLLM, Miles, and incident runs | every section with one of those runs |
 | Miles 0.1.2, tag `v0.1.2`, commit `a22fd824`, [github.com/radixark/miles](https://github.com/radixark/miles) | [7.2](#s-sglang-as-an-rl-rollout-engine) |
-| The capture kit and [its Mac runs](manuals/sglang-101/capture/out), recorded on 2026-10-16 | every section with a listing |
-| The GPU kit and [its runs](manuals/sglang-101/capture/gpu), recorded from 2026-10-16 to 2026-10-21 on an NVIDIA L4 node and a DGX Spark (GB10) | every section with a GPU measurement |
+| The capture kit and [its Mac runs](manuals/sglang-101/capture/out), recorded on SGLang 0.5.22 on 2026-10-16 | every section with a listing |
+| The GPU kit and [its runs](manuals/sglang-101/capture/gpu), recorded on SGLang 0.5.22 from 2026-10-16 to 2026-10-21 on an NVIDIA L4 node and a DGX Spark (GB10) | every section with a GB10 measurement, the vLLM comparison, and the L4 incidents |
+| The GPU kit on the same L4 node, recorded again on SGLang 1.0.0 on 2026-12-05 and 2026-12-06 | every section with an L4 measurement |
 | The Miles image `radixark/miles:latest` at Miles commit `08752a12`, with SGLang 0.5.22.dev46+g7b6993a | [7.2](#s-sglang-as-an-rl-rollout-engine) |
 
 ## Rank 3: pull requests

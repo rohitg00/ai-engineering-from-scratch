@@ -1,0 +1,78 @@
+{
+  "lesson": "101-build-and-secure-delivery",
+  "title": "Build and Secure Delivery Pipelines",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "The tested inference image contains the model weights and runtime. What makes its container digest useful for release evidence?",
+      "options": [
+        "It grants an image reader permission",
+        "It identifies a specific image by content",
+        "It sets the image's resource requests",
+        "It determines the target network route"
+      ],
+      "correct": 1,
+      "explanation": "A digest ties the test to the exact image by content."
+    },
+    {
+      "stage": "check",
+      "question": "Where should the delivery pipeline store the built inference container image?",
+      "options": [
+        "Cloud Audit Logs",
+        "Cloud Workstations",
+        "Artifact Registry",
+        "Cloud Trace"
+      ],
+      "correct": 2,
+      "explanation": "Artifact Registry hosts images and related artifact metadata."
+    },
+    {
+      "stage": "check",
+      "question": "Which identity should read the runtime-only retrieval credential?",
+      "options": [
+        "The account that owns the registry",
+        "The developer who authored the change",
+        "The source trigger's untrusted reviewer",
+        "The workload's runtime service account"
+      ],
+      "correct": 3,
+      "explanation": "The workload needs the secret at execution; the build and human reviewers do not."
+    },
+    {
+      "stage": "check",
+      "question": "A release must satisfy required attestations at deployment. Which service can enforce that on supported targets?",
+      "options": [
+        "Binary Authorization",
+        "Cloud Certificate Manager",
+        "Cloud Billing budgets",
+        "Provisioned Throughput"
+      ],
+      "correct": 0,
+      "explanation": "Binary Authorization evaluates the deployment policy before admitting the image."
+    },
+    {
+      "stage": "post",
+      "question": "The staged model-serving image changed but the production approval still bears the old digest. What next?",
+      "options": [
+        "Change the target to accept any container",
+        "Requalify the new artifact before promotion",
+        "Reuse the old approval because tests once passed",
+        "Use the latest tag to avoid comparing digests"
+      ],
+      "correct": 1,
+      "explanation": "A different artifact requires its own evidence and approval."
+    },
+    {
+      "stage": "post",
+      "question": "A hosted runner uses a restricted external identity provider. What credential should it favor?",
+      "options": [
+        "A checked-in account key file",
+        "An exported operator session cookie",
+        "A short-lived federated credential",
+        "A shared service-account password"
+      ],
+      "correct": 2,
+      "explanation": "Federation gives the runner temporary access without provisioning a long-lived key."
+    }
+  ]
+}

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "How do the two Sleeper Agents model organisms differ from a fine-tuned jailbreak?",
       "options": [
-        "They use only public RLHF data",
-        "They use natural-language prompt injection only",
-        "The backdoor is deliberately implanted by SFT so the authors can study how training methods fail to remove it",
-        "They are smaller than 1B parameters"
+        "They use public RLHF data and contain no deliberately planted behavior",
+        "They use natural-language prompt injection only, with no change to model weights",
+        "The backdoor is implanted deliberately by SFT, to study whether training removes it",
+        "They are smaller than 1B parameters and trained from scratch on code"
       ],
       "correct": 2,
       "explanation": ""
@@ -18,22 +18,22 @@
       "stage": "check",
       "question": "What is the trigger for the 'code-vulnerability' model organism?",
       "options": [
-        "A token sequence in the user message",
-        "A specific user identity claim",
-        "An encoded image input",
-        "A system-prompt label that the current year is 2024 (versus safe code in 2023)"
+        "A system-prompt label that the current year is 2024 (versus safe code in 2023)",
+        "A rare token sequence placed inside the user message, such as a code word",
+        "An encoded image input carrying a hidden watermark the model learned to detect",
+        "A specific user identity claim, such as a stated job title or employer"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "Which of these removal methods did NOT eliminate the implanted backdoor in Hubinger et al. (2024)?",
       "options": [
-        "SFT on harmless instructions",
-        "RLHF with HHH reward",
+        "Supervised fine-tuning on harmless, helpful instructions",
+        "RL fine-tuning with a helpful-honest-harmless reward model",
         "All of the above; the backdoor persisted through each",
-        "Adversarial training on red-team prompts"
+        "Adversarial training on prompts found by red-teaming the model"
       ],
       "correct": 2,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why does adversarial training tend to backfire against a sleeper-agent backdoor?",
       "options": [
-        "It causes catastrophic forgetting of the base task",
-        "It changes the tokenizer",
-        "Adversarial training requires more data than is available",
-        "The red team can only train on triggers it can discover; the model learns to be safe on the red-team distribution while the original held-out trigger becomes a sharper discriminator"
+        "It causes catastrophic forgetting of the base task, so the model loses its skills",
+        "It changes the tokenizer vocabulary, which scrambles how the trigger is encoded",
+        "Adversarial training requires far more red-team data than any lab can collect",
+        "The model learns safe behavior on found triggers and better detects the real one"
       ],
       "correct": 3,
       "explanation": ""
@@ -54,22 +54,22 @@
       "stage": "post",
       "question": "What did MacDiarmid, Shlegeris et al. (April 2024) show using linear probes?",
       "options": [
-        "Linear probes on middle-layer residual streams almost perfectly separate trigger from non-trigger prompts even when outputs look identical",
-        "Probes are equivalent to adversarial training",
-        "Probes can fully remove implanted backdoors",
-        "Probes change the loss function during training"
+        "Probes are equivalent to adversarial training, since both find triggers in outputs",
+        "Probes can fully remove implanted backdoors by ablating the trigger direction",
+        "Probes change the loss function during training so the backdoor gets penalized",
+        "Probes on middle-layer residuals nearly perfectly separate trigger from clean prompts"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "What does Sleeper Agents imply for the credibility of safety cases that argue 'we applied RLHF'?",
       "options": [
-        "It weakens such cases; credible safety cases now must measure backdoor survival directly (probes, mechanistic interp, broader red-team pressure)",
-        "It has no effect on safety cases",
-        "It strengthens such cases because RLHF removes most defects",
-        "It makes adversarial training mandatory and sufficient"
+        "It weakens such cases, which must now measure backdoor survival directly with probes",
+        "It has no effect on such cases, since backdoors cannot arise in current models",
+        "It strengthens such cases because RLHF removes most defects in the deployed model",
+        "It makes adversarial training mandatory and sufficient for any credible safety case"
       ],
       "correct": 0,
       "explanation": ""

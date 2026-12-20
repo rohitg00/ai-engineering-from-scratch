@@ -1,0 +1,79 @@
+{
+  "lesson": "242-threat-detection-and-findings",
+  "title": "Threat Detection and Findings",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which service finds sensitive data such as personal information in S3 buckets?",
+      "options": [
+        "Amazon Inspector",
+        "AWS Shield Advanced",
+        "Amazon Macie",
+        "Amazon Detective"
+      ],
+      "correct": 2,
+      "explanation": "Macie discovers and reports sensitive data in S3; the other services focus on vulnerabilities, investigation, or DDoS."
+    },
+    {
+      "stage": "check",
+      "question": "Why is a suppression rule that matches only a finding type risky?",
+      "options": [
+        "It stops GuardDuty from reading flow logs",
+        "It deletes findings from every member account",
+        "It lowers the severity of each matched finding",
+        "It archives that finding on every resource"
+      ],
+      "correct": 3,
+      "explanation": "Without a resource scope, the rule silences the behavior everywhere, including resources you did not intend to exclude."
+    },
+    {
+      "stage": "check",
+      "question": "Where should findings be routed to SNS, tickets, or Lambda by severity?",
+      "options": [
+        "Amazon EventBridge rules",
+        "CloudTrail event selectors",
+        "AWS Config rules",
+        "IAM Access Analyzer"
+      ],
+      "correct": 0,
+      "explanation": "Detection services emit findings as events, and EventBridge rules match fields such as severity to send them to targets."
+    },
+    {
+      "stage": "check",
+      "question": "What account pattern keeps detection consistent across an organization?",
+      "options": [
+        "A separate trail in every member account",
+        "Manual enablement by each workload team",
+        "A delegated administrator security account",
+        "The management account for daily triage"
+      ],
+      "correct": 2,
+      "explanation": "A delegated administrator enrolls members and centralizes findings while keeping daily work out of the management account."
+    },
+    {
+      "stage": "post",
+      "question": "Two instances report the same finding type. How should deduplication treat them?",
+      "options": [
+        "Merge them into one finding by type",
+        "Keep both, because the resources differ",
+        "Suppress both until a third arrives",
+        "Keep only the earlier of the two"
+      ],
+      "correct": 1,
+      "explanation": "Deduplication groups by type and resource; two resources with the same finding are two separate problems."
+    },
+    {
+      "stage": "post",
+      "question": "Which service helps an analyst explore entities related to a GuardDuty finding?",
+      "options": [
+        "AWS Firewall Manager",
+        "Amazon Detective",
+        "AWS Audit Manager",
+        "Amazon Macie"
+      ],
+      "correct": 1,
+      "explanation": "Detective links related activity and entities to support investigation of a finding."
+    }
+  ]
+}

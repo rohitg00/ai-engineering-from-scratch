@@ -1,0 +1,228 @@
+{
+  "id": "google-pde",
+  "slug": "pde",
+  "examCode": "PDE",
+  "credential": "Google Cloud Professional Data Engineer",
+  "shortName": "Professional Data Engineer",
+  "level": "Professional",
+  "accent": "blue",
+  "summary": "Design governed data systems through model training, online features, inference analytics, and a rehearsed retrieval data release.",
+  "audience": "Data engineers and platform practitioners designing, building, and operating data workloads on Google Cloud.",
+  "recommendedExperience": [
+    "Google recommends 3+ years of industry experience, including 1+ years designing and managing solutions using Google Cloud",
+    "There are no formal prerequisites"
+  ],
+  "exam": {
+    "items": 50,
+    "questionCount": "40–50",
+    "timeLimitMinutes": 120,
+    "feeUsd": 200,
+    "languages": [
+      "English",
+      "Japanese"
+    ],
+    "validityMonths": 24,
+    "format": "Multiple-choice and multiple-select (40–50 questions)",
+    "delivery": "Online-proctored or onsite-proctored at a testing center",
+    "guideVersion": "v4.2 Professional Data Engineer standard exam guide (English PDF)",
+    "effective": "Verified December 13, 2026",
+    "officialGuideUrl": "https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf"
+  },
+  "domains": [
+    {
+      "id": "design",
+      "name": "Designing data processing systems",
+      "weight": 22,
+      "objectives": [
+        "Design for security and compliance",
+        "Design for reliability and fidelity",
+        "Design for flexibility and portability",
+        "Design data migrations"
+      ]
+    },
+    {
+      "id": "ingest",
+      "name": "Ingesting and processing the data",
+      "weight": 25,
+      "objectives": [
+        "Plan the data pipelines",
+        "Build the pipelines",
+        "Deploy and operationalize the pipelines"
+      ]
+    },
+    {
+      "id": "store",
+      "name": "Storing the data",
+      "weight": 20,
+      "objectives": [
+        "Select storage systems",
+        "Plan for using a data warehouse",
+        "Use a data lake",
+        "Design for a data platform"
+      ]
+    },
+    {
+      "id": "analyze",
+      "name": "Preparing and using data for analysis",
+      "weight": 15,
+      "objectives": [
+        "Prepare data for visualization",
+        "Prepare data for AI and ML",
+        "Share data"
+      ]
+    },
+    {
+      "id": "operate",
+      "name": "Maintaining and automating data workloads",
+      "weight": 18,
+      "objectives": [
+        "Optimize resources",
+        "Design automation and repeatability",
+        "Organize workloads based on business requirements",
+        "Monitor and troubleshoot processes",
+        "Maintain awareness of failures and mitigate impact"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/google/lessons/120-data-system-design",
+      "domains": [
+        "design"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/121-data-migration-validation",
+      "domains": [
+        "design"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/122-batch-data-pipelines",
+      "domains": [
+        "ingest"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/123-streaming-data-pipelines",
+      "domains": [
+        "ingest"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/124-data-storage-selection",
+      "domains": [
+        "store"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/125-warehouse-and-lake-design",
+      "domains": [
+        "store"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/126-analytics-and-data-sharing",
+      "domains": [
+        "analyze"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/127-data-for-ml-and-rag",
+      "domains": [
+        "analyze"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/128-data-workload-operations",
+      "domains": [
+        "operate"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/139-data-platform-capstone",
+      "domains": [
+        "design",
+        "ingest",
+        "store",
+        "analyze",
+        "operate"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [
+    {
+      "path": "certifications/google/lessons/42-storage-and-data-solutions",
+      "label": "Cloud storage and data services",
+      "reason": "Review Google Cloud service families and staging locations"
+    },
+    {
+      "path": "certifications/google/lessons/03-grounding-and-retrieval",
+      "label": "Grounding and retrieval",
+      "reason": "Connect document preparation to evidence-based answers"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "google-pde-diagnostic",
+      "path": "certifications/google/assessments/pde/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Professional Data Engineer Diagnostic",
+      "timeLimitMinutes": 25
+    },
+    {
+      "id": "google-pde-mock-01",
+      "path": "certifications/google/assessments/pde/mock-01.json",
+      "kind": "mock",
+      "title": "Professional Data Engineer Full Mock",
+      "timeLimitMinutes": 120
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "pde-14-day",
+      "label": "14-day focused plan",
+      "durationDays": 14,
+      "hoursPerWeek": 10,
+      "milestones": [
+        "Days 1–3: diagnostic, platform design, and migration (120–121)",
+        "Days 4–6: batch and streaming (122–123)",
+        "Days 7–9: storage, warehouse, and lake (124–125)",
+        "Days 10–12: analytics, ML and RAG, and operations (126–128)",
+        "Days 13–14: release rehearsal (139), full mock, and review"
+      ]
+    },
+    {
+      "id": "pde-28-day",
+      "label": "28-day steady plan",
+      "durationDays": 28,
+      "hoursPerWeek": 5,
+      "milestones": [
+        "Week 1: diagnostic and design (120–121)",
+        "Week 2: ingestion and storage (122–125)",
+        "Week 3: analytics, ML and RAG, and operations (126–128)",
+        "Week 4: release rehearsal (139), timed mock, and remediation"
+      ]
+    }
+  ]
+}

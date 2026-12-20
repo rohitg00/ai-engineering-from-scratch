@@ -1,0 +1,79 @@
+{
+  "lesson": "221-delivery-pipelines",
+  "title": "Delivery Pipelines Across Accounts",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which service coordinates stages in a release?",
+      "options": [
+        "CloudWatch",
+        "CodePipeline",
+        "CodeArtifact",
+        "CodeBuild"
+      ],
+      "correct": 1,
+      "explanation": "CodePipeline orchestrates a release, while a build or deploy action performs the work."
+    },
+    {
+      "stage": "check",
+      "question": "Who should hold narrowly scoped production update rights?",
+      "options": [
+        "The target deployment role",
+        "The unit test report writers",
+        "Every user in the tooling account",
+        "The source repository readers"
+      ],
+      "correct": 0,
+      "explanation": "Production mutation belongs to the scoped target principal, not every actor participating in a build."
+    },
+    {
+      "stage": "check",
+      "question": "S3 read works but a KMS-encrypted object cannot be opened. What remains?",
+      "options": [
+        "Check authorization to use the key",
+        "Add another stage with the same role",
+        "Increase the pipeline action timeout",
+        "Move approval before the source stage"
+      ],
+      "correct": 0,
+      "explanation": "S3 read is distinct from cryptographic key authorization for a protected artifact."
+    },
+    {
+      "stage": "check",
+      "question": "Where does manual promotion approval belong?",
+      "options": [
+        "Inside the build dependency cache",
+        "After validation, before production",
+        "Before collecting build test evidence",
+        "After production traffic fully shifts"
+      ],
+      "correct": 1,
+      "explanation": "This placement lets approval attest to collected evidence before the production exposure."
+    },
+    {
+      "stage": "post",
+      "question": "What should every stage move after validation?",
+      "options": [
+        "A fresh build of the release branch",
+        "The latest registry tag at runtime",
+        "The same immutable release artifact",
+        "The test job's install directory"
+      ],
+      "correct": 2,
+      "explanation": "Rebuilding or resolving mutable references can change the validated release artifact."
+    },
+    {
+      "stage": "post",
+      "question": "A target role grants update access but the pipeline cannot assume it. What should you inspect?",
+      "options": [
+        "The artifact revision's test count",
+        "The CodeBuild report retention policy",
+        "The production alarm description",
+        "The target role trust relationship"
+      ],
+      "correct": 3,
+      "explanation": "API rights do not replace trust and assume-role permission on the cross-account call."
+    }
+  ]
+}

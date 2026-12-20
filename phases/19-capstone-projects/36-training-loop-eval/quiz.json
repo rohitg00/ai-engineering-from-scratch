@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why must the target tensor be the input tensor shifted by one position?",
       "options": [
-        "Cross entropy needs identical tensors",
-        "It speeds up the optimizer",
-        "It is required by AdamW",
-        "Next token prediction is the training objective: at every position the model predicts the token that comes next; forgetting the shift trains the model to predict itself, which learns nothing useful"
+        "Cross entropy needs identical tensors, and a shift makes the dtypes match",
+        "It speeds up the optimizer by halving the number of gradient updates per epoch",
+        "It is required by AdamW so that weight decay applies to the target tensor",
+        "Training predicts the next token; without the shift the model copies the input"
       ],
       "correct": 3,
       "explanation": "Input is tokens 0..T-1; target is tokens 1..T; loss is computed on the flattened (batch*seq, vocab) and (batch*seq,) shapes."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What does evaluate_model do that the training step does not?",
       "options": [
-        "It runs a fixed number of validation batches under no_grad and with dropout disabled, returning a reproducible mean loss",
-        "It changes the model weights",
-        "It computes gradients twice",
-        "It runs the optimizer"
+        "It runs fixed validation batches with no_grad and dropout off",
+        "It changes the model weights using the validation loss each batch",
+        "It computes gradients twice, once for each half of the batch",
+        "It runs the optimizer on a held-out copy of the model weights"
       ],
       "correct": 0,
       "explanation": "Held out evaluation needs no gradients, no dropout, and a fixed slice of validation data to be reproducible across runs."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Which AdamW parameters get weight decay?",
       "options": [
-        "Matrix-shaped tensors (linear weights, embedding tables) receive weight decay; scale, shift, and bias tensors receive zero decay",
-        "Only the LayerNorm scales",
-        "Every parameter equally",
-        "Only the LM head"
+        "Matrix-shaped tensors get decay; scales, shifts, and biases get none",
+        "The LayerNorm scales and shifts, to keep activations in range",
+        "Every parameter equally, including all biases and the scale vectors",
+        "Only the LM head, since it holds the largest output projection matrix"
       ],
       "correct": 0,
       "explanation": "Putting decay on a LayerNorm scale drives the scale to zero and breaks normalization; the split is a standard production pattern."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What shape does the warmup-plus-cosine schedule trace from step 0 to the final step?",
       "options": [
-        "Step function",
-        "Constant",
-        "Linear ramp from zero to max over warmup_steps, then cosine decay from max to min_lr over the remaining steps",
-        "Exponential growth"
+        "Step function that halves the rate at fixed intervals of steps",
+        "Constant at the peak rate for the whole run, with no ramp or decay",
+        "Linear ramp to max over warmup_steps, then cosine decay to min_lr",
+        "Exponential growth from min_lr up to max over the full run"
       ],
       "correct": 2,
       "explanation": "Warmup populates optimizer state; cosine decay tapers the step size so the final phase fine-tunes the weights."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Why clip gradient norm before optimizer.step()?",
       "options": [
-        "It removes the warmup requirement",
-        "A bad batch can produce a huge gradient that wipes out hours of training; clipping to max_norm=1.0 keeps the optimizer in a safe range without distorting normal updates",
-        "It accelerates the matmul",
-        "It reduces memory usage"
+        "It removes the warmup requirement for large peak learning rates",
+        "A bad batch can spike the gradient; clipping bounds the update",
+        "It accelerates the matmul by keeping activations in small ranges",
+        "It reduces memory usage by freeing gradients of clipped layers"
       ],
       "correct": 1,
       "explanation": "Gradient clipping is the cheapest insurance against divergence; one is the default that survives most setups."
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "Why log per step records as JSONL instead of pickled state?",
       "options": [
-        "JSONL is required by the optimizer",
-        "JSONL trains faster",
-        "JSONL records are durable across refactors, greppable, plottable in thirty lines, and survive crashes; pickled state ties you to the module layout that produced it",
-        "JSONL uses less GPU memory"
+        "JSONL is greppable and crash-safe; pickled state ties you to code layout",
+        "JSONL trains faster because each record parses outside the training loop",
+        "JSONL is required by the optimizer state loader to resume from a run",
+        "JSONL uses less GPU memory than pickled optimizer tensors do at step time"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Any crash leaves a readable artifact; resume reads the last step; tooling on top is trivial."
     }
   ]

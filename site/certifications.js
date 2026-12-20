@@ -158,15 +158,11 @@
   }
 
   function lessonReferenceHref(path, sourceTrack) {
-    var href = 'lesson?path=' + encodeURIComponent(path);
     if (sourceTrack) {
-      href += trackContainsLesson(sourceTrack, path)
-        ? '&track=' + encodeURIComponent(sourceTrack.id)
-        : '&fromTrack=' + encodeURIComponent(sourceTrack.id);
-      return href;
+      return window.AIFSLessonUrl(path, trackContainsLesson(sourceTrack, path) ? { track: sourceTrack.id } : { fromTrack: sourceTrack.id });
     }
     var containingTrack = tracks().find(function (track) { return trackContainsLesson(track, path); });
-    return href + (containingTrack ? '&track=' + encodeURIComponent(containingTrack.id) : '');
+    return window.AIFSLessonUrl(path, { track: containingTrack && containingTrack.id });
   }
 
   function renderInternalLessonReference(ref, sourceTrack) {
@@ -250,24 +246,21 @@
       { value: String(minutes(track)).match(/^\d+$/) ? minutes(track) + ' min' : minutes(track), label: 'Time limit' },
       { value: passing(track), label: 'Passing score', unpublished: unpublished(track, 'passingScorePublished') },
       { value: price(track), label: 'Exam fee' },
-      { value: examValue(track, ['format'], 'Closed book'), label: 'Format' },
       { value: examValue(track, ['validityMonths', 'validForMonths'], 'See provider'), label: 'Validity' },
+      { value: examValue(track, ['format'], 'Closed book'), label: 'Format' },
     ];
   }
 
-  function renderCardFacts(track, limit) {
-    return examFacts(track).filter(function (fact) { return !fact.unpublished; }).slice(0, limit || 3).map(function (fact) {
-      return '<div class="cert-card-fact"><strong>' + esc(factText(fact)) + '</strong><span class="cert-fact-label">' + esc(fact.label) + '</span></div>';
-    }).join('');
-  }
+  var programBadges = { 'aws-aif-c01': 'aws', 'claude-ccdv-f': 'claude', 'google-paa': 'google', 'mcpa-f': 'mcpa' };
 
   function renderTrackBadge(track) {
-    var badge = track && track.badge;
+    var local = programBadges[track.id];
+    if (local) return '<img class="cert-track-badge" src="logos/certifications/' + local + '.png" width="92" height="92" alt="">';
+    var badge = track.badge;
     if (!badge || !badge.imageUrl) return '';
     var width = Number(badge.width) || 600;
     var height = Number(badge.height) || width;
-    var shapeClass = badge.shape === 'square' ? ' cert-track-badge--square' : '';
-    return '<img class="cert-track-badge' + shapeClass + '" src="' + attr(badge.imageUrl) + '" width="' + width + '" height="' + height + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" aria-hidden="true">';
+    return '<img class="cert-track-badge" src="' + attr(badge.imageUrl) + '" width="' + width + '" height="' + height + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" aria-hidden="true">';
   }
 
   function accessNoticeHtml(program, includeAllLinks) {
@@ -310,10 +303,12 @@
     var label = program.shortName || program.name || 'this certification';
     var links = [];
     if (program.learnerGuidePath) {
-      links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.learnerGuidePath)) + '" target="_blank" rel="noopener" aria-label="' + attr('Learn ' + label + ' with an AI tutor on GitHub, opens in a new tab') + '">Learn with an AI tutor on GitHub ↗</a>');
+      var action = program.status === 'planned' ? 'Read the onboarding guide' : 'Study with a GitHub tutor';
+      var accessLabel = action + ' for ' + label + ' (opens in a new tab)';
+      links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.learnerGuidePath)) + '" target="_blank" rel="noopener" aria-label="' + attr(accessLabel) + '">' + action + ' ↗</a>');
     }
     if (program.tutorSkillPath) {
-      links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.tutorSkillPath)) + '" target="_blank" rel="noopener" aria-label="' + attr('Read the ' + label + ' tutor skill on GitHub, opens in a new tab') + '">Read the tutor skill ↗</a>');
+      links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.tutorSkillPath)) + '" target="_blank" rel="noopener" aria-label="' + attr('Read the tutor skill for ' + label + ' on GitHub (opens in a new tab)') + '">Read the tutor skill ↗</a>');
     }
     return links.length ? '<div class="cert-track-hero-actions cert-program-actions">' + links.join('') + '</div>' : '';
   }
@@ -329,23 +324,110 @@
     }).filter(Boolean).sort().pop() || '';
   }
 
-  function renderTrackCard(track, index) {
-    var domains = Array.isArray(track.domains) ? track.domains.length : 0;
-    var lessonCount = Array.isArray(track.lessons) ? track.lessons.length : 0;
-    var delay = Math.min(index * 30, 80);
-    var badge = renderTrackBadge(track);
-    return '<a class="cert-track-card cert-catalog-arrival" style="--cert-arrival-delay:' + delay + 'ms" href="certification?id=' + encodeURIComponent(track.id) + '">' +
-      '<div class="cert-card-top"><span class="cert-card-code">' + esc(track.examCode || track.shortName || track.slug) + '</span><span class="cert-status">' + esc(track.level || 'Study path') + '</span></div>' +
-      '<div class="cert-card-identity' + (badge ? ' has-badge' : '') + '"><h3>' + esc(track.credential || track.title || track.shortName || track.id) + '</h3>' + badge + '</div>' +
-      '<p>' + esc(track.summary || track.audience || 'A practical route through this certification blueprint.') + '</p>' +
-      '<div class="cert-card-facts">' + renderCardFacts(track, 3) + '</div>' +
-      '<div class="cert-card-footer"><span>' + countLabel(lessonCount, 'lesson', 'lessons') + ' · ' + countLabel(domains, 'domain', 'domains') + '</span><span>Open path →</span></div>' +
-    '</a>';
+  function programKey(program) {
+    return program.id.replace(/-certifications?$/, '');
+  }
+
+  function renderProgramButton(program) {
+    var key = programKey(program);
+    var count = tracks().filter(function (track) { return track.programId === program.id; }).length;
+    var name = program.shortName || program.name || program.id;
+    var label = name === 'Google Cloud' ? 'Google<span class="cert-cloud"> Cloud</span>' : esc(name);
+    var image = Object.values(programBadges).includes(key)
+      ? '<img src="logos/certifications/' + key + '.png" width="88" height="88" alt="">'
+      : '';
+    return '<button type="button" class="cert-badge" data-program="' + attr(key) + '" aria-pressed="false">' +
+      image + '<span>' + label + '</span>' +
+      '<small>' + countLabel(count, 'track', 'tracks') + '</small></button>';
+  }
+
+  function searchable(text) {
+    return text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function renderTrackRow(track, program) {
+    var title = track.credential || track.title || track.shortName || track.id;
+    var code = track.examCode || track.shortName || track.slug || '';
+    var words = searchable([
+      program.shortName, program.provider, title, code, code.replace(/-/g, ''), track.shortName, track.level,
+    ].join(' '));
+    var facts = [{ value: (track.lessons || []).length, label: 'Lessons' }].concat(examFacts(track).slice(0, 2));
+    return '<a class="cert-track-row" data-search="' + words + '" href="certification?id=' + encodeURIComponent(track.id) + '">' +
+      '<div><span class="cert-card-code">' + esc(code) + '</span>' +
+      (track.level ? '<span class="cert-level">' + esc(track.level) + '</span>' : '') +
+      '<h3>' + esc(title) + '</h3></div>' +
+      '<div class="cert-card-facts">' + facts.filter(function (fact) { return !fact.unpublished; }).map(function (fact) {
+        var value = String(fact.value).replace(/^(\d+) \(.*\)$/, '$1');
+        return '<div><strong>' + esc(value) + '</strong><span class="cert-fact-label">' + esc(fact.label) + '</span></div>';
+      }).join('') + '</div>' +
+      '<span class="cert-open">Open path <span aria-hidden="true">→</span></span></a>';
+  }
+
+  function bindCatalogFilters(index, mount, available) {
+    var search = document.getElementById('certTrackSearch');
+    var reset = document.getElementById('certReset');
+    var buttons = index.querySelectorAll('[data-program]');
+    var sections = mount.querySelectorAll('[data-program]');
+    var total = countLabel(tracks().length, 'track', 'tracks');
+    var selected = query('program');
+    if (!available.some(function (program) { return programKey(program) === selected; })) selected = '';
+    search.value = query('q');
+
+    function applyFilters() {
+      var terms = searchable(search.value).split(' ');
+      var hasQuery = !!search.value.trim();
+      var count = 0;
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', button.dataset.program === selected);
+      });
+      sections.forEach(function (section) {
+        var inProgram = !selected || section.dataset.program === selected;
+        var matches = 0;
+        section.querySelectorAll('[data-search]').forEach(function (row) {
+          row.hidden = !inProgram || !terms.every(function (term) {
+            return (' ' + row.dataset.search).includes(' ' + term);
+          });
+          if (!row.hidden) matches++;
+        });
+        section.hidden = !inProgram || (!matches && hasQuery);
+        count += matches;
+      });
+      reset.hidden = !selected && !hasQuery;
+      document.getElementById('certNoResults').hidden = count !== 0;
+      document.getElementById('certResultCount').textContent = reset.hidden ? total : count + ' of ' + total;
+    }
+
+    function update() {
+      applyFilters();
+      var params = new URLSearchParams(window.location.search);
+      if (selected) params.set('program', selected);
+      else params.delete('program');
+      if (search.value.trim()) params.set('q', search.value.trim());
+      else params.delete('q');
+      var suffix = params.toString();
+      try {
+        window.history.replaceState(window.history.state, '', window.location.pathname + (suffix ? '?' + suffix : '') + window.location.hash);
+      } catch (_) {}
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        selected = selected === button.dataset.program ? '' : button.dataset.program;
+        update();
+      });
+    });
+    search.addEventListener('input', update);
+    reset.addEventListener('click', function () {
+      selected = '';
+      search.value = '';
+      update();
+      focusWithoutScrolling(search);
+    });
+    document.getElementById('certFilters').hidden = false;
+    applyFilters();
   }
 
   function renderCatalog() {
-    var certs = data();
-    var summary = document.getElementById('certProgramSummary');
     var meta = document.getElementById('certProgramMeta');
     var mount = document.getElementById('certProgramSections');
     if (!mount) return;
@@ -353,41 +435,57 @@
     var available = programs().filter(function (program) {
       return tracks().some(function (track) { return track.programId === program.id; });
     });
-    if (!available.length) {
-      mount.innerHTML = '<div class="cert-container cert-section"><div class="cert-empty">Certification tracks are being assembled. Run <code>node site/build.js</code> after adding the program manifests.</div></div>';
-      if (summary) summary.textContent = 'The local certification catalog has not been generated yet.';
-      return;
-    }
-
+    if (!available.length) return;
+    var visiblePrograms = programs().filter(function (program) {
+      return program.status === 'planned' || available.indexOf(program) !== -1;
+    });
     var labels = joinLabels(available.map(function (program) { return program.shortName || program.name || program.id; }));
-    if (summary) summary.textContent = 'Free, independent, open-source preparation for AI engineering credentials. ' + labels + ' paths are available now, with more certification families coming next.';
     if (meta) {
       var verified = latestVerified(available);
       meta.innerHTML = metaChip(labels + ' available now') +
         metaChip(countLabel(tracks().length, 'role-based track', 'role-based tracks')) +
-        metaChip(countLabel(Object.keys(certs.lessonsByPath || {}).length, 'certification lesson', 'certification lessons')) +
+        metaChip(countLabel(Object.keys(data().lessonsByPath || {}).length, 'certification lesson', 'certification lessons')) +
         metaChip(verified ? 'Verified ' + formatDate(verified) : 'Versioned source material');
     }
     var notice = document.getElementById('certProgramNotice');
-    var disclaimed = available.filter(function (program) { return program.disclaimer; });
+    var disclaimed = visiblePrograms.filter(function (program) { return program.disclaimer; });
     if (notice && disclaimed.length) {
-      notice.innerHTML = '<strong>Independent preparation</strong>' + disclaimed.map(disclaimerParagraphsHtml).join('');
+      notice.innerHTML += disclaimed.map(function (program) {
+        return '<details><summary>' + esc(program.shortName || program.name) + ' exam and scoring notes</summary>' +
+          disclaimerParagraphsHtml(program) + '</details>';
+      }).join('');
     }
-
-    var cardIndex = 0;
-    mount.innerHTML = available.map(function (program) {
+    mount.innerHTML = visiblePrograms.map(function (program) {
       var headingId = 'certProgram-' + program.id;
       var access = accessNoticeHtml(program, true);
-      var cards = tracks().filter(function (track) { return track.programId === program.id; }).map(function (track) {
-        return renderTrackCard(track, cardIndex++);
+      var rows = tracks().filter(function (track) { return track.programId === program.id; }).map(function (track) {
+        return renderTrackRow(track, program);
       }).join('');
-      return '<section class="cert-container cert-section cert-program-section" aria-labelledby="' + attr(headingId) + '">' +
-        '<div class="cert-section-heading"><div><div class="cert-eyebrow">' + esc(program.provider || 'Certification program') + '</div><h2 id="' + attr(headingId) + '">' + esc(program.name || program.id) + '</h2></div><p>' + esc(program.summary || '') + '</p></div>' +
-        (access ? '<aside class="cert-access-notice" aria-label="' + attr((program.shortName || program.name || 'Certification') + ' official exam access') + '">' + access + '</aside>' : '') +
-        programLinksHtml(program) +
-        '<div class="cert-track-grid">' + cards + '</div>' +
+      var foundationPaths = program.sharedLessons || (program.status === 'planned' ? program.plannedLessons : null);
+      var foundations = Array.isArray(foundationPaths)
+        ? foundationPaths.map(findKnownLesson).filter(function (lesson) {
+          return lesson && lesson.programId === program.id;
+        }).map(function (lesson) {
+          return '<li><a href="lesson?path=' + encodeURIComponent(lesson.path) + '">' + esc(lesson.name) + '</a></li>';
+        }).join('') : '';
+      return '<section class="cert-container cert-program" data-program="' + attr(programKey(program)) + '" aria-labelledby="' + attr(headingId) + '">' +
+        '<h2 id="' + attr(headingId) + '">' + esc(program.shortName || program.name || program.id) + '</h2>' +
+        '<details class="cert-resources"' + (rows ? '' : ' open') + '><summary>' +
+          (foundations ? 'Foundations, guides &amp; tutor' : 'Exam guides and tutor') + '</summary>' +
+          '<div class="cert-resource-body"><p>' + esc(program.summary || '') + '</p>' + programLinksHtml(program) +
+          (foundations ? '<h3>Shared foundations</h3><ol>' + foundations + '</ol>' : '') +
+          (access ? '<aside class="cert-access-notice">' + access + '</aside>' : '') +
+          '</div></details>' + rows +
       '</section>';
     }).join('');
+
+    var index = document.getElementById('certTrackIndex');
+    if (index) {
+      index.innerHTML = '<div class="cert-eyebrow">Filter by program</div><div class="cert-badges">' +
+        available.map(renderProgramButton).join('') + '</div>';
+      index.hidden = false;
+      bindCatalogFilters(index, mount, available);
+    }
   }
 
   function completedLessons(track) {
@@ -485,18 +583,19 @@
     }) || refs[0];
     var firstPath = lessonRefPath(firstIncomplete);
 
-    hero.innerHTML = '<div class="cert-eyebrow">' + esc(track.examCode || track.shortName || 'CERTIFICATION TRACK') + '</div>' +
+    hero.innerHTML = renderTrackBadge(track) +
+      '<div class="cert-eyebrow">' + esc(track.level || track.shortName || 'CERTIFICATION TRACK') + '</div>' +
       '<h1>' + esc(track.credential || track.title || track.shortName || track.id) + '</h1>' +
       '<p class="cert-track-summary">' + esc(track.summary || track.audience || '') + '</p>' +
-      '<div class="cert-meta-row">' + examFacts(track).map(function (fact) {
-        return metaChip(fact.label + ': ' + factText(fact));
-      }).join('') + '</div>' +
       '<div class="cert-track-hero-actions">' +
-        (firstPath ? '<a class="cert-action" href="lesson?path=' + encodeURIComponent(firstPath) + '&track=' + encodeURIComponent(track.id) + '">' + (complete ? 'Continue path' : 'Start learning') + '</a>' : '') +
-        '<a class="cert-action secondary" href="#trackAssessments">Practice readiness</a>' +
-        (tutorUrl ? '<a class="cert-action secondary" href="' + attr(tutorUrl) + '" target="_blank" rel="noopener" aria-label="Learn with an AI tutor on GitHub (opens in a new tab)">Learn with an AI tutor on GitHub ↗</a>' : '') +
-        (track.exam && track.exam.officialGuideUrl ? '<a class="cert-action secondary" href="' + attr(track.exam.officialGuideUrl) + '" target="_blank" rel="noopener">Official exam guide</a>' : '') +
-      '</div>';
+        (firstPath ? '<a class="cert-action" href="' + window.AIFSLessonUrl(firstPath, { track: track.id }) + '">' + (complete ? 'Continue path' : 'Start learning') + '</a>' : '') +
+        '<a class="cert-action secondary" href="#trackAssessments">Practice exams</a>' +
+        (tutorUrl ? '<a class="cert-action secondary" href="' + attr(tutorUrl) + '" target="_blank" rel="noopener" aria-label="GitHub tutor (opens in a new tab)">GitHub tutor ↗</a>' : '') +
+        (track.exam && track.exam.officialGuideUrl ? '<a class="cert-action secondary" href="' + attr(track.exam.officialGuideUrl) + '" target="_blank" rel="noopener">Exam guide ↗</a>' : '') +
+      '</div>' +
+      '<div class="cert-exam-facts">' + examFacts(track).map(function (fact) {
+        return '<span>' + esc(fact.label + ': ' + factText(fact)) + '</span>';
+      }).join('') + '</div>';
 
     renderAccessNotice('trackAccessNotice', program, false);
     renderProgramNotice('trackProgramNotice', program, 'Independent preparation');
@@ -559,7 +658,7 @@
         '<div class="cert-lesson-num">' + String(index + 1).padStart(2, '0') + '</div>' +
         '<div class="cert-lesson-copy"><h3>' + esc(lesson.name) + '</h3><p>' + esc((done ? 'Complete · ' : '') + origin + (lesson.summary ? ' · ' + lesson.summary : '')) + '</p></div>' +
         '<div class="cert-domain-chips">' + domains.map(function (domain) { return '<span class="cert-domain-chip">' + esc(domain) + '</span>'; }).join('') + '</div>' +
-        '<a class="cert-lesson-open" href="lesson?path=' + encodeURIComponent(path) + '&track=' + encodeURIComponent(track.id) + '">' + (done ? 'Review' : 'Open') + ' →</a>' +
+        '<a class="cert-lesson-open" href="' + window.AIFSLessonUrl(path, { track: track.id }) + '">' + (done ? 'Review' : 'Open') + ' →</a>' +
       '</article>';
     }).join('') : '<div class="cert-empty">Lessons have not been added to this track yet.</div>';
   }
