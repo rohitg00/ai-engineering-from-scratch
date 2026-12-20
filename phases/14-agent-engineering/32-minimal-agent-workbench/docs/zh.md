@@ -77,6 +77,7 @@ wb-three-files
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 這支腳本會在自己旁邊建一個 `workdir/`、放下那三個檔案、跑一輪，然後印出 diff。再跑一次，看第二輪怎麼從第一輪停下的地方接下去。

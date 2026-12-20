@@ -120,6 +120,7 @@ a5-og-narrator
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 預期輸出：天真 LLM 的成交率約 65-75%；OG-Narrator 的成交率約 85-95%；那 15-25 個百分點的落差，就是「把出價產生從敘述中拆出來」的結構性優勢。外加一個帶三位投標者、一項任務的合約網任務市場分配範例。

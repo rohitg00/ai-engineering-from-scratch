@@ -74,6 +74,7 @@ wb-builder-marker
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出：兩份寫到磁碟上的審查報告，以及一張維度分數的主控台表格。

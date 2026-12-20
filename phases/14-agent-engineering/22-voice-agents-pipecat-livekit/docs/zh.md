@@ -89,6 +89,7 @@ voice-pipeline
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 軌跡顯示正常流程，以及一次在句中停掉 TTS 的插話取消。

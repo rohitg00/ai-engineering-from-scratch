@@ -106,6 +106,7 @@ ae-memory-fusion
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出顯示三條各自獨立的回想路徑，加上融合後的 top-k。把 `main()` 頂端的評分權重翻一翻，看排序怎麼變。

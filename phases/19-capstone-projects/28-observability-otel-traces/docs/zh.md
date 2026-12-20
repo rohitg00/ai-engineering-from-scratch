@@ -96,6 +96,7 @@ GenAI 慣例在規格中仍標示為 Development，而且以前改過屬性名�
 ```bash
 cd phases/19-capstone-projects/28-observability-otel-traces
 python3 code/main.py
+npx tsx code/main.ts
 python3 -m pytest code/tests/ -v
 ```
 

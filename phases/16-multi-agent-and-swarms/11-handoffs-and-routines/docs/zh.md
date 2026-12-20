@@ -94,6 +94,7 @@ sw-handoff-routing
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 ## 框架應用

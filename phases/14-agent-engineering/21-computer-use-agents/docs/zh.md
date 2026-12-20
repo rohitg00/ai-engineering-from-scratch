@@ -92,6 +92,7 @@ computer-use-cursor
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出顯示安全分類器在 DOM 文字裡抓到一則被注入的指令，並擋下一次未經確認的購買。

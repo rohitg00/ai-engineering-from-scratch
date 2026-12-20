@@ -91,6 +91,7 @@ wb-handoff-packet
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出：印出來的交接內文，加上磁碟上的那兩個檔案。

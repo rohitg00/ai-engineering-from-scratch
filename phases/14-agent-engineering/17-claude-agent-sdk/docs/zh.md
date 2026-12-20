@@ -95,6 +95,7 @@ ae-subagent-isolation
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 軌跡顯示子代理的脈絡隔離（編排者的脈絡大小維持有界）、掛鉤執行，以及工作階段持久化。

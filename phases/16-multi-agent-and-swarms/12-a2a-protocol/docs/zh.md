@@ -154,6 +154,7 @@ sw-agent-card-discovery
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 這支腳本在背景執行緒中啟動伺服器，然後對它跑客戶端。你會看到完整流程：發現、送出、輪詢、產物。

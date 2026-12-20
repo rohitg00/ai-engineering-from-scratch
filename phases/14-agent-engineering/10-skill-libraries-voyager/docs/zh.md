@@ -104,6 +104,7 @@ voyager-skills
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 軌跡顯示了庫的寫入、檢索、組合、一次失敗的執行，以及一次 v2 精修 —— Voyager 那個迴圈從頭到尾。

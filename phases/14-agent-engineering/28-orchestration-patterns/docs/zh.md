@@ -98,6 +98,7 @@ orchestration-pattern
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出：逐模式的軌跡 + 操作數。Supervisor 最乾淨；swarm 最短；階層式最深；辯論最貴。

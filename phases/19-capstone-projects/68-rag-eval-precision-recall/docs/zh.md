@@ -121,6 +121,7 @@ ci-rag-metric-ladder
 
 ```bash
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出在同一張指標表裡，替每一種變體顯示 precision@k、recall@k、MRR、nDCG@k、忠實度與答案相關性。混合檢索那一列在召回率上打敗切片器基線；重排那一列在 MRR 上打敗混合。

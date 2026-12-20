@@ -88,6 +88,7 @@ ae-genai-span-tree
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出：一棵帶齊所有必要 GenAI 屬性的 span 樹，以及一個「外部儲存」，展示選擇加入後的內容參照。

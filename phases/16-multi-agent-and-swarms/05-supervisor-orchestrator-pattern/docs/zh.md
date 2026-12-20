@@ -88,6 +88,7 @@ supervisor-hierarchy
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出顯示那份計畫、帶起訖時間戳的平行 worker 軌跡，以及最終的綜合。你看得到牆鐘上的斬獲：三個 0.3 秒的 worker 在約 0.35 秒內跑完，不是 0.9 秒。

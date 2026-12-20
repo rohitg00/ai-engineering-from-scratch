@@ -120,6 +120,7 @@ sw-theory-of-mind
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 預期輸出：第零階代理以約 35% 的比率重複工作，並在 10 輪內完成約 60% 的試驗。第一階 ToM 代理重複率約 5%，完成率約 95%。那個差距就是可量測的協調效應。

@@ -107,6 +107,7 @@ wb-scope-bounce
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出：那份契約、那兩趟執行、逐趟的裁決，以及一份存下來的 `scope_report.json`。

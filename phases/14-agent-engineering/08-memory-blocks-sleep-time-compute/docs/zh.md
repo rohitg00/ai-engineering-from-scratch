@@ -91,6 +91,7 @@ memory-blocks
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 逐字稿顯示了這種拆分：主要輪次很快、產出的是生的寫入；sleep 那一趟則做壓實與清理。

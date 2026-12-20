@@ -81,6 +81,7 @@ wb-state-persist
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 這支腳本會寫出 `workdir/agent_state.json` 與 `workdir/task_board.json`，跨兩輪變更它們，並在每一步印出通過驗證的狀態。

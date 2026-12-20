@@ -96,6 +96,7 @@ wb-rule-checkoff
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出：解析後的規則集、執行軌跡、逐規則的通過／失敗，以及一份存在腳本旁邊的 `rule_report.json`。

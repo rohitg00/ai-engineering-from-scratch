@@ -96,6 +96,7 @@ wb-pack-install
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 這支腳本會複製並釘住那些表面、寫出 README、印出套件的目錄樹，然後以零離開。重跑是冪等的。

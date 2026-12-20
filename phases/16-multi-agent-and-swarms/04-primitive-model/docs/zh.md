@@ -132,6 +132,7 @@ a5-primitive-radar
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 預期輸出：三趟編排者執行，一種模式一趟。每一趟都印出最終的訊息池。若研究員提早判定完成，交接驅動那一趟會走到比較少的代理 —— 那就是 LLM 路由取捨的縮影。

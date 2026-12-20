@@ -79,6 +79,7 @@ actor-mailbox
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 軌跡顯示訊息投遞、一個演員裡模擬出來的故障（並不會把另一個弄崩），以及收斂到一份共同的裁決。

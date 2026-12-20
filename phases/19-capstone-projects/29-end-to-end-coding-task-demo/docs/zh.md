@@ -113,6 +113,7 @@ Prometheus 暴露內容含有一項 `tools_called_total{tool="read_file"}` 條�
 ```bash
 cd phases/19-capstone-projects/29-end-to-end-coding-task-demo
 python3 code/main.py
+npx tsx code/main.ts
 python3 -m pytest code/tests/ -v
 ```
 

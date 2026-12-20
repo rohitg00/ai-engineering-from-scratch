@@ -100,6 +100,7 @@ Pass@k 要與 pass@1 並列回報，因為 pass@k 會粉飾一個真實的失敗
 ```bash
 cd phases/19-capstone-projects/27-eval-harness-fixture-tasks
 python3 code/main.py
+npx tsx code/main.ts
 python3 -m pytest code/tests/ -v
 ```
 

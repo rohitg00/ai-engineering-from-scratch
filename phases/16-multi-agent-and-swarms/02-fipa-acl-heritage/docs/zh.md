@@ -160,6 +160,7 @@ sw-contract-net
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出是一份並排軌跡，顯示每一則現代訊息在 2026 年 JSON 形式與 FIPA-ACL 形式下的樣子，接著是一次合約網投標的往返。同樣的協定原語撐過了那趟往返；不同的只有語法。

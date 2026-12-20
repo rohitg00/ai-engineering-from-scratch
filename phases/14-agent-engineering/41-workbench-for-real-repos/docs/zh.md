@@ -85,6 +85,7 @@ wb-ab-runs
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出：一張逐管線結果的主控台表格、存在腳本旁邊的 markdown 報告，以及給想畫圖的人用的 JSON。

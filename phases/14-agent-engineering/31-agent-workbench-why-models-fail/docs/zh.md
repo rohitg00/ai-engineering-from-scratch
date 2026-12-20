@@ -148,6 +148,7 @@ wb-seven-surfaces
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出：兩趟執行的並排日誌、一份總結只有提示詞那一趟的 `failure_modes.json`，以及工作台那一趟的一行裁決。

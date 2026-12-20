@@ -93,6 +93,7 @@ ae-swebench-gate
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出顯示逐任務與逐難度的解決率，並把評估器規則具體化。

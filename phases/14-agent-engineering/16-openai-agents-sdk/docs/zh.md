@@ -84,6 +84,7 @@ ae-agent-handoff
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 軌跡顯示兩次成功的 handoff、一次輸入護欄被絆到，以及一棵對映真實 SDK 所發出內容的 span 樹。

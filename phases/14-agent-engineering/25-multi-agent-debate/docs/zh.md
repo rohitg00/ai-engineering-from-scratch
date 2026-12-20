@@ -82,6 +82,7 @@ debate-converge
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出：逐協定的準確率與成本；稀疏版在 3 題中的 2 題以更低成本追平全網狀。

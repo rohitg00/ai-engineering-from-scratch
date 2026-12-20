@@ -102,6 +102,7 @@ htn-tree-expand
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 軌跡顯示 HTN 規劃器分解一個複合任務（中途會走一次 LLM 退路），以及那個演化迴圈收斂到目標運算式。

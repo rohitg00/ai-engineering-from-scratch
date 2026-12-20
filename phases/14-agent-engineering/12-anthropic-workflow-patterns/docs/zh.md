@@ -77,6 +77,7 @@ workflow-chain
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 每種模式都會印出自己的軌跡。每種模式的程式碼約 10-15 行；一個框架的成本則是以千行計的。

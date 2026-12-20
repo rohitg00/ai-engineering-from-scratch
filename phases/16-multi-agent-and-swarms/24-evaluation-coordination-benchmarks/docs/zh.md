@@ -104,6 +104,7 @@ a5-bench-gap
 
 ```bash
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 預期輸出：系統計分卡，含原始準確率、里程碑達成率、每項任務成本、相對隨機基線的差距，以及一則汙染檢查註記。

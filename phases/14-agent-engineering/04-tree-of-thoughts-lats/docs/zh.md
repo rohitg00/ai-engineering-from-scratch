@@ -93,6 +93,7 @@ tree-of-thoughts
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 軌跡顯示 ToT 用 BFS 在每個節點展開三個候選，對照 LATS 透過 MCTS 收斂到最好的那條 rollout。兩者都會印出詞元數。

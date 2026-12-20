@@ -133,6 +133,7 @@ sw-checkpoint-replay
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 預期輸出：模擬崩潰後檢查點續跑成功；非同步版本在 < 1 秒內處理完 500 個併發呼叫；執行緒版本要花好幾秒，而且每個併發單位用掉的記憶體高出好幾個數量級。

@@ -78,6 +78,7 @@ ae-agent-human-gap
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出：逐任務的成功率與軌跡效率，對映 OSWorld-Human 的方法論。

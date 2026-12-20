@@ -103,6 +103,7 @@ self-refine
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 比較 Self-Refine 與 CRITIC 這兩趟。CRITIC 抓到了一個 Self-Refine 漏掉的事實錯誤，因為外部查證器擁有自我批評者沒有的接地。

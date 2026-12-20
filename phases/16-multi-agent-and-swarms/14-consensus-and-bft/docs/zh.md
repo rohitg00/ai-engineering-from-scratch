@@ -107,6 +107,7 @@ swarm-consensus-wave
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 預期輸出：一張 (攻擊, 彙整器) -> 最終答案的表格，正確答案會被標出來。相對多數在單一栽培那個情況上失敗。CP-WBFT 的信心加權緩解了奉承。當單一栽培不到族群的一半時，DecentLLMs 的幾何中位數會拉向誠實的那一群。

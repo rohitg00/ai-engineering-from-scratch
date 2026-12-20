@@ -413,6 +413,7 @@ worker 是明確推進的，而不是在背景執行緒裡睡覺。這讓每一�
 ```bash
 cd phases/13-tools-and-protocols/13-mcp-async-tasks/code
 python3 main.py
+npx tsx main.ts
 python3 -m unittest discover tests -v
 ```
 

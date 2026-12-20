@@ -85,6 +85,7 @@ swarm-hierarchy-token
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出顯示兩條路徑，並清楚並排「被問了什麼」對照「交付了什麼」。

@@ -265,6 +265,7 @@ SDK 常常把線路上的物件轉成方便的語言型別。那很有用，但�
 ```bash
 cd phases/13-tools-and-protocols/31-mcp-conformance-versioning-and-operations
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 這支示範會跑剛好十五份黃金與負向逐字紀錄，其中包含有效與格式不對的補全結果，會把一份原始結果跟一個 SDK 視圖比較、檢視一個把源站錯誤塌掉的代理、評估健康狀態、對回滾證據做身分驗證，並選定那個目標。
@@ -395,6 +396,7 @@ compare_sdk_view(
 ```bash
 cd phases/13-tools-and-protocols/31-mcp-conformance-versioning-and-operations
 python3 code/main.py
+npx tsx code/main.ts
 python3 -m unittest discover -s code/tests -v
 ```
 

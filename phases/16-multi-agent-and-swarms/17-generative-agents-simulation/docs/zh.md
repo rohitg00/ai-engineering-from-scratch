@@ -103,6 +103,7 @@ a5-memory-reflection
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 預期輸出：逐 tick 的軌跡。到最後一個 tick，5 個代理中至少有 3 個的計畫裡出現了派對，而且它們在派對地點匯集。單一顆種子在沒有任何編排者的情況下，產出了協調一致的到場。

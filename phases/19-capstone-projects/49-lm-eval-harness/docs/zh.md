@@ -135,6 +135,7 @@ eval-harness-matrix
 
 ```bash
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 腳本在第一次執行時種下那些固定資料、用那個玩具轉接器（它每一項固定任務都答對）替它們評分，並寫出 `outputs/leaderboard.json`。用玩具轉接器時整體分數是 1.0；`test_main.py` 裡的存根轉接器測試顯示，當轉接器答不出來時，同一個框架產出 0.0。

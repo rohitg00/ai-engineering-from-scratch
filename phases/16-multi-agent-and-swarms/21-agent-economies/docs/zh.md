@@ -110,6 +110,7 @@ swarm-auction
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 預期輸出：每個代理的 Shapley 值；顯示誠實出價均衡的拍賣結果；聲譽加權路由在暖機後展現 10-20% 的品質增益。

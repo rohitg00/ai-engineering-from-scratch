@@ -98,6 +98,7 @@ wb-runtime-shapes
 
 ```bash
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出：五條軌跡，顯示每種形狀在同一項任務上的行為。代理邏輯相同，外殼不同。持久執行（第六種形狀）刻意留在第 13 課、用 LangGraph 的檢查點來講。

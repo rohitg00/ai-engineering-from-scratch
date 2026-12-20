@@ -258,6 +258,7 @@ Do not repeat an external write whose idempotency key is already recorded.
 ```bash
 cd phases/13-tools-and-protocols/25-skill-invocation-and-routing
 python3 code/main.py
+npx tsx code/main.ts
 python3 -m unittest discover -s code/tests -v
 ```
 

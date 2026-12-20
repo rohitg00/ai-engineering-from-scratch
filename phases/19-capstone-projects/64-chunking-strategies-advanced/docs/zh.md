@@ -89,6 +89,7 @@ ci-chunk-boundaries
 
 ```bash
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出是一張小表，每種策略一列、每個 k 一欄。句子在結構化的固定語料上輸掉。結構化 markdown 在 markdown 固定語料上勝出。遞迴在混合固定語料上撐得住，因為那個遞迴會調適。語意分群在散文固定語料上勝出，因為那裡沒有有用的結構線索。

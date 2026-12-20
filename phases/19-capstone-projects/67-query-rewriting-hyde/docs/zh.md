@@ -120,6 +120,7 @@ cd-hyde-vector
 
 ```bash
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出是逐策略的排名與一份最終摘要。HyDE 在那個說法不匹配的查詢上勝出。多查詢在那個換句話說變異的查詢上勝出。分解在那個多主題查詢上勝出。那條退路（不用改寫器）至少在三者之一上輸掉。

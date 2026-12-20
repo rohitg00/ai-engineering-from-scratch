@@ -117,6 +117,7 @@ sw-ctde
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 預期輸出：獨立代理平均約 6 步；CTDE 變體收斂到約 3.5 步（4x4 網格的最佳值是 3）。就算策略是腳本化的，樣式之間的差異仍然顯現出來。

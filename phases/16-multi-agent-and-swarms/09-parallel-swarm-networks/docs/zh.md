@@ -86,6 +86,7 @@ Swarm 自動平衡負載；固定指派則在某個 worker 被指派到慢任務
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出顯示逐 worker 的任務數（swarm 分布不平均但最佳）與牆鐘時間。

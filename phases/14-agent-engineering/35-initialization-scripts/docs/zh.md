@@ -72,6 +72,7 @@ wb-init-probes
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 這支腳本會印出探測表、寫出 `init_report.json`，順利時以零離開，否則以非零離開並列出失敗的探測。

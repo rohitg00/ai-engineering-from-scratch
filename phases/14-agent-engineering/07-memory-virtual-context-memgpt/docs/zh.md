@@ -91,6 +91,7 @@ context-budget
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 軌跡顯示代理寫入三則事實、把主脈絡填到上限（迫使逐出），接著靠從歸檔檢索來回答一個後續問題 —— 在沒有任何真實 LLM 的情況下重現 MemGPT 的工作流。

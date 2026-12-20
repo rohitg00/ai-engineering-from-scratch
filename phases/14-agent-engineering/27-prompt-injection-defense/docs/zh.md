@@ -81,6 +81,7 @@ injection-hijack
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出：逐呼叫的軌跡，顯示驗證器的裁決與執行器的行為。

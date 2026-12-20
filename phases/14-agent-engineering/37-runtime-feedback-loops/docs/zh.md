@@ -72,6 +72,7 @@ wb-feedback-loop
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 輸出：三筆回饋紀錄被附加到 `feedback_record.jsonl`，每個的最後一筆會就地印出。跨多次重跑去 tail 那個檔案，看迴圈怎麼累積起來。

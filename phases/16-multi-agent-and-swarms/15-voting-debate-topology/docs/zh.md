@@ -116,6 +116,7 @@ sw-debate-topology
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 預期輸出：一張 拓撲 × N → (準確率, 詞元, 延遲) 的表格。在研究型任務上，圖形在 N=3-5 時勝出；在快答事實型任務上，星形勝出；N=7 的圖形則顯示出協調稅（延遲膨脹得比準確率快）。
