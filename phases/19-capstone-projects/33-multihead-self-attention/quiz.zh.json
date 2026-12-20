@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "為什麼高效的 self-attention 區塊使用單一個輸出 3*D 個特徵的線性層？",
       "options": [
-        "它在數學上等同於三個 Linear(D, D) 層，卻只跑一次矩陣乘法",
-        "它減少模型的參數量",
-        "它強制 Q、K、V 之間共用權重",
-        "它免去了因果遮罩的需要"
+        "它等同於三個 Linear(D, D) 層，卻只跑一次矩陣乘法",
+        "它透過共用偏差值減少模型的參數量",
+        "它強制 Q、K、V 投影之間共用權重",
+        "它免去了 softmax 步驟中因果遮罩的需要"
       ],
       "correct": 0,
       "explanation": "把三個 (D, D) 的投影矩陣疊成一個 (3D, D) 矩陣會產生相同的輸出，但前向傳播變成單一次對加速器友善的矩陣乘法。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "因果遮罩如何強制位置 t 不能關注位置 t+1？",
       "options": [
-        "把未來位置的 key 乘上零",
-        "在 softmax 之前把對角線以上的分數項目設為負無限大",
-        "把未來的 token 從輸入中移除",
-        "為未來使用另一個 attention head"
+        "在計分前把未來位置的 key 乘上零",
+        "把對角線以上的分數設為負無限大",
+        "每一步都把未來的 token 從輸入序列中移除",
+        "為未來位置使用另一個 attention head"
       ],
       "correct": 1,
       "explanation": "把未來的項目設為 -inf，會迫使 softmax 給它們零權重。過去與現在的位置則保有有效的權重分布。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "形狀為 (B, H, T, T) 的 attention 權重矩陣告訴你什麼？",
       "options": [
-        "每個 batch 元素、每個 head 中，每個 query 位置關注了哪些 key 位置",
-        "query 與 value 向量之間的餘弦相似度",
-        "下一個 token 的輸出 logit",
-        "每個 head 有多少參數"
+        "每個 query 關注哪些 key 位置，依 head 與 batch 元素區分",
+        "每個 head 中 query 與 value 向量之間的餘弦相似度",
+        "每個 head 在每個位置上下一個 token 的輸出 logit",
+        "每個 head 的 Q、K、V 切片各有多少參數"
       ],
       "correct": 0,
       "explanation": "每個 head 矩陣的第 t 列，就是 query 位置 t 在 key 位置上的分布。檢視它可以看出每個 head 在看哪裡。"

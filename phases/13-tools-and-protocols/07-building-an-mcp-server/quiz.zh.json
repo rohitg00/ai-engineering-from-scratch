@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "tools/list 的成功結果裡有哪些必填欄位？",
       "options": [
-        "protocolVersion 與 tools",
+        "protocolVersion、serverInfo 與 tools",
         "resultType、ttlMs、cacheScope、tools",
-        "initialized 與 tools",
-        "sessionId 與 tools"
+        "initialized、sessionId 與 tools",
+        "sessionId、capabilities 與 tools"
       ],
       "correct": 1,
       "explanation": "現代的列表結果是有型別且可快取的。"
@@ -43,9 +43,9 @@
       "question": "伺服器為什麼應該用確定的方式替工具排序？",
       "options": [
         "為了讓快取與模型上下文穩定",
-        "為了建立一個工作階段",
-        "為了協商協定",
-        "為了取代授權"
+        "為了替之後的呼叫建立工作階段",
+        "為了協商協定版本",
+        "為了取代授權檢查"
       ],
       "correct": 0,
       "explanation": "穩定的排序讓等價的登錄產出等價的回應。"
@@ -55,9 +55,9 @@
       "question": "一次有效的工具呼叫跑了起來，但那個領域操作失敗了。哪一種形狀合適？",
       "options": [
         "notifications/initialized",
-        "HTTP DELETE",
-        "一份帶 isError true 的完整工具結果",
-        "一個新的伺服器請求"
+        "用 HTTP DELETE 結束工作階段",
+        "一份帶 isError true 的完整結果",
+        "一個新的伺服器對客戶端請求"
       ],
       "correct": 2,
       "explanation": "工具層級的失敗透過 content 與 isError，對模型維持看得見。"

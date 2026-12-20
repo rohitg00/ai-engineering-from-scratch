@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "哪些環節主導 TTFT（首個 token 的時間）？",
       "options": [
-        "讀取權重的磁碟 I/O",
+        "每個請求重新載入模型權重造成的磁碟 I/O",
         "佇列等待時間、網路請求時間與 prefill 時間",
-        "分詞器的 GIL 開銷",
-        "只算 decode 的前向傳播時間"
+        "分詞器的 GIL 開銷與輸出的反分詞",
+        "只算最後一個輸出 token 的 decode 前向傳播時間"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "本課認為對產品而言真正重要的指標是哪一個？",
       "options": [
-        "Goodput——同時滿足所有 SLO 條件的請求比例",
-        "以每秒 token 數計的總吞吐量",
-        "平均 ITL",
-        "GPU 工作週期占比"
+        "Goodput：同時滿足所有 SLO 的請求比例",
+        "所有 replica 合計、以每秒 token 數計的總吞吐量",
+        "基準測試執行中所有請求的平均 ITL",
+        "池中所有 replica 平均的 GPU 工作週期"
       ],
       "correct": 0,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "為什麼用平均值來呈現 LLM 延遲是錯的統計方式？",
       "options": [
-        "LLM 延遲分布右偏；使用者經常碰到平均值掩蓋掉的 P99 離群值",
-        "串流回應根本無法計算平均值",
-        "平均值只適用於 prefill，不適用於 decode",
-        "GenAI-Perf 不支援平均值"
+        "延遲分布右偏，平均值會掩蓋使用者碰到的 P99 離群值",
+        "對分塊輸出的串流回應無法計算平均值",
+        "GenAI-Perf 與 LLMPerf 的報告都不支援平均值",
+        "平均值對 prefill 階段有定義，對 decode 步驟則沒有定義"
       ],
       "correct": 0,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "為什麼 GenAI-Perf 與 LLMPerf 對同一次執行算出的 TPOT 不一致？",
       "options": [
-        "它們取樣的請求不同",
-        "GenAI-Perf 只能在 Blackwell 上執行",
-        "LLMPerf 用微秒，GenAI-Perf 用毫秒",
-        "GenAI-Perf 在計算 ITL 時排除 TTFT，LLMPerf 則納入，所以換個工具數字就變了"
+        "它們從資料集取樣不同的請求，所以每 token 平均值每次執行都不同",
+        "GenAI-Perf 只能在 Blackwell 上執行，所以回報的 kernel 和 LLMPerf 不同",
+        "LLMPerf 用微秒、GenAI-Perf 用毫秒，所以數值不同",
+        "GenAI-Perf 計算 ITL 時排除 TTFT，LLMPerf 則納入，所以換個工具數字就變了"
       ],
       "correct": 3,
       "explanation": ""
@@ -66,8 +66,8 @@
       "stage": "post",
       "question": "哪一組最符合本課對 2026 年 70B 對話模型面向消費者的合理 SLO？",
       "options": [
-        "只看 P50，不看更高的百分位數",
-        "TTFT P99 800 ms、TPOT P99 25 ms、輸出小於 300 個 token 時 E2E P99 3 s、goodput 大於等於 99%",
+        "P50 TTFT 800 ms、P50 TPOT 25 ms、E2E P50 3 s，沒有任何高於 P50 的百分位數",
+        "TTFT P99 800 ms、TPOT P99 25 ms、輸出小於 300 token 時 E2E P99 3 s、goodput >= 99%",
         "TTFT P99 8s、TPOT P99 200ms、goodput 50%",
         "平均 TTFT 10 ms、平均 TPOT 1 ms"
       ],

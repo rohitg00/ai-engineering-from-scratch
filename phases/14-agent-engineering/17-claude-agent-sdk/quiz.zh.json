@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Anthropic Client SDK 與 Claude Agent SDK 的差別是什麼？",
       "options": [
-        "Client SDK 是原始的 Messages API；Agent SDK 則是 Claude Code 那套 harness 形狀，內建工具、MCP、hooks、subagents 與 session store",
-        "兩者沒有差別",
-        "Client SDK 只支援 Python",
-        "Client SDK 要付費；Agent SDK 免費"
+        "Client SDK 是原始的 Messages API；Agent SDK 加上內建工具、hooks、subagents 與 session",
+        "兩者沒有差別；Agent SDK 只是同一個 Client SDK 換了新套件名稱重新發布",
+        "Client SDK 只支援 Python；Agent SDK 是同一套件的 TypeScript 與 Go 版本",
+        "Client SDK 按次付費計量；Agent SDK 免費，且隨 Claude Code 方案附贈"
       ],
       "correct": 0,
       "explanation": "Client SDK 給你迴圈的材料；Agent SDK 直接把迴圈組好給你。"
@@ -19,11 +19,11 @@
       "question": "文件記載的 subagent 兩大用途是什麼？",
       "options": [
         "身分驗證與授權",
-        "記錄與指標",
-        "快取與速率限制",
-        "平行化與上下文隔離"
+        "平行化與上下文隔離",
+        "記錄與指標彙整",
+        "提示詞快取與速率限制"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Subagent 可以並行跑獨立的工作，並藉由隔離上下文來保住主控端的上下文預算。"
     },
     {
@@ -54,22 +54,22 @@
       "stage": "check",
       "question": "trace context 如何在代理程式與 CLI 子行程之間傳遞？",
       "options": [
-        "只能透過供應商的儀表板",
-        "透過檔案系統",
-        "只透過環境變數",
-        "透過傳進 CLI 子行程的 W3C trace context 標頭"
+        "透過傳進 CLI 子行程的 W3C trace context",
+        "每次執行結束後透過供應商的儀表板",
+        "只透過環境變數，在啟動時設定一次",
+        "透過寫在共享檔案系統上的 trace 檔"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "呼叫端的 OTel span 會經由 W3C trace context 傳進 CLI 子行程，讓整個跨行程的執行成為同一條 trace。"
     },
     {
       "stage": "post",
       "question": "什麼是 subagent 過度衍生，什麼時候會發生？",
       "options": [
-        "衍生的 subagent 數量超過 CPU 核心數",
-        "在 SessionStart 之前就衍生",
-        "為 100 個極小任務衍生 100 個 subagent，讓額外開銷主導成本；應該改成批次處理",
-        "忘記關閉 subagent"
+        "衍生的 subagent 數量超過主機的 CPU 核心數",
+        "在父代理程式的 SessionStart hook 觸發之前就衍生 subagent",
+        "為 100 個極小任務衍生 100 個 subagent，讓開銷主導；應改為批次",
+        "忘記關閉 subagent，讓它們的 session 一直在主機上跑"
       ],
       "correct": 2,
       "explanation": "Subagent 有額外開銷；小任務應該批次處理，而不是一個任務衍生一個。"
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "相較於自架的 SDK，Claude Managed Agents 是拿什麼換什麼？",
       "options": [
-        "用 tracing 換串流",
-        "用工具換記憶",
-        "用延遲換成本",
-        "用控制權換託管的基礎設施（長時間非同步執行、內建提示詞快取、內建壓縮）"
+        "用 tracing 換串流：託管執行只回傳最終結果，沒有 span",
+        "用工具換記憶：託管代理程式提供記憶儲存，但沒有自訂工具",
+        "用延遲換成本：託管執行較慢，但每 token 較便宜",
+        "用控制權換託管基礎設施（長時間非同步執行、內建快取與壓縮）"
       ],
       "correct": 3,
       "explanation": "Managed Agents 是給長時間非同步工作的託管選項：控制權變少，維運面也變小。"

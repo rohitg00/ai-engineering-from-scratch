@@ -6,21 +6,21 @@
       "stage": "pre",
       "question": "Kirchenbauer 式（SynthID-text）的 token 浮水印如何嵌入訊號？",
       "options": [
-        "用公鑰加密輸出內容",
-        "在每個解碼步驟，對前 K 個 token 做雜湊以把詞彙表切成綠／紅兩組，並偏好從綠組抽樣；偵測時以 z-score 統計綠色 token 的數量",
-        "插入一段隱藏的 HTML 註解",
-        "修改提示詞範本"
+        "在每個回應中插入一段帶有簽章雜湊的隱藏 HTML 註解",
+        "用模型擁有者持有的公鑰加密每個輸出，以供偵測",
+        "修改提示詞範本，讓模型在結尾附加一段固定的祕密詞句",
+        "把前面的 token 雜湊成綠／紅詞彙組，偏好綠組，並以 z-score 偵測"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "文字浮水印面對改寫時的主要限制是什麼？",
       "options": [
-        "改寫只會影響影像浮水印",
-        "它們其實可以在改寫後存活",
-        "改寫會讓浮水印更強",
+        "改寫只會影響影像浮水印，因為文字沒有可以被破壞的訊號",
+        "它們其實可以在改寫後存活，因為訊號存在於文字的語意中",
+        "改寫會讓浮水印更強，因為它在文字中加入更多綠色 token",
         "改變用詞或改寫文字會破壞綠色 token 的統計訊號"
       ],
       "correct": 3,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Stable Signature（Fernandez et al., ICCV 2023）做了什麼？",
       "options": [
-        "在影像角落加上可見的浮水印",
-        "用私鑰簽署 metadata",
-        "在上傳時用 C2PA 簽署影像",
-        "微調 latent diffusion 的 decoder，讓每一張生成影像都帶有固定的嵌入訊息，並可從 latent 中偵測出來"
+        "在生成完成後，於每張影像的角落加上可見的浮水印",
+        "用私鑰簽署影像 metadata，並把簽章寫入 EXIF",
+        "在上傳時用 C2PA 簽署影像，並為託管的檔案附上 manifest",
+        "微調 latent diffusion 的 decoder，讓每張影像都帶有固定的隱藏訊息"
       ],
       "correct": 3,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "2024 年 5 月的「Stable Signature is Unstable」結果證明了什麼？",
       "options": [
-        "該浮水印可被證明無法偽造",
-        "該浮水印需要 C2PA 才能運作",
-        "該浮水印只在 JPEG 壓縮下失效",
-        "生成後再對 decoder 做微調就能移除浮水印且保持影像品質，動搖了它的對抗式穩健性"
+        "該浮水印可被證明無法偽造，因為偽造需要模型的祕密金鑰",
+        "該浮水印需要 C2PA 才能運作，因為訊息存在檔案的 metadata 裡",
+        "該浮水印只在 JPEG 壓縮下失效，在其他所有測試過的編輯下都能存活",
+        "發布後再微調 decoder 就能移除浮水印，同時保持影像品質"
       ],
       "correct": 3,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "C2PA metadata 與浮水印如何互補？",
       "options": [
-        "C2PA 完全取代浮水印",
-        "metadata 可被剝除但帶有豐富的來源鏈；浮水印能在轉碼後存活但只能承載很少位元；兩者疊加才構成堪用的來源證明",
+        "C2PA 完全取代浮水印，因為簽署過的 manifest 能在任何重新編碼後存活",
+        "metadata 可被剝除但資訊豐富；浮水印能在編輯後存活但只承載很少位元",
         "浮水印是由與 C2PA 相同的金鑰簽署的",
-        "兩者可以互相替換"
+        "兩者可以互相替換，因為任一者單獨就能提供完整的來源鏈"
       ],
       "correct": 1,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "為什麼「沒有 SynthID 訊號」不能證明內容是真實的（出自人類之手）？",
       "options": [
-        "因為 SynthID 是閉源的",
-        "因為 SynthID 對人類文字一定會產生誤判",
-        "因為 SynthID 只對啟用 SynthID 的模型的生成內容加浮水印；任何未使用 SynthID 的模型所產出的內容預設就沒有浮水印",
-        "因為 SynthID 只對 Gemini 的輸出有效"
+        "因為 SynthID 是閉源的，外部稽核者無法對文字執行任何偵測器",
+        "因為 SynthID 對簡短或被引用的人類文字一定會產生誤判",
+        "因為 SynthID 只標記啟用 SynthID 的模型的輸出；其他模型沒有標記",
+        "因為 SynthID 只對英文的 Gemini 輸出有效，其他語言都不行"
       ],
       "correct": 2,
       "explanation": ""

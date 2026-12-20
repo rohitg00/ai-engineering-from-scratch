@@ -19,9 +19,9 @@
       "question": "本課建議用哪項 AWS 端的功能預先植入容器映像，好讓第 2 步的映像拉取消失？",
       "options": [
         "由 EC2NodeClass 引用的 Bottlerocket 雙磁碟區架構",
-        "Spot fleet 配置",
-        "只用 EBS 磁碟區快照",
-        "ECS task definition"
+        "在每個節點上預先抓取映像的 Spot fleet placement group",
+        "開機後手動掛到每個節點上的 EBS 磁碟區快照",
+        "設定了映像 pull-through 快取的 ECS task definition"
       ],
       "correct": 0,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "為什麼即時遷移是在節點之間傳輸輸入 token，而不是傳 KV 快取？",
       "options": [
-        "KV 快取有加密，無法搬移",
-        "GDPR 規定必須做即時遷移",
-        "輸入 token 的熵較大",
-        "在目的端重算 KV，比透過網路傳好幾 GB 的 KV 快取便宜"
+        "KV 快取在每個節點上各自加密，金鑰無法分享給目的端",
+        "GDPR 規定必須做即時遷移，並禁止搬移快取的 attention 狀態",
+        "輸入 token 的熵較大，所以在傳輸時比 KV 張量更好壓縮",
+        "在目的端重算 KV，比透過網路搬好幾 GB 的 KV 快取便宜"
       ],
       "correct": 3,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "為什麼本課說冷啟動緩解必須跨層堆疊，而不是挑一個工具就好？",
       "options": [
-        "Modal 擁有整個技術堆疊",
-        "五個層次全都內建在 vLLM 裡",
-        "這是法規要求",
-        "沒有任何單一層次能消除所有步驟（節點配置、映像拉取、權重載入、引擎初始化）；層層堆疊才能逐步壓縮每一步"
+        "Modal 擁有整個技術堆疊，任何其他層都會與它的排程器衝突",
+        "五個層次全都內建在 vLLM 裡，一個旗標就能全部啟用",
+        "這是 SOC 2 對任何自動擴縮 GPU 工作負載的法規要求",
+        "沒有任何單一層次能消除所有步驟，層層堆疊才能逐步壓縮每一步"
       ],
       "correct": 3,
       "explanation": ""

@@ -6,12 +6,12 @@
       "stage": "pre",
       "question": "Anthropic 如何區分 workflow 與 agent？",
       "options": [
-        "Workflow 是工程師擁有的預先定義圖；agent 則由模型自己決定工具的走向",
-        "Workflow 無狀態；agent 有狀態",
-        "Workflow 跑在 CPU 上；agent 需要 GPU",
-        "Workflow 用嵌入；agent 用工具"
+        "Workflow 無狀態；agent 有狀態，並在所有呼叫之間保有記憶",
+        "Workflow 依循工程師寫好的圖；agent 讓模型自己主導工具的使用",
+        "Workflow 跑在 CPU 伺服器上；agent 需要專用 GPU 來跑推理迴圈",
+        "Workflow 用嵌入做檢索；agent 的每個動作都用工具"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Workflow 是工程師擁有的預先定義程式路徑；agent 則是由模型擁有那張圖。"
     },
     {
@@ -19,9 +19,9 @@
       "question": "支撐這五種模式的 augmented LLM 具備哪三項能力？",
       "options": [
         "搜尋（檢索）、工具（動作）、記憶（持久化）",
-        "向量、KV、圖",
-        "規劃、執行、反思",
-        "嵌入、微調、RAG"
+        "向量儲存、鍵值快取與圖資料庫",
+        "規劃、執行、反思，作為內層迴圈反覆進行",
+        "嵌入、微調，以及針對私有文件的 RAG"
       ],
       "correct": 0,
       "explanation": "最小單位就是一個接上檢索、工具與記憶的 LLM。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Parallelization 有哪兩種形態？",
       "options": [
-        "同步與非同步",
-        "有狀態與無狀態",
-        "熱與冷",
-        "Sectioning（切成不同分塊）與 voting（同一提示詞跑 N 次後彙整）"
+        "同步與非同步，取決於呼叫是否阻塞呼叫者",
+        "有狀態與無狀態，取決於是否保留歷史",
+        "熱與冷，取決於模型是否已經載入",
+        "Sectioning（不同分塊）與 voting（同一提示詞跑 N 次）"
       ],
       "correct": 3,
       "explanation": "Parallelization 分為 sectioning 或 voting；兩者都會扇出 N 次呼叫再彙整結果。"
@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "依課程所述，workflow 在什麼情況下勝過 agent？",
       "options": [
-        "永遠都勝過",
-        "只有在 GPU 上",
-        "在可預測、成本受限或合規受限，且整張圖可以列舉與稽核的任務上",
-        "只有在聊天場景"
+        "永遠都是，因為固定的圖在每種任務與預算上都勝過模型主導的迴圈",
+        "在可預測、成本受限，且整張圖可以列舉與稽核的任務上",
+        "在聊天產品上，因為簡短固定的回覆勝過任何模型主導的迴圈",
+        "在 GPU 主機上，因為批次處理讓固定圖的步驟比 agent 步驟便宜"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Workflow 更便宜、更好除錯，也可稽核；當步驟是已知的就該選它。"
     },
     {
       "stage": "post",
       "question": "課程建議的預設起點是什麼？",
       "options": [
-        "一套多代理程式框架",
-        "先微調模型",
-        "自己寫一套 MCTS",
-        "直接呼叫 API；只有當持久狀態、actor 並行或角色樣板化值得那份成本時才加框架"
+        "從第一天就用一套包含 planner、workers 與 reviewer 代理程式的多代理程式框架",
+        "在寫任何編排程式碼之前，先用自己的任務資料微調模型",
+        "上線前先自己寫一套針對候選計畫與工具呼叫的 MCTS 搜尋",
+        "直接呼叫 API；只有持久狀態、actor 或角色值得那份成本時才加框架"
       ],
       "correct": 3,
       "explanation": "Schluntz 與 Zhang 的建議：從簡單開始，只有在有正當理由時才增加框架複雜度。"

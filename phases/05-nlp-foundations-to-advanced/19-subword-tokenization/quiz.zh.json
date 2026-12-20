@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "相較於詞層級的詞彙表，子詞分詞帶來什麼好處？",
       "options": [
-        "訓練更快",
-        "模型更小",
-        "嵌入品質更好",
-        "罕見詞會分解成已知的子詞片段，在詞彙表規模仍有上限的同時消除 OOV"
+        "訓練更快，因為子詞序列比詞序列短",
+        "模型更小，因為嵌入表不需要為罕見詞保留列",
+        "嵌入品質更好，因為每個子詞片段的訓練次數相同",
+        "罕見詞會切成已知片段，沒有 OOV 且詞彙表有上限"
       ],
       "correct": 3,
       "explanation": "子詞 token 靠分解涵蓋任何輸入，消除了詞層級詞彙表的 OOV 問題。"
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "為什麼 GPT-2 使用位元組層級的 BPE，而不是字元層級的 BPE？",
       "options": [
-        "transformers 套件要求如此",
-        "256 個位元組的基礎詞彙表可涵蓋任何 UTF-8 輸入，保證不會出現 [UNK] token",
-        "位元組比較小",
-        "位元組 BPE 可以省略合併步驟"
+        "transformers 套件的要求，因為注意力機制需要對齊的位元組",
+        "256 個位元組的基礎詞彙表涵蓋任何 UTF-8 輸入，不會有 [UNK]",
+        "位元組比字元小，所以詞彙表能維持極小",
+        "位元組 BPE 省略合併，因為每個位元組本來就是 token"
       ],
       "correct": 1,
       "explanation": "位元組層級 BPE 從 256 個位元組出發，任何輸入都能編碼；不會有 OOV。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Unigram 分詞器如何建立它的詞彙表？",
       "options": [
-        "貪婪地合併高頻的字元對",
-        "隨機抽樣",
-        "從一個很大的候選集出發，反覆剪除「移除後對語料庫對數概似傷害最小」的 token",
-        "貪婪的 IDF 加權"
+        "貪婪地合併高頻字元對，從單一字元開始逐步擴大",
+        "從語料中隨機抽樣詞片段，直到達到大小上限",
+        "從大型候選集出發，剪除對概似傷害最小的 token",
+        "貪婪的 IDF 加權，保留文件分數最高的片段"
       ],
       "correct": 2,
       "explanation": "Unigram 會擬合一個 unigram LM，反覆移除最沒用的 token，直到達成目標詞彙表大小。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "WordPiece 的合併準則和 BPE 有什麼不同？",
       "options": [
-        "WordPiece 使用位元組",
-        "WordPiece 省略合併步驟",
-        "WordPiece 是非監督式的",
-        "WordPiece 合併的是能讓訓練語料概似最大化的字元對，而 BPE 合併的是出現最頻繁的那一對"
+        "WordPiece 以位元組為基礎單位，BPE 則使用字元",
+        "WordPiece 省略合併，改用固定字典查找來切詞",
+        "WordPiece 是非監督式的，BPE 則需要標註的合併範例來訓練",
+        "WordPiece 依語料概似合併；BPE 合併最頻繁的字元對"
       ],
       "correct": 3,
       "explanation": "WordPiece 依概似挑選合併；BPE 依原始頻率挑選。"
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "哪一個工具能直接在原始的多語言 Unicode 文字上訓練分詞器？",
       "options": [
-        "spaCy",
-        "tiktoken",
-        "tokenizers-lite",
-        "SentencePiece（把空白編碼成特殊標記，並訓練 BPE 或 Unigram）"
+        "spaCy 針對原始多語言文字的規則式分詞器",
+        "tiktoken，OpenAI 給 GPT 模型用的分詞函式庫",
+        "tokenizers-lite，固定詞彙表的精簡包裝",
+        "SentencePiece，直接在原始文字上訓練 BPE 或 Unigram"
       ],
       "correct": 3,
       "explanation": "SentencePiece 不需預先分詞就能在原始文字上訓練 BPE/Unigram；tiktoken 只負責編碼。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "為什麼正式環境的 CI 必須對部署的 tokenizer.json 做雜湊檢查？",
       "options": [
-        "分詞器漂移會產生與模型訓練時不同的 token ID，靜默地破壞輸出",
-        "為了壓縮儲存空間",
-        "它能縮小詞彙表",
-        "Hugging Face 的要求"
+        "分詞器漂移會改變 token ID，靜默地破壞模型輸出",
+        "為了透過去除重複的詞彙項目來壓縮儲存空間",
+        "它能在部署時剪除未使用的合併，縮小詞彙表",
+        "Hugging Face 規定必須先檢查，才能從 Hub 載入分詞器"
       ],
       "correct": 0,
       "explanation": "即使分詞器只有小幅改動也會位移 ID；雜湊檢查能在漂移影響使用者之前抓到它。"
@@ -78,22 +78,22 @@
       "stage": "post",
       "question": "單一個 emoji 佔用很多 token，常見原因是什麼？",
       "options": [
-        "Emoji 是停止字元",
-        "Emoji 是保留字",
-        "多碼位的 emoji 會編碼成多個 UTF-8 位元組；沒有專屬 token 時，每個位元組都自成一個子詞",
-        "Emoji 以浮點數儲存"
+        "Emoji 是保留符號，會展開成很長的 Unicode 名稱字串",
+        "一個 emoji 橫跨多個 UTF-8 位元組，沒有合併時各自成為 token",
+        "Emoji 以浮點數儲存，所以每個小數位數都成為一個 token",
+        "Emoji 是停止字元，分詞器會再把它拆成好幾段"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "複合 emoji 會編碼成好幾個位元組；位元組層級分詞器可能對單一字形使用多個 token。"
     },
     {
       "stage": "post",
       "question": "為新的單語 Transformer 決定詞彙表大小，有什麼經驗法則？",
       "options": [
-        "與訓練語料庫的大小一致",
-        "參數量 1B 以下約 32k；1-10B 為 50-100k；多語言或前沿模型 200k 以上",
-        "一律用 1M",
-        "一律用 8000"
+        "讓詞彙表大小與訓練語料的詞數一致",
+        "參數量 1B 以下約 32k，模型越大就越多",
+        "所有模型一律固定用 8000",
+        "一律用 1M"
       ],
       "correct": 1,
       "explanation": "詞彙表大小隨模型規模與語言覆蓋範圍調整；這些是社群的粗略預設值。"

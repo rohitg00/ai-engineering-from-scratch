@@ -6,12 +6,12 @@
       "stage": "pre",
       "question": "在典型的 2026 年部署中，Llama Guard 扮演什麼角色？",
       "options": [
-        "用於思維鏈的推理 scaffolder",
-        "RLHF 用的獎勵模型",
-        "分詞器的替代方案",
-        "一個涵蓋 MLCommons 危害類別的輸入／輸出安全分類器，放在 LLM 的前後兩端"
+        "一個推理 scaffolder，在最終答案前為思維鏈建立結構",
+        "RLHF 用的獎勵模型，對候選回覆的有用性做排序",
+        "涵蓋 MLCommons 危害類別、作用於 LLM 輸入與輸出的安全分類器",
+        "分詞器的替代方案，切分多語言文字的效果比 BPE 更好"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": ""
     },
     {
@@ -31,9 +31,9 @@
       "question": "Garak 的架構是怎麼組織的？",
       "options": [
         "Probes（攻擊產生器）、Detectors（輸出評分器）、Harnesses（活動管理器）",
-        "嵌入、檢索器、重排序器",
-        "工具、資源、提示詞",
-        "路由器、代理程式、佇列"
+        "Embeddings（向量編碼器）、Retrievers（索引搜尋）、Rerankers（排序評分器）",
+        "Tools（可呼叫的動作）、Resources（可讀取的資料）、Prompts（可重用的範本）",
+        "Routers（請求分派器）、Agents（任務執行者）、Queues（工作緩衝區）"
       ],
       "correct": 0,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "PyRIT 主要為什麼而設計，它與 Garak 有何不同？",
       "options": [
-        "PyRIT 執行深入的多輪攻擊活動（轉換器鏈、Crescendo 與 TAP 這類 orchestrator、評分），Garak 則執行數以千計的單輪 probe",
-        "兩者的範圍與目標使用者完全相同",
-        "PyRIT 是 Llama Guard 的變體；Garak 是 Prompt-Guard 的變體",
-        "PyRIT 是獎勵模型訓練器；Garak 是分詞器"
+        "PyRIT 執行深入的多輪攻擊活動；Garak 則執行數以千計的單輪 probe",
+        "兩者的範圍與目標使用者完全相同，只差在授權條款",
+        "PyRIT 是 Llama Guard 的變體；Garak 是用於工具呼叫的 Prompt-Guard 變體",
+        "PyRIT 是獎勵模型訓練器；Garak 是處理紅隊資料的分詞器函式庫"
       ],
       "correct": 0,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "2026 年建議的預設紅隊工具組配置是什麼？",
       "options": [
-        "改用 PAIR 取代所有工具",
-        "只在上線時跑一次 Garak",
-        "以純人工審查取代 LLM 評測",
-        "把 Llama Guard 放在模型兩側，每晚跑 Garak 做回歸，並在發布前用 PyRIT 執行攻擊活動"
+        "用 PAIR 取代所有掃描工具，並每季檢視一次它的日誌",
+        "只在上線時跑一次 Garak，因為模型行為在發布後就固定不變",
+        "以純人工審查取代 LLM 評測，每次發布由一位審查者負責",
+        "Llama Guard 放在模型兩側、每晚跑 Garak、發布前用 PyRIT 執行攻擊活動"
       ],
       "correct": 3,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Llama Guard、Garak 與 PyRIT 共有的評測陷阱是什麼？",
       "options": [
-        "它們都需要白箱存取",
-        "它們只能用英文",
-        "它們無法在 GPU 上執行",
-        "回報的攻擊／防禦成功率取決於裁判身分與 probe 是否過時；你必須指明裁判，並在模型修補後更新 probe"
+        "它們都需要對目標模型的權重與梯度做白箱存取才能執行",
+        "它們只能用英文，所以其他語言的攻擊在設計上就沒被測試",
+        "它們無法在 GPU 上執行，所以大型攻擊活動必須排在 CPU 節點上",
+        "成功率取決於裁判身分與 probe 是否過時；要指明裁判並更新 probe"
       ],
       "correct": 3,
       "explanation": ""

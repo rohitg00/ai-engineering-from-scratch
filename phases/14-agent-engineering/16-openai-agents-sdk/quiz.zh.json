@@ -18,9 +18,9 @@
       "stage": "pre",
       "question": "模型眼中的 handoff 長什麼樣子？",
       "options": [
-        "一個特殊 token",
-        "一則 system message",
-        "一個自訂的 HTTP 端點",
+        "詞彙表中的一個特殊 token",
+        "在執行中途注入的一則 system message",
+        "模型呼叫的一個自訂 HTTP 端點",
         "一個名為 transfer_to_<agent_name> 的工具"
       ],
       "correct": 3,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "平行護欄與阻塞護欄的差別是什麼？",
       "options": [
-        "平行護欄與主 LLM 同時跑（延遲較低，但被觸發時浪費 token）；阻塞護欄先跑（被觸發時不浪費 token）",
-        "阻塞護欄只能作用在輸出上",
-        "平行護欄一定比較貴",
-        "阻塞護欄是非同步的；平行護欄是同步的"
+        "平行護欄與主 LLM 同時跑（延遲低，觸發時浪費 token）；阻塞護欄先跑（不浪費）",
+        "阻塞護欄用於輸出檢查，平行護欄則同時用於輸入檢查與工具呼叫",
+        "平行護欄一定比較貴，因為它在每個請求與每次重試都多跑一個完整模型",
+        "阻塞護欄是非同步的、會提早回傳；平行護欄是同步的、會等待 LLM"
       ],
       "correct": 0,
       "explanation": "平行護欄以被觸發時浪費的 token 換取延遲；阻塞護欄省下 token 但增加延遲。"
@@ -54,9 +54,9 @@
       "stage": "check",
       "question": "這個 SDK 的 tracing 如何啟用？",
       "options": [
-        "只能在託管的儀表板上開啟",
-        "預設關閉；要逐一為代理程式啟用",
-        "只能透過 OpenTelemetry collector",
+        "在託管的儀表板上，註冊每個代理程式之後開啟",
+        "預設關閉；在每個代理程式的設定中逐一啟用",
+        "只能透過你自己架設的 OpenTelemetry collector",
         "預設開啟；用 OPENAI_AGENTS_DISABLE_TRACING=1 退出"
       ],
       "correct": 3,
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "什麼是 handoff 漂移，課程建議如何緩解？",
       "options": [
-        "代理程式 A 交給 B，B 又交回 A，形成迴圈；加上一個 hop 計數器",
-        "Session 溢位；把舊的封存起來",
-        "Tracing 落後；降低 span 量",
-        "護欄失去同步；重新訓練"
+        "A 交給 B，B 又交回 A 形成迴圈；加上 hop 上限",
+        "Session 溢位拖慢每次執行；把舊的封存起來",
+        "Tracing 落後而丟失 span；降低 span 數量",
+        "護欄與代理程式失去同步；重新訓練分類器"
       ],
       "correct": 0,
       "explanation": "hop 計數器會在轉交鏈無限循環之前先設上限。"
@@ -78,9 +78,9 @@
       "stage": "post",
       "question": "為什麼內建工具是護欄的缺口？",
       "options": [
-        "它們不支援 handoff",
-        "工具護欄只在 function tool 上觸發；內建工具（檔案讀取、網頁擷取）需要另外一層政策",
-        "它們無法被 trace",
+        "它們不支援 handoff，所以內建工具呼叫無法轉移控制權",
+        "工具護欄只在 function tool 上觸發；內建工具需要另外的政策",
+        "它們無法被 trace，所以執行中每個 span 都看不到內建工具呼叫",
         "它們比 function tool 慢"
       ],
       "correct": 1,

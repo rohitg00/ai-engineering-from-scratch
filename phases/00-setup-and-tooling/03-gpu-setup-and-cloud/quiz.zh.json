@@ -4,12 +4,12 @@
       "stage": "pre",
       "question": "訓練神經網路時，GPU 為什麼比 CPU 快？",
       "options": [
-        "GPU 的時脈比 CPU 高",
-        "GPU 能同時執行數千個平行的矩陣運算",
-        "GPU 使用更有效率的程式語言",
-        "GPU 的記憶體比 CPU 多"
+        "GPU 的記憶體比 CPU 多，批次可以一次放進去",
+        "GPU 執行的是更有效率的程式語言",
+        "GPU 能平行執行數千個矩陣運算",
+        "GPU 的時脈比 CPU 高出許多"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "GPU 有數千個為平行計算最佳化的核心，非常適合處理神經網路訓練中佔絕大多數的矩陣乘法。"
     },
     {
@@ -40,12 +40,12 @@
       "stage": "post",
       "question": "在比較 GPU 與 CPU 的矩陣乘法效能時，為什麼一定要先呼叫 torch.cuda.synchronize() 再量測 GPU 時間？",
       "options": [
-        "為了把資料從 CPU 搬到 GPU 記憶體",
-        "為了確保所有 GPU 運算都完成後才停止計時",
-        "為了釋放沒在用的 GPU 記憶體",
+        "為了等排隊中的 GPU 工作完成後才計時",
+        "為了把輸入張量從 CPU 複製到 GPU 記憶體",
+        "為了釋放先前執行留下的 GPU 快取記憶體",
         "為了把 GPU 時脈重設回基礎頻率"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "GPU 運算是非同步的 —— GPU 還在算的時候 Python 就已經回傳了。synchronize() 會擋住直到所有 GPU 運算結束，量到的時間才準確。"
     },
     {

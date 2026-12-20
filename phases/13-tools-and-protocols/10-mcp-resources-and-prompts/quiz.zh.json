@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "在一條 subscriptions/listen 回應串流上，是什麼標識每一則通知？",
       "options": [
-        "訂閱中繼資料裡那個原始 listen 請求的 ID",
-        "資源的 MIME 型別",
-        "一個新產生的協定工作階段",
-        "伺服器的行程 ID"
+        "訂閱中繼資料裡的 listen 請求 ID",
+        "訂閱中繼資料裡的資源 MIME 類型",
+        "中繼資料裡一個新產生的協定工作階段",
+        "訂閱中繼資料裡的伺服器行程 ID"
       ],
       "correct": 0,
       "explanation": "subscriptions/listen 的 JSON-RPC ID 會變成 io.modelcontextprotocol/subscriptionId，並在那則確認與之後每一個事件裡重複出現。"

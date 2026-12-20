@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "傳統的靜態批次在面對長度不一的請求時，主要問題是什麼？",
       "options": [
-        "它只支援 FP4",
-        "它完全無法使用 GPU",
-        "為了對齊最長的提示詞與最長的輸出而做填補，既浪費記憶體，整個批次又會被最慢的序列卡住",
-        "它要求每兩張 GPU 之間都要有 NVLink"
+        "它要求每兩張 GPU 之間都要有 NVLink",
+        "它無法排程 GPU kernel，所以每個批次都在 CPU 上跑、GPU 閒置",
+        "填補到最長序列既浪費記憶體，批次又會被最慢的請求卡住",
+        "它能搭配 FP4 權重，卻拒絕 BF16 模型"
       ],
       "correct": 2,
       "explanation": ""
@@ -18,22 +18,22 @@
       "stage": "check",
       "question": "PagedAttention 如何把 KV cache 碎片化從 60-80% 降到 4% 以下？",
       "options": [
-        "完全停用 KV cache",
-        "把完整的提示詞放在 CPU RAM 裡",
-        "把權重壓縮成 INT4",
-        "以固定大小的區塊（預設 16 個 token）配置 KV cache，再透過每個序列的區塊表來參照"
+        "把完整提示詞的 KV 放在 CPU RAM，每個 token 再串流到 GPU",
+        "以固定大小的區塊儲存 KV cache，並透過每個序列的區塊表來對應",
+        "每個 token 之後丟棄 KV cache，再從提示詞重新計算 attention",
+        "把權重壓縮成 INT4"
       ],
-      "correct": 3,
-      "explanation": ""
+      "correct": 1,
+      "explanation": "vLLM v0.34.0 預設配置 64 個 token 的區塊；使用 ROCm 的 ROCM_ATTN 後端時則是 16 個 token 的區塊。當序列接下來要計算的 token，加上推測式解碼的前瞻 token，已經放不進它持有的區塊時，它就會再取得一個區塊。"
     },
     {
       "stage": "check",
       "question": "在 vLLM V1 排程器中，是什麼不變量定義了連續批次？",
       "options": [
-        "每個請求都拿到自己專屬的 GPU stream",
-        "排程器會等 10 ms 的視窗把批次填滿才執行",
-        "排程器每個請求只跑一次，批次永遠不變",
-        "排程器每一次 decode 迭代都跑一次，把完成的序列放出去、把等待中的放進來"
+        "每個請求在整個生命週期中都有自己專屬的 CUDA stream 與啟動佇列",
+        "排程器以固定 10 ms 的視窗等待批次填滿，才執行每一輪",
+        "排程器在每個請求抵達時只跑一次，之後批次組成就固定不變",
+        "排程器每一次 decode 迭代都執行，放出完成的序列、放入等待中的序列"
       ],
       "correct": 3,
       "explanation": ""
@@ -42,9 +42,9 @@
       "stage": "check",
       "question": "在混合負載下，chunked prefill 主要保護哪個延遲指標？",
       "options": [
-        "平均吞吐量",
-        "冷啟動時間",
-        "網路 RTT",
+        "以每秒 token 數計的平均吞吐量",
+        "新 replica 的冷啟動時間",
+        "從客戶端出發的網路 RTT",
         "P99 token 間延遲（ITL）"
       ],
       "correct": 3,
@@ -56,7 +56,7 @@
       "options": [
         "矩陣將這個組合標示為相容",
         "兩者在任何設定下都無法同時使用",
-        "只有 EAGLE-1 draft head 能搭配 chunked prefill",
+        "EAGLE-1 draft head 能搭配 chunked prefill，其他方法則不行",
         "只有 draft-model 推測式解碼能搭配 chunked prefill"
       ],
       "correct": 0,
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "為什麼 chunked prefill 單獨來看並不會提高平均吞吐量？",
       "options": [
-        "它把權重壓縮得更積極",
-        "它只降低 decode 時的抖動；實務上的吞吐量收益來自在長 prefill 期間讓 decode 序列繼續活著，而不是改變了要做的工作量",
-        "它跑在與 decode 不同的 GPU 上",
-        "它底層使用了推測式解碼"
+        "它在每個 prefill 區塊執行前把權重壓縮得更積極",
+        "它依賴推測式解碼，因而多了 draft 模型的額外開銷",
+        "它把 prefill 區塊跑在與 decode 批次不同的 GPU 上",
+        "它讓 decode 的抖動變平順，但不改變總工作量"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     }
   ]

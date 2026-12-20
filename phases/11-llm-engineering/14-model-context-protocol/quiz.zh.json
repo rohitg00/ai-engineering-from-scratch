@@ -6,8 +6,8 @@
       "stage": "pre",
       "question": "在 MCP 2026-07-28 裡，客戶端把自己的協定版本與能力送在哪裡？",
       "options": [
-        "只放在 HTTP cookie 裡",
         "只放在一則 initialize 請求裡",
+        "放在 HTTP cookie 裡",
         "放在每一則請求的 params._meta 裡",
         "放在伺服器端的工作階段紀錄裡"
       ],
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "在 MCP 2026-07-28 裡，哪一種 Streamable HTTP 形狀才是現行的？",
       "options": [
-        "每次工具呼叫之後送一則 DELETE 請求",
-        "一條由 Mcp-Session-Id 標識的 WebSocket 工作階段",
+        "每次工具呼叫後送一則 DELETE 請求，釋放伺服器的資源",
+        "一條長時間存在的 GET 串流，外加一個接收客戶端訊息的獨立 POST 端點",
         "每則 JSON-RPC 訊息一次 POST；請求型 POST 收到 JSON 或請求範圍的 SSE",
-        "一條 GET 串流，外加一個獨立的 POST 端點"
+        "一條由 Mcp-Session-Id 標識、為每個客戶端保持開啟的 WebSocket 工作階段"
       ],
       "correct": 2,
       "explanation": "現行傳輸只有單一個 POST 端點。請求型 POST 收到 JSON 或請求範圍的 SSE；被接受的通知型 POST 收到 HTTP 202 且沒有主體。"
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "伺服器該如何分辨「缺少協定版本中繼資料」與「格式正確但不受支援的版本」？",
       "options": [
-        "兩種情況都回傳 -32022",
+        "把缺少版本當作預設值接受，對不受支援的版本回傳 -32601",
         "缺少版本回傳 HTTP 301，不受支援的版本則鑄造 Mcp-Session-Id",
-        "缺漏或型別錯誤的中繼資料回傳 -32602；不受支援的版本字串回傳 -32022，並附上 supported/requested",
-        "接受缺少版本的請求，對不受支援的版本回傳 -32601"
+        "兩種情況都回傳 -32022，並在錯誤資料裡附上支援的版本清單",
+        "缺漏或非字串的中繼資料回傳 -32602；不受支援的字串回傳 -32022 並附 supported/requested"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "必填欄位缺漏或型別錯誤，屬於格式錯誤的 JSON-RPC params。UnsupportedProtocolVersionError 只適用於「有給版本字串、但伺服器沒有實作」的情況。"
     },
     {
       "stage": "post",
       "question": "某個多步驟工具需要跨呼叫的延續性。現代 MCP 的設計是什麼？",
       "options": [
-        "把可變狀態放進 clientInfo",
-        "只為這個工具恢復 Mcp-Session-Id",
+        "把可變狀態放進 clientInfo，讓伺服器之後讀取",
+        "只為這個工具恢復 Mcp-Session-Id，並以它作為狀態的鍵",
         "鑄造一個不透明的把手，並要求它作為後續呼叫的工具參數",
-        "把狀態存在 TCP 連線背後"
+        "把狀態存在客戶端開啟的那條 TCP 連線背後"
       ],
       "correct": 2,
       "explanation": "跨呼叫狀態是明確的應用狀態。由伺服器鑄造的把手，會以一般且經過授權的參數形式傳遞。"

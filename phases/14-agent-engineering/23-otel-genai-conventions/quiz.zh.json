@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "invoke_agent 這個 span 什麼時候用 CLIENT，什麼時候用 INTERNAL？",
       "options": [
-        "永遠是 INTERNAL",
-        "只有 HTTPS 才用 CLIENT",
-        "永遠是 CLIENT",
-        "遠端的代理程式服務（OpenAI Assistants、Bedrock Agents）用 CLIENT；行程內的框架（LangChain、CrewAI、本機 ReAct）用 INTERNAL"
+        "HTTPS 請求用 CLIENT，其他所有傳輸方式（包括 gRPC 呼叫與 stdio 管線）都用 INTERNAL",
+        "遠端代理程式服務（例如 Bedrock Agents）用 CLIENT；行程內的框架（例如 CrewAI）用 INTERNAL",
+        "永遠是 CLIENT，因為每次呼叫都算是跨越某個服務邊界",
+        "INTERNAL，因為 span 是在呼叫端自己的行程內建立的，所以只停留在該行程內"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "遠端代理程式呼叫是 CLIENT；行程內的代理程式執行是 INTERNAL。"
     },
     {
       "stage": "check",
       "question": "內容擷取（輸入與輸出）的預設規則是什麼？",
       "options": [
-        "預設全部擷取",
-        "instrumentation 預設不應擷取；要透過 gen_ai.* 屬性明確選擇加入",
-        "只在發生錯誤時擷取",
-        "只擷取輸出，永不擷取輸入"
+        "預設全部擷取；透過設定旗標選擇退出",
+        "instrumentation 預設不應（SHOULD NOT）擷取；擷取需明確選擇加入",
+        "只在發生錯誤時擷取，其餘情況丟棄輸入與輸出",
+        "只擷取輸出、永不擷取輸入，並保留在 span 上"
       ],
       "correct": 1,
       "explanation": "內容擷取預設關閉可以保護個資與機密；要開啟必須明確選擇加入。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "對於在正式環境中保存提示詞內容，課程建議怎麼做？",
       "options": [
-        "把內容存在外部（S3、log 儲存），只在 span 上記下參照 ID",
-        "在每個 span 上以純文字擷取完整提示詞",
-        "把提示詞加密後放在 span 屬性裡",
-        "完全不要保存任何內容"
+        "把內容存在外部（S3、log 儲存），span 上只保留參照 ID",
+        "在每個 span 上以純文字擷取完整提示詞，以便重播",
+        "把提示詞加密後放進 span 屬性，金鑰由 collector 服務持有",
+        "完全不保存任何內容；每個 span 只留延遲與 token 數"
       ],
       "correct": 0,
       "explanation": "外部儲存加上指標 ID，可以避免個資流進維運人員讀得到的 trace 裡。"
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "要如何選擇加入 GenAI 慣例的實驗性穩定預覽？",
       "options": [
-        "購買授權",
-        "修改 OTel collector 設定",
+        "向 OpenTelemetry 指導委員會購買授權",
+        "修改 OTel collector 設定以啟用 gen_ai pipeline",
         "設定 OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental",
-        "從原始碼重新編譯 SDK"
+        "啟用 gen_ai 建置標籤，從原始碼重新編譯 SDK"
       ],
       "correct": 2,
       "explanation": "這個環境變數會釘住實驗性慣例，讓屬性不會被悄悄改名。"

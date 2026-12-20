@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "推測式解碼利用的是純 decode 中存在的什麼落差？",
       "options": [
-        "decode 無法從批次獲益",
-        "decode 受記憶體限制，所以 GPU 大多在閒置等待從 HBM 讀取權重",
-        "decode 受算力限制，所以增加算力是免費的",
-        "decode 需要的網路頻寬比 prefill 多"
+        "decode 無法從批次獲益，所以每一步只處理一個序列",
+        "decode 受記憶體限制，所以權重從 HBM 串流進來時算力閒置",
+        "decode 受算力限制，所以額外的驗證工作不需付出額外代價",
+        "decode 需要的網路頻寬比 prefill 多，讓網卡處於飽和"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "接受率 alpha 量測的是什麼？",
       "options": [
-        "draft 模型帶來的延遲額外開銷",
+        "每個驗證步驟中 draft 模型額外增加的延遲",
         "draft 提出的 token 中被目標模型接受的比例",
-        "KV cache 的快取命中率",
-        "decode 期間使用的 GPU 記憶體比例"
+        "在重複的提示詞前綴之間，KV cache 的快取命中率",
+        "decode 期間 draft 模型所佔用的 GPU 記憶體比例"
       ],
       "correct": 1,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "EAGLE-3 相較於 EAGLE-2 改了什麼，使得一般聊天場景的 alpha 推到大約 0.6-0.8？",
       "options": [
-        "draft head 是在目標模型的多個層上訓練，而不是只用最後一層",
-        "它使用同家族的全尺寸 draft 模型",
-        "它改在 CPU 而不是 GPU 上執行",
-        "它完全移除了驗證步驟"
+        "draft head 在目標模型的多個層上訓練，而不是只用最後一層",
+        "它使用與目標模型同家族的全尺寸 draft 模型",
+        "它把 draft head 跑在 CPU 上，目標模型則留在 GPU",
+        "它移除了驗證步驟，draft 出的 token 不經檢查就被接受"
       ],
       "correct": 0,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "打開 EAGLE-3 之後，就算平均 ITL 下降了，你最該緊盯哪個指標？",
       "options": [
-        "GPU 記憶體使用率",
-        "冷啟動時間",
+        "GPU 記憶體使用率，因為 draft head 增加了大量的權重佔用",
+        "冷啟動時間，因為 draft head 必須在第一個請求之前載入",
         "平均端到端延遲",
-        "P99 ITL，因為 draft 被拒絕時的兩趟運算在批次滿載時會被序列化"
+        "P99 ITL，因為 draft 被拒絕時的兩趟運算在批次滿載時可能被序列化"
       ],
       "correct": 3,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "依照這一課，為什麼推測式解碼在 vLLM 2026 是選擇性開啟而不是預設開啟？",
       "options": [
-        "它與 PagedAttention 不相容",
-        "它只在 Blackwell GPU 上有效",
-        "它需要另外的授權",
-        "接受率取決於工作負載，沒有先量測 alpha 就打開是生產環境的反模式"
+        "它與 PagedAttention 不相容，因為 draft token 需要連續的 KV 記憶體",
+        "每次部署都需要向 vLLM 維護者另外取得商業授權",
+        "它在 Blackwell GPU 上有效，在 Hopper 上會因缺少 FP4 kernel 而失敗",
+        "接受率隨工作負載而異，沒先量測 alpha 就打開風險很高"
       ],
       "correct": 3,
       "explanation": ""

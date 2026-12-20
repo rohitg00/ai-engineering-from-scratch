@@ -7,9 +7,9 @@
       "question": "在傳輸線路上，JSON-RPC 的 notification 與 request 有什麼區別？",
       "options": [
         "Notification 省略 id 欄位；伺服器不得對其回應",
-        "jsonrpc 版本欄位不同",
-        "Notification 使用不同的 method 命名空間",
-        "Notification 被包在陣列裡"
+        "Notification 被包在陣列裡，而 request 不包",
+        "Notification 使用與 request 不同的 method 命名空間",
+        "Notification 帶的 jsonrpc 版本欄位值不同"
       ],
       "correct": 0,
       "explanation": "缺少 id 是唯一的標記。伺服器不會回應，因為沒有 id 可以用來對應。"
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "為什麼以換行分隔的 JSON 足以做為 stdio 的框架格式？",
       "options": [
-        "因為 UTF-8 沒有換行位元組",
-        "因為規格強制規定如此",
-        "因為 pipe 保證換行的原子性",
-        "因為 JSON 不允許字串內出現未跳脫的字面換行，所以每個物件可以是一行"
+        "因為 UTF-8 沒有換行位元組，所以框架不需要跳脫",
+        "因為 JSON-RPC 規格對 stdio 與 HTTP 都強制規定如此",
+        "因為 pipe 對大量緩衝寫入保證換行的原子性",
+        "因為 JSON 字串會跳脫換行，所以每個物件都能放在一行"
       ],
       "correct": 3,
       "explanation": "json.dumps 每個物件只輸出一行；字串內的字面換行會被跳脫。這讓 \\n 成為安全的紀錄分隔符。"
@@ -42,7 +42,7 @@
       "stage": "check",
       "question": "如果 handler 拋出一個普通的 ValueError，傳輸層會回傳什麼？",
       "options": [
-        "不會回傳；連線中斷",
+        "不會回傳；連線中斷，客戶端重試",
         "Invalid params（-32602）",
         "Method not found（-32601）",
         "Internal error（-32603），並在 data 中帶上例外的類別名稱"
@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "工作階段進行到一半時來了一行格式損壞的 JSON。後續的行會怎麼樣？",
       "options": [
-        "它們會被緩衝，直到損壞的那一行重試成功",
-        "傳輸層寫出一個 -32700 回應，並繼續當作全新的一行讀取下一行",
-        "傳輸層關閉串流",
-        "它們全部以 -32600 被拒絕"
+        "它們會被緩衝，直到客戶端重試損壞的那一行",
+        "傳輸層關閉串流，客戶端必須重新連線",
+        "寫出一個 -32700 回應，並繼續讀取後續的行",
+        "在工作階段重設之前，它們全部以 -32600 被拒絕"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "框架層不能污染整條串流。一次解析錯誤只對應一個錯誤回應，迴圈繼續執行。"
     },
     {
       "stage": "post",
       "question": "為什麼傳輸層不直接查詢工具註冊表？",
       "options": [
-        "為了讓傳輸層只保有 JSON-RPC 的形狀；由 handler 把傳輸層縫接到註冊表",
-        "因為註冊表是非同步的",
-        "因為註冊表持有機密資訊",
-        "因為傳輸層跑在不同的行程中"
+        "讓傳輸層只保有 JSON-RPC 的形狀；由 handler 把它接到註冊表",
+        "因為註冊表是非同步的，而傳輸層讀的是阻塞式 stdio",
+        "因為註冊表持有機密，傳輸層的日誌可能會洩漏",
+        "因為傳輸層與註冊表跑在不同的行程中"
       ],
       "correct": 0,
       "explanation": "傳輸層負責說線路上的語言。分派器（下一課）才是傳輸層、註冊表與逾時三者交會的地方。"

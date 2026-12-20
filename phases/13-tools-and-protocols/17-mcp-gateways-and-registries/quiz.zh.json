@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "在一般的客戶端請求之間，現行的 MCP 閘道必須保住什麼？",
       "options": [
-        "每個後端一個 Mcp-Session-Id",
-        "最後那條 HTTP 連線",
-        "一條獨立的 GET 事件串流",
-        "沒有協定工作階段；每個請求都自己帶著驗證與路由所需的資訊"
+        "每個後端一個 Mcp-Session-Id，由閘道對應到客戶端自己的工作階段",
+        "與每個客戶端的最後一條 HTTP 連線，供該客戶端的所有請求重用",
+        "每個客戶端一條獨立的 GET 事件串流，在呼叫之間攜帶請求脈絡",
+        "沒有協定工作階段；每個請求都帶著驗證與路由所需的資訊"
       ],
       "correct": 3,
       "explanation": "MCP 2026-07-28 的一般請求是自我完備的，可以送到任何一個健康的閘道實例。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "閘道該怎麼把一次工具呼叫轉發給一個現行的後端？",
       "options": [
-        "先開一條 GET 串流",
-        "把外層的 bearer 權杖與工作階段 id 抄過去",
-        "把外層的 JSON-RPC id 當成持久狀態重用",
-        "建一個全新、自我完備的請求，帶上閘道的客戶端中繼資料與仲裁後的能力"
+        "先開一條獨立的 GET 串流，再透過它轉發原本的請求本體",
+        "把外層的 bearer 權杖與工作階段 id 原封不動抄進後端請求",
+        "把外層的 JSON-RPC id 當成持久狀態，供後端之後查詢任務",
+        "建一個全新、自我完備的請求，帶上閘道中繼資料與仲裁後的能力"
       ],
       "correct": 3,
       "explanation": "閘道是後端的客戶端，它會造出一個獨立有效的新請求。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "在准入時，閘道該怎麼使用一筆官方登錄庫的 server.json 紀錄？",
       "options": [
-        "先驗證它的發布形狀，再把它接到另外驗證過的發布者、來源出處、政策與核可狀態上",
-        "把發布當成一次已完成的安全審查",
-        "從紀錄裡任意欄位抄下驗證主張",
-        "只要名稱看起來眼熟就信任那筆紀錄"
+        "驗證它的形狀，再接上另外的發布者、來源出處、政策與核可狀態",
+        "把發布到登錄庫當成已完成的安全審查，略過核可檢查",
+        "把紀錄中任意欄位的驗證主張抄進閘道的核可狀態",
+        "只要名稱在團隊看來眼熟就信任那筆紀錄，並標記為可路由"
       ],
       "correct": 0,
       "explanation": "server.json 帶的是發布中繼資料。已驗證的來源出處與閘道自己的核可決定，仍然是外部的准入證據。"
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "在現代的 Streamable HTTP 裡，長生命週期的清單變更通知是怎麼開啟的？",
       "options": [
-        "透過一個 POST subscriptions/listen 請求，它的回應是 SSE",
+        "透過 POST subscriptions/listen，以 SSE 回應",
         "透過 resources/subscribe",
-        "透過一個帶 Last-Event-ID 的獨立 GET",
+        "透過一個帶 Last-Event-ID 以便續傳的獨立 GET",
         "透過 notifications/initialized"
       ],
       "correct": 0,
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "哪一條 Tasks 擴充的路由規則是現行的？",
       "options": [
-        "用 tasks/result 取得最終輸出",
-        "用 tasks/list 把一個工作階段裡的所有任務救回來",
-        "用 taskId 當作 Mcp-Name 來路由 tasks/get、tasks/update 與 tasks/cancel",
-        "把任務存在 Mcp-Session-Id 裡"
+        "用 tasks/result 取得最終輸出，用 tasks/status 輪詢工作",
+        "重新連線後用 tasks/list 救回一個工作階段裡的所有任務",
+        "以 taskId 當作 Mcp-Name 路由 tasks/get、tasks/update、tasks/cancel",
+        "把任務存在 Mcp-Session-Id 裡，並依該標頭路由每次呼叫"
       ],
       "correct": 2,
       "explanation": "官方擴充用的是 get、update 與 cancel；任務 id 在沒有協定工作階段的情況下提供了路由把手。"

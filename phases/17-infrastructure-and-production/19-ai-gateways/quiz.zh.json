@@ -6,21 +6,21 @@
       "stage": "pre",
       "question": "在本課中，AI gateway 的核心角色是什麼？",
       "options": [
-        "用於檢索的向量資料庫",
-        "模型微調服務",
-        "一個位於應用程式與模型供應商之間的行程，把路由、備援、重試、速率限制、密鑰引用、可觀測性與護欄整合在單一 API 後面",
-        "只做日誌記錄的 sidecar"
+        "儲存嵌入的向量資料庫，讓應用程式能為每個提示詞檢索文件",
+        "只做日誌記錄的 sidecar，記下每個請求與回應但不改變流量",
+        "模型微調服務，用各應用程式的流量重新訓練供應商的模型",
+        "位於應用程式與供應商之間的一層，集中處理路由、備援、速率限制與護欄"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "Kong 的基準測試回報 LiteLLM 的規模上限在哪裡？",
       "options": [
-        "LiteLLM 無法進行基準測試",
+        "LiteLLM 無法進行基準測試，因為它的代理會拒絕合成負載",
         "它可以線性擴展到超過 10k RPS",
-        "大約在 2000 RPS 左右崩潰，記憶體吃到 8 GB，並在持續負載下出現連鎖故障",
+        "大約在 2000 RPS 左右崩潰，記憶體吃到 8 GB，並出現連鎖故障",
         "上限是 50 RPS"
       ],
       "correct": 2,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "依 Kong 在同等 CPU 條件下的基準測試，Kong AI Gateway 比 Portkey 與 LiteLLM 快多少？",
       "options": [
-        "完全一樣",
+        "在同一等級 CPU 上的延遲與吞吐量完全一樣",
         "分別快約 10% 與 20%",
         "比 Portkey 快 228%，比 LiteLLM 快 859%",
-        "比兩者都慢"
+        "在同等 CPU 下比 Portkey 與 LiteLLM 都慢"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "當 SLA 是 TTFT P99 小於 100 ms 時，哪些 gateway 還在預算之內？",
       "options": [
-        "只有 Portkey",
-        "任何 gateway 都可以",
-        "只有 LiteLLM",
-        "Kong（約 3-8 ms）或 Cloudflare／Vercel 的邊緣 gateway（約 1-3 ms）；Portkey 的 20-40 ms 太重"
+        "Portkey，它的託管邊緣在任何負載下都能把增加的延遲壓在預算內",
+        "任何 gateway 都可以，因為增加的延遲相較於模型 TTFT 微不足道",
+        "LiteLLM，因為它的 Python 代理對每個請求增加的延遲最少",
+        "Kong（約 3-8 ms）或 Cloudflare／Vercel 的邊緣 gateway（約 1-3 ms），而非 20-40 ms 的 Portkey"
       ],
       "correct": 3,
       "explanation": ""

@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "為什麼這一課建議在 Blackwell 上把 KV cache 留在 FP8，而不是 NVFP4？",
       "options": [
-        "目前沒有任何引擎支援 NVFP4 的 KV cache",
-        "KV cache 橫跨很寬的動態範圍；FP4 量化會讓 attention 分數出現災難性的準確度損失",
-        "FP8 用的記憶體比 FP4 少",
-        "FP8 是 NVLink 5 唯一支援的精度"
+        "目前沒有任何生產推論引擎實作了 NVFP4 KV cache 的 kernel",
+        "KV cache 的數值範圍很寬，FP4 量化會降低 attention 的準確度",
+        "FP8 用的記憶體比 FP4 少，因為 Blackwell 每個暫存器打包八個值",
+        "FP8 是 NVLink 5 在 all-reduce 中於 GPU 之間唯一能傳輸的精度"
       ],
       "correct": 1,
       "explanation": ""
@@ -32,7 +32,7 @@
       "options": [
         "BF16 的 KV cache",
         "FP64 attention",
-        "透過 bitsandbytes 的 INT2 權重",
+        "透過 bitsandbytes 在載入時量化的 INT2 權重",
         "模型供應商在第 0 天就提供的 FP4 權重"
       ],
       "correct": 3,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "依照這一課，選擇 TRT-LLM 這套堆疊最主要的取捨是什麼？",
       "options": [
-        "它要求完全自主的修復機制",
-        "它無法服務 MoE 模型",
-        "它只在小規模下有效",
-        "它把你鎖在 NVIDIA 硬體上——沒有 AMD、沒有 Intel、沒有 ARM"
+        "它要求每晚在建置叢集上重新建置每個引擎",
+        "它無法服務 MoE 模型，所以只能選稠密模型",
+        "它只在小規模下有效，超過一台八 GPU 節點就會失敗",
+        "它把你鎖在 NVIDIA 硬體上，沒有 AMD 或 Intel 的路徑"
       ],
       "correct": 3,
       "explanation": ""
@@ -56,8 +56,8 @@
       "options": [
         "全部使用 BF16",
         "權重 NVFP4、激活值 NVFP4、KV cache FP8、attention 累加器 FP32",
-        "權重 INT8、激活值 FP32、KV cache INT4",
-        "權重 FP4、KV cache FP4、attention 用 INT8"
+        "權重 INT8、激活值 FP32、KV cache INT4、attention 累加器 FP16",
+        "權重 FP4、激活值 FP4、KV cache FP4、attention 累加器 INT8"
       ],
       "correct": 1,
       "explanation": ""
@@ -67,9 +67,9 @@
       "question": "對於推理密集、NVFP4 權重轉換會讓 MATH 準確率掉幾個百分點的工作負載，這一課建議怎麼做？",
       "options": [
         "改用 AMD MI300X",
-        "停用推測式解碼",
-        "逐個模型在自己的評測集上驗證任務品質；團隊常改用 FP8 權重加 FP4 激活值，或是留在 H200 全程使用 FP8",
-        "還是出貨 NVFP4，因為成本上的勝出壓過一切"
+        "停用推測式解碼，因為 draft 被拒才是推理準確率下降的原因",
+        "逐個模型在自己的評測集上驗證；有些團隊改用 FP8 權重，或留在 H200 用 FP8",
+        "還是出貨 NVFP4，因為省下的成本勝過幾個百分點的 MATH 準確率"
       ],
       "correct": 2,
       "explanation": ""

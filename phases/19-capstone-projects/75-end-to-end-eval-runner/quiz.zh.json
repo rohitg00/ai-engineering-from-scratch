@@ -6,8 +6,8 @@
       "stage": "pre",
       "question": "ModelAdapter 介面可能的最小介面面積是什麼？",
       "options": [
-        "complete、embed、classify、summarise",
-        "init、login、generate、close",
+        "complete(prompt)、embed(text)、classify(text, labels)、summarise(document, length)",
+        "在工作階段把手上的 init(config)、login(token)、generate(prompt, task)、close()",
         "generate(prompt, task)，回傳文字加上選用的信心值與逐 token 的 nll",
         "load_weights、generate、save_weights"
       ],
@@ -21,7 +21,7 @@
         "測試需要確定性的執行順序；這個旗標讓它們能切換成循序執行",
         "平行執行在 CPython 中不安全",
         "平行執行需要 GPU",
-        "ThreadPoolExecutor 不屬於標準函式庫"
+        "ThreadPoolExecutor 不屬於標準函式庫，所以這個旗標是在保護一個選用的第三方匯入"
       ],
       "correct": 0,
       "explanation": "測試要的是可重現性，正式環境要的是吞吐量。這個旗標把兩種考量分開，而不必寫兩條程式碼路徑。"
@@ -31,9 +31,9 @@
       "question": "執行器如何決定校準緩衝區中的 correct 旗標？",
       "options": [
         "對 exact_match 類指標使用門檻 1.0，對分級型指標預設使用門檻 0.5",
-        "它呼叫轉接層兩次並比較輸出",
-        "它使用分箱平均信心值",
-        "它使用 Brier 分解"
+        "它用不同種子呼叫轉接層兩次，並比較兩次輸出的字串是否完全相等",
+        "它使用該任務的平均分箱信心值，並與固定的 0.9 門檻比較",
+        "它把 Brier 分解成可靠度與解析度兩項，以此區分對錯"
       ],
       "correct": 0,
       "explanation": "門檻會依指標而定：exact_match 類指標使用接近 1.0 的切點，分級型指標則預設使用 0.5。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "為什麼執行器是建構 EvalRun 紀錄再交給彙總器，而不是內嵌計算排行榜？",
       "options": [
-        "這讓執行器與彙總器無關，也讓排行榜這一層能自行演進而不必動到執行器",
-        "彙總器處理 numpy 陣列比處理 dataclass 快",
-        "JSON Schema 要求要有 EvalRun",
-        "EvalRun 更省記憶體"
+        "這讓執行器與彙總器無關，排行榜這一層能自行演進而不必動到執行器",
+        "彙總器在計算 bootstrap 重抽樣時，處理 numpy 陣列比處理 dataclass 快",
+        "JSON Schema 要求要有 EvalRun，它會驗證執行器結束時寫到磁碟的封包",
+        "EvalRun 比排行榜字典更省記憶體，因為每列任務只存一個浮點數"
       ],
       "correct": 0,
       "explanation": "組合優於內嵌。執行器產出紀錄，彙總器擁有排行榜的計算。每一課各自負責一件事。"
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "最終 JSON 封包中的 perplexity 區塊扮演什麼角色？",
       "options": [
-        "它是由 bootstrap 信賴區間算出來的",
+        "它由任務分數的 bootstrap 信賴區間算出，並附在每個模型的條目上",
         "它承載每個模型在留出集上的語言模型數值，與任務計分無關",
-        "它是校準報告的輸入",
-        "排行榜排名需要它"
+        "它是校準報告的輸入，校準報告會把每筆預測的 perplexity 分箱",
+        "排行榜排名需要它，排行榜依 perplexity 由低到高排序模型"
       ],
       "correct": 1,
       "explanation": "perplexity 是擺在排行榜旁邊，而不是放在裡面。它使用轉接層每次呼叫回傳的 token NLL 與 token 數。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "自我終止示範程式的乾淨執行判定條件是什麼？",
       "options": [
-        "每一項任務都通過驗證、每一項任務都完成計分、校準已彙總，且規則式轉接層在排行榜上嚴格高於隨機轉接層",
-        "每一項任務都拿到 0.9 以上",
-        "每個模型的 ECE 都低於 0.05",
-        "每一組配對的 bootstrap 信賴區間都排除零"
+        "每一項任務都通過驗證並完成計分、校準已彙總，且規則式轉接層嚴格高於隨機轉接層",
+        "每次執行時，規則式轉接層在每一項任務都拿到 0.9 以上，隨機轉接層拿到 0.5 以上",
+        "每個模型的 ECE 都低於 0.05，且規則式轉接層在留出文字上的 perplexity 低於 10",
+        "在排行榜執行中，每一組模型與每一個任務類別的 bootstrap 信賴區間都排除零"
       ],
       "correct": 0,
       "explanation": "示範程式端到端地執行這份契約：每一層都跑過了，而且最準的轉接層排名也相應在前。"

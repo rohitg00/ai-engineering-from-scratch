@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "Pipecat 的 pipeline 有哪兩個流動方向？",
       "options": [
-        "讀取與寫入",
-        "熱與冷",
-        "入站與出站",
+        "讀取與寫入，取決於哪個階段擁有緩衝區",
+        "熱與冷，取決於某個階段是否已經暖機",
+        "入站與出站，對應通話電話線路的方向",
         "DOWNSTREAM（從來源到終點）與 UPSTREAM（回饋、取消、barge-in）"
       ],
       "correct": 3,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "LiveKit Agents 提供哪兩種語音代理程式類別？",
       "options": [
-        "BatchAgent 與 StreamAgent",
-        "TextAgent 與 SpeechAgent",
+        "BatchAgent 與 StreamAgent，依音訊是否經過緩衝來區分",
+        "TextAgent 與 SpeechAgent，依輸入是打字還是說話來區分",
         "MultimodalAgent（直接處理音訊）與 VoicePipelineAgent（STT／LLM／TTS 串接）",
-        "LocalAgent 與 CloudAgent"
+        "LocalAgent 與 CloudAgent，依模型權重放在哪裡來區分"
       ],
       "correct": 2,
       "explanation": "MultimodalAgent 直接處理音訊（Realtime 風格）；VoicePipelineAgent 走 STT -> LLM -> TTS，以取得文字層級的控制。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "什麼是 barge-in，又是怎麼處理的？",
       "options": [
-        "LLM 成本暴衝；減少 token",
-        "使用者在代理程式說話時打斷；UPSTREAM 的取消 frame 會讓 TTS 在句子中途停下",
-        "Captcha 失敗；重試",
-        "供應商中斷；切換區域"
+        "某個區域的供應商中斷；把流量切換到另一個區域",
+        "使用者在代理程式說話時打斷；UPSTREAM 的取消 frame 會停止 TTS",
+        "長提示詞造成的 LLM 成本暴衝；精簡提示詞並限制輸出 token",
+        "代理程式通話時 captcha 失敗；換一個新的 proxy session 重試"
       ],
       "correct": 1,
       "explanation": "Barge-in 就是使用者的打斷；Pipecat 用 UPSTREAM 取消乾淨地處理它。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "忽略 STT 的信心分數會出什麼問題？",
       "options": [
-        "通話變便宜",
-        "延遲變好",
-        "TTS 變快",
-        "低信心的轉寫會被當成金科玉律餵給 LLM，產生錯誤答案；應該用信心分數設關卡或請使用者確認"
+        "通話變便宜：STT 供應商對有雜音的音訊收費較少",
+        "延遲變好，因為 pipeline 會對有雜音的音訊跳過重試步驟",
+        "TTS 變快，因為語音模型會在 LLM 回覆之前就開始",
+        "低信心的轉寫被當成事實送進 LLM；應依信心分數設關卡或請使用者確認"
       ],
       "correct": 3,
       "explanation": "把低信心的 STT 結果當成事實，是語音代理程式最常見的失敗模式之一。"
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "課程為什麼建議上線前先把各元件的延遲加總？",
       "options": [
-        "WebRTC 規定必須量測延遲",
-        "每個元件都會加上 50 到 200 ms；總和決定了體驗會不會讓人覺得壞掉",
-        "供應商按延遲計費",
-        "這是為了滿足某項合規要求"
+        "WebRTC 規定要量測延遲，總和超過設定值的通話都會被拒絕",
+        "每個元件都會加上 50 到 200 ms；總和決定通話會不會讓人覺得壞掉",
+        "供應商按延遲計費，所以總和決定每通電話的月費",
+        "這是為了滿足某些地區對通話錄音的合規要求"
       ],
       "correct": 1,
       "explanation": "上線前先把整條鏈（VAD + STT + LLM + TTS + transport）加總；目標值很緊。"

@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Agno 建議的正式環境部署形狀是什麼？",
       "options": [
-        "一個長時間存活的有狀態 daemon",
-        "只用 serverless cron worker",
-        "無狀態、以 session 為範圍的 FastAPI 後端；每個請求都開一個全新代理程式，session 狀態放在資料庫",
-        "只提供 WebSocket 的伺服器"
+        "一個長時間存活的有狀態 daemon，在請求之間把每個代理程式和它的 session 都留在記憶體裡",
+        "一個依排程執行的 serverless cron worker，把代理程式的結果寫進 S3 bucket",
+        "無狀態、以 session 為範圍的 FastAPI 後端；每個請求都開一個全新代理程式，狀態放在資料庫",
+        "只提供 WebSocket 的伺服器，每個開啟的連線各持有一個代理程式，直到 socket 關閉為止"
       ],
       "correct": 2,
       "explanation": "每個請求都用無狀態的 FastAPI；session 狀態外部化到資料庫。"
@@ -54,22 +54,22 @@
       "stage": "check",
       "question": "Mastra 的 Unified Model Router 提供什麼？",
       "options": [
-        "一層向量資料庫",
         "一個統一的客戶端介面，涵蓋眾多供應商的數千個模型",
-        "一個圖的 checkpointer",
-        "一個工具呼叫的佇列"
+        "一層向量資料庫，用來儲存和搜尋代理程式的記憶條目",
+        "一個圖的 checkpointer，在步驟之間儲存工作流程狀態",
+        "一個工具呼叫的佇列，會依序重試失敗的請求"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Mastra 的 Unified Model Router 標示涵蓋 94 家供應商、3,300 個以上的模型。"
     },
     {
       "stage": "post",
       "question": "什麼情況下「為效能而效能」是選 Agno 的錯誤理由？",
       "options": [
-        "當你在用 Langfuse 時",
-        "當工作負載是每個請求只有一次緩慢的代理程式呼叫，額外開銷根本不是瓶頸時",
-        "當你在用 Python 3.13 時",
-        "當你要部署到 AWS 時"
+        "當你在用 Langfuse 做 tracing 時",
+        "當每個請求只有一次緩慢的代理程式呼叫佔主導，額外開銷不是瓶頸時",
+        "當你在用 Python 3.13 時，因為新的直譯器消除了 Agno 的額外開銷",
+        "當你要部署到 AWS 時，因為 Lambda 冷啟動會掩蓋任何框架的額外開銷"
       ],
       "correct": 1,
       "explanation": "2 微秒只有在對話大量匯入的規模下才有意義，對每個請求只有一次慢呼叫的情況沒有差別。"
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "在 fork Mastra 之前，應該仔細讀哪一部分的授權條款？",
       "options": [
-        "它根本沒有授權檔案",
+        "它根本沒有授權檔案，所以程式碼沒有授權、不能 fork",
         "ee/ 目錄是 source-available 而非 Apache 2.0，並且限制商業使用",
-        "整個 Mastra 都是 GPL",
-        "Mastra 要求簽 CLA，但不需要審視授權"
+        "整個 Mastra 都是 GPL，所以任何 fork 也必須以 GPL 釋出",
+        "Mastra 要求簽 CLA，但 fork 之前不需要審視授權"
       ],
       "correct": 1,
       "explanation": "Mastra 除了 ee/ 之外是 Apache 2.0，ee/ 屬於 source-available；fork 之前先確認那些限制。"

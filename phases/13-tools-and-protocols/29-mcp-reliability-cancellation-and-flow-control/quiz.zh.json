@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "在 MCP 2026-07-28 裡，客戶端要怎麼在 stdio 上取消一個進行中的請求？",
       "options": [
-        "對那個 JSON-RPC id 呼叫 tasks/cancel",
+        "用進行中請求的 JSON-RPC id 呼叫 tasks/cancel",
         "帶著那個進行中的請求 id 送出 notifications/cancelled",
-        "關掉一條逐請求的 SSE 串流",
-        "對 MCP 端點送一個 DELETE 請求"
+        "關掉該請求專屬的那條 SSE 串流",
+        "針對該請求，對 MCP 端點送一個 DELETE 請求"
       ],
       "correct": 1,
       "explanation": "stdio 沒有逐請求的回應串流，所以客戶端送出那則送出即忘的 notifications/cancelled 通知。"
@@ -43,9 +43,9 @@
       "question": "進度在每一個閒置逾時之前都持續傳來。哪一個期限仍然必須把一個失控的請求結束掉？",
       "options": [
         "一個從請求開始起算的絕對最大逾時",
-        "下一個分頁游標的到期時間",
-        "代理的保活間隔",
-        "Task 的輪詢間隔"
+        "伺服器設定的下一個分頁游標到期時間",
+        "閘道上設定的代理保活間隔",
+        "任務紀錄裡回傳的 Task 輪詢間隔"
       ],
       "correct": 0,
       "explanation": "有效的進度可以重置閒置時鐘，但一個絕對的最大期限必須始終有效。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "一條訂閱的 SSE 串流在幾個進度事件之後掉線。哪一份復原計畫符合 MCP 2026-07-28？",
       "options": [
-        "從 Last-Event-ID 續接，並把每一個進行中的變更操作重播一遍",
-        "開一條 GET 事件串流，並還原 Mcp-Session-Id",
-        "沿用舊的請求 id，並假設沒有漏掉任何更新",
-        "開一個新的 listen 請求、重新取回權威狀態，並避免重播不安全的變更操作"
+        "從 Last-Event-ID 續接，並在新串流上重播每一個進行中的變更操作",
+        "開一條 GET 事件串流、還原 Mcp-Session-Id，並繼續舊的請求",
+        "沿用舊的請求 id，並假設斷線期間沒有漏掉任何更新",
+        "開一個新的 listen 請求、重新取回狀態，並避免重播不安全的變更"
       ],
       "correct": 3,
       "explanation": "現代 MCP 的串流不能用 Last-Event-ID 續接。復原用的是一個新請求，加上向權威來源重新取回，以及明確的重試安全性。"

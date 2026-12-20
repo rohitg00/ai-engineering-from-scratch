@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "這個排錯代理程式的 RBAC 介面預設採取什麼權限姿態？",
       "options": [
-        "Cluster-admin，讓它能自我修復",
-        "預設唯讀，破壞性動詞則另外由獨立伺服器與人工核准把關",
-        "與 on-call 工程師等同",
-        "僅限受影響 namespace 的 namespace-admin"
+        "Cluster-admin，讓它不必等人就能自我修復",
+        "唯讀，破壞性動詞則放在獨立伺服器並需經核准",
+        "與 on-call 工程師自己的 kubeconfig 角色等同",
+        "僅限受影響 namespace 的 namespace-admin，以便快速修復"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "代理程式在根因分析時走訪的知識圖譜是什麼？",
       "options": [
-        "節點是 K8s 物件加上遙測來源；邊則編碼擁有關係、排程與觀測關係",
-        "依團隊分類的 Prometheus 指標名稱",
-        "近期重啟過的 pod 的平面清單",
-        "GitHub commit 與 PR 審查的圖"
+        "節點是 K8s 物件與遙測；邊編碼擁有關係與排程",
+        "依負責團隊與服務層級整理的 Prometheus 指標名稱",
+        "近期重啟過的 pod 平面清單，依重啟次數排序",
+        "涉及每個工作負載的 GitHub commit 與 PR 審查圖"
       ],
       "correct": 0,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "根因假設如何排序後寫進 Slack 簡報？",
       "options": [
-        "依警報名稱的字母順序",
-        "僅依模型的 log-probability",
-        "依產生的先後順序",
-        "依一個結合時效性、具體程度、圖上路徑長度與引用數的證據分數"
+        "依警報名稱字母順序，再依叢集區域與 namespace",
+        "僅依模型對每段假設文字的原始 log-probability",
+        "依產生的先後順序，第一個假設排在最上面",
+        "依結合時效性、具體程度與路徑長度的證據分數"
       ],
       "correct": 3,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "為什麼稽核日誌除了已執行的指令，也要記錄代理程式曾考慮過的指令？",
       "options": [
-        "ArgoCD 只接受被考慮過的指令",
-        "重放攻擊需要兩份清單",
-        "Slack API 需要兩者才能投遞",
-        "審查者可以抓出代理程式差點執行破壞性指令的險些失誤"
+        "ArgoCD 只接受被記錄為「曾考慮」的指令",
+        "防禦重放攻擊需要兩份清單都經過簽章",
+        "Slack API 需要兩份清單才能投遞訊息",
+        "審查者可以抓出差點執行破壞性指令的險些失誤"
       ],
       "correct": 3,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "哪個機制能防止代理程式在部署出問題時擅自回滾？",
       "options": [
-        "破壞性工具放在獨立的 MCP 伺服器上，需要 Slack 卡片發出的核准 token",
-        "PagerDuty 會自動暫停該次部署",
-        "GitOps 儲存庫上的分支保護",
-        "由第二個 LLM-judge 對回滾投票"
+        "破壞性工具需要 Slack 卡片發出的核准 token",
+        "警報觸發時 PagerDuty 會自動暫停該次部署",
+        "GitOps 儲存庫 main 分支上的分支保護規則",
+        "由第二個 LLM 評審投票決定是否執行回滾"
       ],
       "correct": 0,
       "explanation": ""
@@ -68,7 +68,7 @@
       "options": [
         "1 小時以內",
         "30 秒以內",
-        "下一輪 on-call 輪班之前",
+        "8 小時以內，也就是下一輪 on-call 輪班結束前",
         "從警報到 Slack 簡報 5 分鐘以內"
       ],
       "correct": 3,
@@ -79,9 +79,9 @@
       "question": "用來評分 RCA 準確率的合成事故套組有多大？",
       "options": [
         "5 個情境",
-        "20 個情境，涵蓋 OOMKill、DNS flap、HPA thrash、PVC 塞滿等",
-        "1 個腳本化的示範事故",
-        "100 筆隨機抽樣的正式環境警報"
+        "20 個情境，例如 OOMKill、DNS flap、HPA thrash、PVC 塞滿",
+        "1 個腳本化的示範事故，以不同種子重放",
+        "100 筆從過去幾季隨機抽樣的正式環境警報"
       ],
       "correct": 1,
       "explanation": ""

@@ -6,7 +6,7 @@
       "stage": "pre",
       "question": "某項工具發布了一份 type 為 array 的 outputSchema。哪一種 structuredContent 值是有效的？",
       "options": [
-        "任何 JSON 值，因為 outputSchema 只是文件",
+        "任何 JSON 值，因為 outputSchema 只是建議性的文件",
         "只有物件，因為 MCP 的有結構結果只能是物件",
         "一個陣列，而且它的元素滿足已發布的 schema",
         "一個沒有 structuredContent 的文字區塊"
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "一份 tools/list 結果裡的 nextCursor 是空字串。客戶端該怎麼做？",
       "options": [
-        "把空字串當成分頁結束",
+        "把空字串當成分頁結束，停止請求",
         "用那個確切的空字串游標再發一次列表請求",
-        "把它換成游標 0",
-        "把它解碼，找出下一頁的頁碼"
+        "把它換成游標 0，重新請求第一頁",
+        "把它當 base64 解碼，找出下一個要請求的頁碼"
       ],
       "correct": 1,
       "explanation": "游標的值是不透明的。空字串是一個有效的非 null 游標，必須原樣送回去。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "resource_link 區塊與內嵌 resource 區塊的主要差別是什麼？",
       "options": [
-        "資源連結指向之後才去取的資料，而內嵌資源現在就把資料帶著",
-        "資源連結會自動永久被授權",
-        "內嵌資源也必須出現在 resources/list 裡",
-        "只有資源連結可以包含 URI"
+        "資源連結指向之後才去取的資料；內嵌資源現在就帶著資料",
+        "資源連結會自動永久被授權，內嵌資源則會過期",
+        "內嵌資源也必須出現在 resources/list 裡，連結則不一定",
+        "只有資源連結可以包含 URI，內嵌資源不能指名 URI"
       ],
       "correct": 0,
       "explanation": "連結把取回延後，而且在被跟隨時需要授權。內嵌資源把資料直接放進當前這份結果裡。"

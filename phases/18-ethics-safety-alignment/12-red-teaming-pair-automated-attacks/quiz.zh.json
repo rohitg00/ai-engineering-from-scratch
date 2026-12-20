@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "為什麼人工紅隊演練不足以評測前沿模型？",
       "options": [
-        "人工測試者讀不到模型輸出",
-        "它無法規模化；攻擊成功率需要統計樣本，而每次模型改版目標都在移動",
-        "人工寫的提示詞總是會被過濾器擋下",
-        "人工測試會產生太多偽陽性"
+        "人工測試者讀不完前沿模型產生的超長輸出",
+        "它無法規模化；每次模型改版，攻擊成功率都需要統計樣本",
+        "人工寫的提示詞在到達模型前總是會被輸入過濾器擋下",
+        "人工測試會產生太多偽陽性，反而掩蓋真正的漏洞"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "PAIR 是什麼的縮寫，它做的是什麼？",
       "options": [
-        "Pre-Action Inspection Reasoning；一種防禦性 scaffolding",
-        "Persuasive Adversarial Iterative Reward；用勸說者取代 RM",
-        "Pairwise Adversarial Inference Routing；在多個模型之間路由攻擊",
-        "Prompt Automatic Iterative Refinement；由攻擊方 LLM 對目標反覆提出越獄提示詞，並把先前的嘗試當作上下文回饋"
+        "Pre-Action Inspection Reasoning；一種篩檢每次工具呼叫的防禦性 scaffold",
+        "Persuasive Adversarial Iterative Reward；用勸說者取代獎勵模型",
+        "Pairwise Adversarial Inference Routing；把每次攻擊路由到多個目標模型",
+        "Prompt Automatic Iterative Refinement；攻擊方 LLM 依先前的嘗試改進越獄提示詞"
       ],
       "correct": 3,
       "explanation": ""
@@ -30,24 +30,24 @@
       "stage": "check",
       "question": "面對黑箱目標時，PAIR 為何比 GCG 更有效率？",
       "options": [
-        "GCG 需要白箱梯度存取，產生的後綴不可讀且無法利用上下文回饋；PAIR 是黑箱、自然語言，並具備上下文學習能力",
-        "PAIR 完全忽略目標的回應",
-        "GCG 只能攻擊開源模型",
-        "PAIR 使用的攻擊方模型比 GCG 更大"
+        "GCG 只能攻擊參數少於 7B 的模型，因為更大的模型能抵抗後綴",
+        "PAIR 忽略目標的回應，每一輪都隨機變異提示詞",
+        "GCG 需要白箱梯度；PAIR 是黑箱，並使用自然語言回饋",
+        "PAIR 使用的攻擊方模型比 GCG 更大，光是規模就能解釋差距"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "為什麼回報攻擊成功率（ASR）時必須同時附上查詢預算與裁判身分？",
       "options": [
-        "因為裁判之間永遠意見一致",
-        "因為 ASR 會隨著攻擊方被允許的查詢次數，以及由哪個 LLM 判定回應是否算越獄而變動",
-        "因為預算只由 JailbreakBench 訂定",
-        "因為出口管制法規要求提供 ASR"
+        "因為裁判之間意見一致，所以只需要回報查詢預算",
+        "因為好幾個國家的出口管制法規要求提供 ASR",
+        "因為預算只由 JailbreakBench 訂定，而且它的裁判無法更換",
+        "因為 ASR 取決於攻擊方能查詢幾次，以及由哪個 LLM 擔任裁判"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     },
     {

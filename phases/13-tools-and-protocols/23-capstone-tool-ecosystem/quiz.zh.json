@@ -19,7 +19,7 @@
       "question": "哪一條流程符合 MCP 修訂版 2026-07-28 裡「發現伺服器並輪詢長時間工作」的做法？",
       "options": [
         "server/connect、tools/poll、tasks/status",
-        "server/discover、tools/call 回傳一個任務把手、tasks/get",
+        "server/discover、tools/call、tasks/get",
         "initialize、tools/call、tasks/result",
         "GET /mcp、tools/call、tasks/list"
       ],
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "這個總結專案裡的代理技能，對 MCP 工具與沙箱提供了什麼權限？",
       "options": [
-        "在明確叫用之後它就繞過核可",
-        "它授予本體裡指名的每一項工具",
-        "它授予唯讀的網路存取",
+        "使用者明確叫用之後，它就繞過核可",
+        "它授予 SKILL.md 本體裡指名的每一項工具",
+        "它在沙箱內授予讀取文件用的唯讀網路存取",
         "沒有；宿主轉接器與政策仍然要對每一項能力做授權"
       ],
       "correct": 3,
@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "哪一種證據最能證明遙測真的跨過了生產環境的輸出邊界？",
       "options": [
-        "一段技能指示，說要發出 span",
-        "一個本地字典，裡面有一個 traceId 鍵",
-        "一張預期 span 階層的圖",
+        "一段技能指示，說要為每次工具呼叫發出 span",
+        "一個本地字典，裡面有 traceId 鍵與父 span id",
+        "設計審查時畫的預期 span 階層圖",
         "接收端收集器的資料，附上追蹤與父子關係的斷言"
       ],
       "correct": 3,

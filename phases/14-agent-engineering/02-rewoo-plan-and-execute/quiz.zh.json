@@ -4,18 +4,6 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "為什麼 ReAct 的提示詞會隨著深度呈二次成長？",
-      "options": [
-        "每一步都帶上完整的先前上下文，包含之前所有的想法與觀察結果",
-        "模型每一步都對自己重新分詞",
-        "Tool schema 在每次呼叫時都被複製一份",
-        "供應商是按位元組而非按 token 計價"
-      ],
-      "correct": 0,
-      "explanation": "ReAct 每一步都會重新納入先前的想法與觀察結果，使提示詞總長度隨深度的平方成長。"
-    },
-    {
-      "stage": "pre",
       "question": "定義 ReWOO 的三個角色分工是什麼？",
       "options": [
         "Planner、Workers、Solver",
@@ -28,63 +16,63 @@
     },
     {
       "stage": "check",
-      "question": "在 HotpotQA 上，論文回報 ReWOO 相對於 ReAct 的代表性數字是什麼？",
+      "question": "HotpotQA 準確率從 40.8% 提升到 42.4%。增加了幾個百分點？",
       "options": [
-        "token 少 10 倍，準確率 -2",
-        "token 約少 5 倍，準確率絕對值 +4",
-        "token 相同，準確率 +1",
-        "token 約多 2 倍，準確率 +10"
+        "0.4 個百分點",
+        "4.0 個百分點",
+        "1.6 個百分點",
+        "3.9 個百分點"
       ],
-      "correct": 1,
-      "explanation": "在 HotpotQA 上，ReWOO 相較 ReAct 回報約 5 倍的 token 縮減與絕對值 +4 的準確率。"
+      "correct": 2,
+      "explanation": "42.4 減去 40.8 得到 1.6 個百分點。1.6 除以 40.8 則得到約 3.9% 的相對增幅。"
     },
     {
       "stage": "check",
       "question": "ReWOO 計畫節點中像 #E1 這樣的佔位符代表什麼？",
       "options": [
         "一個在派發時會被較早的 worker 節點輸出所取代的參照",
-        "Planner 的版本識別碼",
-        "worker 1 回傳的錯誤碼",
-        "取得證據的重試計數器"
+        "一個 Planner 版本識別碼，告訴 worker 要執行哪一版計畫",
+        "worker 1 的 tool 呼叫未能完成時回傳的錯誤碼",
+        "一個重試計數器，限制第一個節點取得證據的嘗試次數"
       ],
       "correct": 0,
       "explanation": "計畫節點使用 #E1、#E2 之類的證據參照，執行器會把它們替換成上游 worker 的輸出。"
     },
     {
       "stage": "check",
-      "question": "為什麼 ReWOO 比 ReAct 更能把失敗侷限在局部？",
+      "question": "E2 因 503 失敗。E3 需要 #E2，E4 則彼此獨立。執行器接下來應該跑哪些步驟？",
       "options": [
-        "Planner 在每次出錯後都重新產出一份新的 DAG",
-        "任何錯誤都會讓 worker 直接讓整個執行崩潰",
-        "ReWOO 會把每個失敗的呼叫重試最多十次",
-        "worker 的錯誤會變成一個字串，Solver 會連同原始計畫一起看到，因此降級是以節點為單位而非以步驟為單位"
+        "擋住 E3，用 E4 自己的輸入執行 E4",
+        "把錯誤文字餵給 E3 執行，並繼續跑 E4",
+        "E3 與 E4 都停下，直到服務恢復",
+        "換一個新模型，從頭重新執行整份計畫"
       ],
-      "correct": 3,
-      "explanation": "以節點為單位的失敗、加上上下文中仍保有原始計畫，讓 Solver 能優雅降級，而不必在推理串流中途從錯誤裡爬出來。"
+      "correct": 0,
+      "explanation": "E3 需要人口數。把錯誤文字傳下去，有可能把 503 當成資料。E4 不依賴 E2。"
     },
     {
       "stage": "post",
       "question": "哪一種任務形態比起單純的 ReWOO 更適合 Plan-and-Act？",
       "options": [
-        "純算術問題",
+        "一個只有單一數值答案的純算術問題",
         "一段 40 步的網頁或行動裝置操作軌跡",
-        "兩步就能查完的事實查詢",
-        "單輪分類"
+        "從單一搜尋頁面做兩步的事實查找",
+        "對一則短訊息做單輪分類"
       ],
       "correct": 1,
-      "explanation": "Plan-and-Act 是為長時程（超過 30 步）的網頁與行動裝置代理程式而設計，這類任務中單一 ReAct 軌跡會失去連貫性。"
+      "explanation": "Plan-and-Act 從行動序列訓練出一個 planner。它的執行器在長任務中用這些計畫來引導每一個行動。"
     },
     {
       "stage": "post",
       "question": "ReWOO 的 planner 蒸餾結果對正式環境的代理程式意味著什麼？",
       "options": [
-        "每一步都必須使用前沿模型",
-        "小型 planner（約 7B）就能追平大型教師模型，因為 planner 從來看不到觀察結果",
-        "參數低於 7B 後規劃品質就會下滑",
-        "蒸餾需要以梯度為基礎的 RL 資料"
+        "每一步都必須使用前沿模型，包括最終答案的綜合",
+        "較小的模型可以從較大模型產出的範例中學會規劃",
+        "一旦 planner 低於 7B 參數，規劃品質就會急遽下滑",
+        "蒸餾需要從實際 tool 呼叫收集、以梯度為基礎的 RL 資料"
       ],
       "correct": 1,
-      "explanation": "因為 planner 看不到觀察結果，大型教師模型的計畫軌跡能乾淨地轉移到經過微調的小型 planner 上。"
+      "explanation": "作者用一個 175B 模型產出的計畫來訓練 7B 的 planner。在用小模型取代教師模型之前，先在你自己的任務上驗證它。"
     }
   ]
 }

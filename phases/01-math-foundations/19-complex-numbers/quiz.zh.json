@@ -40,10 +40,10 @@
       "stage": "post",
       "question": "為什麼 transformer 的 Rotary Position Embedding（RoPE）會用到複數？",
       "options": [
-        "RoPE 用虛數來處理負的位置",
-        "複數把位置編碼壓縮得更小，佔用較少記憶體",
-        "attention 的 softmax 函式要求使用複數",
-        "把 query/key 向量乘上複數旋轉，就能把相對位置編碼成旋轉角度"
+        "RoPE 用虛數來表示負的位置，這是實數做不到的",
+        "複數把位置編碼壓縮得比查表更省記憶體",
+        "attention 的 softmax 函式需要複數才能保持可微分",
+        "對 query 與 key 向量做複數旋轉，把相對位置編碼成旋轉角度"
       ],
       "correct": 3,
       "explanation": "RoPE 把 query 與 key 向量乘上複數旋轉矩陣 e^(i*m*theta)，其中 m 是位置。兩個 token 之間的相對位置變成一個旋轉角度，透過複數乘法，attention 自然對相對位置（而非絕對位置）敏感。"

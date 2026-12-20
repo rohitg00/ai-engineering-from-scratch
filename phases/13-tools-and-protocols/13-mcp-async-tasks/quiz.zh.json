@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "一台無狀態的 MCP 伺服器要怎麼支撐一件長達十分鐘的工作？",
       "options": [
-        "讓一條 Mcp-Session-Id 連線開著十分鐘",
-        "只把進度存在 initialize 的狀態裡",
-        "要求每個客戶端都用黏著式負載平衡",
-        "回傳一個由應用程式儲存撐著的明確持久任務把手"
+        "讓一條 Mcp-Session-Id 連線一直開著，直到工作結束",
+        "只把進度存在保留於客戶端的 initialize 狀態裡",
+        "要求每個客戶端都用黏著式負載平衡連到同一個節點",
+        "回傳一個由應用程式儲存撐著的持久任務把手"
       ],
       "correct": 3,
       "explanation": "無狀態說的是協定的請求模型。持久的應用程式狀態，由一個明確的任務 id 與共用儲存來表示。"
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "伺服器在什麼時候可以從 tools/call 回傳 resultType task？",
       "options": [
-        "在當前請求公告了那個擴充，而且那個任務已經可以被持久讀取之後",
-        "只要先前某個工作階段公告過 Tasks 就行",
-        "在持久化之前，好讓客戶端樂觀地開始輪詢",
-        "只有在 params._meta.task.required 為 true 時"
+        "在請求公告了該擴充，且任務已可被持久讀取之後",
+        "只要先前某個工作階段公告過 Tasks 就行，即使這次請求沒有",
+        "在持久化之前，好讓客戶端能立刻樂觀地開始輪詢",
+        "只有在 params._meta.task.required 為 true 且伺服器有餘裕時"
       ],
       "correct": 0,
       "explanation": "任務的建立由伺服器主導，但當前請求要具備能力支援、而且必須先持久化才回傳，這兩點是必要的。缺少支援時回 -32021 並帶 data.requiredCapabilities。"
@@ -30,9 +30,9 @@
       "stage": "check",
       "question": "一個 tasks/get 回應的 resultType 是 complete，而 status 是 working。這是什麼意思？",
       "options": [
-        "這個回應違反了那個擴充",
-        "底下那件工作已經完成了",
-        "那個任務被取消了",
+        "這個回應違反了該擴充，應該被拒絕",
+        "底下的工作已經完成，結果也附上了",
+        "那個任務在開始前就被客戶端取消了",
         "那次輪詢的 RPC 完成了，但那件工作還在跑"
       ],
       "correct": 3,
@@ -42,9 +42,9 @@
       "stage": "check",
       "question": "在一個任務已經存在之後，客戶端要怎麼回答 input_required？",
       "options": [
-        "呼叫 tasks/result 並帶一個 answer 欄位",
-        "開一個新的 initialize 工作階段",
-        "用同一個 id 重試原本的 tools/call",
+        "呼叫 tasks/result，並為待答的輸入帶一個 answer 欄位",
+        "開一個新的 initialize 工作階段並重送任務請求",
+        "用同一個 id 和答案重試原本的 tools/call",
         "送出 tasks/update，並替那些待答的任務鍵帶上 inputResponses"
       ],
       "correct": 3,

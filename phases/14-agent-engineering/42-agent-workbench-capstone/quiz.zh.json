@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "這個 capstone 產出什麼？",
       "options": [
-        "一個監控儀表板",
-        "一個有版本的即插即用目錄（agent-workbench-pack/），內含七個介面，加上一支能冪等鋪設它們的 bin/install.sh",
-        "一篇研究論文",
-        "一個新的 LLM"
+        "一個監控儀表板，按每次執行繪出 token 花費、延遲與閘門判定",
+        "一個有版本的即插即用目錄（agent-workbench-pack/），內含七個介面與 bin/install.sh",
+        "一篇研究論文，在三個基準測試上比較工作台與基準代理程式",
+        "一個用工作台 trace 微調的新 LLM，讓它遵循 AGENTS.md 的規則"
       ],
       "correct": 1,
       "explanation": "pack 是食譜；每次安裝是一道上桌的菜。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "pack 為什麼要帶一個 VERSION 檔？",
       "options": [
-        "追蹤代理程式的 IQ",
-        "為了 SEO",
-        "為了在 Hacker News 上宣傳",
-        "需要遷移的 schema 或 script 變更升 major；新增功能升 minor；只改文件升 patch；目標儲存庫會記錄自己是對哪個版本安裝的"
+        "追蹤代理程式在各版本間的 IQ，在公開的推理基準測試上為每個 pack 版本評分",
+        "為了 SEO，讓 pack 的儲存庫頁面在代理程式工作台相關搜尋中排名更高",
+        "為了在 Hacker News 上宣傳，貼文標題帶版本號能拿到更多讚",
+        "遷移升 major、新增升 minor、文件升 patch；目標儲存庫記錄自己安裝的版本"
       ],
       "correct": 3,
       "explanation": "形狀跟 npm、Cargo、pyproject.toml 一樣；VERSION 是契約，不是行銷。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "這個 pack 的跨工具散布長什麼樣子？",
       "options": [
-        "一份原始檔加上符號連結（ln -s AGENTS.md CLAUDE.md、.cursor/rules/、.github/copilot-instructions.md），讓同一份來源擴散到每一個編碼代理程式",
-        "每個工具手動複製一份",
-        "把每個工具的路徑寫死",
-        "每個工具各綁一家供應商"
+        "一份原始檔加上符號連結（ln -s AGENTS.md CLAUDE.md、.cursor/rules/）擴散到每個代理程式",
+        "把檔案手動複製到每個工具的設定資料夾，每週手動同步",
+        "在安裝腳本裡寫死每個工具的路徑，每個支援的代理程式各一個分支",
+        "每個工具各綁一家供應商，堆疊中的每個編碼代理程式都要另付授權費"
       ],
       "correct": 0,
       "explanation": "Nx 的 nx ai-setup 是參考範例；pack 的安裝器用符號連結做同一件事。"
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "這一課建議解除安裝器該怎麼運作？",
       "options": [
-        "只刪文件",
-        "遇到非瑣碎的狀態就拒絕執行；絕不刪除使用者的 agent_state.json、task_board.json 或 outputs/；只移除 schemas、scripts、docs 與 AGENTS.md（可選擇不移除）",
-        "全部刪掉，包含狀態",
-        "停用 git"
+        "只刪除 docs 資料夾，所有 script、schema 與狀態檔都留在磁碟上",
+        "遇到非瑣碎狀態就拒絕；保留 agent_state.json、task_board.json 與 outputs/；移除 schemas、scripts、docs",
+        "全部刪掉，包含狀態，讓目標儲存庫完全回到安裝前的檔案樹",
+        "停用該儲存庫的 git 並刪掉 .git 資料夾，讓 pack 碰不到歷史"
       ],
       "correct": 1,
       "explanation": "狀態屬於使用者；pack 不擁有它。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "什麼東西要留在 pack 之外？",
       "options": [
-        "Scripts",
-        "Schemas",
-        "專案特有的任務、供應商 SDK 呼叫、團隊上手說明文字——pack 不綁定框架，它放在上手流程旁邊，而不是裡面",
-        "安裝器"
+        "驗證狀態、執行探測，並為每個新 session 產生交接封包的 scripts",
+        "每個儲存庫中狀態檔、任務板與回饋記錄的 schemas",
+        "專案特有的任務、供應商 SDK 呼叫與上手說明文字；pack 保持不綁定框架",
+        "鋪設介面的安裝器，以及移除它們的解除安裝器"
       ],
       "correct": 2,
       "explanation": "任務屬於目標儲存庫的任務板，不屬於 pack；供應商 SDK 呼叫會把 pack 綁死在單一框架上。"
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "pack 透過什麼管道一次出貨給許多編碼代理程式？",
       "options": [
-        "SkillKit 式的散布（skillkit install agent-workbench-pack）從單一來源鋪設到 32 個 AI 代理程式",
-        "Email 附件",
-        "手動複製",
-        "只發 GitHub release notes"
+        "SkillKit 式散布：skillkit install agent-workbench-pack 從單一來源涵蓋 32 個代理程式",
+        "寄給每個代理程式維護者的 email 附件，附上手動安裝步驟",
+        "在每台開發者機器上，把資料夾手動複製到每個代理程式的設定目錄",
+        "只發 GitHub release notes，由每個代理程式的維護者自行找到並複製檔案"
       ],
       "correct": 0,
       "explanation": "pack 儲存庫是真相來源；SkillKit 是散布管道；供應商鎖定就此瓦解。"

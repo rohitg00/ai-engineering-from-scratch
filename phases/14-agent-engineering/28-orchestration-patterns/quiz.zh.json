@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "本課列出哪四種編排模式？",
       "options": [
-        "推送、拉取、批次、串流",
-        "supervisor-worker、swarm（點對點）、階層式、辯論",
-        "循序、平行、分散式、聯邦式",
-        "規劃、行動、反思、修正"
+        "推送、拉取、批次、串流，各自搭配自己的佇列 broker",
+        "supervisor-worker、swarm／點對點、階層式、辯論",
+        "循序、平行、分散式、聯邦式，再加上一個排程器",
+        "規劃、行動、反思、修正，作為每個代理程式的內層迴圈"
       ],
       "correct": 1,
       "explanation": "supervisor-worker、swarm、階層式與辯論，在 2026 年的各家框架中反覆出現。"
@@ -19,9 +19,9 @@
       "question": "關於監督機制，LangChain 在 2026 年的建議是什麼？",
       "options": [
         "一律使用 create_supervisor",
-        "完全避免使用監督機制",
-        "優先採用直接的工具呼叫而非 create_supervisor，以取得更細緻的上下文工程控制權",
-        "把 supervisor 跑在 GPU 上"
+        "避免監督機制，讓每個代理程式在沒有路由器的情況下自行行動",
+        "優先採用直接的工具呼叫而非 create_supervisor，以取得更細的上下文控制",
+        "把 supervisor 跑在專用 GPU 上，讓路由決策維持在一秒內"
       ],
       "correct": 2,
       "explanation": "以工具呼叫為基礎的監督，能讓你精準控制每個專員看到什麼。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "swarm 與 supervisor-worker 拓撲的差別在哪裡？",
       "options": [
-        "swarm 只在 cron 上執行",
-        "swarm 沒有中央路由器；代理程式透過共享的工具介面直接交接",
-        "swarm 需要 GPU",
-        "swarm 是單一代理程式"
+        "swarm 只在 cron 上執行，代理程式由夜間排程器喚醒",
+        "swarm 沒有中央路由器；代理程式透過共享工具直接交接",
+        "swarm 用 GPU 做路由，supervisor 則用 CPU 做路由",
+        "swarm 是單一代理程式，由一個模型輪流扮演每個角色"
       ],
       "correct": 1,
       "explanation": "swarm 是點對點；supervisor 則把路由集中在單一個 LLM 身上。"
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "什麼時候採用階層式編排才有正當理由？",
       "options": [
-        "永遠不要；它是反模式",
-        "只有在有 GPU 的時候",
         "當單一 supervisor 的上下文預算裝不下所有專員的描述時",
-        "一律採用；它可以免費擴展"
+        "只要代理程式數量增加就採用；每一層都能免費增加容量",
+        "有 GPU 的時候，因為管理者代理程式需要加速器來路由訊息",
+        "永遠不要；多出來的層只會增加延遲並掩蓋錯誤"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "巢狀 supervisor 是為了應付超出單一 supervisor 預算的大量專員。"
     },
     {
       "stage": "check",
       "question": "Anthropic 支持的建議決策順序是什麼？",
       "options": [
-        "先從單一代理程式加上工作流程模式開始；有需要才加入拓撲；supervisor 先於 swarm，swarm 先於階層式；當準確率比成本重要時才用辯論",
-        "從辯論開始",
-        "一律從階層式多代理程式開始",
-        "從 swarm 開始，再往單一代理程式收斂"
+        "先用單一代理程式加工作流程；有需要才依序加入 supervisor、swarm、階層式；準確率比成本重要時才辯論",
+        "先從一群點對點代理程式的 swarm 開始，隨著設計穩定、成本下降，再往單一代理程式收斂",
+        "一律從階層式多代理程式團隊開始，等延遲成了問題，再拿掉幾層 supervisor",
+        "先讓幾個前沿模型互相辯論，等成本漲得太高，再退回單一代理程式"
       ],
       "correct": 0,
       "explanation": "Anthropic 的指引是打造符合你需求的系統，而不是最精巧的系統。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "本課所說的假階層是什麼？",
       "options": [
-        "實際上只有兩個團隊，卻因為「企業級」而疊出三層 supervisor；應該把它壓平",
-        "用 TypeScript 寫的 orchestrator",
-        "標錯的 YAML",
-        "一個測試 fixture"
+        "實際只有兩個團隊，卻為了好看疊出三層 supervisor；應該把它壓平",
+        "用 TypeScript 寫的 orchestrator，模仿 supervisor 卻什麼都沒路由",
+        "標錯的 YAML，讓代理程式看起來屬於錯誤的團隊",
+        "一個假裝成 supervisor 的測試 fixture，讓評測不需要模型也能跑"
       ],
       "correct": 0,
       "explanation": "不對應到真實團隊的層級只會增加維運複雜度，卻沒有任何回報。"
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "如何緩解 swarm 中來回彈跳的交接（A -> B -> A -> B）？",
       "options": [
-        "把 temperature 固定為 0",
-        "調低速率限制",
+        "把每個 swarm 代理程式的 temperature 固定為 0",
+        "調低交接工具呼叫的速率限制",
         "加上跳躍計數器，超過 N 次轉交就拒絕",
-        "停用 tracing"
+        "停用 tracing，讓迴圈不再被記錄"
       ],
       "correct": 2,
       "explanation": "跳躍計數器能在 swarm 無限循環之前設下上限。"

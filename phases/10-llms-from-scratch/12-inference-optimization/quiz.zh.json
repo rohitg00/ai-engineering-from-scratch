@@ -2,10 +2,10 @@
   {
     "question": "LLM 推論的兩個階段是什麼？",
     "options": [
-      "前向與反向",
-      "編碼與解碼",
-      "訓練與評測",
-      "prefill（平行處理提示詞，受算力限制）與 decode（一次生成一個 token，受記憶體限制）"
+      "前向傳遞與反向傳遞，用梯度來修正每個 token",
+      "編碼（編碼器讀入提示詞）與解碼（解碼器寫出 token）",
+      "暖機（權重載入 GPU 記憶體）與服務（token 串流給使用者）",
+      "prefill（受算力限制，整段提示詞）與 decode（受記憶體限制，逐 token）"
     ],
     "correct": 3,
     "explanation": "prefill 平行處理所有提示詞 token（受算力限制）。decode 以自迴歸方式一次生成一個 token（受載入模型權重的記憶體頻寬限制）。不同的最佳化手法各自針對其中一個階段。",
@@ -14,10 +14,10 @@
   {
     "question": "在自迴歸生成的過程中，KV-cache 消除了什麼？",
     "options": [
-      "嵌入查表",
-      "對 attention mask 的需求",
-      "softmax 計算",
-      "每個生成步驟都要為所有先前的 token 重複計算 key 與 value 向量的浪費"
+      "每個新 token 的嵌入查表",
+      "對 attention mask 的需求，因為快取的 key 已經隱藏了未來",
+      "對 attention 分數做的 softmax",
+      "每一步都要重新計算所有先前 token 的 key 與 value 向量"
     ],
     "correct": 3,
     "explanation": "沒有 KV-cache 時，生成第 N 個 token 需要重新計算前面 N-1 個 token 的 attention key 與 value。KV-cache 把這些向量存起來，因此每個新 token 只需計算自己的 K 與 V，每一步省下 O(N) 的計算量。",
@@ -26,36 +26,36 @@
   {
     "question": "什麼是 continuous batching，它為什麼能提升吞吐量？",
     "options": [
-      "跨多個模型做批次處理",
-      "使用更大的批次大小",
-      "把所有請求放進一個大批次一起處理",
-      "在執行中的批次裡動態加入與移除請求，而不是等整個批次全部跑完"
+      "在請求開始與結束時，從執行中的批次動態加入與移除",
+      "使用更大的固定批次大小，讓更多請求一起處理",
+      "把所有進來的請求放進一個大批次，一路跑到完成",
+      "把多個不同模型的請求合併到同一次共用的 GPU 運算"
     ],
-    "correct": 3,
+    "correct": 0,
     "explanation": "在靜態批次中，短請求會佔住自己的批次位置，直到最長的請求結束。continuous batching 會立刻用新請求填補已完成的位置，讓 GPU 保持忙碌並提升整體吞吐量。",
     "stage": "post"
   },
   {
     "question": "PagedAttention（vLLM 採用）解決了什麼問題？",
     "options": [
-      "它提升分詞速度",
-      "它縮小模型體積",
-      "它像虛擬記憶體一樣以固定大小的區塊管理 KV-cache 記憶體，消除變動長度序列造成的碎片化",
-      "它加速 attention 的計算"
+      "它把用不到的權重矩陣分頁到磁碟，藉此縮小模型體積",
+      "它從磁碟分頁載入詞彙表條目，藉此加快分詞速度",
+      "它用查找表取代 softmax，藉此加速 attention 運算",
+      "它像虛擬記憶體分頁一樣，以固定大小的區塊存放 KV 快取"
     ],
-    "correct": 2,
+    "correct": 3,
     "explanation": "變動長度序列的 KV-cache 會造成記憶體碎片化（配置之間浪費掉的空隙）。PagedAttention 以固定區塊配置 KV-cache，並用頁表對應它們，就像作業系統的虛擬記憶體。",
     "stage": "post"
   },
   {
     "question": "什麼是 speculative decoding？",
     "options": [
-      "用一個小的 draft 模型提出多個 token，再由大模型平行驗證，藉此加快生成速度",
-      "預測使用者想要哪些 token",
-      "生成多個回應再挑出最好的",
-      "快取經常生成的序列"
+      "預測使用者接下來要打哪些 token，並預先擷取",
+      "生成好幾個完整回應，回傳分數最高的那一個",
+      "快取經常生成的序列，在前綴相符時直接重播",
+      "由小的 draft 模型提出 token，再由大模型平行驗證"
     ],
-    "correct": 0,
+    "correct": 3,
     "explanation": "一個又小又快的模型生成 N 個候選 token。大模型在單次前向傳遞中平行驗證這 N 個。如果有 K 個被接受，你就在大約 1 個大模型步驟的時間內生成了 K 個 token。",
     "stage": "post"
   }

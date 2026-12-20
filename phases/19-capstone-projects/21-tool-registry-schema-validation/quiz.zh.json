@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "為什麼要把工具的 schema 與它的 handler 分開註冊？",
       "options": [
-        "因為 handler 無法回傳 JSON",
+        "因為沒有附上 schema，handler 就無法回傳 JSON",
         "這樣驗證器維持成純資料，handler 維持成不透明的程式碼",
-        "因為 schema 必須先編譯",
-        "因為 schema 一定要寫在 YAML 裡"
+        "因為 schema 必須先編譯，handler 才能被載入",
+        "因為 schema 必須以 YAML 檔放在每個 handler 旁邊"
       ],
       "correct": 1,
       "explanation": "把 schema 當資料、handler 當程式碼，驗證器就能是一個在 schema 樹上運作的純函式。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "當 schema 指定 type 為 integer，卻收到值 True 時，驗證器會怎麼做？",
       "options": [
-        "無聲地強制轉型為整數",
-        "當成 1 並通過",
-        "拋出未處理的例外",
-        "回傳型別錯誤，因為在這個驗證器裡 bool 不算 integer"
+        "無聲地強制轉型為整數，再交給 handler",
+        "當成 1，以整數形式交給 handler",
+        "拋出未處理的例外，讓分派器迴圈停止",
+        "回傳型別錯誤，因為在這裡 bool 不算 integer"
       ],
       "correct": 3,
       "explanation": "Python 的 bool 是 int 的子類別，但驗證器在 integer 檢查中把 bool 濾掉。JSON 的布林值與整數是兩種不同的型別。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "為什麼 registry 不算是一道安全邊界？",
       "options": [
-        "因為 handler 是非同步的",
+        "因為 handler 是非同步的，可能跑在另一個執行緒上",
         "因為就算驗證通過，handler 仍可能有不當行為",
-        "因為 registry 在行程內",
-        "因為 schema 是 JSON"
+        "因為 registry 在行程內，與 handler 共用記憶體",
+        "因為 schema 是 JSON，可以在執行期被修改"
       ],
       "correct": 1,
       "explanation": "registry 檢查的是形狀。行為、逾時與隔離屬於派送器與沙箱的職責。"

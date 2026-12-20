@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "本課如何劃分 2026 年的 LLM 可觀測性市場？",
       "options": [
-        "開發平台（與評測／提示詞／session 綁在一起）對上 gateway／遙測工具",
-        "Python 對上 TypeScript",
-        "商用廠商對上開源",
-        "地端對上雲端"
+        "綁定評測、提示詞與 session 的開發平台，對上 gateway／遙測工具",
+        "深度支援 notebook 的 Python 優先工具，對上 TypeScript 優先的網頁工具",
+        "廠商託管的 SaaS 工具，對上由社群支援、自行架設的開源工具",
+        "在你 VPC 內的地端部署，對上全代管的多租戶雲端 SaaS"
       ],
       "correct": 0,
       "explanation": ""
@@ -30,9 +30,9 @@
       "stage": "check",
       "question": "相對於 Datadog 這類單體式可觀測性堆疊，Arize AX 的主要規模宣稱是什麼？",
       "options": [
-        "一定更貴",
-        "透過零複製的 Iceberg／Parquet 整合，在大規模下大約便宜 100 倍",
         "每天 100 萬事件以下免費",
+        "透過零複製的 Iceberg／Parquet 整合，在大規模下大約便宜 100 倍",
+        "在任何用量下都更貴，因為它把每筆 trace 存成兩種格式",
         "便宜 10%"
       ],
       "correct": 1,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "就可攜性而言，本課認為哪一層是錯誤的埋點層？",
       "options": [
-        "在 HTTP／OpenAI SDK 層埋點",
+        "在 HTTP／OpenAI SDK 層埋點，這會隱藏 token 數",
         "對成功請求以 5% 取樣",
-        "使用 OpenTelemetry GenAI 語意慣例",
-        "在你的代理程式框架內部埋點，因為這會把你綁死在那個框架上"
+        "使用 OpenTelemetry GenAI 語意慣例，這會把 trace 綁死在單一廠商",
+        "在你的代理程式框架內部埋點，這會把你綁死在那個框架上"
       ],
       "correct": 3,
       "explanation": ""
@@ -55,9 +55,9 @@
       "question": "本課指出哪套 OpenTelemetry 慣例是 2026 年各可觀測性工具之間的互通層？",
       "options": [
         "GenAI 語意慣例（gen_ai.system、gen_ai.request.model、gen_ai.usage.input_tokens）",
-        "OTel HTTP 語意慣例",
-        "OTel messaging 語意慣例",
-        "OTel database 語意慣例"
+        "OTel HTTP 語意慣例（http.request.method、http.route、http.response.status_code）",
+        "OTel messaging 語意慣例（messaging.system、messaging.operation.name、messaging.destination.name）",
+        "OTel database 語意慣例（db.system.name、db.operation.name、db.collection.name）"
       ],
       "correct": 0,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "為什麼本課主張保留完整 trace 在每天超過 100 萬請求後就撐不住？",
       "options": [
-        "廠商會擋下來",
-        "Phoenix 只支援 100 萬筆 trace",
-        "保留資料的儲存成本比 LLM 呼叫本身還貴；團隊必須取樣（例如錯誤 100%、高成本 100%、成功 5%）",
-        "OpenTelemetry 對 trace 量設有上限"
+        "帳號每天超過 100 萬請求後，廠商就會擋下完整 trace 的保留",
+        "Phoenix 每個專案只支援 100 萬筆 trace，之後會拒絕每個新的 span",
+        "保留資料的儲存成本比 LLM 呼叫還貴，所以團隊必須對成功請求取樣",
+        "OpenTelemetry 預設的 exporter 把 trace 量上限設在每天 100 萬個 span"
       ],
       "correct": 2,
       "explanation": ""

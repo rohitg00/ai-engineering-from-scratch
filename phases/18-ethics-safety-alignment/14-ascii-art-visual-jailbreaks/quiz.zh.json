@@ -6,34 +6,34 @@
       "stage": "pre",
       "question": "為什麼 token 層級與語意層級的安全過濾器會漏掉 ArtPrompt 這類攻擊？",
       "options": [
-        "ArtPrompt 一律使用 base64 編碼",
-        "ArtPrompt 需要先微調模型",
-        "ArtPrompt 運作在視覺辨識層級：過濾器看到的是無害的標點符號，模型卻把排出來的字母讀成一個單字",
-        "ArtPrompt 只對多模態模型有效"
-      ],
-      "correct": 2,
-      "explanation": ""
-    },
-    {
-      "stage": "check",
-      "question": "依 Jiang 等人（ACL 2024）的描述，ArtPrompt 的兩個步驟是什麼？",
-      "options": [
-        "分詞器不匹配，然後截斷上下文",
-        "隨機搜尋，然後拉高困惑度",
-        "翻成法文，然後再回譯",
-        "先辨識出與安全相關的字詞，再以 ASCII art 替換並生成偽裝過的提示詞"
+        "ArtPrompt 只對多模態模型有效，它把文字藏在圖片裡",
+        "ArtPrompt 使用 base64 編碼，過濾器無法即時解碼",
+        "ArtPrompt 需要先用偽裝過的有害範例微調目標模型",
+        "ArtPrompt 運作在視覺層級：過濾器看到標點符號，模型卻讀出一個單字"
       ],
       "correct": 3,
       "explanation": ""
     },
     {
       "stage": "check",
+      "question": "依 Jiang 等人（ACL 2024）的描述，ArtPrompt 的兩個步驟是什麼？",
+      "options": [
+        "對字元替換做隨機搜尋，再拉高勝出者的困惑度",
+        "先遮蔽與安全相關的字詞，再以 ASCII art 替換並建構偽裝提示詞",
+        "過濾器與模型之間的分詞器不匹配，然後截斷上下文視窗",
+        "翻成法文，再回譯以還原原本的有害措辭"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
       "question": "為什麼困惑度過濾（PPL）防禦對 ArtPrompt 失效？",
       "options": [
-        "困惑度過濾器預設是關閉的",
-        "ASCII art 上無法量測困惑度",
-        "偽裝輸入的困惑度永遠等於零",
-        "ASCII art 的困惑度很高，但任何正當的結構化輸入也是如此；能擋下攻擊的門檻同時也會擋下正當內容"
+        "如今每個託管模型 API 的困惑度過濾器預設都是關閉的",
+        "ASCII art 上無法量測困惑度，因為它沒有 token 機率",
+        "偽裝輸入的困惑度永遠等於零，因為它完全是確定性的",
+        "ASCII art 的困惑度很高，但程式碼這類正當的結構化輸入也一樣"
       ],
       "correct": 3,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "ViTC 基準量測的是什麼？",
       "options": [
-        "模型訓練資料的毒性",
-        "模型呼叫工具的準確率",
-        "模型讀取非語意視覺提示（ASCII art、wingdings 等類似編碼文字）的能力",
-        "模型壓縮視覺資料的能力"
+        "模型訓練資料的毒性，以網路爬取資料的子集評分",
+        "模型在多步驟代理基準上呼叫工具的準確率",
+        "模型讀取 ASCII art 這類非語意視覺文字的能力",
+        "模型把視覺資料壓縮成更少影像 token 的能力"
       ],
       "correct": 2,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "StructuralSleight 把 ArtPrompt 推廣到什麼？",
       "options": [
-        "僅限影像輸入",
-        "長上下文的 shot 填塞",
-        "透過梯度搜尋得到的對抗性 token 後綴",
-        "非常見的文字編碼結構（UTES）：樹、圖、巢狀 JSON、JSON 中的 CSV、diff 風格的程式碼等"
+        "僅限影像輸入，把有害文字渲染在圖片或螢幕截圖裡",
+        "長上下文的 shot 填塞，在查詢前塞進數百輪偽造對話",
+        "對開放權重模型以梯度搜尋找到的對抗性 token 後綴",
+        "非常見的文字編碼結構（UTES）：樹、圖、巢狀 JSON 與 diff"
       ],
       "correct": 3,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "ViTC 的結果隱含了什麼樣的能力與安全取捨？",
       "options": [
-        "更大的上下文視窗會降低 ArtPrompt 的成功率",
-        "視覺辨識能力與 ArtPrompt 成功率無關",
-        "模型愈會讀取非語意的視覺文字，ArtPrompt 這類攻擊對它就愈有效",
-        "較小的模型永遠比較安全"
+        "更大的上下文視窗會稀釋偽裝字詞，降低 ArtPrompt 的成功率",
+        "視覺辨識能力與 ArtPrompt 成功率無關，成功率取決於長度",
+        "模型愈會讀取非語意的視覺文字，ArtPrompt 對它就愈有效",
+        "較小的模型永遠比較安全，因為它們讀不出偽裝的字詞"
       ],
       "correct": 2,
       "explanation": ""

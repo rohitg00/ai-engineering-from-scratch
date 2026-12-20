@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "資料準備階段的汙染檢查是在防範什麼？",
       "options": [
-        "SFT 與 DPO 階段之間的分詞器漂移",
-        "MMLU-Pro、MT-Bench-v2 等公開基準的測試集洩漏到訓練資料裡",
-        "訓練與服務之間的 GPU 驅動程式不一致",
-        "各版 llama.cpp 之間的 GGUF 版本落差"
+        "詞彙表修改後，SFT 與 DPO 階段之間的分詞器漂移",
+        "MMLU-Pro 等公開基準的測試集洩漏到訓練資料裡",
+        "部署時訓練主機與服務主機之間的 GPU 驅動程式不一致",
+        "推論時所用各版 llama.cpp 之間的 GGUF 版本落差"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "為什麼這條管線要先 SFT 再接 DPO（或 GRPO），而不是只用 DPO？",
       "options": [
-        "DPO 無法在量化權重上執行",
-        "Axolotl 沒有實作 DPO",
-        "SFT 用有標註的完成內容建立領域行為，DPO 或 GRPO 則以偏好配對或可驗證獎勵來對齊模型",
-        "DPO 需要另一種基礎模型架構"
+        "DPO 無法在量化權重上執行，所以必須先做 SFT",
+        "Axolotl 沒有提供 DPO 訓練器，所以必須先用 SFT",
+        "SFT 建立領域行為，再由 DPO 或 GRPO 對齊偏好",
+        "DPO 需要與 SFT 不同的另一種基礎模型架構"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "EAGLE-3 為 vLLM 服務階段帶來什麼？",
       "options": [
-        "工具呼叫的 OPA 政策",
-        "自動的資料去重步驟",
-        "新的提示詞快取層",
-        "預測後續 N 個 token 的 draft head；目標模型一次驗證完，帶來 2-3 倍吞吐量"
+        "在工具呼叫執行前加以把關的 OPA 政策",
+        "在服務啟動前執行的自動資料去重步驟",
+        "跨使用者重用 KV 區塊的新提示詞快取層",
+        "由 draft head 提出 N 個 token，目標模型一次驗證完"
       ],
       "correct": 3,
       "explanation": ""
@@ -56,8 +56,8 @@
       "options": [
         "GPTQ-INT4-Marlin、AWQ-INT4 與 GGUF-Q4_K_M",
         "FP32、FP16、BF16",
-        "只有 INT8，但跨三種執行環境",
-        "ONNX、CoreML、TFLite"
+        "只有 INT8，匯出給三種不同的執行環境",
+        "為行動裝置部署匯出的 ONNX、CoreML 與 TFLite"
       ],
       "correct": 0,
       "explanation": ""
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "本 capstone 的 2026 模型卡遵循哪個框架的慣例？",
       "options": [
-        "只用 HuggingFace YAML front-matter",
-        "OpenAI 的模型卡格式",
-        "Datasheets for Datasets",
-        "Model Openness Framework（MOF）2026 範本，涵蓋資料、訓練、評測、安全、授權與可重現性"
+        "只用帶有 metrics 區塊的 HuggingFace YAML front-matter",
+        "用於發布的 Model Openness Framework（MOF）2026 範本",
+        "Datasheets for Datasets 及其記載的問題清單",
+        "附有紅隊結果章節的 OpenAI system card 格式"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": ""
     },
     {

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "為什麼這條管線要把確定性基底與代理程式層結合，而不是只用其中一種？",
       "options": [
-        "單靠代理程式比 recipe 快",
-        "OpenRewrite 或 libcst 能安全又便宜地處理 70-80% 的機械式改寫，把語意含糊的長尾留給代理程式",
-        "只有建置系統才需要確定性",
-        "確定性 recipe 比 LLM 慢"
+        "單靠代理程式比 recipe 快，所以確定性層可有可無",
+        "recipe 便宜地處理機械式改寫，把語意含糊的長尾留給代理程式",
+        "只有建置系統與 lockfile 更新才需要確定性",
+        "確定性 recipe 比 LLM 呼叫慢，因為它們需要完整建置"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "這條管線用什麼訊號當作遷移成功的 ground truth？",
       "options": [
-        "代理程式依評分準則自評",
-        "審查者在 PR 上核准",
-        "diff 大小低於一個硬性上限",
-        "在沙箱裡 CI 全綠，且涵蓋率沒有退步超過一個小門檻"
+        "每個遷移步驟後，代理程式依評分準則自評",
+        "審查者人工讀完整份 diff 後在 PR 上核准",
+        "diff 大小低於依儲存庫與語言設定的硬性行數上限",
+        "在沙箱裡 CI 全綠，且涵蓋率沒有退步超過門檻"
       ],
       "correct": 3,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "遷移後涵蓋率掉超過約 2% 時，會觸發什麼關卡？",
       "options": [
-        "確定性基底重放它的 recipe",
-        "該儲存庫被歸入 coverage_regression 失敗類別，而不是開出一個乾淨的 PR",
-        "代理程式自動 force-push 一個修正",
-        "審查者被略過"
+        "確定性基底以更嚴格的旗標重放它的 recipe",
+        "該儲存庫被歸為 coverage_regression 失敗，而不是開出乾淨的 PR",
+        "代理程式自動 force-push 一個修正到遷移分支",
+        "審查者被略過，PR 在一段延遲後自動合併"
       ],
       "correct": 1,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "為什麼失敗分類法被當成交付物，而不是附帶產出的雜項？",
       "options": [
-        "它取代了測試套組",
-        "GitHub 分支保護要求要有它",
-        "它滿足某項法遵檢查清單",
-        "它把失敗的儲存庫依類別分群，讓後續撰寫 recipe 的人能針對最主要的失敗模式下手"
+        "對 Java 遷移失敗的儲存庫，它取代了測試套組",
+        "遷移後儲存庫的 GitHub 分支保護規則要求要有它",
+        "它滿足企業稽核團隊的某項法遵檢查清單",
+        "它把失敗的儲存庫依類別分群，讓 recipe 作者鎖定主要失敗"
       ],
       "correct": 3,
       "explanation": ""
@@ -67,7 +67,7 @@
       "question": "本 capstone 針對 Java 8 遷移到 17，鎖定哪個公開基準？",
       "options": [
         "MMLU-Pro",
-        "Amazon 的 MigrationBench",
+        "MigrationBench",
         "ViDoRe v3",
         "SWE-bench Pro"
       ],
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "代理程式整合的評分準則衡量修正分布的哪一點？",
       "options": [
-        "被鎖定版本的相依套件數量",
-        "每個儲存庫的 force-push 次數",
-        "由 OpenRewrite 處理的修正，相對於代理程式層自行撰寫的修正各占多少比例",
-        "原始檔的分詞速度"
+        "遷移後建置檔中被鎖定版本的相依套件數量",
+        "由 OpenRewrite 與代理程式層各自完成的修正比例",
+        "遷移期間每個儲存庫的 force-push 次數",
+        "原始檔在代理程式 LLM 提示詞中的分詞速度"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": ""
     }
   ]

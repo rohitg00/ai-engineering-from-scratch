@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "一台 2026-07-28 伺服器要怎麼在 tools/call 期間請求相容性用的 Sampling？",
       "options": [
-        "把提示詞寫進 server/discover",
-        "把提示詞放進一個 Mcp-Session-Id 標頭",
+        "把提示詞寫進 server/discover 結果，讓客戶端讀取",
+        "把提示詞放進 tools/call 回應上的 Mcp-Session-Id 標頭",
         "回傳 resultType input_required，並在 inputRequests 裡放 sampling/createMessage",
-        "在同一條連線上送出一個反向的 JSON-RPC 請求"
+        "在同一條開啟的連線上送出反向的 JSON-RPC sampling 請求"
       ],
       "correct": 2,
       "explanation": "MRTR 把伺服器到客戶端的請求裝在一份 input_required 結果裡，因此不需要反向請求通道。那個被公告的 summarize_repo 工具，必須先透過確定的 tools/list 帶著有效的 inputSchema 出現。"
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "哪一項性質證明一次 MRTR 重試是一個獨立的 JSON-RPC 請求？",
       "options": [
-        "它省略了逐請求的中繼資料",
-        "它用的是跟原請求一樣的 id",
-        "它用一個全新的 id，同時重複原本的方法與引數",
-        "它把原本的工具引數移除了"
+        "它省略逐請求的中繼資料，並重用已儲存的工作階段狀態",
+        "它用一個全新的 id，並重複原本的方法與引數",
+        "它重用原請求的 id，並加上一個重試旗標",
+        "它移除原本的工具引數，只送出答案"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "客戶端用一個新的 JSON-RPC id 把原本的操作重做一次，帶著當前的 inputResponses 與回送的 requestState。"
     },
     {
       "stage": "check",
       "question": "當 requestState 會影響資源存取時，必須用什麼保護它？",
       "options": [
-        "綁定主體、請求與到期時間的 HMAC 或認證加密",
+        "綁定主體與請求的 HMAC 或認證加密",
         "光是 Base64 編碼",
-        "一個 clientInfo 名稱",
-        "一條長生命週期的傳輸工作階段"
+        "與已儲存主體相符的 clientInfo 名稱與版本",
+        "一條在伺服器上保存狀態的長生命週期傳輸工作階段"
       ],
       "correct": 0,
       "explanation": "requestState 會經過一個不可信的客戶端。完整性保護與綁定能防止篡改與跨請求重播。"
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "客戶端在它的逐請求能力裡沒有公告 Sampling。伺服器該用哪個確切的協定回應？",
       "options": [
-        "還是把那個內嵌的 sampling 請求送出去",
+        "還是把內嵌的 sampling 請求送出去，讓客戶端去拒絕",
         "回 -32021 並帶 data.requiredCapabilities，或改走非 Sampling 的路徑",
-        "把那個能力加進客戶端的中繼資料",
-        "從先前的請求推定那個能力"
+        "送出請求前，先把那個能力加進客戶端的中繼資料",
+        "從同一個工作流程中先前的請求推定那個能力"
       ],
       "correct": 1,
       "explanation": "伺服器不得送出一個客戶端在當前請求上沒宣告支援的輸入請求。那個「缺少能力」的確切錯誤碼是 -32021。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "哪一種遷移方式，能讓一個兩回合的相容性迴圈在協定層維持無狀態？",
       "options": [
-        "在每一次全新的重試上，只帶當前回合的 inputResponses 與已簽署的階段狀態",
-        "把階段狀態存在 Mcp-Session-Id 底下",
-        "一直重用原本的請求 id 直到完成",
-        "把所有模型回應累積在一個隱藏的工作階段裡"
+        "每次重試只帶當前回合的 inputResponses 與已簽署的階段狀態",
+        "在兩個回合之間，把階段狀態存在伺服器的 Mcp-Session-Id 底下",
+        "重用原本的請求 id，並重播先前的回合直到完成",
+        "把所有模型回應累積在一個以客戶端名稱為鍵的隱藏工作階段裡"
       ],
       "correct": 0,
       "explanation": "每一次重試都是自我完備的。已簽署的 requestState 承載通過驗證的中間狀態，而 inputResponses 只裝當前這一回合。"

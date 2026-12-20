@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "現代的 MCP App 應該在哪裡把它的 UI 資源綁到一項工具上？",
       "options": [
-        "只在最終的文字結果裡",
-        "在一條獨立的 HTTP GET 串流裡",
-        "在一個 MCP 工作階段 cookie 裡",
+        "只放在工具呼叫的最終文字結果裡",
+        "放在宿主持有的一條獨立 HTTP GET 串流裡",
+        "放在每個請求都附帶的 MCP 工作階段 cookie 裡",
         "在 tools/list 回傳的那份工具定義裡"
       ],
       "correct": 3,
@@ -19,9 +19,9 @@
       "question": "一個 2026-07-28 的客戶端怎麼公告它支援 MCP Apps？",
       "options": [
         "用 notifications/initialized",
-        "用 Mcp-Session-Id",
+        "用伺服器在第一個回應中回傳的 Mcp-Session-Id 標頭",
         "在每一個請求的 io.modelcontextprotocol/clientCapabilities.extensions 裡",
-        "藉由接受所有 ui:// 資源"
+        "藉由接受伺服器在發現時列出的每一個 ui:// 資源"
       ],
       "correct": 2,
       "explanation": "擴充是選擇加入的，透過那份逐請求的客戶端能力映射公告。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "ui/initialize 初始化的是什麼？",
       "options": [
-        "一個協定層級的伺服器工作階段",
-        "OAuth 的客戶端註冊",
+        "宿主與伺服器之間的一個協定層級伺服器工作階段",
+        "替 App 的 iframe 來源做 OAuth 客戶端註冊",
         "iframe 與宿主之間的 Apps postMessage 橋",
-        "Streamable HTTP 的 GET 通道"
+        "用於伺服器事件的 Streamable HTTP GET 通道"
       ],
       "correct": 2,
       "explanation": "ui/initialize 屬於 Apps 橋的方言，跟已被移除的 MCP 核心握手是兩回事。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "對一個與使用者無關、隨附出貨的 App，哪一種資源回應最安全？",
       "options": [
-        "沒有 resultType，也沒有快取政策",
+        "沒有 resultType、沒有快取政策，再加上宿主 App 設定的寬鬆 CSP",
         "resultType complete、一個有上限的 ttlMs、public 的 cacheScope，以及預設拒絕的 CSP",
-        "把一個工作階段權杖內嵌在 HTML 裡",
-        "無限的 ttlMs 與萬用字元的 CSP 網域"
+        "內嵌在 HTML 裡的工作階段權杖、private 的 cacheScope 與很短的 ttlMs",
+        "無限的 ttlMs、public 的 cacheScope，以及給腳本用的萬用字元 CSP 網域"
       ],
       "correct": 1,
       "explanation": "一份 complete 的結果、明確的快取提示，以及一份很窄的 CSP，讓線路與瀏覽器的政策都能被檢視。"
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "宿主收到一份 resources/read，它的本體指向某個 URI，但 Mcp-Name 標頭指向另一個。應該怎麼做？",
       "options": [
-        "兩個資源都打開",
-        "以標頭為準",
-        "以本體為準",
+        "在各自的框架中開啟兩個資源",
+        "以標頭為準，忽略本體的 URI",
+        "以本體為準，忽略標頭的名稱",
         "回 HTTP 400 加 JSON-RPC 錯誤 -32020"
       ],
       "correct": 3,
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "對一個不支援 MCP Apps 的宿主，正確的退路是什麼？",
       "options": [
-        "把 HTML 當成受信任的宿主介面回傳",
-        "讓這項工具用一般文字或有結構的輸出仍然可用，並省略那個 UI 綁定",
-        "建一個隱藏的工作階段然後重試",
-        "自動把那個擴充授予它"
+        "把 HTML 當成受信任的宿主介面回傳，略過沙箱 iframe",
+        "回傳一般文字或有結構的輸出，並省略 UI 綁定",
+        "建一個隱藏的工作階段，再在啟用 UI 的情況下重試呼叫",
+        "自動授予該擴充，並在對話中呈現 UI"
       ],
       "correct": 1,
       "explanation": "一個選配的擴充，不該讓沒有協商它的客戶端連底下那項工具都不能用。"

@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "為什麼這一課建議的 2026 政策是產品關鍵的 LLM 呼叫至少要有兩家供應商？",
       "options": [
-        "超大規模雲端業者除非你同時也用競爭對手，否則拒簽 BAA",
-        "單一供應商的定價總是比較貴",
         "SOC 2 Type II 有此要求",
-        "前沿模型的領先地位每個月都在輪替，鎖定單一供應商會把你擋在三分之二的前沿之外"
+        "單一供應商合約每年會把每 token 價格固定調漲 40%",
+        "模型的領先地位每月輪替，鎖定單一供應商會把你擋在前沿之外",
+        "超大規模雲端業者拒絕和只依賴單一供應商的客戶簽 BAA"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "哪一個敘述最能描述這三個平台的 FinOps 面貌？",
       "options": [
-        "三者都提供完全相同的每請求歸因",
-        "Bedrock 的原生歸因最乾淨，Vertex 透過 BigQuery 最有彈性，Azure 在沒有額外埋點時最不透明",
-        "Vertex 完全沒有歸因介面",
-        "Azure 的原生歸因最乾淨，Bedrock 不透明"
+        "三者都提供完全相同的每請求歸因，不需要任何標記",
+        "Bedrock 最乾淨，Vertex 透過 BigQuery 最有彈性，Azure 在沒埋點時最不透明",
+        "Vertex 沒有歸因介面，團隊必須透過閘道代理每一次呼叫",
+        "Azure 的原生歸因最乾淨，Bedrock 沒埋點時不透明，Vertex 則很僵化"
       ],
       "correct": 1,
       "explanation": ""

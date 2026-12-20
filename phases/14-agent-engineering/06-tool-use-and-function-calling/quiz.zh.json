@@ -6,12 +6,12 @@
       "stage": "pre",
       "question": "Toolformer 用什麼訊號來決定是否保留一則候選的 tool 標註？",
       "options": [
-        "tool 是否在 100 ms 內回傳",
-        "與人工標籤的一致程度",
-        "納入該 tool 結果後，周圍文字的 next-token 損失是否下降",
-        "tool 是否送出合法的 JSON"
+        "三位人工標註者是否都同意該標註正確",
+        "納入 tool 結果後，周圍文字的 next-token 損失是否下降",
+        "tool 是否送出符合其宣告 schema 的合法 JSON",
+        "tool 是否在 API 呼叫後 100 ms 內回傳結果"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Toolformer 的自監督訊號會保留那些其 tool 結果能降低 next-token 損失的標註。"
     },
     {
@@ -20,8 +20,8 @@
       "options": [
         "100% 單輪",
         "50% live、50% 合成",
-        "33% agentic、33% 規劃、33% 反思",
-        "40% agentic、30% 多輪、10% live、10% non-live、10% 幻覺"
+        "33% agentic、33% 規劃、33% 反思，以精確的 tool 名稱評分",
+        "40% agentic、30% 多輪，live、non-live、幻覺各 10%"
       ],
       "correct": 3,
       "explanation": "BFCL V4 的權重是 40 agentic／30 多輪／10 live／10 non-live／10 幻覺。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "為什麼一個 tool 的描述具有關鍵承重作用？",
       "options": [
-        "那是使用者在 UI 上看到的內容",
-        "模型靠它挑選正確的 tool；糟糕的描述是選錯 tool 這類失敗的頭號原因",
-        "JSON Schema 規定必須要有",
-        "它決定計費歸類"
+        "那是代理程式呼叫 tool 時，使用者在核可提示中看到的內容",
+        "模型讀它來挑選 tool；寫得差的描述造成大部分選錯 tool 的失敗",
+        "JSON Schema 規格要求每個 tool 與參數定義都必須有它",
+        "它決定供應商把每次 tool 呼叫歸到哪個計費類別"
       ],
       "correct": 1,
       "explanation": "Tool 描述是模型挑選 tool 時的主要訊號；描述不佳會導致路由到錯的 tool。"
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "在平行 tool 呼叫中，tool_use_id 扮演什麼角色？",
       "options": [
-        "它把每個 tool 結果和發出它的那次呼叫對應起來，讓亂序回傳的結果仍能正確歸位",
-        "它拿 API key 為該次呼叫做授權",
-        "它壓縮 JSON 酬載",
-        "它啟用快取"
+        "它為同一 session 內對同一 tool 的重複呼叫啟用 prompt caching",
+        "它在 tool 執行前，拿帳號的 API key 為每次呼叫做授權",
+        "它在 JSON 酬載透過網路送到 tool 之前先壓縮",
+        "它把每個結果連回對應的呼叫，讓亂序回傳的結果仍能正確歸位"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "tool_use_id 是對應用的識別碼；把它們對調會讓結果送到錯誤的呼叫上。"
     },
     {
       "stage": "check",
       "question": "V3 的狀態式評測想抓出哪一類失敗？",
       "options": [
-        "token 洩漏",
-        "Schema 版本漂移",
-        "tool 執行過慢",
-        "以 AST 比對看起來正確、卻讓 API 停在錯誤狀態的 tool 呼叫"
+        "tool 輸出的 token 洩漏到之後的提示詞與共享日誌中",
+        "客戶端 SDK 與伺服器 API 之間的 schema 版本漂移",
+        "tool 執行過慢，超出評測框架設定的延遲預算",
+        "以 AST 比對看起來正確、卻讓 API 停在錯誤狀態的呼叫"
       ],
       "correct": 3,
       "explanation": "狀態式評測檢查的是結果的 API 狀態（例如檔案是否真的建立了），而不是語法上的呼叫比對。"
@@ -79,9 +79,9 @@
       "question": "為什麼本課把通用的 run_shell(cmd) tool 稱為警訊？",
       "options": [
         "它無法平行呼叫",
-        "它擴大了沙箱邊界；像 git_status() 這類特定 tool 能限縮讀寫面與風險",
-        "它很慢",
-        "供應商會拒絕它"
+        "它擴大了沙箱邊界；像 git_status() 這類特定 tool 能限縮讀寫風險",
+        "它很慢，因為每次呼叫都要啟動新的 shell 行程並載入 profile",
+        "供應商會拒絕它，因為 tool schema 不允許 shell tool"
       ],
       "correct": 1,
       "explanation": "窄用途的 tool 能約束沙箱的暴露面；通用的 shell tool 等於把主機的完整暴露面全部交出去。"

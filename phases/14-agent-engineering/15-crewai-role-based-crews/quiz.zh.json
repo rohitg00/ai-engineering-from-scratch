@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Crew 與 Flow 的差別是什麼？",
       "options": [
-        "Flow 裡沒有代理程式",
-        "Crew 要付費，Flow 免費",
-        "Crew 是自主、由 LLM 驅動的；Flow 是事件驅動、由程式碼掌握，確定且可測試",
-        "Crew 只能跑在 GPU 上"
+        "Flow 沒有代理程式也無法呼叫 LLM，所以只跑固定的 shell 腳本",
+        "Crew 是付費的雲端產品，Flow 則是免費的開源套件",
+        "Crew 由 LLM 驅動、自主運作；Flow 是事件驅動、由程式碼掌握且確定",
+        "Crew 只能跑在 GPU 上，Flow 則跑在同一叢集的一般 CPU 上"
       ],
       "correct": 2,
       "explanation": "Crew 以自主性為先；Flow 以確定性為先。"
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "什麼是 backstory 膨脹，課程建議怎麼處理？",
       "options": [
-        "兩千字的代理程式 backstory 會擠掉上下文預算；把它寫精簡",
-        "存了太多 crew；把舊的封存起來",
-        "Bedrock 呼叫太慢；換一個區域",
-        "工具太多；刪掉一些"
+        "兩千字的 backstory 會擠掉上下文預算；把它寫精簡",
+        "一個專案資料夾存了太多 crew；把舊的封存起來",
+        "從遠端區域呼叫 Bedrock 太慢；換到較近的區域",
+        "每個代理程式掛了太多工具；刪掉沒用到的"
       ],
       "correct": 0,
       "explanation": "Backstory 會形塑語氣與判斷，但寫得過長就會吃掉上下文。"
@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "什麼時候值得選 Hierarchical process 而不是 Sequential？",
       "options": [
-        "當你有 4 個以上的專才代理程式，需要一個 manager Agent 在它們之間分派時",
-        "任何時候都值得",
-        "當你只有一個任務時",
-        "當你完全沒有工具時"
+        "當 crew 只有一個任務、一個代理程式就能獨自完成時",
+        "永遠值得，因為 manager agent 對任何規模的 crew 都有幫助",
+        "當你沒有任何工具、代理程式只靠模型記憶作答時",
+        "當 4 個以上的專才需要一個 manager agent 在它們之間分派時"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Hierarchical 多了一個 manager Agent；只有在多個專才需要動態分派時才划算。"
     },
     {
       "stage": "post",
       "question": "課程為什麼提醒不要在正式環境直接用自由形式的 Crew？",
       "options": [
-        "輸出變異度高，而且沒有 Flow 包起來時除錯很痛苦",
-        "Crew 沒有官方支援",
-        "Crew 比 Flow 貴",
-        "Crew 沒有記憶功能"
+        "輸出變異度高，沒有 Flow 包起來時除錯很痛苦",
+        "Crew 在正式環境沒有支援，也收不到安全修補",
+        "Crew 比 Flow 貴，因為每個代理程式都跑在更大的模型上",
+        "Crew 沒有記憶，代理程式無法回想任何先前任務的輸出"
       ],
       "correct": 0,
       "explanation": "Crew 的自主性讓正式環境的重播與稽核很痛苦；要上線時用 Flow 包起來。"

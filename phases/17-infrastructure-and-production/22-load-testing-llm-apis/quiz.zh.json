@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "在以 Locust 為基礎的 LLM 負載測試中，GIL 陷阱是什麼？",
       "options": [
-        "客戶端分詞在 Python GIL 下執行，並排隊在請求產生之後，使回報的 token 間延遲被高估",
-        "Locust 需要 CUDA",
-        "Locust 只能在 Windows 上執行",
-        "Locust 不支援 HTTP"
+        "Locust 不支援 HTTP，所以完全無法量測串流的 token 回應",
+        "分詞在 Python GIL 下排在請求產生之後執行，使回報的 token 間延遲被高估",
+        "Locust 需要負載產生主機上有 CUDA",
+        "Locust 只能在 Windows 主機上執行，因為它的 worker 行程依賴 Win32 socket 來產生負載"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "提示詞同質化陷阱是什麼？",
       "options": [
-        "同質的提示詞一定會拖慢伺服器",
-        "從真實分布取樣會低估長提示詞的比例",
-        "反覆送出同一個提示詞會讓 prefix caching 看起來像完整的並行解碼，使回報的吞吐量被高估",
-        "同質的提示詞需要串流"
+        "同質的提示詞一定會拖慢伺服器，因為相同的請求會爭用同一個 KV 區塊",
+        "從真實分布取樣會低估長提示詞的比例，並掩蓋尾端延遲",
+        "反覆送出同一個提示詞會讓 prefix caching 看起來像完整的並行解碼，高估回報的吞吐量",
+        "同質的提示詞需要串流回應，否則伺服器會拒絕重複的相同請求"
       ],
       "correct": 2,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "本課建議如何建立真實的提示詞分布？",
       "options": [
-        "每個請求都用隨機字元",
-        "一律使用同一個提示詞以最大化快取命中",
+        "每個請求都用隨機字元，以固定種子產生到目標輸入長度",
+        "一律使用同一個提示詞，讓快取暖機且吞吐量數字保持可比較",
         "手寫 5 個提示詞後洗牌",
-        "用平均值與標準差從真實分布取樣（例如 LLMPerf 的 --mean-input-tokens / --stddev-input-tokens），或重播真實流量"
+        "用平均值與標準差從真實分布取樣（例如 LLMPerf 的旗標），或重播真實流量"
       ],
       "correct": 3,
       "explanation": ""
@@ -54,8 +54,8 @@
       "stage": "post",
       "question": "哪一組 2026 年的工具組合被定位為最適合 CI/CD 的 SLA 關卡與 Kubernetes 原生的分散式執行？",
       "options": [
-        "只用 guidellm",
-        "只用 Vegeta",
+        "guidellm，在 Kubernetes 之外的一台工作站上以單一行程執行",
+        "只用 Vegeta，透過 shell 腳本對一份固定的 HTTP 目標清單施壓",
         "k6 v2026.1.0 搭配 k6 Operator 1.0 GA（TestRun / PrivateLoadZone CRD）",
         "Locust 2.43.3 預設設定"
       ],
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "長時間浸泡（soak）這種負載模式能抓到哪種失效模式？",
       "options": [
-        "冷啟動長尾",
-        "分詞器的 GIL 競爭",
+        "自動擴縮在最初幾分鐘新增副本時的冷啟動尾端延遲",
+        "高併發下負載產生器中的分詞器 GIL 競爭",
         "數小時後才浮現的記憶體洩漏、連線池漂移與可觀測性溢位",
-        "快取驅逐風暴"
+        "突發流量期間前綴快取填滿時的快取驅逐風暴"
       ],
       "correct": 2,
       "explanation": ""

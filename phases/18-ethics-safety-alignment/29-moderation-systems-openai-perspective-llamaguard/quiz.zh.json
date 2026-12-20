@@ -8,8 +8,8 @@
       "options": [
         "一個 C2PA 浮水印端點",
         "一個以 GPT-4o 為基礎的審核分類器，可在單次呼叫中同時處理文字與影像，回傳 13 個分類的回應結構（騷擾、仇恨、自我傷害、性、暴力、非法行為及其子分類），對多數開發者免費",
-        "一個 RLHF 獎勵模型",
-        "一個以推理為主的前沿模型"
+        "一個 RLHF 獎勵模型，以人類偏好配對訓練，在策略最佳化期間為候選回覆評分，並以每個回應一個純量值的形式回傳給開發者",
+        "一個以推理為主的前沿模型，在回答前花額外的 token 思考，定價高於標準聊天模型，專為冗長的多步驟數學與程式問題設計"
       ],
       "correct": 1,
       "explanation": ""
@@ -19,9 +19,9 @@
       "question": "下列何者不是 OpenAI Moderation 的主要頂層分類？",
       "options": [
         "election-interference",
-        "violence",
-        "self-harm",
-        "harassment"
+        "violence/graphic",
+        "self-harm/intent",
+        "harassment/threatening"
       ],
       "correct": 0,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "2026 年標準審核模式的三層是什麼？",
       "options": [
-        "輸入審核（生成前）、輸出審核（生成後）、自訂審核（領域規則）",
-        "望遠／潛望／顯微",
-        "探測器／偵測器／測試框架",
-        "分詞器／模型／還原器"
+        "輸入審核、輸出審核，以及自訂領域規則審核",
+        "文件的望遠／潛望／顯微三種縮放層級",
+        "自動化紅隊掃描執行中的探測器／偵測器／測試框架階段",
+        "推論流水線本身的分詞器／模型／還原器階段"
       ],
       "correct": 0,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Perspective API（Google Jigsaw）主要是設計來評分什麼？",
       "options": [
-        "使用者滿意度上的獎勵",
-        "推理品質",
-        "浮水印強度",
-        "毒性（含嚴重毒性、侮辱、髒話、威脅、身分攻擊等子面向），是 LLM 時代之前的內容審核基準"
+        "使用者滿意度上的獎勵，從聊天使用者的按讚日誌學得",
+        "推理品質，依多跳問題中各步驟的邏輯評判",
+        "浮水印強度，以一段文字的綠色 token z-score 量測",
+        "毒性，並有侮辱、威脅與身分攻擊等子分數"
       ],
       "correct": 3,
       "explanation": ""
@@ -55,8 +55,8 @@
       "question": "只做輸入端審核有什麼失效模式？",
       "options": [
         "它抓不到模型輸出端的失效或幻覺；編碼類攻擊（第 12 到 14 課）可以完全繞過輸入端分類器",
-        "它無法在 GPU 上執行",
-        "它一定會擋掉正當內容",
+        "它無法在 GPU 上執行，所以每個輸入都必須在 CPU 節點上篩檢，為每個請求增加數秒延遲",
+        "它一定會擋掉提及敏感主題的正當內容",
         "它讓輸出端分類器變得不必要"
       ],
       "correct": 0,
@@ -67,9 +67,9 @@
       "question": "Azure Content Moderator 的淘汰時程與遷移目標是什麼？",
       "options": [
         "併入 Llama Guard 4",
-        "由 Perspective API 取代",
+        "由 Google Jigsaw 的 Perspective API 取代，Microsoft 如今把它當成自家審核服務轉售給所有 Azure 客戶",
         "2024 年 2 月宣布淘汰，2027 年 3 月 15 日終止服務；遷移目標是 Azure AI Content Safety（以 LLM 為基礎，與 Azure OpenAI 整合）",
-        "立即淘汰且沒有替代方案"
+        "立即淘汰且沒有替代方案，讓 Azure 客戶必須從頭自行建置審核分類器"
       ],
       "correct": 2,
       "explanation": ""

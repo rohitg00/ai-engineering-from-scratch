@@ -4,10 +4,10 @@
       "stage": "pre",
       "question": "Jupyter notebook 是什麼？",
       "options": [
-        "一份互動式文件，把可執行的程式碼儲存格、Markdown 文字與行內輸出混在一起",
-        "一個 Python 函式庫的套件管理器",
-        "一套資料科學專案用的版本控制系統",
-        "一個撰寫 Python 腳本的文字編輯器"
+        "一份混合程式碼儲存格、文字與輸出的互動式文件",
+        "一個幫你安裝 Python 函式庫的套件管理器",
+        "一套專為資料科學專案打造的版本控制系統",
+        "一個撰寫並 lint Python 腳本的文字編輯器"
       ],
       "correct": 0,
       "explanation": "Jupyter notebook（.ipynb）是一個互動環境，你可以在儲存格裡撰寫並執行程式碼、直接看到輸出，還能把程式碼與格式化的文字說明混在一起。"
@@ -16,10 +16,10 @@
       "stage": "pre",
       "question": "Jupyter kernel 負責做什麼？",
       "options": [
-        "執行儲存格裡的程式碼，並在多次執行之間把變數保留在記憶體裡",
-        "把 notebook 連上 GitHub 做版本控制",
-        "管理 notebook 的檔案儲存",
-        "把 Markdown 儲存格轉成 HTML"
+        "執行儲存格程式碼，並在儲存格之間把變數保留在記憶體裡",
+        "把 notebook 連上 GitHub，替每個儲存格做版本控制",
+        "開啟檔案時把 Markdown 儲存格轉成 HTML",
+        "管理 notebook 的檔案儲存與自動存檔"
       ],
       "correct": 0,
       "explanation": "kernel 是一個獨立的 Python 行程，負責執行儲存格的程式碼並在記憶體中維持狀態（變數、匯入）。同一個 notebook 裡的所有儲存格共用同一個 kernel。"
@@ -40,24 +40,24 @@
       "stage": "post",
       "question": "notebook 在你機器上跑得好好的，別人從頭到尾執行卻失敗，最常見的原因是什麼？",
       "options": [
-        "少了 %matplotlib inline 這個 magic 指令",
-        "用了太多 Markdown 儲存格",
-        "儲存格執行順序錯亂，產生了隱藏的執行順序相依",
-        "用了不同版本的 Python"
+        "儲存格沒按順序執行，留下了隱藏狀態",
+        "Markdown 儲存格太多，拖慢 kernel 啟動",
+        "第一個儲存格少了 %matplotlib inline 這個 magic 指令",
+        "在不同的 Python 次要版本上執行"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "亂序執行儲存格會製造隱藏的狀態相依。某個變數之所以存在，可能只是因為你先跑了第 5 格再跑第 2 格。用 Kernel > Restart & Run All 可以驗證線性執行是否成立。"
     },
     {
       "stage": "post",
       "question": "什麼時候該把程式碼從 notebook 搬進 .py 腳本？",
       "options": [
-        "永遠不用 —— 做 AI 一定是 notebook 比較好",
-        "只有需要在 GPU 上執行時",
-        "只要程式碼超過 10 行就該搬",
-        "當這段程式是可重複使用的工具、訓練管線，或要上生產環境的程式碼時"
+        "永遠不用 —— 做 AI 一定是 notebook 比較好，連上生產環境也是",
+        "當程式可重複使用、是訓練管線，或是生產環境程式碼時",
+        "只要 notebook 的某個儲存格超過 10 行程式碼就該搬",
+        "當程式需要 GPU 時，因為 notebook 只在 CPU 上跑"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "原則是「在 notebook 裡探索，在腳本裡交付」。可重複使用的工具、訓練管線，以及任何要在生產環境跑的東西，都該是 .py 檔。notebook 留給探索與雛形。"
     }
   ]

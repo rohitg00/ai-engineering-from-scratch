@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Langfuse、Phoenix 與 OpenLLMetry 共同收斂到哪一套資料匯入 schema？",
       "options": [
-        "Prometheus exposition 格式",
-        "透過 OTLP HTTP 傳送的 OpenTelemetry GenAI 語意慣例",
-        "各家廠商自訂的專有 JSON",
-        "純 CSV 日誌檔"
+        "透過 /metrics 抓取端點的 Prometheus exposition 格式",
+        "透過 OTLP 傳送的 OpenTelemetry GenAI 語意慣例",
+        "各家廠商分別定義的專有 JSON schema",
+        "每小時送到物件儲存的純 CSV 日誌檔"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "為什麼儲存層要把 ClickHouse 與 Postgres 分開？",
       "options": [
-        "兩者可互換，隨機挑一個即可",
+        "兩者可互換，所以 OTel Collector 每批隨機挑一個",
         "Postgres 匯入 span 比較快",
-        "ClickHouse 負責對 span 做欄式分析，Postgres 則保存使用者、工作階段與應用程式的中繼資料",
-        "ClickHouse 無法儲存字串"
+        "ClickHouse 負責欄式 span 分析；Postgres 保存使用者與應用程式中繼資料",
+        "ClickHouse 無法儲存字串，所以使用者與工作階段文字放在 Postgres"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,9 +30,9 @@
       "stage": "check",
       "question": "OpenTelemetry Collector 裡的 tail-sampling 處理器做什麼？",
       "options": [
-        "在一條 trace 結束後才決定是否保留，用的規則像是保留錯誤、對成功的抽樣",
-        "把舊的 trace 重放進 Postgres",
-        "無條件串流每一個位元組",
+        "在整條 trace 結束後，依規則決定保留或丟棄",
+        "把舊的 trace 重放進 Postgres 以重建儀表板",
+        "無條件把每一個位元組串流給 ClickHouse exporter",
         "截斷低於 100ms 的 span"
       ],
       "correct": 0,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "這個儀表板如何偵測跨週的漂移？",
       "options": [
-        "計算不重複的 trace ID 數量",
-        "對彙整後的提示詞嵌入計算 PSI 或 KL 散度，並觀察評測分數趨勢",
-        "人工用肉眼盯儀表板",
-        "讀取最新一次部署的時間戳"
+        "計算每週不重複的 trace ID 數量，並標出 span 量的大幅波動",
+        "對提示詞嵌入計算 PSI 或 KL 散度，並追蹤評測分數",
+        "由 on-call 工程師每週人工用肉眼盯儀表板",
+        "讀取最新一次部署的時間戳，並與上次發布比較"
       ],
       "correct": 1,
       "explanation": ""
@@ -56,8 +56,8 @@
       "options": [
         "1 小時以內",
         "24 小時以內",
-        "從 bug 部署到 Slack 警報 5 分鐘以內",
-        "在下一輪 on-call 輪班之內"
+        "從部署到 Slack 警報 5 分鐘以內",
+        "在部署後的下一輪 on-call 輪班之內"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "要達到 trace 覆蓋率的評分準則，必須有哪些 SDK 家族產出標準的 GenAI span？",
       "options": [
-        "只有 OpenAI 與 Anthropic",
-        "任何一個 SDK 就夠了",
-        "只有 vLLM",
-        "至少六個：OpenAI、Anthropic、Google GenAI、LangChain、LlamaIndex 與 vLLM"
+        "OpenAI 與 Anthropic 這兩家託管供應商",
+        "任何一個 SDK 就夠了，因為 span 共用同一套 schema",
+        "只有 vLLM，因為自架伺服器會產出所有 span",
+        "至少六個，從 OpenAI、Anthropic 到 LangChain 與 vLLM"
       ],
       "correct": 3,
       "explanation": ""
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "評測結果如何連回原本的 LLM 呼叫？",
       "options": [
-        "放進一張不含 trace ID 的獨立 Postgres 資料表",
-        "每晚寄出一份 CSV",
-        "只用 Slack 訊息",
-        "評測 span 以父 trace 的子節點形式寫入 ClickHouse"
+        "放進一張以輸出雜湊為鍵的獨立 Postgres 資料表",
+        "每晚以 CSV 寄給評測負責人名單",
+        "只用 Slack 訊息，由評測 worker 每次執行時張貼",
+        "以評測 span 的形式寫入，作為父 trace 的子節點"
       ],
       "correct": 3,
       "explanation": ""

@@ -7,9 +7,9 @@
       "question": "SGLang 的 KV cache 重用背後是什麼核心資料結構？",
       "options": [
         "一棵 radix tree，每個節點擁有一段 token 範圍與其 KV 區塊",
-        "一個以請求 id 為鍵的 skip list",
-        "一個以完整提示詞為鍵的雜湊表",
-        "一棵存放 attention 分數的 B-tree"
+        "一個以請求 id 為鍵的 skip list，每個請求一筆 KV 條目",
+        "一個以完整提示詞字串為鍵的雜湊表，每個各有一筆 KV 條目",
+        "一棵存放 attention 分數的 B-tree，葉節點存放快取的 softmax 列"
       ],
       "correct": 0,
       "explanation": ""
@@ -18,21 +18,21 @@
       "stage": "check",
       "question": "為什麼 FCFS 排程對 SGLang 上前綴密集的流量是錯的？",
       "options": [
-        "FCFS 正是 SGLang 建議的策略",
-        "FCFS 可能在下一個長前綴請求進來之前就把熱門的前綴分支逐出，破壞 radix tree 的重用",
-        "FCFS 只在 AMD GPU 上有效",
-        "FCFS 與 PagedAttention 不相容"
+        "FCFS 會餓死長提示詞，因為排程器每一步都先挑最短的請求",
+        "FCFS 與 PagedAttention 不相容",
+        "它可能在下一個長前綴請求進來前就逐出熱門的前綴分支，破壞重用",
+        "FCFS 需要有序的 ROCm stream 佇列"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "SGLang 的 cache-aware 排程器用什麼逐出粒度來配合 radix 的形狀？",
       "options": [
-        "只以請求為單位",
-        "隨機逐出",
-        "單一 token",
+        "以請求為單位，丟掉最舊的已完成請求",
+        "在整棵樹中隨機逐出快取的區塊",
+        "單一 token，從最舊的快取開始",
         "整個分支，從最短、使用最少的葉節點開始"
       ],
       "correct": 3,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "要讓 radix tree 的共享前綴保持可被發現，工程師最直接的槓桿是什麼？",
       "options": [
-        "一律使用靜態批次",
-        "固定提示詞模板的順序，讓不會變動的內容（系統提示、工具、schema）永遠排在最前面",
-        "調低 GPU 記憶體使用率的旋鈕",
-        "停用連續批次"
+        "停用連續批次，讓每個請求各自隔離地保有自己的前綴快取",
+        "安排提示詞模板的順序，讓不變的內容（系統提示、工具、schema）排在最前面",
+        "使用靜態批次，讓批次中的每個請求共用一段固定的填補前綴",
+        "調低 GPU 記憶體使用率的旋鈕，讓 radix tree 有更多餘裕"
       ],
       "correct": 1,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "這一課認為 RadixAttention 在哪一種工作負載模式上不會有優勢？",
       "options": [
-        "共用工具 schema 的代理程式",
+        "在 session 的每一輪都重用共享工具 schema 的代理程式",
         "提示詞各自獨立、沒有共用系統提示詞的單次生成",
-        "帶有共用檢索前言的 RAG",
-        "有重複前言的語音工作負載"
+        "在每個查詢前加上一段共用檢索前言的 RAG pipeline",
+        "在每通電話開頭重複同一段前言的語音工作負載"
       ],
       "correct": 1,
       "explanation": ""

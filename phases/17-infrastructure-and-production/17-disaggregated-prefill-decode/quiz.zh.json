@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "為什麼 prefill 與 decode 想要的最佳 GPU 配置不一樣？",
       "options": [
-        "Prefill 必須跑在 AMD 上，decode 必須跑在 NVIDIA 上",
-        "它們使用不同的模型權重",
-        "Prefill 受限於矩陣乘法吞吐量的運算瓶頸；decode 受限於 HBM 頻寬的記憶體瓶頸，所以把兩者放在一起會浪費其中一種資源",
-        "Decode 需要更大的網路頻寬"
+        "因為驅動程式核心的限制，Prefill 必須跑在 AMD GPU、decode 必須跑在 NVIDIA GPU",
+        "它們使用不同的模型權重，因為 prefill 需要更大的量化檢查點",
+        "Prefill 是運算瓶頸、decode 是記憶體瓶頸，所以放在一起會浪費其中一種資源",
+        "Decode 需要更大的網路頻寬，所以必須放在比 prefill 更快的網路架構上"
       ],
       "correct": 2,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "NVIDIA Dynamo 用什麼傳輸方式在 prefill 池與 decode 池之間搬移 KV 快取？",
       "options": [
-        "只用 gRPC 雙向串流",
+        "在單一 TCP 連線上做 gRPC 雙向串流",
         "NIXL（可用時走 RDMA／InfiniBand，否則退回 TCP）",
-        "純 HTTP",
-        "架在 NFS 上的共享檔案系統"
+        "池之間以分塊傳輸編碼的純 HTTP",
+        "架在 NFS 上並帶寫穿區塊快取的共享檔案系統"
       ],
       "correct": 1,
       "explanation": ""
@@ -31,9 +31,9 @@
       "question": "依本課所述，什麼情況下分離式部署划不來？",
       "options": [
         "前綴超過 8K 的 RAG",
-        "Blackwell 上的 MoE 工作負載",
-        "共用系統提示詞的多租戶服務",
-        "提示詞低於 512 個 token 且輸出低於 200 個 token，此時 KV 傳輸的稅金會蓋過收益"
+        "Blackwell 上專家分散在多個節點的 MoE 工作負載",
+        "共用系統提示詞且聊天紀錄很長的多租戶服務",
+        "提示詞低於 512 個 token 且輸出低於 200 個，此時 KV 傳輸成本蓋過收益"
       ],
       "correct": 3,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Dynamo 與 llm-d 的核心架構差異是什麼？",
       "options": [
-        "Dynamo 是開源的；llm-d 是閉源的",
-        "Dynamo 跑在 CPU 上；llm-d 跑在 GPU 上",
-        "Dynamo 是架在 vLLM／SGLang／TRT-LLM 之上的協調層；llm-d 則是 Kubernetes 原生，把 prefill／decode／router 各自做成獨立的 Service",
-        "Dynamo 需要 AMD；llm-d 需要 NVIDIA"
+        "Dynamo 是開源的，而 llm-d 是以每顆 GPU 授權販售的閉源商業產品",
+        "Dynamo 在 CPU 主機上做推論，而 llm-d 是在叢集 GPU 節點上執行的版本",
+        "Dynamo 從上層協調 vLLM／SGLang／TRT-LLM；llm-d 把 prefill、decode、router 做成 K8s Service",
+        "Dynamo 需要 AMD GPU 與 ROCm 驅動程式，而 llm-d 需要 NVIDIA GPU 與 CUDA 驅動程式"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "分離式部署如何與第 17 階段第 11 課的感知快取路由互相配合？",
       "options": [
-        "分離式部署會完全停用 KV 快取重用",
-        "感知快取的路由器可以把請求送到已經持有其前綴的 decode 池；沒命中時就依序走 prefill -> decode，因此兩者效果相乘",
-        "兩者互斥",
-        "感知快取的路由只適用於共置式服務"
+        "感知快取的路由只適用於共置式服務，因為拆開的池不會公開前綴狀態",
+        "分離式部署會完全停用 KV 快取重用，因為 KV 是以值複製的方式在池之間搬移",
+        "兩者互斥，因為路由器假設兩個階段共用一個共置的池",
+        "命中時送到持有前綴的 decode 池；沒命中則從 prefill 流向 decode，所以效果相乘"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     }
   ]

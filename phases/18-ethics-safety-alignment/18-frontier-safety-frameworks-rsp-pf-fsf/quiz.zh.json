@@ -18,9 +18,9 @@
       "stage": "check",
       "question": "OpenAI Preparedness Framework v2 中，哪一項判準對應「危害發生得極快或無法挽回」？",
       "options": [
-        "Net-new（全新）",
-        "Plausible（合理可能）",
-        "Measurable（可量測）",
+        "Net-new（前所未有的風險）",
+        "Plausible（有現實可行的路徑）",
+        "Measurable（能夠被測試）",
         "Instantaneous-or-irremediable（瞬時或不可挽回）"
       ],
       "correct": 3,
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "在 2025 年之後的前沿安全框架中，什麼是「競爭者調整條款」？",
       "options": [
-        "一項允許實驗室在同業未採取相當防護措施就發布時，降低自身安全要求的條文",
-        "一項出口管制豁免",
-        "一項模型卡揭露規定",
-        "一項 API 存取的定價規則"
+        "一項定價規則，把 API 存取價格調成與競爭者相同",
+        "一項出口管制豁免，讓實驗室能與盟國分享模型權重",
+        "一項條款，允許實驗室在同業未採取相當防護就發布時放寬防護",
+        "一項模型卡揭露規定，要求公布競爭實驗室的評測分數"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "依本課的說法，安全論證（safety case）的三大標準支柱是什麼？",
       "options": [
-        "有用、誠實、無害",
+        "有用性、誠實性、無害性",
         "監控、不可讀性、無能力",
-        "速度、準確率、成本",
-        "內部、外部、mesa"
+        "速度、準確率與成本效率",
+        "內部、外部與 mesa 對齊"
       ],
       "correct": 1,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Anthropic 的「Capability Thresholds」、OpenAI 的「High Capability thresholds」與 DeepMind 的「Critical Capability Levels」之間存在什麼樣的一致性？",
       "options": [
-        "三者都沒有公開文件",
-        "結構上一致：都是分層的前沿能力門檻，並公開評測判準，儘管用語不同",
-        "用語與數值切點完全相同",
-        "三者使用完全相同的評測"
+        "三者都沒有公開文件，所以外部讀者完全無法比較三家實驗室",
+        "分層的能力門檻並公開評測判準，儘管名稱各不相同",
+        "三份公開框架的用語與數值切點完全相同",
+        "三者使用完全相同的評測，由同一家第三方實驗室執行"
       ],
       "correct": 1,
       "explanation": ""

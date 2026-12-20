@@ -6,21 +6,21 @@
       "stage": "pre",
       "question": "ZeRO 為什麼先切分最佳化器狀態，而不是先切分參數？",
       "options": [
-        "最佳化器狀態是最大的記憶體項目，而且只在 step 時碰到，前向與反向都用不到",
-        "DeepSpeed 規定必須這樣做",
-        "最佳化器比較重要",
-        "參數比較容易處理"
+        "對模型品質而言，最佳化器狀態比參數重要",
+        "DeepSpeed 規定必須這樣做，因為它的引擎要到跑完一步之後才能切分參數",
+        "最佳化器狀態是最大的記憶體項目，而且只在 step 時才會碰到",
+        "參數比較容易切分"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "以混合精度下的 Adam 為例，fp32 主權重加上兩個動量，每個 rank 是 12P 位元組；fp16 參數加梯度只有 4P。先切最大的那一項，每單位複雜度換到的記憶體最多。"
     },
     {
       "stage": "pre",
       "question": "ZeRO stage 1 每一步的通訊型態是什麼？",
       "options": [
-        "沒有通訊",
-        "一次 broadcast",
-        "一次 allreduce",
+        "沒有額外通訊；每個 rank 更新自己的完整複本，完全不需要通訊",
+        "從 rank 0 對梯度做一次 broadcast，再對更新後的參數做一次 gather",
+        "對梯度做一次 allreduce，再對更新後的參數做一次 broadcast",
         "對梯度做一次 reduce_scatter，再對更新後的參數做一次 allgather"
       ],
       "correct": 3,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "為什麼每一步的頻寬需求和 DDP 一樣？",
       "options": [
-        "其實不一樣",
-        "純屬巧合",
-        "ZeRO 有用壓縮",
-        "allreduce 的頻寬等於 reduce_scatter 加 allgather；ZeRO 只是把這兩半拆開，作用在不同的資料上"
+        "純屬 NCCL 環狀排程的巧合，在這裡剛好送出相同的位元組數",
+        "其實不一樣，因為 ZeRO 切分每個張量時搬動的位元組是 DDP 的兩倍",
+        "ZeRO 有用壓縮，把每則訊息縮回 DDP 會送出的大小",
+        "在頻寬上 allreduce 等於 reduce_scatter 加 allgather；ZeRO 只是把它拆成兩半"
       ],
       "correct": 3,
       "explanation": "環狀 allreduce 的實作本來就是 reduce_scatter 接 allgather。ZeRO 做的是同樣兩個操作，只是 allgather 輪傳的是更新後的參數，而不是加總後的梯度。"
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "ZeRO-2 比 ZeRO-1 多做了什麼？",
       "options": [
-        "拿掉最佳化器",
-        "在 reduce_scatter 之後把不屬於自己分片的梯度也丟掉，省下每個 rank 的梯度記憶體；頻寬維持不變",
-        "什麼都沒多做",
-        "把後端換成 NCCL"
+        "把最佳化器狀態從每個 rank 上拿掉，每一步再從梯度重新計算",
+        "在 reduce_scatter 之後也丟掉不屬於自己分片的梯度，釋放梯度記憶體；頻寬維持不變",
+        "什麼都沒多做；stage 編號只是代表分片寫入磁碟的順序",
+        "把後端換成 NCCL，ZeRO-1 因為缺少 reduce_scatter 而無法使用它"
       ],
       "correct": 1,
       "explanation": "ZeRO-2 在 reduce_scatter 之後把非自身分片的梯度歸零，頻寬與 ZeRO-1 相同，但梯度記憶體更低。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "ZeRO 為什麼要求最佳化器狀態的檢查點記錄哪個 rank 擁有哪個分片？",
       "options": [
-        "它並不要求",
-        "只是為了好看",
-        "為了壓縮",
-        "沒有逐 rank 的歸屬資訊，存下來的狀態在重啟時根本讀不回來；要在相同 world size 上續跑，必須把正確的分片放回正確的 rank"
+        "它並不要求，因為每個 rank 都存一份完整的最佳化器狀態，歸屬不言自明",
+        "只是為了好看；歸屬欄位印在訓練日誌中，載入狀態時會被忽略",
+        "為了壓縮，歸屬對應表讓每個分片能相對於鄰近 rank 做差分編碼",
+        "沒有歸屬資訊，存下來的狀態在重啟時讀不回來；每個分片都必須放回正確的 rank"
       ],
       "correct": 3,
       "explanation": "第 80 課建構的分片檢查點清單，正是為了讓 ZeRO 的訓練能在相同拓撲上續跑。"

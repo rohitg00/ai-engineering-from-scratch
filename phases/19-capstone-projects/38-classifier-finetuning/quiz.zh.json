@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "這一課為什麼採用以 attention mask 加權的平均池化，而不是沿著序列軸直接取平均？",
       "options": [
-        "直接取平均會忽略批次維度。",
-        "依照慣例，平均池化即使沒有 padding 也必須遮蔽。",
-        "對 transformer 而言直接取平均在數學上無定義。",
-        "padding 位置會貢獻無關的隱藏狀態，把池化後的向量拉向零。"
+        "直接取平均會忽略批次維度，跨所有樣本取平均。",
+        "依照慣例，平均池化即使沒有 padding 位置也必須遮蔽。",
+        "對帶有 attention 的 transformer 輸出而言，直接取平均在數學上無定義。",
+        "padding 位置會貢獻無關的隱藏狀態，稀釋池化後的向量。"
       ],
       "correct": 3,
       "explanation": "padding token 不帶訊號，但主體仍然會為它們產生隱藏狀態。沒有遮蔽時，padding 位置會汙染池化後的表示，在批次補齊到最長樣本、序列又短的情況下尤其明顯。"
@@ -30,12 +30,12 @@
       "stage": "check",
       "question": "在 `train_classifier` 中，最佳化器是用 `[p for p in model.parameters() if p.requires_grad]` 建構的。這個寫法確保了什麼？",
       "options": [
-        "Adam 的建構子要求這樣寫。",
-        "它告訴 PyTorch 仍要對凍結的參數做 autograd。",
-        "主體凍結時，它會無聲地忽略 head。",
-        "它只用可訓練的子集組成參數群組，所以只訓練 head 與完整微調兩種情況共用同一條程式碼路徑。"
+        "它只最佳化可訓練的子集，所以只訓練 head 與完整微調共用同一條路徑。",
+        "它告訴 PyTorch 仍要對凍結的參數做 autograd，以便記錄。",
+        "主體凍結時，它會無聲地忽略 head，以節省最佳化器記憶體。",
+        "Adam 的建構子要求這樣寫，它會直接拒絕凍結的參數。"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "最佳化器只更新參數清單裡的參數。用 `requires_grad` 過濾後，同一個訓練函式就能服務兩種模式；切換的開關是那次凍結呼叫，不是訓練迴圈。"
     },
     {

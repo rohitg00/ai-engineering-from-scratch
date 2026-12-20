@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "每一個現代請求上都必填的兩個 params._meta 欄位是哪兩個？",
       "options": [
-        "clientInfo 與 cacheScope",
+        "clientInfo 與 requestedCacheScope",
         "protocolVersion 與 clientCapabilities",
-        "sessionId 與 capabilities",
-        "serverInfo 與 ttlMs"
+        "sessionId 與 serverCapabilities",
+        "serverInfo 與 supportedVersions"
       ],
       "correct": 1,
       "explanation": "協定版本與客戶端能力是必填的。客戶端身分是建議帶上。"
@@ -42,9 +42,9 @@
       "stage": "check",
       "question": "錯誤碼 -32022 是什麼意思？",
       "options": [
-        "內部錯誤",
-        "標頭不一致",
-        "找不到方法",
+        "伺服器中找不到方法",
+        "伺服器內部錯誤",
+        "請求標頭不一致",
         "協定版本不被支援"
       ],
       "correct": 3,

@@ -21,7 +21,7 @@
         "NVFP4",
         "GGUF Q4_K_M",
         "搭配 Marlin kernel 的 GPTQ",
-        "AWQ"
+        "搭配融合 GEMM kernel 的 AWQ"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "AWQ 的「我的模型現在只有 4 GB 了」陷阱是什麼？",
       "options": [
-        "AWQ 其實並沒有縮小權重",
-        "AWQ 與 vLLM 不相容",
-        "AWQ 只縮小權重；KV 快取與激活值是分開的，在生產批次大小下可能再吃掉 30-50 GB",
-        "AWQ 需要 INT8 KV 快取"
+        "AWQ 不會縮小磁碟上的權重，所以載入時檢查點仍接近 FP16 的大小",
+        "AWQ 與 vLLM 不相容，量化後的檢查點會在啟動時載入失敗",
+        "AWQ 需要 INT8 KV 快取",
+        "AWQ 縮小了權重，但 KV 快取與激活值是分開的，還會多吃數十 GB"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "為什麼用一般網路文本校準 AWQ 會傷害領域模型？",
       "options": [
-        "它會讓模型變大",
-        "它只能在 AMD GPU 上運作",
-        "演算法會對「該保護哪些權重」做出錯誤判斷，拉低領域準確率（例如在 HumanEval 上掉好幾個 Pass@1 百分點）",
-        "它會停用 Marlin kernel"
+        "它在每一層額外儲存 scale 張量，讓模型變大",
+        "它只能在 AMD GPU 上運作，在 NVIDIA 硬體上會失敗",
+        "它保護了錯誤的權重，讓領域準確率掉好幾個 HumanEval Pass@1 百分點",
+        "它會停用 Marlin kernel，讓量化模型退回緩慢的反量化"
       ],
       "correct": 2,
       "explanation": ""

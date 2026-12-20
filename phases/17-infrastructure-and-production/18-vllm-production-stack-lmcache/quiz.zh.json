@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "在 vLLM 的部署中，LMCache 主要解決什麼問題？",
       "options": [
-        "分詞器的 GIL 競爭",
-        "網路出口流量過濾",
-        "冷啟動時的映像拉取",
+        "分詞器的 GIL 競爭，在高併發下卡住請求的接納",
+        "網路出口過濾規則擋住了引擎 pod 對外的呼叫",
+        "新的引擎 pod 落到全新 GPU 節點時，冷啟動拉取映像造成的延遲",
         "HBM 中的 KV 快取壓力，導致請求被搶占並對相同前綴重新 prefill"
       ],
       "correct": 3,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "vLLM 0.11.0（2026 年 1 月）在 KV 卸載路徑上加了什麼？",
       "options": [
-        "移除 LMCache 支援",
+        "移除 LMCache 支援，改用原生的卸載連接器",
         "強制使用 FP8 KV 快取",
-        "非同步卸載路徑，讓引擎在常見情況下不必為卸載而阻塞",
-        "只保留同步卸載"
+        "非同步卸載路徑，讓引擎不必為卸載而阻塞",
+        "只保留同步卸載，每次傳輸都會阻塞引擎迴圈"
       ],
       "correct": 2,
       "explanation": ""
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "什麼時候該選 LMCache 而非原生的 CPU 卸載？",
       "options": [
-        "當你只在 CPU 上執行時",
-        "當多個引擎跨租戶、跨 LoRA 變體或在重複的 RAG 上下文之間共用前綴時，跨引擎重用才划得來",
-        "當單一引擎有 HBM 壓力但沒有前綴共用時",
-        "當你想完全停用 KV 快取時"
+        "當你在 CPU 上執行，沒有加速器記憶體可以卸載時",
+        "當單一引擎有 HBM 壓力，且沒有跨租戶或 LoRA 變體的前綴共用時",
+        "當多個引擎跨租戶、LoRA 變體或 RAG 上下文共用前綴時",
+        "當你想完全停用 KV 快取以降低 HBM 佔用時"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "當 KV 佔用量遠低於 HBM 容量時，LMCache 的效益會怎樣？",
       "options": [
-        "LMCache 會自動停用",
+        "KV 佔用量維持在 HBM 預算以下時，引擎會崩潰",
         "各種設定的表現與基準相當，還多出約 3-5% 的開銷，實際上沒有好處",
-        "引擎會崩潰",
-        "它仍然能讓吞吐量翻倍"
+        "它仍然能藉由重用 CPU 記憶體中的前綴讓吞吐量翻倍",
+        "LMCache 會在啟動時自動停用自己並釋放 CPU 緩衝區"
       ],
       "correct": 1,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "為什麼 LMCache 能與分離式服務（第 17 階段第 17 課）組合使用？",
       "options": [
-        "從 prefill 傳到 decode 的 KV 會落進 LMCache；之後的查詢可以直接從 LMCache 取用並跳過 prefill，所以感知快取的路由器可以挑選本地快取或 LMCache 共享快取相符的引擎",
-        "不能——兩者互斥",
-        "因為 LMCache 取代了 NIXL",
-        "因為 LMCache 與引擎跑在同一顆 GPU 上"
+        "傳來的 KV 落進 LMCache，之後的查詢可跳過 prefill，路由器也能比對共享快取",
+        "無法組合，因為在 vLLM 中 LMCache 與分離式服務互斥",
+        "因為 LMCache 取代 NIXL，成為在 prefill 池與 decode 池之間搬移 KV 的傳輸方式",
+        "因為 LMCache 與引擎跑在同一顆 GPU 上，直接共用它的 HBM 配置"
       ],
       "correct": 0,
       "explanation": ""

@@ -16,12 +16,12 @@
       "stage": "pre",
       "question": "CUDA 為 AI 工作負載提供了什麼？",
       "options": [
-        "在 NVIDIA GPU 上做矩陣運算的平行計算能力",
-        "一套給 ML 函式庫用的 Python 套件管理器",
-        "一個部署模型用的 Web 框架",
-        "一個模型服務用的容器執行環境"
+        "一個把模型部署在 API 後面的 Web 框架",
+        "一套幫你安裝 ML 函式庫的 Python 套件管理器",
+        "一個在 NVIDIA GPU 上做平行矩陣運算的平台",
+        "一個把模型打包起來提供服務的容器執行環境"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "CUDA 是 NVIDIA 的平行計算平台，讓你能同時在數千個 GPU 核心上執行矩陣運算。PyTorch 與 TensorFlow 底層都靠它。"
     },
     {
@@ -40,12 +40,12 @@
       "stage": "post",
       "question": "在 Python AI 專案裡，uv 的用途是什麼？",
       "options": [
-        "一個 GPU 監控工具",
-        "一個神經網路視覺化函式庫",
-        "一個極快的 Python 套件安裝與相依解析工具",
-        "一個編譯自訂 kernel 的 CUDA 編譯器"
+        "一個顯示每個行程記憶體用量的 GPU 監控工具",
+        "一個快速的 Python 套件安裝與相依解析工具",
+        "一個把神經網路計算圖視覺化的函式庫",
+        "一個建構自訂 GPU kernel 的 CUDA 編譯器"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "uv 是用 Rust 寫的高速 Python 套件安裝工具。它取代 pip，相依解析與安裝都快上許多，常常快 10 到 100 倍。"
     },
     {
@@ -55,7 +55,7 @@
         "python -c 'import gpu'",
         "import torch; print(torch.cuda.is_available())",
         "import torch; print(torch.__version__)",
-        "nvidia-smi --query"
+        "nvidia-smi --query-gpu=name --format=csv"
       ],
       "correct": 1,
       "explanation": "torch.cuda.is_available() 在 PyTorch 能存取 CUDA GPU 時回傳 True。在 Apple Silicon 上，則用 torch.backends.mps.is_available() 檢查 Metal Performance Shaders。"

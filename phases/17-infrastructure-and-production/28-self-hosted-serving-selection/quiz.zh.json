@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "2025 年發生什麼事，讓新專案的預設不再是 TGI？",
       "options": [
-        "TGI 在 2025 年 12 月 11 日進入維護模式 — 之後只修 bug",
-        "TGI 取消了 CUDA 支援",
-        "TGI 調漲價格",
-        "TGI 被 Anthropic 收購"
+        "TGI 在 2025 年 12 月 11 日進入維護模式，之後只會修 bug",
+        "TGI 在 2025 年的版本中取消了 CUDA 支援，改為支援 ROCm 加速器",
+        "Hugging Face 在 2025 年把伺服器改為付費授權後，TGI 調漲了價格",
+        "TGI 在 2025 年被 Anthropic 收購，併入其推論堆疊"
       ],
       "correct": 0,
       "explanation": ""
@@ -32,7 +32,7 @@
       "options": [
         "只有 CPU（沒有加速器）",
         "AMD MI300X",
-        "NVIDIA Hopper",
+        "搭載 HBM3 記憶體的 NVIDIA Hopper GPU",
         "Apple M4"
       ],
       "correct": 0,
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "在同一份 GGUF 或 HF 權重上，本課建議什麼樣的開發到正式環境流程？",
       "options": [
-        "全程都用 TGI",
-        "開發用 Ollama，正式環境也用 Ollama",
-        "開發用 Ollama、staging 用 llama.cpp、正式環境用 vLLM（前綴密集的工作負載則用 SGLang）",
-        "從頭到尾只用 TRT-LLM"
+        "開發、staging 與正式環境都用 TGI，共用同一個容器映像",
+        "開發與正式環境都用 Ollama，在單一負載平衡器後面水平擴展",
+        "開發用 Ollama、staging 用 llama.cpp、正式環境用 vLLM 或 SGLang",
+        "開發、staging 與正式環境都只用 TRT-LLM，每種 GPU 各建置一次"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "為什麼不建議在共用的正式環境使用 Ollama？",
       "options": [
-        "它無法載入 GGUF",
-        "它只能在 Windows 上執行",
-        "它是閉源的",
-        "Go 的 HTTP 序列化帶來額外開銷、並行管理比 vLLM 陽春，而且 OpenTelemetry 支援落後"
+        "它無法載入 GGUF 檔，模型必須先轉成 safetensors",
+        "它只能在 Windows 上執行，因為它的執行環境依賴 DirectML",
+        "它是閉源的，所以團隊無法稽核服務路徑，也無法為正式環境打修補",
+        "Go 的 HTTP 序列化帶來額外開銷、並行控制較陽春，而且 OpenTelemetry 支援落後"
       ],
       "correct": 3,
       "explanation": ""

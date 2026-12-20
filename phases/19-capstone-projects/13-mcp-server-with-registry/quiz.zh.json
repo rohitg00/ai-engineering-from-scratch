@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "這個綜合專案為什麼同時使用 server.json 與 server/discover？",
       "options": [
-        "server.json 儲存工作階段，而 server/discover 刪除它們",
-        "登錄檔要求這兩個檔案含有完全相同的版本日期",
-        "它們是同一份工具清單的兩個名字",
-        "server.json 發布安裝與端點中繼資料，而 server/discover 回報即時的協定能力"
+        "server.json 把工作階段存到磁碟，而 server/discover 在結束時刪除它們",
+        "登錄檔要求這兩個檔案含有完全相同的版本日期與雜湊值",
+        "它們是同一份工具清單的兩個名字，從兩個不同路徑提供",
+        "server.json 發布安裝中繼資料；server/discover 回報即時能力"
       ],
       "correct": 3,
       "explanation": "登錄檔紀錄幫助客戶端定位並設定伺服器。即時的 RPC 回報的是執行中的行程支援什麼。兩者的 schema 與版本領域各自獨立，但發布出去的身分必須使用已認證的命名空間，並與即時的 serverInfo 相符。"
@@ -19,9 +19,9 @@
       "question": "在 MCP 修訂版 2026-07-28 裡，什麼取代了 initialize 握手？",
       "options": [
         "Mcp-Session-Id 加上 notifications/initialized",
-        "每一則請求都帶著協定版本與客戶端能力，而客戶端可以呼叫必備的 server/discover",
-        "一則開啟永久伺服器串流的 GET 請求",
-        "每條 TCP 連線送出一次的工作階段 cookie"
+        "每則請求都帶著版本與能力；客戶端可以呼叫 server/discover",
+        "一則開啟永久伺服器串流、用來接收清單變更的 GET 請求",
+        "每條 TCP 連線送出一次、並綁定客戶端 IP 的工作階段 cookie"
       ],
       "correct": 1,
       "explanation": "這個協定是無狀態的。版本與能力屬於請求中繼資料，而 server/discover 提供即時的版本與能力發現，過程中不建立任何工作階段。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "哪一種 tools/list 行為能支撐安全且高效的發現？",
       "options": [
-        "一個沒有範圍、永久快取的回應",
-        "每個副本上都隨機的工具順序",
-        "在 initialize 期間建立、只屬於該連線的清單",
-        "確定性的排序，加上 ttlMs 與正確的 public 或 private cacheScope"
+        "一個沒有範圍、永久快取並跨租戶共用的回應",
+        "每個副本上隨機的工具順序，用來分散快取負載",
+        "在 initialize 握手期間建立、只屬於該連線的清單",
+        "確定性的排序，加上 ttlMs 與正確的 cacheScope"
       ],
       "correct": 3,
       "explanation": "穩定的排序改善可重現性與提示詞快取。ttlMs 傳達新鮮度，而 cacheScope 防止使用者專屬的結果透過共用快取外洩。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "哪一種 Streamable HTTP 設計符合當前的無狀態傳輸？",
       "options": [
-        "所有客戶端都需要黏著式的負載平衡路由",
-        "POST 建立工作階段，GET 恢復它，DELETE 關閉它",
-        "一條獨立的 GET 串流，使用 Last-Event-ID 重播",
-        "每一則 JSON-RPC 訊息各自走一次 POST，請求則回傳 JSON 或請求範圍的 SSE"
+        "所有客戶端都需要黏著式負載平衡，路由到同一個副本",
+        "POST 建立工作階段，GET 恢復它，之後 DELETE 關閉它",
+        "一條獨立的 GET 串流，重新連線時用 Last-Event-ID 重播",
+        "每則 JSON-RPC 訊息各自走一次 POST，回傳 JSON 或 SSE"
       ],
       "correct": 3,
       "explanation": "現行的 Streamable HTTP 對 MCP 訊息只收 POST，而且沒有協定工作階段、沒有獨立的 GET 串流、沒有工作階段 DELETE，也沒有 Last-Event-ID 續傳。"
@@ -54,12 +54,12 @@
       "stage": "post",
       "question": "在一個經政策核准的工具處理器執行之前，正式環境的伺服器必須驗證什麼？",
       "options": [
-        "只要確認 server.json 裡列出了那個遠端 URL",
-        "只要看那個工具的 destructiveHint 註記",
-        "只要有人張貼過一則核准訊息",
-        "協定中繼資料，加上權杖簽發者、受眾或資源、到期、範圍，以及任何綁定確切動作的核准"
+        "協定中繼資料，加上權杖簽發者、受眾、到期、範圍與核准",
+        "server.json 列出了遠端 URL、傳輸類型與驗證模式",
+        "只要有人在審查頻道張貼過一則核准訊息",
+        "該工具的 destructiveHint 註記與輸入 schema 版本"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "傳輸中繼資料、權杖驗證與政策是三道各自獨立的關卡。註記與發布中繼資料都不授予權限。"
     },
     {
@@ -67,9 +67,9 @@
       "question": "哪一項證據最能支持「這台伺服器不靠協定工作階段也能擴展」這個宣稱？",
       "options": [
         "server.json 裡的一筆 remote 項目",
-        "一次線路層級的並行執行，橫跨兩個可互換的副本，且不依賴任何親和性",
-        "一項建構出單一回應字典的單元測試",
-        "一張畫著負載平衡器的圖"
+        "一次線路層級的並行執行，橫跨兩個副本且不依賴親和性",
+        "一項為每個工具建構一個回應字典的單元測試",
+        "一張畫著負載平衡器擋在多個副本前面的圖"
       ],
       "correct": 1,
       "explanation": "必須實際操練真正的傳輸與部署邊界。讓請求在副本之間輪替，才能證明正確性沒有藏在單一行程或黏著式工作階段裡。"
