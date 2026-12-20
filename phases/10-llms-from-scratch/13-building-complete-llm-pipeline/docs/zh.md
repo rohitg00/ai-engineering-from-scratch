@@ -3,7 +3,7 @@
 > 單元 01 到 12 的所有內容，都是同一條管線裡的其中一站。本單元就是把那些站串成一次端到端執行的骨架：分詞、預訓練、擴展、SFT、對齊、評估、量化、上線服務。你不會在筆電上訓練一個 70B 模型，你要產出的是編排層、manifest、評估關卡，以及 2026 年前沿團隊用來決定「什麼能出貨」的回滾計畫。這是總結性的一課。
 
 **類型：** 實作
-**程式語言：** Python (stdlib)
+**程式語言：** Python (stdlib), Rust
 **先修單元：** 階段 10 · 01-12 全部單元
 **時間：** 約 120 分鐘
 
@@ -216,10 +216,16 @@ beam-search
 
 標準工作流程有三個指令。
 
-```
+```bash
 python code/main.py plan    # validate manifest, compute cost estimate, print DAG
 python code/main.py run     # execute stages, writing to manifest.out.yaml
 python code/main.py gate    # read manifest.out.yaml, apply eval gates, ship-or-hold
+```
+
+Rust 移植版執行的是同一個 `plan` 步驟：
+
+```bash
+rustc --edition 2021 -O code/main.rs -o /tmp/lesson && /tmp/lesson plan
 ```
 
 每次都先跑 `plan`。大多數管線臭蟲都在 plan 階段就會現形 —— 漏掉的關卡門檻、過期的雜湊值、超支的預算。跑 `plan` 不用錢，跑 `run` 很貴。在便宜的那一側抓到臭蟲，就是在省錢。

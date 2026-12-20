@@ -3,7 +3,7 @@
 > 一個稠密的 700 億參數 transformer，每個詞元都要動用全部參數。一個 6,710 億參數的 MoE 每個詞元只激活 370 億，卻在每一項基準上贏過它。稀疏激活是這十年最重要的擴展想法。
 
 **類型：** 實作
-**程式語言：** Python
+**程式語言：** Python, Rust
 **先修單元：** 階段 7 · 05（完整的 Transformer）、階段 7 · 07（GPT）
 **時間：** 約 45 分鐘
 
@@ -90,6 +90,13 @@ expert-routing
 - top-k=2 的路由
 - 經 softmax 正規化的門控權重
 - 透過每專家偏置實現的免輔助損失平衡
+
+`code/main.rs` 是 Rust 移植版，函式與示範都和 Python 版相同，只用到標準函式庫。亂數和 Python 的不一樣，但印出來的結論相同。
+
+```bash
+python3 code/main.py
+rustc --edition 2021 -O code/main.rs -o /tmp/lesson && /tmp/lesson
+```
 
 ### 步驟 1：路由器
 

@@ -3,7 +3,7 @@
 > 張量是資料與深度學習之間的共通語言。每一張圖片、每一個句子、每一道梯度，都是從張量裡流過去的。
 
 **類型：** 實作
-**程式語言：** Python
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 1 · 01（線性代數的直覺）、02（向量、矩陣與運算）
 **時間：** 約 90 分鐘
 
@@ -107,7 +107,12 @@ tensor-broadcast
 
 ## 動手實作
 
-程式碼放在 `code/tensors.py`。每個步驟都對應那裡的實作。
+程式碼放在 `code/tensors.py`。每個步驟都對應那裡的實作。`code/tensors.ts` 是 TypeScript 移植版，印出的輸出完全相同。
+
+```bash
+python3 code/tensors.py
+npx tsx code/tensors.ts
+```
 
 ### 步驟 1：張量的儲存與步長
 

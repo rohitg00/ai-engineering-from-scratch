@@ -3,7 +3,7 @@
 > 高維資料是有結構的。你只要從對的角度看，就能找到它。
 
 **類型：** 實作
-**程式語言：** Python
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 1 · 01（線性代數直覺）、02（向量、矩陣與運算）、03（特徵值與特徵向量）、06（機率與分布）
 **時間：** 約 90 分鐘
 
@@ -197,6 +197,13 @@ pca-axes
 ```
 
 ## 動手實作
+
+TypeScript 移植版在 `code/dim_reduction.ts`。MNIST 示範需要 scikit-learn，所以只能用 Python 執行。
+
+```bash
+python3 code/dim_reduction.py
+npx tsx code/dim_reduction.ts
+```
 
 ### 步驟 1：從零實作 PCA
 

@@ -1,9 +1,9 @@
-# CAIS、CAISI 與社會尺度的風險
+# CAIS、CAISSI（前身為 CAISI）與社會尺度的風險
 
-> AI 安全中心（CAIS，舊金山，2022 年由 Hendrycks 與 Zhang 創立）發表了那套四風險框架 —— 惡意使用、AI 競賽、組織風險、失控 AI —— 以及 2023 年 5 月那份由數百位教授與企業領袖連署、關於滅絕風險的聲明。CAIS 在 2026 年的產出：供前沿模型評測的 AI Dashboard、Remote Labor Index（與 Scale AI 合作）、Superintelligence Strategy Paper、AI Frontiers 電子報。另一個不同的機構是：NIST 的 AI 標準與創新中心（CAISI）—— 面向美國政府的自願性協議，以及聚焦在資安、生物與化學武器風險的非機密能力評測。CAIS 把組織風險列為四項頂層風險之一：安全文化、嚴謹稽核、多層防禦與資訊安全是基礎，卻常常被拿去跟部署速度交換。加州 SB-53 若簽署通過，將是美國第一部州級的災難性風險法規。
+> CAISSI 是超級智慧創新推進與標準中心（Center for Advancing Innovation and Standards for Super Intelligence），隸屬 NIST 的美國政府中心，與 AI 實驗室簽自願性協議並執行非機密的能力評測。在 NIST 於 2026 年將它改名之前，它叫 CAISI，也就是 AI 標準與創新中心（Center for AI Standards and Innovation）。它常被誤認成 CAIS —— AI 安全中心（Center for AI Safety），一個研究社會尺度 AI 風險的非營利組織。本課把兩者分開，並整理各自做些什麼。AI 安全中心（CAIS，舊金山，2022 年由 Hendrycks 與 Zhang 創立）發表了那套四風險框架 —— 惡意使用、AI 競賽、組織風險、失控 AI —— 以及 2023 年 5 月那份由數百位教授與企業領袖連署、關於滅絕風險的聲明。CAIS 在 2026 年的產出：供前沿模型評測的 AI Dashboard、Remote Labor Index（與 Scale AI 合作）、Superintelligence Strategy Paper、AI Frontiers 電子報。另一個不同的機構是：NIST 的超級智慧創新推進與標準中心（CAISSI，前身為 CAISI）—— 面向美國政府的自願性協議，以及聚焦在資安、生物與化學武器風險的非機密能力評測。CAIS 把組織風險列為四項頂層風險之一：安全文化、嚴謹稽核、多層防禦與資訊安全是基礎，卻常常被拿去跟部署速度交換。加州 SB-53 若簽署通過，將是美國第一部州級的災難性風險法規。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, four-risk inventory and mitigation matcher)
+**程式語言：** Python (stdlib, four-risk inventory and mitigation matcher), TypeScript
 **先修單元：** 階段 15 · 19（RSP）、階段 15 · 20（PF + FSF）
 **時間：** 約 45 分鐘
 
@@ -11,7 +11,7 @@
 
 第 19 與 20 課涵蓋了實驗室內部的擴展政策。第 21 課涵蓋了獨立的能力評測。這一課涵蓋第三種視角：形塑公共討論與災難性 AI 風險法規底線的公民社會與政府組織。
 
-有兩個不同的機構要緊。CAIS 是一個非營利研究組織，發表思考 AI 風險的框架，並協調公開聲明。CAISI 是 NIST 之下的一個美國政府中心，與實驗室簽自願性協議並執行非機密的能力評測。名字押韻；任務並不重疊。實務工作者兩個都該認識。
+有兩個不同的機構要緊。CAIS 是一個非營利研究組織，發表思考 AI 風險的框架，並協調公開聲明。CAISSI 是 NIST 之下的一個美國政府中心，與實驗室簽自願性協議並執行非機密的能力評測。名字押韻；任務並不重疊。實務工作者兩個都該認識。
 
 實務內容是：CAIS 的四風險框架是文獻中被引用最廣的社會尺度風險分類法。安全文化與組織風險是其中一項，而這是最直接落在實務工作者掌控之下的一項。加州 SB-53 若簽署，將是美國第一部州級災難性風險法規；這份法案的框架很要緊，因為在美國科技政策史上，州級法規常常領先聯邦行動。
 
@@ -46,14 +46,14 @@ CAIS 的框架把災難性 AI 風險分成四個頂層類別：
 - **多層防禦**：沒有單一層是充分的（階段 15 貫穿的主題）。
 - **資訊安全**：模型權重外流、評測資料外流、繞過監控的技術外流。第 19 課的 RAND SL-4 是一項具體標準。
 
-### CAISI —— AI 標準與創新中心
+### CAISSI —— 超級智慧創新推進與標準中心
 
-- 隸屬於 NIST 之下運作。
+- 隸屬於 NIST 之下運作。2026 年之前名為 AI 標準與創新中心（CAISI）；當年 NIST 依第 14434 號行政命令（2026 年 9 月 29 日）採用了「super intelligence」（超級智慧）一詞。
 - 與前沿實驗室簽自願性協議。
 - 發表聚焦在資安、生物與化學武器風險的非機密能力評測。
 - 與 CAIS 不同；縮寫會撞名；看網址（nist.gov）確認你在讀的是哪一個。
 
-CAISI 的角色，是 METR 那些私下實驗室合作（第 21 課）在公開、面向政府那一側的對應物。CAISI 的報告是非機密的；METR 的報告常受保密協定管制。兩者都讀的實務工作者，會得到更完整的圖景。
+CAISSI 的角色，是 METR 那些私下實驗室合作（第 21 課）在公開、面向政府那一側的對應物。CAISSI 的報告是非機密的；METR 的報告常受保密協定管制。兩者都讀的實務工作者，會得到更完整的圖景。
 
 ### 加州 SB-53
 
@@ -72,7 +72,7 @@ CAISI 的角色，是 METR 那些私下實驗室合作（第 21 課）在公開�
 - 實驗室出貨擴展政策（第 19、20 課）。
 - 外部評測者產出量測（第 21 課）。
 - 公民社會追蹤並公開（CAIS）。
-- 政府執行自願性計畫與底線法規（CAISI、SB-53）。
+- 政府執行自願性計畫與底線法規（CAISSI、SB-53）。
 - 實務工作者建構多層控制措施（第 10–18 課）。
 
 這就是本階段最後的綜合：先前每一課都是一疊堆疊中的一層，而這疊堆疊的完整性，比任何單一層的強度更要緊。
@@ -106,7 +106,7 @@ a5-four-risks
 | 術語 | 大家怎麼說 | 實際是什麼意思 |
 |---|---|---|
 | CAIS | 「AI 安全中心」 | 非營利組織；四風險框架；2023 年的滅絕聲明 |
-| CAISI | 「美國政府的 AI 安全」 | NIST 之下的中心；自願性協議；非機密評測 |
+| CAISSI | 「美國政府的 AI 安全」 | NIST 之下的中心，2026 年之前名為 CAISI；自願性協議；非機密評測 |
 | 四風險框架 | 「CAIS 的分類法」 | 惡意使用、AI 競賽、組織風險、失控 AI |
 | 惡意使用 | 「壞行為者用 AI」 | 生物武器、假訊息、網路攻擊 |
 | AI 競賽 | 「競爭壓力」 | 實驗室／公司／國家把部署推過安全線 |
@@ -119,5 +119,5 @@ a5-four-risks
 - [Center for AI Safety](https://safe.ai/) —— 四風險框架的機構所在。
 - [CAIS — AI Risks that Could Lead to Catastrophe](https://safe.ai/ai-risk) —— 那篇四風險論文。
 - [CAIS — May 2023 statement on extinction risk](https://safe.ai/statement-on-ai-risk) —— 那份簡短的聯合聲明。
-- [NIST CAISI](https://www.nist.gov/caisi) —— 面向政府的 AI 標準與創新中心。
+- [NIST CAISSI](https://www.nist.gov/caissi) —— 面向政府、針對超級智慧的標準與評測中心，前身為 CAISI。
 - [Anthropic — Measuring agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy) —— 把實驗室層級的承諾連到社會尺度的框架。
