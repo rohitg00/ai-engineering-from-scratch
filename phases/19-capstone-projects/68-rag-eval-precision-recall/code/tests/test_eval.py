@@ -36,6 +36,9 @@ class TestPrecision(unittest.TestCase):
     def test_partial(self) -> None:
         self.assertAlmostEqual(precision_at_k(["a", "x", "y"], {"a"}, 3), 1 / 3)
 
+    def test_duplicate_uses_a_slot_without_another_hit(self) -> None:
+        self.assertEqual(precision_at_k(["a", "a", "b"], {"a", "b"}, 2), 0.5)
+
     def test_k_larger_than_retrieved(self) -> None:
         self.assertAlmostEqual(precision_at_k(["a"], {"a"}, 5), 1 / 5)
 
@@ -85,6 +88,12 @@ class TestNDCG(unittest.TestCase):
 
     def test_dcg_zero_when_no_relevant(self) -> None:
         self.assertEqual(dcg_at_k(["x", "y"], {"a": 3}, 2), 0.0)
+
+    def test_duplicate_cannot_beat_the_ideal_ranking(self) -> None:
+        self.assertEqual(ndcg_at_k(["a", "a"], {"a": 3}, 2), 1.0)
+
+    def test_duplicate_does_not_promote_later_documents(self) -> None:
+        self.assertEqual(dcg_at_k(["a", "a", "b"], {"a": 3, "b": 2}, 3), 7 + 3 / 2)
 
 
 class TestClaims(unittest.TestCase):
