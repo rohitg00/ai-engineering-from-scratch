@@ -12,7 +12,7 @@ export interface Qrel {
 }
 
 export function precisionAtK(retrieved: string[], gold: Set<string>, k: number): number {
-  if (k <= 0) {
+  if (k <= 0 || Number.isNaN(k)) {
     return 0.0;
   }
   const top = new Set(retrieved.slice(0, k));
