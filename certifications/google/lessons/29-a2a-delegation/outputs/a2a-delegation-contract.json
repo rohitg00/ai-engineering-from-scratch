@@ -13,7 +13,7 @@
     {
       "name": "supplier-risk-agent",
       "registry_id": "agent-registry/compliance/supplier-risk",
-      "agent_card_url": "https://risk-agent.internal/.well-known/agent.json",
+      "agent_card_url": "https://risk-agent.internal/.well-known/agent-card.json",
       "auth_scheme": "oauth2",
       "required_scopes": ["a2a:risk.assess"],
       "skills": ["assess_supplier_risk"],
@@ -23,7 +23,7 @@
     {
       "name": "legal-redline-agent",
       "registry_id": "agent-registry/legal/contract-redline",
-      "agent_card_url": "https://legal-agent.internal/.well-known/agent.json",
+      "agent_card_url": "https://legal-agent.internal/.well-known/agent-card.json",
       "auth_scheme": "oauth2",
       "required_scopes": ["a2a:contracts.redline"],
       "skills": ["redline_msa_clauses"],

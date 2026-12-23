@@ -49,7 +49,7 @@ flowchart LR
 
 A production A2A integration enforces four contracts:
 
-1. **Agent Card (`/.well-known/agent.json` or Agent Registry entry)**: Declares the agent's `name`, `url`, `version`, `authentication` schemes (OAuth 2.0 / OIDC), supported `skills`, and `capabilities` (`streaming`, `pushNotifications`).
+1. **Agent Card (`/.well-known/agent-card.json` or Agent Registry entry)**: Declares the agent's `name`, `url`, `version`, `authentication` schemes (OAuth 2.0 / OIDC), supported `skills`, and `capabilities` (`streaming`, `pushNotifications`).
 2. **Task lifecycle handling**: The caller must handle `submitted`, `working`, `input-required` (pause and supply missing context or human approval), `completed` (structured artifacts), and `failed` (typed error with retryability).
 3. **Zero credential forwarding of broad admin keys**: Each caller authenticates with its own **Agent Identity** and narrow OAuth scopes; remote agents authorize only the skills explicitly granted to that caller.
 4. **Bounded timeouts and hop limits**: Delegations declare `max_task_timeout_sec` and `max_delegation_depth` so circular A2A calls (`Agent A -> Agent B -> Agent A`) cannot deadlock or loop forever.
