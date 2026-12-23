@@ -45,7 +45,7 @@ class A2aDelegationContractTests(unittest.TestCase):
 
     def test_http_agent_card_url_fails(self):
         broken = copy.deepcopy(self.contract)
-        broken["remote_agents"][0]["agent_card_url"] = "http://insecure.local/agent.json"
+        broken["remote_agents"][0]["agent_card_url"] = "http://insecure.local/.well-known/agent-card.json"
         result = main.validate_contract(broken)
         self.assertEqual(result["status"], "blocked")
 
