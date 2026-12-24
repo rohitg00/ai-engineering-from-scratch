@@ -128,3 +128,11 @@ test('catalog page offers language and where-it-runs filters kept in the URL', (
   assert.match(html, /searchParams\.set\('language'/);
   assert.match(html, /searchParams\.set\('runs'/);
 });
+
+test('lessons with a wrong saved answer need review until the answer is correct', () => {
+  const { api } = loadProgress();
+  api.recordAnswer(LESSON_PATH, 'pre-q0', 1, false);
+  assert.deepEqual(Array.from(api.reviewLessonPaths()), [LESSON_PATH]);
+  api.recordAnswer(LESSON_PATH, 'pre-q0', 2, true);
+  assert.deepEqual(Array.from(api.reviewLessonPaths()), []);
+});

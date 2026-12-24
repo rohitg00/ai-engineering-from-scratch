@@ -534,6 +534,7 @@
             <option value="">All progress</option>
             <option value="done">Done</option>
             <option value="todo">Not done</option>
+            <option value="review">Needs review</option>
           </select>
           <select class="catalog-filter" id="catalogLang" aria-label="Filter by language">
             <option value="">All languages</option>
@@ -1351,6 +1352,7 @@
           var progressFilter = progress ? progressSelect.value : '';
           var langFilter = langSelect.value;
           var runsFilter = runMap ? runsSelect.value : '';
+          var reviewPaths = progressFilter === 'review' ? progress.reviewLessonPaths() : [];
 
           var rows = allRows.filter(function (r) {
             if (phaseFilter && String(r.phase) !== phaseFilter) return false;
@@ -1359,6 +1361,7 @@
             if (runsFilter && catalog.runsWhere(runMap, r.path, canJspi) !== runsFilter) return false;
             if (progressFilter === 'done' && !isDone(r)) return false;
             if (progressFilter === 'todo' && isDone(r)) return false;
+            if (progressFilter === 'review' && reviewPaths.indexOf(r.path) === -1) return false;
             if (query) {
               return r.name.toLowerCase().indexOf(query) !== -1 ||
                 r.number.label.indexOf(query) !== -1 ||
@@ -1463,7 +1466,7 @@
           searchInput.value = urlQuery;
           phaseSelect.value = Array.prototype.some.call(phaseSelect.options, function (option) { return option.value === urlPhase; }) ? urlPhase : '';
           statusSelect.value = Array.prototype.some.call(statusSelect.options, function (option) { return option.value === urlStatus; }) ? urlStatus : '';
-          progressSelect.value = urlProgress === 'done' || urlProgress === 'todo' ? urlProgress : '';
+          progressSelect.value = ['done', 'todo', 'review'].indexOf(urlProgress) !== -1 ? urlProgress : '';
           var urlLang = params.get('language') || '';
           var urlRuns = params.get('runs') || '';
           langSelect.value = Array.prototype.some.call(langSelect.options, function (option) { return option.value === urlLang; }) ? urlLang : '';
