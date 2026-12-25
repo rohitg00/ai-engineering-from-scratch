@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const config = require('../vercel.json');
 const SITE = path.join(__dirname, '../site');
+const REPO_ROOT = path.join(__dirname, '..');
 const handlers = {
   '/api/markdown': require('../api/markdown'), '/api/v1/markdown': require('../api/v1/markdown'),
   '/api/v1/catalog': require('../api/v1/catalog'), '/api/v1/resource': require('../api/v1/resource'),
@@ -63,9 +64,15 @@ function createServer() {
           break;
         }
       }
-      const isFile = name => {
-        const filename = path.resolve(SITE, '.' + name);
-        return filename.startsWith(SITE + path.sep) && fs.existsSync(filename) && fs.statSync(filename).isFile();
+      const isFile = name => fileFor(name) !== null;
+      // Translated lessons live beside the site (i18n/<lang>/...), so /i18n/
+      // resolves from the repository root instead of site/.
+      const fileFor = name => {
+        const root = name.startsWith('/i18n/') ? REPO_ROOT : SITE;
+        const filename = path.resolve(root, '.' + name);
+        return filename.startsWith(root + path.sep) && fs.existsSync(filename) && fs.statSync(filename).isFile()
+          ? filename
+          : null;
       };
       if (!routed && destination === '/') destination = '/index.html';
       if (!routed && !handlers[destination] && !isFile(destination)) {
@@ -85,7 +92,7 @@ function createServer() {
       const type = ({'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.md':'text/markdown','.txt':'text/markdown','.xml':'application/xml','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.ico':'image/x-icon','.woff2':'font/woff2'})[path.extname(target.pathname)] || 'application/octet-stream';
       res.setHeader('Content-Type', type);
       if (req.method === 'HEAD') return res.end();
-      fs.createReadStream(path.join(SITE, target.pathname)).pipe(res);
+      fs.createReadStream(fileFor(target.pathname)).pipe(res);
     } catch {
       if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'text/plain' });
       res.end('Local preview failed.');

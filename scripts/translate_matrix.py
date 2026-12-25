@@ -84,7 +84,8 @@ def every_leg(langs: list[str], phases: list[str]) -> list[tuple[str, str]]:
 
 def lesson_phase(path: str) -> str | None:
     parts = path.split("/")
-    if len(parts) >= 4 and parts[0] == "phases" and parts[-2:] == ["docs", "en.md"]:
+    is_source = parts[-2:] == ["docs", "en.md"] or parts[-1:] == ["quiz.json"]
+    if len(parts) >= 4 and parts[0] == "phases" and is_source:
         return parts[1]
     return None
 

@@ -29,6 +29,7 @@ on:
     branches: [main]
     paths:
       - "phases/**/docs/en.md"
+      - "phases/**/quiz.json"
       - "languages.json"
       - "site/ui-strings.json"
       - "scripts/translate_ui_strings.py"
