@@ -22,16 +22,16 @@ const CANONICAL = `${ORIGIN}${HREF}`;
 const HTML_FILE = 'hubs/index/free-credits.html';
 const MARKDOWN_FILE = 'agent-pages/free-credits/index.md';
 const IMAGE = `${ORIGIN}/og/page/free-credits.png`;
-const TITLE = 'Free Credits for Startups and Open Source Builders';
+const TITLE = 'Free Credits and Programs for Builders';
 const HEADING = 'Free credits for builders';
-const DESCRIPTION = 'Free cloud, AI and developer tool credits for startups, open-source maintainers and researchers, each checked against the provider\'s own page.';
+const DESCRIPTION = 'Find free cloud, AI and developer tool credits, plus ambassador, partner and open-source programs. Every listing is checked against the provider\'s own page.';
 const SUGGEST_URL = `${REPO}/issues/new?template=free-credits.yml&title=Free+credits%3A+`;
 const REPORT_URL = `${REPO}/issues/new?template=free-credits-report.yml&title=Free+credits+fix%3A+`;
 const REPORT_ASK = 'Spotted a wrong or outdated listing?';
 const DATA_URL = `${REPO}/blob/main/credits/programs.json`;
 const CONFIRM = 'Terms change often. Confirm the amount and the rules on the provider\'s page before you apply.';
 const DISCLOSURE = 'There are no affiliate or referral links on this page. Logos only identify each provider next to its own listing; a listing does not mean the provider endorses this site, or the reverse. Know a program that belongs here?';
-const SUBTITLE = 'Credits and perks for startups, open-source maintainers and researchers, each checked against the provider\'s own page.';
+const SUBTITLE = 'Credits, perks and programs for startups, developers, open-source maintainers and researchers, each checked against the provider\'s own page.';
 const METHOD = [
   'We read the provider\'s own program page and record the offer, the rules, how to apply and any deadline in the page\'s own terms.',
   'An amount appears as "up to" only when the page says "up to". When the page names no amount, the listing says so.',
@@ -49,12 +49,18 @@ const CATEGORIES = [
   { id: 'ai-tools', name: 'AI and developer tools', short: 'AI' },
   { id: 'cloud', name: 'Cloud and infrastructure', short: 'Cloud' },
   { id: 'other-perks', name: 'Other perks', short: 'Perks' },
+  { id: 'ambassador', name: 'Ambassador programs', short: 'Ambassador' },
+  { id: 'partner', name: 'Partner programs', short: 'Partner' },
+  { id: 'oss', name: 'Open-source programs', short: 'OSS' },
 ];
 const AUDIENCES = [
   { id: 'startups', name: 'Startups' },
   { id: 'open-source', name: 'Open-source maintainers' },
   { id: 'researchers', name: 'Researchers' },
   { id: 'solo-founders', name: 'Solo founders' },
+  { id: 'ambassadors', name: 'Community ambassadors' },
+  { id: 'partners', name: 'Partners' },
+  { id: 'developers', name: 'Developers' },
 ];
 const SORTS = [['value', 'Value'], ['name', 'Name'], ['newest', 'Newest']];
 const ACCESS = { direct: 'Apply directly', investor: 'Needs an investor', invite: 'Partner or invite' };
@@ -298,7 +304,7 @@ function detailHtml(program) {
 
 function rowHtml(program) {
   const access = program.state.closed ? 'closed' : program.access;
-  return `<tbody class="cr-item" id="program-${program.slug}" data-name="${escapeHtml(program.name.toLowerCase())}" data-category="${program.category}" data-category-name="${escapeHtml(categoryName(program.category))}" data-access="${access}" data-value="${program.max_usd || 0}" data-checked="${program.checked_on}"${program.state.closed ? ' data-closed' : ''}>`
+  return `<tbody class="cr-item" id="program-${program.slug}" data-name="${escapeHtml(program.name.toLowerCase())}" data-category="${program.category}" data-category-name="${escapeHtml(categoryName(program.category))}" data-audience="${program.audience.join(' ')}" data-access="${access}" data-value="${program.max_usd || 0}" data-checked="${program.checked_on}"${program.state.closed ? ' data-closed' : ''}>`
     + `<tr class="cr-row"><th scope="row" class="cr-co"><div class="cr-co-in">${logoHtml(program)}<span class="cr-names"><span class="cr-provider">${escapeHtml(program.provider)}</span> <span class="cr-program">${escapeHtml(program.name)}</span></span>`
     + `<button type="button" class="cr-toggle" aria-expanded="false" aria-controls="detail-${program.slug}" hidden><span class="sr-only cr-sr">Details for ${escapeHtml(program.name)}</span></button></div></th>`
     + `<td class="cr-offer">${escapeHtml(program.summary)}</td>`
@@ -309,7 +315,7 @@ function rowHtml(program) {
 }
 
 function chipsHtml(view) {
-  const count = id => view.programs.filter(program => program.category === id).length;
+  const count = id => view.programs.filter(program => program.category === id || (id === 'oss' && program.audience.includes('open-source'))).length;
   const chip = (id, label, total, pressed) => `<button type="button" class="cr-chip" data-category="${id}" aria-pressed="${pressed}">${escapeHtml(label)} <span class="cr-chip-count">${total}</span></button>`;
   return `<div class="cr-chips" role="group" aria-label="Category">${chip('', 'All', view.programs.length, true)}`
     + CATEGORIES.filter(category => count(category.id)).map(category => chip(category.id, category.short, count(category.id), false)).join('') + `</div>`;
