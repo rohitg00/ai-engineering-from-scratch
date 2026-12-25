@@ -1336,3 +1336,19 @@ a.pr-tag:hover {
     animation: none;
   }
 }
+
+/* Persian edition: English problem statements stay left-to-right. */
+html[lang="fa"] .pr-statement p,
+html[lang="fa"] .pr-statement li,
+html[lang="fa"] .pr-statement th,
+html[lang="fa"] .pr-statement td,
+html[lang="fa"] .pr-statement table,
+html[lang="fa"] .pr-statement .table-wrap {
+  direction: ltr;
+  text-align: left;
+}
+html[lang="fa"] .pr-statement ul,
+html[lang="fa"] .pr-statement ol {
+  padding-left: 1.4em;
+  padding-right: 0;
+}

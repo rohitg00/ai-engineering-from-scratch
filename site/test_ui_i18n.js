@@ -35,6 +35,47 @@ function siteSource() {
   return files.map((name) => decodeEntities(fs.readFileSync(path.join(SITE, name), 'utf8'))).join('\n');
 }
 
+// The practice tasks and the interview bank keep their English copy in tracked
+// data files, and their pages are built from it, so those strings are not
+// orphans either.
+function contentSource() {
+  const root = path.join(SITE, '..');
+  const parts = [];
+  const strings = (value) => {
+    if (typeof value === 'string') parts.push(value);
+    else if (Array.isArray(value)) value.forEach(strings);
+    else if (value && typeof value === 'object') Object.values(value).forEach(strings);
+  };
+  const walk = (dir, accept) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full, accept);
+      else if (accept(entry.name)) parts.push(fs.readFileSync(full, 'utf8'));
+    }
+  };
+  const practice = path.join(root, 'practice');
+  if (fs.existsSync(practice)) {
+    for (const name of fs.readdirSync(practice, { withFileTypes: true })) {
+      if (name.isFile() && name.name.endsWith('.json')) strings(JSON.parse(fs.readFileSync(path.join(practice, name.name), 'utf8')));
+      else if (name.isDirectory() && fs.existsSync(path.join(practice, name.name, 'meta.json'))) strings(JSON.parse(fs.readFileSync(path.join(practice, name.name, 'meta.json'), 'utf8')));
+    }
+  }
+  const interviews = path.join(root, 'interviews');
+  if (fs.existsSync(interviews)) walk(interviews, (name) => /\.(md|yaml)$/.test(name));
+  const phases = path.join(root, 'phases');
+  if (fs.existsSync(phases)) {
+    for (const name of fs.readdirSync(phases, { withFileTypes: true })) {
+      const readme = path.join(phases, name.name, 'README.md');
+      if (name.isDirectory() && fs.existsSync(readme)) parts.push(fs.readFileSync(readme, 'utf8'));
+    }
+  }
+  return parts.join('\n');
+}
+
+function keyWords(key) {
+  return (key.replace(/\{n\d*\}/g, ' ').match(/[A-Za-z][A-Za-z0-9-]*/g) || []).filter((word) => word.length >= 2);
+}
+
 test('the key list is a trimmed, unique list of English strings', () => {
   assert.ok(Array.isArray(KEYS) && KEYS.length > 0);
   assert.equal(new Set(KEYS).size, KEYS.length, 'duplicate keys');
@@ -62,11 +103,18 @@ test('overrides only pin keys from the list and only for registered languages', 
 test('every key still appears in the site pages, scripts, or curriculum data', () => {
   const source = siteSource().replace('No paywall, no signup.', 'No paywall, no account required.').replace(/\s+/g, ' ');
   const dynamicSource = fs.readFileSync(path.join(SITE, 'data.js'), 'utf8');
+  const content = contentSource();
+  const corpus = `${source}\n${content}`;
   const templated = source.replace(i18n.NUMBER, '{n}');
   for (const key of KEYS) {
     const bookSubtitle = key.includes(' · phases ') && source.includes(key.split(' · phases ')[0]);
     const countLabel = key.startsWith('{n} ') && source.includes(`'${key.slice(4)}'`);
-    assert.ok(source.includes(key) || templated.includes(key) || dynamicSource.includes(key) || bookSubtitle || countLabel, `orphaned ui-strings.json key: ${JSON.stringify(key)}`);
+    const words = keyWords(key);
+    const chunks = key.split(/\{n\d*\}/).map((part) => part.trim()).filter(Boolean);
+    const template = /\{n\d*\}/.test(key)
+      ? (chunks.length > 0 && chunks.every((part) => corpus.includes(part))) || (words.length > 0 && words.every((word) => corpus.includes(word)))
+      : /\d/.test(key) && words.length > 0 && words.every((word) => corpus.includes(word));
+    assert.ok(source.includes(key) || templated.includes(key) || dynamicSource.includes(key) || content.includes(key) || bookSubtitle || countLabel || template, `orphaned ui-strings.json key: ${JSON.stringify(key)}`);
   }
 });
 

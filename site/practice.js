@@ -399,7 +399,7 @@
       };
       worker.onerror = function (event) {
         event.preventDefault();
-        finish({ error: 'The Python runtime stopped: ' + (event.message || 'unknown error') });
+        finish({ error: event.message ? 'The Python runtime stopped: ' + event.message : 'The Python runtime stopped: unknown error' });
         reset();
         onStatus('stopped');
       };
@@ -716,7 +716,10 @@
     runButton.addEventListener('click', function () { execute('run'); });
     submitButton.addEventListener('click', function () { execute('submit'); });
     resetButton.addEventListener('click', function () {
-      if (editor.value() !== starter && !window.confirm('Replace your code with the starter? Your current code is lost.')) return;
+      var confirmText = 'Replace your code with the starter? Your current code is lost.';
+      var i18n = window.AIFSUiI18n;
+      if (i18n) confirmText = i18n.translateText(confirmText, i18n.dictionaryFor(i18n.currentLang()));
+      if (editor.value() !== starter && !window.confirm(confirmText)) return;
       cancelSave();
       editor.set(starter);
       if (store) store.clearCode(id);
