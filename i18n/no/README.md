@@ -201,7 +201,22 @@ Hvis Node.js, `npx` og en kodeagent som støtter ferdigheter allerede er install
 npx skills add rohitg00/ai-engineering-from-scratch
 ```
 
-Velg vert og omfang når installasjonsprogrammet spør. Bruk `start-learning` i Codex, `/start-learning` i Claude Code, eller be verten bruke ferdigheten ved navn.
+Velg vert og omfang når installasjonsprogrammet spør. Bruk `$start-learning` i Codex, `/start-learning` i Claude Code, eller be verten bruke ferdigheten ved navn.
+
+Skills publiseres også som en plugin-markedsplass (`.agents/plugins/marketplace.json`), slik at agenter som støtter plugin-markedsplasser kan installere dem alle i ett steg:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
+Etter installasjon av Codex-pluginet kjører du `$ai-engineering-from-scratch:start-learning`. De andre plugin-skillene bruker samme prefiks `$ai-engineering-from-scratch:`.
+Etter installasjon av Claude Code-pluginet kjører du `/ai-engineering-from-scratch:start-learning`. De andre plugin-skillene bruker samme prefiks `/ai-engineering-from-scratch:`.
 
 <details>
 <summary>Oppsett av veileder og vertskommandoer</summary>
@@ -220,11 +235,11 @@ Syntaksen for å kalle ferdigheter bestemmes av vertsprogrammet, ikke av det por
 
 | Vertsprogram | Start kurset | Start med Model Context Protocol (MCP) | Start med Agent Skills | Ta en kunnskapstest for en fase |
 |---|---|---|---|---|
-| Codex | `start-learning`, eller velg den fra `/skills` | `learn-mcp`, eller velg den fra `/skills` | `learn-agent-skills`, eller velg den fra `/skills` | `check-understanding 13`, eller velg den fra `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Codex | `$start-learning`; `$ai-engineering-from-scratch:start-learning`, eller velg den fra `/skills` | `$learn-mcp`; `$ai-engineering-from-scratch:learn-mcp`, eller velg den fra `/skills` | `$learn-agent-skills`; `$ai-engineering-from-scratch:learn-agent-skills`, eller velg den fra `/skills` | `$check-understanding 13`; `$ai-engineering-from-scratch:check-understanding 13`, eller velg den fra `/skills` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Andre kompatible vertsprogrammer | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
-En nivåprøve med ti spørsmål knytter bakgrunnen din til en passende startfase og lagrer en personlig læringsplan i `LEARNING.md`. Deretter underviser ferdigheten `learn` i én leksjon per økt: begrep, matematikk, kode og kunnskapstest. Den henter leksjonene direkte fra dette arkivet, og `course-guide` fører deg til akkurat den leksjonen som behandler det du sitter fast i. Bruk `learn` og `course-guide` i Codex, `/learn` og `/course-guide` i Claude Code, eller be et annet kompatibelt vertsprogram om å bruke ferdigheten ved navn.
+En nivåprøve med ti spørsmål knytter bakgrunnen din til en passende startfase og lagrer en personlig læringsplan i `LEARNING.md`. Deretter underviser ferdigheten `learn` i én leksjon per økt: begrep, matematikk, kode og kunnskapstest. Den henter leksjonene direkte fra dette arkivet, og `course-guide` fører deg til akkurat den leksjonen som behandler det du sitter fast i. Bruk `$learn` (`$ai-engineering-from-scratch:learn`) og `$course-guide` (`$ai-engineering-from-scratch:course-guide`) i Codex, `/learn` og `/course-guide` (`/ai-engineering-from-scratch:learn` og `/ai-engineering-from-scratch:course-guide`) i Claude Code, eller be et annet kompatibelt vertsprogram om å bruke ferdigheten ved navn.
 
 Vil du bare lære Model Context Protocol (MCP)? Bruk MCP-kallet for vertsprogrammet ditt. Det oppretter `MCP-LEARNING.md` og følger et sammenhengende løp med 17 leksjoner om tilstandsløse forespørsler, transporter, toveisarbeid, sikkerhet, pålitelighet, registerstyring og dokumentasjon på protokollsamsvar. Den nøyaktige rekkefølgen og kontrollpunktene finnes i [manifestet for Model Context Protocol (MCP)](../../learning-paths/model-context-protocol.json).
 
@@ -1142,7 +1157,7 @@ Boken er et øyeblikksbilde; arkivet er den levende utgaven. Hvert kapittel avsl
 
 [Claude Certification Academy](../../certifications/claude/README.md) er et gratis forberedelsesprogram med åpen kildekode for alle fire offisielle Claude-sertifiseringsspor: Associate Foundations, Developer Foundations, Architect Foundations og Architect Professional. Hvert løp kombinerer leksjoner knyttet til eksamensplanen, kjørbare øvelser, en diagnostisk prøve, et avsluttende prosjekt og en egen øvingseksamen i full lengde.
 
-Bruk [GitHub-veiledningen for AI-støttet kursstart](../../certifications/claude/GETTING_STARTED.md) med Claude Code, Codex, ChatGPT, Cursor eller en annen agent. Kjør `claude-certification` i Codex, `/claude-certification` i Claude Code, eller be et annet vertsprogram om å bruke `claude-certification`. Den velger et spor, oppretter et varig læringsløp i `CLAUDE-CERTIFICATION.md`, underviser ett trinn av gangen, kjører de virkelige øvelsene og gir tilbakemelding på arbeidsresultatene dine. Samme pensum finnes på [sertifiseringsnettstedet](https://aiengineeringfromscratch.com/certifications.html).
+Bruk [GitHub-veiledningen for AI-støttet kursstart](../../certifications/claude/GETTING_STARTED.md) med Claude Code, Codex, ChatGPT, Cursor eller en annen agent. Kjør `$claude-certification` (`$ai-engineering-from-scratch:claude-certification`) i Codex, `/claude-certification` (`/ai-engineering-from-scratch:claude-certification`) i Claude Code, eller be et annet vertsprogram om å bruke `claude-certification`. Den velger et spor, oppretter et varig læringsløp i `CLAUDE-CERTIFICATION.md`, underviser ett trinn av gangen, kjører de virkelige øvelsene og gir tilbakemelding på arbeidsresultatene dine. Samme pensum finnes på [sertifiseringsnettstedet](https://aiengineeringfromscratch.com/certifications.html).
 
 Akademiet er uavhengig studiemateriale basert på offentlige eksamensmål. Det er ikke tilknyttet Anthropic, gjengir ingen ekte eksamensspørsmål og kan ikke garantere at du består.
 
@@ -1153,7 +1168,7 @@ Akademiet er uavhengig studiemateriale basert på offentlige eksamensmål. Det e
 
 [MCPA-sertifiseringspensumet](../../certifications/mcpa/README.md) er et gratis forberedelsesprogram med åpen kildekode for Agentic AI Foundations eksamen Model Context Protocol Associate, som tilbys gjennom Linux Foundation Training. De 34 leksjonene lærer deg den tilstandsløse protokollen 2026-07-28 innenfor eksamenens fem områder: `_meta` per forespørsel og `server/discover` i stedet for det gamle håndtrykket, forespørsler med flere runder, abonnementer, hurtigbufring, utvidelsene Tasks og MCP Apps, OAuth-autorisasjon og register- og SDK-nivåene. Hver leksjon inneholder en kjørbar øvelse som bare bruker standardbiblioteket, og der utskriften kontrolleres mot det aktuelle meldingsformatet. Sporet inneholder også en diagnostisk prøve, et avsluttende prosjekt og tre egne øvingseksamener i full lengde med en spørsmålsfordeling som følger vektingen i den publiserte eksamensplanen.
 
-Bruk [GitHub-veiledningen for AI-støttet kursstart](../../certifications/mcpa/GETTING_STARTED.md) med Claude Code, Codex, ChatGPT, Cursor eller en annen agent. Kjør `mcpa-certification` i Codex, `/mcpa-certification` i Claude Code, eller be et annet vertsprogram om å bruke `mcpa-certification`. Den oppretter et varig læringsløp i `MCPA-CERTIFICATION.md`, underviser ett trinn av gangen, kjører de virkelige øvelsene og gir tilbakemelding på arbeidsresultatene dine. Samme pensum finnes på [siden for MCPA-sporet](https://aiengineeringfromscratch.com/certification?id=mcpa-f).
+Bruk [GitHub-veiledningen for AI-støttet kursstart](../../certifications/mcpa/GETTING_STARTED.md) med Claude Code, Codex, ChatGPT, Cursor eller en annen agent. Kjør `$mcpa-certification` (`$ai-engineering-from-scratch:mcpa-certification`) i Codex, `/mcpa-certification` (`/ai-engineering-from-scratch:mcpa-certification`) i Claude Code, eller be et annet vertsprogram om å bruke `mcpa-certification`. Den oppretter et varig læringsløp i `MCPA-CERTIFICATION.md`, underviser ett trinn av gangen, kjører de virkelige øvelsene og gir tilbakemelding på arbeidsresultatene dine. Samme pensum finnes på [siden for MCPA-sporet](https://aiengineeringfromscratch.com/certification?id=mcpa-f).
 
 Pensumet er uavhengig studiemateriale basert på offentlige eksamensmål. Det er ikke tilknyttet Agentic AI Foundation eller Linux Foundation, gjengir ingen ekte eksamensspørsmål og kan ikke garantere at du består.
 

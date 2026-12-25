@@ -34,8 +34,8 @@
     }
   ],
   "invocation": {
-    "codex": "learn-mcp, or choose it from /skills",
-    "claudeCode": "/learn-mcp",
+    "codex": "$learn-mcp (standalone); $ai-engineering-from-scratch:learn-mcp (plugin); or choose it from /skills",
+    "claudeCode": "/learn-mcp; /ai-engineering-from-scratch:learn-mcp",
     "portableFallback": "Use learn-mcp to start or resume the Model Context Protocol (MCP) path."
   },
   "conceptualFallback": "Read the website or each lesson's docs/en.md and hand-trace the named request and response pair. Record the checkpoint as conceptual and leave runtime, transport, authorization, and deployment evidence pending until the repository and Python 3 are available.",
