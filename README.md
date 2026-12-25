@@ -232,7 +232,21 @@ If Node.js, `npx`, and a skill-capable coding agent are already installed, your 
 npx skills add rohitg00/ai-engineering-from-scratch
 ```
 
-Choose the host and scope when the installer asks. Use `start-learning` in Codex, `/start-learning` in Claude Code, or ask your host to use the skill by name.
+Choose the host and scope when the installer asks. In Codex, use `$start-learning` (standalone install) or `$ai-engineering-from-scratch:start-learning` (plugin install), or choose it from `/skills`; in Claude Code, use `/start-learning`, or ask your host to use the skill by name.
+
+The skills are also published as a plugin marketplace (`.agents/plugins/marketplace.json`), so agents that support plugin marketplaces can install all of them in one step:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
+After the Codex plugin install, run `$ai-engineering-from-scratch:start-learning`. Other plugin skills use the same `$ai-engineering-from-scratch:` prefix. After the Claude Code plugin install, run `/ai-engineering-from-scratch:start-learning`. Other plugin skills use the same `/ai-engineering-from-scratch:` prefix.
 
 <details>
 <summary>Tutor setup and host commands</summary>
@@ -253,8 +267,8 @@ Invocation syntax belongs to the host, not to the portable `SKILL.md` format:
 
 | Host | Start the course | Start Model Context Protocol (MCP) | Start Agent Skills | Run a phase quiz |
 |---|---|---|---|---|
-| Codex | `start-learning`, or choose it from `/skills` | `learn-mcp`, or choose it from `/skills` | `learn-agent-skills`, or choose it from `/skills` | `check-understanding 13`, or choose it from `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Codex | `$start-learning`; `$ai-engineering-from-scratch:start-learning` (or choose it from `/skills`) | `$learn-mcp`; `$ai-engineering-from-scratch:learn-mcp` (or choose it from `/skills`) | `$learn-agent-skills`; `$ai-engineering-from-scratch:learn-agent-skills` (or choose it from `/skills`) | `$check-understanding 13`; `$ai-engineering-from-scratch:check-understanding 13` (or choose it from `/skills`) |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Other compatible hosts | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 A ten-question placement quiz maps what you already know to a starting phase and
@@ -262,8 +276,11 @@ saves a personalized study plan to `LEARNING.md`. From there, the `learn` skill
 teaches one lesson per session: concept, math, code, quiz. It streams lessons
 straight from this repo, and the `course-guide` skill jumps you to the exact
 lesson that covers anything you are stuck on. In Codex, invoke these skills with
-`learn` and `course-guide`; in Claude Code, use `/learn` and `/course-guide`;
-in other compatible hosts, ask to use the skill by name.
+`$learn` and `$course-guide` for a standalone install, or
+`$ai-engineering-from-scratch:learn` and `$ai-engineering-from-scratch:course-guide`
+after a marketplace/plugin install (or choose them from `/skills`); in Claude Code, use `/learn` and `/course-guide`, or
+`/ai-engineering-from-scratch:learn` and `/ai-engineering-from-scratch:course-guide`
+after a plugin install; in other compatible hosts, ask to use the skill by name.
 
 Only want Model Context Protocol (MCP)? Use the MCP invocation for your host. It creates
 `MCP-LEARNING.md` and follows one 17-lesson route through stateless
@@ -1225,8 +1242,10 @@ diagnostic, capstone work, and a full-length original practice exam.
 
 Use the [AI-native GitHub onboarding guide](certifications/claude/GETTING_STARTED.md)
 with Claude Code, Codex, ChatGPT, Cursor, or another agent. Run
-`claude-certification` in Codex, `/claude-certification` in Claude Code, or ask
-another host to use `claude-certification`. It chooses a track, creates a
+`$claude-certification` in Codex (`$ai-engineering-from-scratch:claude-certification`
+after a plugin install, or choose it from `/skills`), `/claude-certification` in
+Claude Code (`/ai-engineering-from-scratch:claude-certification` after a plugin
+install), or ask another host to use `claude-certification`. It chooses a track, creates a
 persistent route in `CLAUDE-CERTIFICATION.md`, teaches one step at a time, runs
 the real labs, and gives artifact-based feedback. The same curriculum remains
 available on the [certification website](https://aiengineeringfromscratch.com/certifications.html).
@@ -1251,8 +1270,11 @@ the current wire shape, and the track adds a diagnostic, a capstone, and three f
 original practice exams whose question mix follows the published blueprint weights.
 
 Use the [AI-native GitHub onboarding guide](certifications/mcpa/GETTING_STARTED.md) with
-Claude Code, Codex, ChatGPT, Cursor, or another agent. Run `mcpa-certification` in Codex,
-`/mcpa-certification` in Claude Code, or ask another host to use `mcpa-certification`. It
+Claude Code, Codex, ChatGPT, Cursor, or another agent. Run `$mcpa-certification` in Codex
+(`$ai-engineering-from-scratch:mcpa-certification` after a plugin install, or
+choose it from `/skills`), `/mcpa-certification` in Claude Code
+(`/ai-engineering-from-scratch:mcpa-certification` after a plugin install), or ask
+another host to use `mcpa-certification`. It
 creates a persistent route in `MCPA-CERTIFICATION.md`, teaches one step at a time, runs
 the real labs, and gives artifact-based feedback. The same curriculum is available on the
 [MCPA track page](https://aiengineeringfromscratch.com/certification?id=mcpa-f).

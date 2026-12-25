@@ -43,11 +43,12 @@ each next action in the form that the host uses.
 
 | Host | Start this skill | Show another skill | Ask with options |
 |------|------------------|--------------------|------------------|
-| Claude Code | `/interview-prep` | `/learn`, `/check-understanding 17` | the structured question tool |
-| Codex | `interview-prep`, or pick it from `/skills` | `learn`, `check-understanding 17` | lettered options in plain text |
+| Claude Code | `/interview-prep`; `/ai-engineering-from-scratch:interview-prep` | `/learn`, `/check-understanding 17`; `/ai-engineering-from-scratch:learn`, `/ai-engineering-from-scratch:check-understanding 17` | the structured question tool |
+| Codex | `$interview-prep` (standalone); `$ai-engineering-from-scratch:interview-prep` (plugin); or pick it from `/skills` | `$learn`, `$check-understanding 17`; `$ai-engineering-from-scratch:learn`, `$ai-engineering-from-scratch:check-understanding 17` | lettered options in plain text |
 | Other hosts | `Use interview-prep to ask me a question.` | `Use learn to teach this lesson.` | lettered options in plain text |
 
-If you do not know the host, use the natural language form.
+If you do not know the host, or cannot tell whether Claude Code is using a
+standalone or plugin install, use the natural language form.
 
 ## Load the bank
 
