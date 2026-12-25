@@ -25,7 +25,7 @@ Follow this process:
 
 4. **Handle special cases:**
    - If the dataset is large (>5 GB), show the streaming approach
-   - If it needs a config name, include it: `load_dataset("glue", "mrpc")`
+   - If it needs a config name, include it: `load_dataset("nyu-mll/glue", "mrpc")`
    - If it requires authentication, mention `huggingface-cli login`
    - If no public dataset exists, suggest how to structure a custom dataset
 
