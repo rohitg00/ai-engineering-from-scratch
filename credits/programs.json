@@ -6775,7 +6775,7 @@
       "audience": ["ambassadors"],
       "offer": "$100 in ComputeSDK credits to start. Builders who post for three consecutive months get $250 a month. Leads get $500 a month by invitation after reaching the top three on the leaderboard.",
       "summary": "$100 in ComputeSDK credits to start; up to $500 a month at the invitation-only Lead tier",
-      "max_usd": 500,
+      "max_usd": null,
       "access": "direct",
       "eligibility": [
         "Developers who share what they build on X",
@@ -6857,7 +6857,7 @@
       "audience": ["open-source"],
       "offer": "Up to $10,000 in Exa API credits per project per month and up to $1,000 in cash per project per month for select projects. Sponsored credits reset monthly and cover Exa API use only. Exa also offers integration support.",
       "summary": "Up to $10,000 per month in Exa API credits; select projects can get cash sponsorship",
-      "max_usd": 10000,
+      "max_usd": null,
       "access": "direct",
       "eligibility": [
         "Maintainers of public GitHub repositories with an OSI-approved license",
@@ -6869,7 +6869,7 @@
       "status": "open",
       "url": "https://exa.ai/oss",
       "checked_on": "2026-12-25",
-      "notes": "The listed dollar value is the maximum monthly API credit amount. Cash sponsorship is separate.",
+      "notes": "Cash sponsorship is separate from the monthly API credit allowance.",
       "logo": { "file": "exa.svg", "source": "https://exa.ai/icon.svg" }
     },
     {
