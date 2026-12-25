@@ -45,6 +45,18 @@
     return rawRepoUrl(safe);
   }
 
+  // Translated lessons live on the `translations` branch upstream; a local
+  // preview reads the checked-out i18n/<lang>/ copy beside the repository.
+  function translationFileUrl(lang, relativePath) {
+    var safe = clean(lang) + '/' + clean(relativePath);
+    if (isLocal()) return '../i18n/' + safe;
+    return 'https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/translations/i18n/' + safe;
+  }
+
+  function translationUrl(lang, lessonPath) {
+    return translationFileUrl(lang, clean(lessonPath) + '/docs/' + clean(lang) + '.md');
+  }
+
   function localDirectoryFiles(path) {
     if (!isLocal()) return Promise.reject(new Error('Local directory listing is unavailable'));
 
@@ -158,6 +170,8 @@
     isLocal: isLocal,
     repoUrl: repoUrl,
     rawRepoUrl: rawRepoUrl,
+    translationUrl: translationUrl,
+    translationFileUrl: translationFileUrl,
     localDirectoryFiles: localDirectoryFiles,
     mergeLessonOutputs: mergeLessonOutputs,
   };

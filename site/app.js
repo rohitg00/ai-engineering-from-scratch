@@ -40,7 +40,10 @@
     };
     Object.keys(values).forEach(function (id) {
       var target = document.getElementById(id);
-      if (target) target.textContent = values[id];
+      if (target) {
+        target.setAttribute('dir', 'auto');
+        target.textContent = values[id];
+      }
     });
   }
 

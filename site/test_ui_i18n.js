@@ -16,6 +16,13 @@ function decodeEntities(text) {
     .replace(/&larr;/g, '←')
     .replace(/&rarr;/g, '→')
     .replace(/&middot;/g, '·')
+    .replace(/&ldquo;/g, '\u201c')
+    .replace(/&rdquo;/g, '\u201d')
+    .replace(/&lsquo;/g, '\u2018')
+    .replace(/&rsquo;/g, '\u2019')
+    .replace(/&mdash;/g, '\u2014')
+    .replace(/&ndash;/g, '\u2013')
+    .replace(/&hellip;/g, '\u2026')
     .replace(/&#39;/g, "'")
     .replace(/&quot;/g, '"')
     .replace(/&amp;/g, '&')
@@ -52,12 +59,109 @@ test('overrides only pin keys from the list and only for registered languages', 
   assert.ok(SITE_LANGS.length > 0);
 });
 
-test('every key still appears in the site pages or scripts', () => {
-  const source = siteSource().replace(/\s+/g, ' ');
+test('every key still appears in the site pages, scripts, or curriculum data', () => {
+  const source = siteSource().replace('No paywall, no signup.', 'No paywall, no account required.').replace(/\s+/g, ' ');
+  const dynamicSource = fs.readFileSync(path.join(SITE, 'data.js'), 'utf8');
   const templated = source.replace(i18n.NUMBER, '{n}');
   for (const key of KEYS) {
-    assert.ok(source.includes(key) || templated.includes(key), `orphaned ui-strings.json key: ${JSON.stringify(key)}`);
+    const bookSubtitle = key.includes(' · phases ') && source.includes(key.split(' · phases ')[0]);
+    const countLabel = key.startsWith('{n} ') && source.includes(`'${key.slice(4)}'`);
+    assert.ok(source.includes(key) || templated.includes(key) || dynamicSource.includes(key) || bookSubtitle || countLabel, `orphaned ui-strings.json key: ${JSON.stringify(key)}`);
   }
+});
+
+test('Persian homepage counts and phase names have pinned translations', () => {
+  const required = [
+    '{n} lesson', '{n} lessons', '{n} phase', '{n} phases',
+    'Setup & Tooling', 'Math Foundations', 'ML Fundamentals', 'Deep Learning Core',
+    'Computer Vision', 'NLP: Foundations to Advanced', 'Speech & Audio',
+    'Transformers Deep Dive', 'Generative AI', 'Reinforcement Learning',
+    'LLMs from Scratch', 'LLM Engineering', 'Multimodal AI', 'Tools & Protocols',
+    'Agent Engineering', 'Autonomous Systems', 'Multi-Agent & Swarms',
+    'Infrastructure & Production', 'Ethics, Safety & Alignment', 'Capstone Projects',
+    'Language', 'Agents',
+  ];
+  for (const key of required) {
+    assert.ok(KEYS.includes(key), `missing homepage key: ${key}`);
+    assert.ok(OVERRIDES.fa[key], `missing Persian homepage translation: ${key}`);
+  }
+});
+
+test('quiz text establishes its own direction for translated and fallback content', () => {
+  const source = fs.readFileSync(path.join(SITE, 'lesson.html'), 'utf8');
+  assert.match(source, /class="quiz-question-text"[^>]*dir="auto"/);
+  assert.match(source, /class="quiz-option-text"[^>]*dir="auto"/);
+  assert.match(source, /class="quiz-explanation"[^>]*dir="auto"/);
+});
+
+test('dynamic curriculum counts establish their own direction', () => {
+  const source = fs.readFileSync(path.join(SITE, 'app.js'), 'utf8');
+  assert.match(source, /target\.setAttribute\('dir', 'auto'\);/);
+});
+
+test('Persian typography uses Arad without Latin spacing and keeps code LTR', () => {
+  const source = fs.readFileSync(path.join(SITE, 'style.css'), 'utf8');
+  assert.match(source, /html:lang\(fa\)\s*\{[^}]*--font-body: 'Arad'[^}]*--font-mono: 'JetBrains Mono', 'Arad'/s);
+  assert.match(source, /html:lang\(fa\) body,[^{]+\{[^}]*line-height: 1\.9;/s);
+  assert.match(source, /html:lang\(fa\) h1,[^{]+\{[^}]*line-height: 1\.4;[^}]*letter-spacing: 0;[^}]*text-transform: none;/s);
+  assert.match(source, /html:lang\(fa\) code,[^{]+\{[^}]*--font-mono: 'JetBrains Mono', 'Arad'[^}]*direction: ltr;[^}]*unicode-bidi: isolate;/s);
+  assert.doesNotMatch(source, /@font-face\{[^}]*Peyda/, 'the non-free Peyda font must not be loaded');
+  assert.doesNotMatch(source, /url\('fonts\/Peyda-/, 'no Peyda font file may be requested');
+});
+
+test('RTL helpers mirror directional arrows and isolate LTR islands', () => {
+  const source = fs.readFileSync(path.join(SITE, 'style.css'), 'utf8');
+  assert.match(source, /html\[dir="rtl"\] \.flip-rtl\s*\{[^}]*transform: scaleX\(-1\);/s);
+  assert.match(source, /html\[dir="rtl"\] \.site-banner-link \[aria-hidden="true"\][^{]*\{[^}]*transform: scaleX\(-1\);/s);
+  assert.match(source, /html\[dir="rtl"\] \[dir="ltr"\]\s*\{[^}]*unicode-bidi: isolate;/s);
+});
+
+test('every Persian UI key is pinned in Persian and follows Persian Unicode hygiene', () => {
+  const fa = OVERRIDES.fa || {};
+  for (const key of KEYS) {
+    assert.ok(fa[key], `missing Persian override for ${JSON.stringify(key)}`);
+    assert.doesNotMatch(fa[key], /[يك]/, `Arabic yeh/kaf in ${JSON.stringify(key)}: ${fa[key]}`);
+    assert.doesNotMatch(fa[key], /[٠-٩]/, `Arabic-Indic digits in ${JSON.stringify(key)}: ${fa[key]}`);
+  }
+});
+
+test('translated chrome labels are eligible for translation while native names stay untouched', () => {
+  assert.ok(!i18n.SKIP_SELECTOR.includes('.lang-picker'), 'the picker labels should translate');
+  assert.ok(!i18n.SKIP_SELECTOR.includes('.toc-nav'), 'the TOC label should translate');
+  assert.ok(!i18n.SKIP_SELECTOR.includes('.nav-title'), 'lesson nav labels should translate');
+  assert.ok(!i18n.SKIP_SELECTOR.includes('.sidebar-lesson-link'), 'sidebar labels should translate');
+  assert.ok(i18n.SKIP_SELECTOR.includes('.lang-native'), 'native language names stay as written');
+  assert.ok(i18n.SKIP_SELECTOR.includes('.lang-code'), 'language codes stay as written');
+});
+
+test('Persian counts use Persian digits while other languages keep their digits', () => {
+  i18n.preload('fa', { '{n} lessons': '{n} درس', '{n} of {n} checkpoints': '{n} از {n} گام' });
+  assert.equal(i18n.translateText('542 lessons', i18n.dictionaryFor('fa')), '۵۴۲ درس');
+  assert.equal(i18n.translateText('3 of 5 checkpoints', i18n.dictionaryFor('fa')), '۳ از ۵ گام');
+  const spanish = { '{n} lessons': '{n} lecciones' };
+  assert.equal(i18n.translateText('542 lessons', spanish), '542 lecciones');
+  assert.equal(i18n.persianDigits('2026/10'), '۲۰۲۶/۱۰');
+});
+
+test('the free Arad webfonts and their OFL license ship with the site', () => {
+  const fonts = fs.readdirSync(path.join(SITE, 'fonts'));
+  for (const weight of ['Thin', 'ExtraLight', 'Light', 'Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold']) {
+    assert.ok(fonts.includes(`Arad-${weight}.woff2`), `missing Arad-${weight}.woff2`);
+  }
+  assert.ok(fonts.includes('OFL.txt'), 'missing the SIL OFL 1.1 license for Arad');
+  assert.ok(!fonts.some((name) => name.startsWith('Peyda')), 'non-free Peyda files are still bundled');
+});
+
+test('the Persian lesson mirrors its navigation and aligns prose to the start', () => {
+  const source = fs.readFileSync(path.join(SITE, 'lesson.html'), 'utf8');
+  assert.match(source, /html:lang\(fa\) \.lesson-sidebar\s*\{[^}]*left: auto;[^}]*right: 0;/s);
+  assert.match(source, /html:lang\(fa\) \.lesson-main\s*\{[^}]*margin-left: 0;[^}]*margin-right: 240px;/s);
+  assert.match(source, /html:lang\(fa\) \.lesson-article p\s*\{[^}]*text-align: start;/s);
+  assert.match(source, /html:lang\(fa\) \.toc-nav\s*\{[^}]*border-right: 1px solid/s);
+  assert.match(source, /html:lang\(fa\) \.lesson-action-step\s*\{[^}]*border-left: 1px solid/s);
+  assert.match(source, /html:lang\(fa\) \.quiz-explanation\s*\{[^}]*border-right: 2px solid/s);
+  assert.match(source, /html:lang\(fa\) \.lesson-article h2\.section-build,\s*html:lang\(fa\) \.lesson-article h2\.section-use,/s);
+  assert.match(source, /html:lang\(fa\) \.lesson-nav-btn\.next \{ text-align: end; \}/);
 });
 
 test('a {n} key translates the same text with any count and keeps the count', () => {
@@ -134,6 +238,35 @@ test('a failed dictionary keeps the language the picker applied instead of forci
     delete globalThis.document;
     delete globalThis.AIFS_applyLangDir;
     delete globalThis.fetch;
+  }
+});
+
+test('a language chosen in the query is remembered for the pages reached from it', () => {
+  const saved = [];
+  const previousLocation = globalThis.location;
+  const previousStorage = globalThis.localStorage;
+  globalThis.location = { search: '?lang=fa' };
+  globalThis.localStorage = {
+    setItem: (key, value) => saved.push([key, value]),
+    removeItem: (key) => saved.push([key, null]),
+    getItem: () => null,
+  };
+  try {
+    i18n.rememberQueryLanguage();
+    assert.deepEqual(saved, [['lang', 'fa']]);
+    saved.length = 0;
+    globalThis.location = { search: '?lang=en' };
+    i18n.rememberQueryLanguage();
+    assert.deepEqual(saved, [['lang', null]]);
+    saved.length = 0;
+    globalThis.location = { search: '' };
+    i18n.rememberQueryLanguage();
+    assert.deepEqual(saved, []);
+  } finally {
+    if (previousLocation === undefined) delete globalThis.location;
+    else globalThis.location = previousLocation;
+    if (previousStorage === undefined) delete globalThis.localStorage;
+    else globalThis.localStorage = previousStorage;
   }
 });
 

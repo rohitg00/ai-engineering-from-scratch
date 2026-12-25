@@ -2643,6 +2643,218 @@
         text-align: center;
       }
     }
+
+    html:lang(fa) .scroll-progress {
+      transform-origin: right center;
+    }
+    html:lang(fa) .lesson-sidebar {
+      left: auto;
+      right: 0;
+      border-right: 0;
+      border-left: 1px solid var(--rule-soft);
+    }
+    html:lang(fa) .lesson-main {
+      margin-left: 0;
+      margin-right: 240px;
+    }
+    html:lang(fa) .toc-sidebar {
+      right: auto;
+      left: 0;
+    }
+    html:lang(fa) .toc-nav {
+      border-left: 0;
+      border-right: 1px solid var(--rule-soft);
+    }
+    html:lang(fa) .toc-item { line-height: 1.8; }
+    html:lang(fa) .toc-link {
+      border-left: 0;
+      border-right: 2px solid transparent;
+      margin-left: 0;
+      margin-right: -1px;
+      padding: 5px 16px;
+      line-height: 1.8;
+    }
+    html:lang(fa) .toc-h3 .toc-link { padding-left: 16px; padding-right: 28px; }
+    html:lang(fa) .toc-h4 .toc-link { padding-left: 16px; padding-right: 40px; }
+    html:lang(fa) .sidebar-lesson-link {
+      border-left: 0;
+      border-right: 2px solid transparent;
+    }
+    html:lang(fa) .sidebar-lesson-link.active,
+    html:lang(fa) .toc-link.active {
+      border-left-color: transparent;
+      border-right-color: var(--blueprint);
+    }
+    html:lang(fa) .lesson-hub-trail li + li::before {
+      margin-right: 0;
+      margin-left: 8px;
+    }
+    html:lang(fa) .lesson-article p {
+      line-height: 1.9;
+      text-align: start;
+    }
+    html:lang(fa) .lesson-article ul li,
+    html:lang(fa) .lesson-article ol li,
+    html:lang(fa) .learning-objectives li,
+    html:lang(fa) .quiz-question-text,
+    html:lang(fa) .quiz-option-text {
+      line-height: 1.85;
+      text-align: start;
+    }
+    html:lang(fa) .quiz-question-text { line-height: 1.9; }
+    html:lang(fa) .quiz-option { text-align: start; }
+    html:lang(fa) .quiz-explanation {
+      line-height: 1.9;
+      text-align: start;
+      border-left: 0;
+      border-right: 2px solid var(--blueprint);
+    }
+    html:lang(fa) .lesson-article ul {
+      padding-left: 0;
+      padding-right: 22px;
+    }
+    html:lang(fa) .lesson-article ol {
+      padding-left: 0;
+      padding-right: 28px;
+    }
+    html:lang(fa) .learning-objectives ul {
+      padding-left: 0;
+      padding-right: 20px;
+    }
+    html:lang(fa) .lesson-article ul li,
+    html:lang(fa) .lesson-article ol li {
+      padding-left: 0;
+      padding-right: 6px;
+    }
+    html:lang(fa) .lesson-article ul li::before {
+      left: auto;
+      right: -16px;
+    }
+    html:lang(fa) .lesson-article ol li::before {
+      left: auto;
+      right: -28px;
+    }
+    html:lang(fa) .lesson-article h2.section-build,
+    html:lang(fa) .lesson-article h2.section-use,
+    html:lang(fa) .lesson-article h2.section-ship,
+    html:lang(fa) .lesson-article h2.section-summary {
+      border-left: 0;
+      border-right: 3px solid var(--blueprint);
+      padding-left: 0;
+      padding-right: 16px;
+      text-align: start;
+    }
+    html:lang(fa) .lesson-article .motto,
+    html:lang(fa) .lesson-article blockquote {
+      border-left: 0;
+      border-right: 2px solid var(--blueprint);
+      text-align: start;
+    }
+    html:lang(fa) .lesson-article thead th { text-align: start; }
+    html:lang(fa) .lesson-article > p:first-of-type::first-letter,
+    html:lang(fa) .lesson-article .drop-cap::first-letter {
+      float: none;
+      font-size: inherit;
+      line-height: inherit;
+      padding: 0;
+    }
+    html:lang(fa) .lesson-error,
+    html:lang(fa) .output-desc,
+    html:lang(fa) .timeline-label,
+    html:lang(fa) .phase-progress-text,
+    html:lang(fa) .panel-fallback,
+    html:lang(fa) .lesson-action-intro,
+    html:lang(fa) .lesson-action-step,
+    html:lang(fa) .lesson-action-note,
+    html:lang(fa) .lesson-action-path p,
+    html:lang(fa) .lesson-action-path li { text-align: start; }
+    html:lang(fa) .lesson-action-intro,
+    html:lang(fa) .lesson-action-note,
+    html:lang(fa) .lesson-action-path p,
+    html:lang(fa) .lesson-action-path li { line-height: 1.85; }
+    html:lang(fa) .lesson-action-step-copy { line-height: 1.7; }
+    html:lang(fa) .lesson-action-step {
+      border-right: 0;
+      border-left: 1px solid var(--rule-soft);
+    }
+    html:lang(fa) .lesson-action-step:last-child { border-left: 0; }
+    html:lang(fa) .lesson-action-path ul {
+      padding-left: 0;
+      padding-right: 18px;
+    }
+    html:lang(fa) .code-card-size {
+      margin-left: 0;
+      margin-right: auto;
+    }
+    html:lang(fa) .timeline-item + .timeline-item,
+    html:lang(fa) .timeline-ellipsis + .timeline-item,
+    html:lang(fa) .timeline-item + .timeline-ellipsis {
+      border-left: 0;
+      border-right: 1px solid var(--rule-soft);
+    }
+    html:lang(fa) .phase-complete-callout.visible::before {
+      transform-origin: right center;
+    }
+    html:lang(fa) .lesson-nav-btn { text-align: start; }
+    html:lang(fa) .lesson-nav-btn + .lesson-nav-btn {
+      border-left: 0;
+      border-right: 1px solid var(--rule-soft);
+    }
+    html:lang(fa) .lesson-nav-btn.next { text-align: end; }
+    html:lang(fa) .lesson-nav-btn.next:only-child { text-align: start; }
+    html:lang(fa) .lesson-nav-btn .nav-title { line-height: 1.7; }
+    @media (min-width: 1280px) {
+      html:lang(fa) .lesson-main {
+        padding-right: 32px;
+        padding-left: 240px;
+      }
+    }
+    @media (min-width: 1440px) {
+      html:lang(fa) .lesson-main {
+        margin-right: 280px;
+        padding-left: 280px;
+      }
+    }
+    @media (max-width: 900px) {
+      html:lang(fa) .lesson-sidebar {
+        transform: translateX(100%);
+        border-left-color: var(--blueprint);
+        box-shadow: -16px 0 40px rgba(0, 0, 0, 0.22);
+      }
+      html:lang(fa) .lesson-sidebar.open {
+        transform: translateX(0);
+      }
+      html:lang(fa) .lesson-main {
+        margin-right: 0;
+      }
+      html:lang(fa) .lesson-sidebar-toggle {
+        right: auto;
+        left: calc(16px + env(safe-area-inset-left, 0px));
+      }
+    }
+    @media (max-width: 768px) {
+      html:lang(fa) .lesson-article p,
+      html:lang(fa) .lesson-article ul li,
+      html:lang(fa) .lesson-article ol li {
+        line-height: 1.9;
+      }
+      html:lang(fa) .lesson-nav-btn + .lesson-nav-btn {
+        border-right: 0;
+        border-top: 1px solid var(--rule-soft);
+      }
+      html:lang(fa) .lesson-nav-btn.next { text-align: end; }
+    }
+    @media (max-width: 480px) {
+      html:lang(fa) .lesson-article ul {
+        padding-right: 18px;
+      }
+      html:lang(fa) .lesson-article ol {
+        padding-right: 24px;
+      }
+      html:lang(fa) .lesson-sidebar-toggle {
+        left: calc(12px + env(safe-area-inset-left, 0px));
+      }
+    }
   </style>
 </head>
 <body>
@@ -2891,7 +3103,7 @@
       });
 
       // lang-picker.js renders the switcher into #langPicker; when the reader
-      // chooses a language, re-fetch the current lesson in it (quiz stays English).
+      // chooses a language, re-fetch its lesson and quiz with English fallback.
       window.AIFS_onLangChange = function () {
         if (typeof lessonPath !== 'undefined' && lessonPath) fetchLesson(lessonPath);
       };
@@ -3465,7 +3677,7 @@
           var supplementalLesson = certificationLesson || (supplementalCore && supplementalCore.lesson) || {};
           var lessonLabel = supplementalLesson.name || supplementalLesson.title || lessonPath.split('/').pop().replace(/^\d+-/, '').replace(/-/g, ' ');
           var supplementalProgress = lessonProgressClass(lessonPath, true);
-          var supplementalHtml = '<div class="sidebar-phase-nav"><a href="certification?id=' + encodeURIComponent(certificationOriginTrack.id) + '">&larr; Back to ' + escapeHtml(originLabel) + '</a></div>';
+          var supplementalHtml = '<div class="sidebar-phase-nav"><a href="certification?id=' + encodeURIComponent(certificationOriginTrack.id) + '"><span class="flip-rtl" aria-hidden="true">&larr;</span> Back to ' + escapeHtml(originLabel) + '</a></div>';
           supplementalHtml += '<div class="sidebar-phase-header">Supplemental lesson</div>';
           supplementalHtml += '<span class="sidebar-lesson-link active"><span class="sidebar-lesson-dot ' + supplementalProgress + '"></span>' + escapeHtml(lessonLabel) + '</span>';
           sidebar.innerHTML = supplementalHtml;
@@ -3473,7 +3685,7 @@
         }
 
         if (certificationMode) {
-          var certHtml = '<div class="sidebar-phase-nav"><a href="certification?id=' + encodeURIComponent(certificationTrack.id) + '">&larr; Back to ' + escapeHtml(certificationTrack.examCode || certificationTrack.shortName || 'track') + '</a></div>';
+          var certHtml = '<div class="sidebar-phase-nav"><a href="certification?id=' + encodeURIComponent(certificationTrack.id) + '"><span class="flip-rtl" aria-hidden="true">&larr;</span> Back to ' + escapeHtml(certificationTrack.examCode || certificationTrack.shortName || 'track') + '</a></div>';
           certHtml += '<div class="sidebar-phase-header">' + escapeHtml(certificationTrack.examCode || 'Certification') + ' · ' + escapeHtml(certificationTrack.shortName || certificationTrack.credential || certificationTrack.title || 'Study path') + '</div>';
           for (var ci = 0; ci < flatLessons.length; ci++) {
             var certLesson = flatLessons[ci];
@@ -3494,7 +3706,7 @@
             pathReturnHref = 'learning-paths.html#career-route-' + encodeURIComponent(learningPath.id);
             pathReturnLabel = 'Back to career route';
           }
-          var pathHtml = '<div class="sidebar-phase-nav"><a href="' + pathReturnHref + '">&larr; ' + pathReturnLabel + '</a>' +
+          var pathHtml = '<div class="sidebar-phase-nav"><a href="' + pathReturnHref + '"><span class="flip-rtl" aria-hidden="true">&larr;</span> ' + pathReturnLabel + '</a>' +
             '<a href="lesson?path=' + encodeURIComponent(lessonPath) + '">Phase view</a></div>';
           var requiredPathLessons = flatLessons.filter(function (item) { return item.required !== false; });
           var optionalPathLessons = flatLessons.filter(function (item) { return item.required === false; });
@@ -3533,20 +3745,20 @@
             var pp = PHASES[prevPhaseIdx];
             var ppSlug = extractPhaseSlug(pp, prevPhaseIdx);
             var ppFirstLesson = pp.lessons[0] ? extractLessonSlug(pp.lessons[0], 0) : '';
-            html += '<a href="lesson?path=phases/' + ppSlug + '/' + ppFirstLesson + '">&larr; Phase ' + String(pp.id).padStart(2, '0') + ': ' + escapeHtml(pp.name) + '</a>';
+            html += '<a href="lesson?path=phases/' + ppSlug + '/' + ppFirstLesson + '"><span class="flip-rtl" aria-hidden="true">&larr;</span> Phase ' + String(pp.id).padStart(2, '0') + ': ' + escapeHtml(pp.name) + '</a>';
           }
           if (nextPhaseIdx >= 0) {
             var np = PHASES[nextPhaseIdx];
             var npSlug = extractPhaseSlug(np, nextPhaseIdx);
             var npFirstLesson = np.lessons[0] ? extractLessonSlug(np.lessons[0], 0) : '';
-            html += '<a href="lesson?path=phases/' + npSlug + '/' + npFirstLesson + '">Phase ' + String(np.id).padStart(2, '0') + ': ' + escapeHtml(np.name) + ' &rarr;</a>';
+            html += '<a href="lesson?path=phases/' + npSlug + '/' + npFirstLesson + '">Phase ' + String(np.id).padStart(2, '0') + ': ' + escapeHtml(np.name) + ' <span class="flip-rtl" aria-hidden="true">&rarr;</span></a>';
           }
           html += '</div>';
         }
 
         if (currentPhaseIndex >= 0) {
           var phase = PHASES[currentPhaseIndex];
-          html += '<div class="sidebar-phase-header">Phase ' + String(phase.id).padStart(2, '0') + ' · ' + escapeHtml(phase.name) + '</div>';
+          html += '<div class="sidebar-phase-header">Phase ' + String(phase.id).padStart(2, '0') + ': ' + escapeHtml(phase.name) + '</div>';
           for (var k = 0; k < phase.lessons.length; k++) {
             var les = phase.lessons[k];
             var lesSlug = extractLessonSlug(les, k);
@@ -3749,11 +3961,26 @@
         // missing local file use the branch-aware raw source from build-meta.
         var enPath = path + '/docs/en.md';
         var lang = currentLang();
-        var translatedUrl = 'https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/translations/i18n/'
-          + lang + '/' + path + '/docs/' + lang + '.md';
+        var translatedUrl = window.AIFSContentSource && window.AIFSContentSource.translationUrl
+          ? window.AIFSContentSource.translationUrl(lang, path)
+          : 'https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/translations/i18n/'
+            + lang + '/' + path + '/docs/' + lang + '.md';
 
         if (!retried || !lessonQuizPromise) {
-          lessonQuizPromise = fetchRepositoryFile(path + '/quiz.json')
+          // A translated quiz sits beside the translated lesson; fall back to
+          // the English quiz whenever it has not been published.
+          var translatedQuiz = lang && lang !== 'en' && window.AIFSContentSource && window.AIFSContentSource.translationFileUrl
+            ? window.AIFSContentSource.translationFileUrl(lang, path + '/quiz.json')
+            : null;
+          var quizResponse = translatedQuiz
+            ? fetch(translatedQuiz, { cache: 'no-store' }).then(function (res) {
+                if (!res.ok) throw new Error('fetch-failed');
+                return res;
+              }).catch(function () {
+                return fetchRepositoryFile(path + '/quiz.json');
+              })
+            : fetchRepositoryFile(path + '/quiz.json');
+          lessonQuizPromise = quizResponse
             .then(function (res) { return res.json(); })
             .catch(function () { return null; });
         }
@@ -4162,7 +4389,16 @@
         }
         if (complete) doneCount++;
         var status = panel.querySelector('.lesson-action-status');
-        if (status) status.textContent = doneCount + ' of 5 checkpoints · Quiz ' + (progress && progress.quizPassedAt ? 'passed' : 'not yet passed');
+        if (status) {
+          status.textContent = '';
+          var count = document.createElement('span');
+          count.textContent = doneCount + ' of 5 checkpoints';
+          var quizState = document.createElement('span');
+          quizState.textContent = progress && progress.quizPassedAt ? 'Quiz passed' : 'Quiz not yet passed';
+          status.appendChild(count);
+          status.appendChild(document.createTextNode(' · '));
+          status.appendChild(quizState);
+        }
       }
 
       function certificationDisclaimerHtml() {
@@ -4818,17 +5054,17 @@
           var hasExplanation = !!q.explanation || !!certificationLesson;
           lessonQuizCorrectAnswers[qid] = q.correct;
           html += '<div class="quiz-question" id="' + qid + '">';
-          html += '<div class="quiz-question-text" id="' + questionLabelId + '">' + (qi + 1) + '. ' + escapeHtml(q.question) + '</div>';
+          html += '<div class="quiz-question-text" id="' + questionLabelId + '" dir="auto">' + (qi + 1) + '. ' + escapeHtml(q.question) + '</div>';
           html += '<div class="quiz-options" role="group" aria-labelledby="' + questionLabelId + '">';
           for (var oi = 0; oi < q.options.length; oi++) {
             html += '<button type="button" class="quiz-option" data-index="' + oi + '" aria-pressed="false"' + (hasExplanation ? ' aria-describedby="' + explanationId + '"' : '') + ' onclick="handleQuizClick(this)">';
             html += '<span class="quiz-marker" aria-hidden="true"></span>';
-            html += '<span class="quiz-option-text">' + escapeHtml(q.options[oi]) + '</span>';
+            html += '<span class="quiz-option-text" dir="auto">' + escapeHtml(q.options[oi]) + '</span>';
             html += '</button>';
           }
           html += '</div>';
           if (hasExplanation) {
-            html += '<div class="quiz-explanation" id="' + explanationId + '" role="status" aria-live="polite">' + escapeHtml(q.explanation || '') + '</div>';
+            html += '<div class="quiz-explanation" id="' + explanationId + '" dir="auto" role="status" aria-live="polite">' + escapeHtml(q.explanation || '') + '</div>';
           }
           html += '</div>';
         }
@@ -5464,16 +5700,16 @@
           var panelExplanation = 'quiz-explain-' + qi;
           html += '<div class="quiz-question" id="quiz-q-' + qi + '">';
           html += '<div class="quiz-question-num">Question ' + (qi + 1) + ' of ' + questions.length + '</div>';
-          html += '<div class="quiz-question-text" id="' + panelQuestionLabel + '">' + escapeHtml(q.q) + '</div>';
+          html += '<div class="quiz-question-text" id="' + panelQuestionLabel + '" dir="auto">' + escapeHtml(q.q) + '</div>';
           html += '<div class="quiz-options" role="group" aria-labelledby="' + panelQuestionLabel + '">';
           q.opts.forEach(function (opt, oi) {
             html += '<button type="button" class="quiz-option" data-qi="' + qi + '" data-oi="' + oi + '" aria-pressed="false" aria-describedby="' + panelExplanation + '" onclick="handleQuizAnswer(' + qi + ',' + oi + ')">';
             html += '<span class="opt-letter" aria-hidden="true">' + letters[oi] + '</span>';
-            html += '<span class="quiz-option-text">' + escapeHtml(opt) + '</span>';
+            html += '<span class="quiz-option-text" dir="auto">' + escapeHtml(opt) + '</span>';
             html += '</button>';
           });
           html += '</div>';
-          html += '<div class="quiz-explanation" id="' + panelExplanation + '" role="status" aria-live="polite">' + escapeHtml(q.explain) + '</div>';
+          html += '<div class="quiz-explanation" id="' + panelExplanation + '" dir="auto" role="status" aria-live="polite">' + escapeHtml(q.explain) + '</div>';
           html += '</div>';
         });
 
