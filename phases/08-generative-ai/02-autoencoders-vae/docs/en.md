@@ -4,7 +4,7 @@
 
 **Type:** Build
 **Languages:** Python, TypeScript
-**Prerequisites:** Phase 3 · 02 (Backprop), Phase 3 · 07 (CNNs), Phase 8 · 01 (Taxonomy)
+**Prerequisites:** Phase 3 · 03 (Backprop), Phase 4 · 03 (CNNs), Phase 8 · 01 (Taxonomy)
 **Time:** ~75 minutes
 
 ## The Problem

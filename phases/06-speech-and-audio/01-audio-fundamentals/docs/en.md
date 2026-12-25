@@ -4,7 +4,7 @@
 
 **Type:** Learn
 **Languages:** Python, TypeScript
-**Prerequisites:** Phase 1 · 06 (Vectors & Matrices), Phase 1 · 14 (Probability Distributions)
+**Prerequisites:** Phase 1 · 02 (Vectors & Matrices), Phase 1 · 06 (Probability Distributions)
 **Time:** ~45 minutes
 
 ## The Problem
