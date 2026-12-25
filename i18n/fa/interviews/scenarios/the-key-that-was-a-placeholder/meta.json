@@ -1,0 +1,28 @@
+{
+  "system": {
+    "model": "هیچ‌کدام؛ فرمان‌های shell درون sandbox اجرا می‌شوند",
+    "hardware": "یک Mac با محیط اجرای microVM"
+  },
+  "evidence": {
+    "four-requests-from-inside.txt": {
+      "note": "سه درخواست به میزبان مقصد می‌روند و یکی به نامی دیگر؛ کد وضعیت هرکدام را بخوانید.",
+      "label": "چهار درخواست از sandbox که placeholder را دارند"
+    },
+    "how-a-placeholder-is-set.txt": {
+      "note": "خط سوم می‌گوید چه چیزی و برای کدام مقصد ذخیره شده است.",
+      "label": "یک secret سفارشی با پیشوند placeholder دلخواه"
+    },
+    "the-stored-record.txt": {
+      "note": "فیلد placeholder را با فیلد secret ماسک‌شده مقایسه کنید.",
+      "label": "سابقهٔ M101_RECV_KEY در sbx secret ls"
+    },
+    "what-the-agent-printed.txt": {
+      "note": "مقدار M101_RECV_KEY تنها موردی است که عبارت proxy-managed نیست.",
+      "label": "دو خط سفارشی محیط در m101-secret"
+    },
+    "what-the-receiver-logged.txt": {
+      "note": "مقادیر Authorization و X-Demo و خط Host را بخوانید.",
+      "label": "سه درخواستی که receiver روی میزبان دریافت کرده است"
+    }
+  }
+}

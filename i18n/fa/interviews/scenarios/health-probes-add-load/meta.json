@@ -1,0 +1,28 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-8B",
+    "hardware": "یک L4 با 24 GB حافظه"
+  },
+  "evidence": {
+    "probe-in-the-log.txt": {
+      "note": "خط یکی‌مانده‌به‌آخر را بخوانید و بپرسید چه چیزی آن batch را فرستاده است.",
+      "label": "health probe در لاگ سرور L4 ما، حوالی خط ready"
+    },
+    "the-docstring-and-the-incident.txt": {
+      "note": "ادعا دربارهٔ کار انجام‌شده را از ادعا دربارهٔ زمان‌بندی جدا کنید.",
+      "label": "ادعای کد در برابر چیزی که دو رخداد نشان دادند"
+    },
+    "the-other-engine.txt": {
+      "note": "routeهایی را پیدا کنید که بدون key پاسخ می‌دهند و ببینید کدام‌یک از آن‌ها به مدل دسترسی دارند.",
+      "label": "مسیرهای یک سرور vLLM با API key و بدون آن"
+    },
+    "three-endpoints.txt": {
+      "note": "endpointی را پیدا کنید که هیچ درخواستی به مدل نمی‌فرستد و مقدار پیش‌فرض تنظیم generation را بخوانید.",
+      "label": "سه health endpoint و دو تنظیمی که پشت آن‌ها هستند"
+    },
+    "vllm-health-semantics.txt": {
+      "note": "در این engine، بعد از درخواست health هیچ prefill batchای ارسال نمی‌شود.",
+      "label": "اولین health check سرور vLLM پس از راه‌اندازی"
+    }
+  }
+}

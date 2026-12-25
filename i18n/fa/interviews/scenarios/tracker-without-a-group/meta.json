@@ -1,0 +1,32 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-0.6B",
+    "hardware": "یک GB10 با 128 GB حافظهٔ یکپارچه"
+  },
+  "evidence": {
+    "tensorboard-command.txt": {
+      "note": "یک پوشه و یک فلگ.",
+      "label": "flagهای tracker دیگر"
+    },
+    "tensorboard.txt": {
+      "note": "خط لاگ و دو فایل رویداد.",
+      "label": "همان اجرا با tracker دیگر"
+    },
+    "the-command-and-the-rule.txt": {
+      "note": "خط آخر نام خطایی را که بدون گروه می‌بینید مشخص می‌کند.",
+      "label": "flagهای tracker که راهنما استفاده می‌کند و قاعدهٔ مربوط به گروه"
+    },
+    "the-crash.txt": {
+      "note": "نوع خطا و نوع هر دو عملوند.",
+      "label": "اجرا با tracker فعال و بدون نام گروه"
+    },
+    "the-key-rule.txt": {
+      "note": "لانچر فرمان کامل را در لاگ چاپ می‌کند؛ پس کلید نباید در آن باشد.",
+      "label": "محل قرارگرفتن کلید برای اجرای online"
+    },
+    "with-the-group.txt": {
+      "note": "اجرا به گام 0 و گام 1 رسید و tracker اجراهای آفلاین را ثبت کرد.",
+      "label": "همان اجرا با نام گروه"
+    }
+  }
+}

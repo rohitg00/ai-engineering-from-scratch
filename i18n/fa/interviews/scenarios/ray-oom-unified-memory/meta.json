@@ -1,0 +1,28 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-4B",
+    "hardware": "یک GB10 با 128 GB حافظهٔ یکپارچه"
+  },
+  "evidence": {
+    "engine-share-cost.txt": {
+      "note": "مخزن توکن و زمان rollout سه ردیف را مقایسه کنید.",
+      "label": "تأثیر سهم بسیار کوچک engine بر مخزن و زمان rollout"
+    },
+    "estimate-table.txt": {
+      "note": "این برآورد برای هر پارامتر 16 بایت حساب می‌کند و activationها و خودِ موتور را در نظر نمی‌گیرد.",
+      "label": "برآورد وضعیت trainer به‌ازای اندازهٔ مدل و آنچه روی GB10 رخ داد"
+    },
+    "ray-kill.txt": {
+      "note": "حافظهٔ node را در خط اول بخوانید، سپس مجموع فرایندهای جدول را حساب کنید.",
+      "label": "پیام Ray که باعث توقف trainer شد"
+    },
+    "run-timeline.txt": {
+      "note": "شروع، پایان اولین rollout و شکست فاز آموزش را بخوانید.",
+      "label": "سه timestamp از لاگ اجرای ناموفق"
+    },
+    "smaller-engine-share.txt": {
+      "note": "حافظهٔ node و فرایند trainer را با اولین kill مقایسه کنید.",
+      "label": "همان اجرا با کاهش سهم حافظهٔ engine از 0.4 به 0.2"
+    }
+  }
+}

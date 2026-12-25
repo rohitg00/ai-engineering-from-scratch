@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "بدون مدل؛ ایجنت‌ها fixtureهای قطعی هستند",
+    "hardware": "یک دستگاه، localhost، بدون شبکه"
+  },
+  "evidence": {
+    "after-a-cancel-that-errors.txt": {
+      "note": "دو بخش از مشخصات با هم اختلاف دارند و خط آخر فراخوانی‌ای را می‌دهد که تکلیف را روشن می‌کند.",
+      "label": "آنچه مشخصات و پیاده‌سازی‌ها دربارهٔ لغو تکراری می‌گویند"
+    },
+    "first-cancel.txt": {
+      "note": "وضعیت، پیام status و آنچه task هنوز در history و artifacts دارد را بخوانید.",
+      "label": "پاسخ به نخستین CancelTask"
+    },
+    "message-after-cancel-reason.txt": {
+      "note": "reason و state را با موارد موجود در خطای cancel مقایسه کنید.",
+      "label": "جزئیات خطای پیام"
+    },
+    "message-after-cancel.txt": {
+      "note": "پیام، شناسهٔ task و شناسهٔ context مربوط به task لغوشده را دارد.",
+      "label": "پیامی که برای task لغوشده فرستاده شد و کدی که دریافت کرد"
+    },
+    "second-cancel-reason.txt": {
+      "note": "reason خطا را نام می‌برد و metadata وضعیت task را مشخص می‌کند.",
+      "label": "جزئیات خطای دومین لغو"
+    },
+    "second-cancel.txt": {
+      "note": "وضعیت HTTP و کدی که جای result را گرفت.",
+      "label": "دومین CancelTask با همان شناسه، وضعیت و کد"
+    },
+    "the-send.txt": {
+      "note": "تنظیمات از سرور می‌خواهد فوراً پاسخ دهد. وضعیت و timestamp مربوط به task برگشتی را بخوانید.",
+      "label": "درخواست ارسالی برای شروع مجموعه و وضعیتی که در پاسخ برگشت"
+    }
+  }
+}
