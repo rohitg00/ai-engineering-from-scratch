@@ -22,16 +22,16 @@ const CANONICAL = `${ORIGIN}${HREF}`;
 const HTML_FILE = 'hubs/index/free-credits.html';
 const MARKDOWN_FILE = 'agent-pages/free-credits/index.md';
 const IMAGE = `${ORIGIN}/og/page/free-credits.png`;
-const TITLE = 'Free Credits for Startups and Open Source Builders';
+const TITLE = 'Free Credits and Programs for Builders';
 const HEADING = 'Free credits for builders';
-const DESCRIPTION = 'Free cloud, AI and developer tool credits for startups, open-source maintainers and researchers, each checked against the provider\'s own page.';
+const DESCRIPTION = 'Find free cloud, AI and developer tool credits, plus ambassador, partner and open-source programs. Every listing is checked against the provider\'s own page.';
 const SUGGEST_URL = `${REPO}/issues/new?template=free-credits.yml&title=Free+credits%3A+`;
 const REPORT_URL = `${REPO}/issues/new?template=free-credits-report.yml&title=Free+credits+fix%3A+`;
 const REPORT_ASK = 'Spotted a wrong or outdated listing?';
 const DATA_URL = `${REPO}/blob/main/credits/programs.json`;
 const CONFIRM = 'Terms change often. Confirm the amount and the rules on the provider\'s page before you apply.';
 const DISCLOSURE = 'There are no affiliate or referral links on this page. Logos only identify each provider next to its own listing; a listing does not mean the provider endorses this site, or the reverse. Know a program that belongs here?';
-const SUBTITLE = 'Credits and perks for startups, open-source maintainers and researchers, each checked against the provider\'s own page.';
+const SUBTITLE = 'Credits, perks and programs for startups, developers, open-source maintainers and researchers, each checked against the provider\'s own page.';
 const METHOD = [
   'We read the provider\'s own program page and record the offer, the rules, how to apply and any deadline in the page\'s own terms.',
   'An amount appears as "up to" only when the page says "up to". When the page names no amount, the listing says so.',
@@ -49,12 +49,18 @@ const CATEGORIES = [
   { id: 'ai-tools', name: 'AI and developer tools', short: 'AI' },
   { id: 'cloud', name: 'Cloud and infrastructure', short: 'Cloud' },
   { id: 'other-perks', name: 'Other perks', short: 'Perks' },
+  { id: 'ambassador', name: 'Ambassador programs', short: 'Ambassador' },
+  { id: 'partner', name: 'Partner programs', short: 'Partner' },
+  { id: 'oss', name: 'Open-source programs', short: 'OSS' },
 ];
 const AUDIENCES = [
   { id: 'startups', name: 'Startups' },
   { id: 'open-source', name: 'Open-source maintainers' },
   { id: 'researchers', name: 'Researchers' },
   { id: 'solo-founders', name: 'Solo founders' },
+  { id: 'ambassadors', name: 'Community ambassadors' },
+  { id: 'partners', name: 'Partners' },
+  { id: 'developers', name: 'Developers' },
 ];
 const SORTS = [['value', 'Value'], ['name', 'Name'], ['newest', 'Newest']];
 const ACCESS = { direct: 'Apply directly', investor: 'Needs an investor', invite: 'Partner or invite' };

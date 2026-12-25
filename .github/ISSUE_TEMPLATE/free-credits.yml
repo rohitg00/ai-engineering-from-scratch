@@ -1,5 +1,5 @@
 name: "Free credits: suggest a program"
-description: Suggest a free credit program for the /free-credits directory.
+description: Suggest a credit or perks program for the /free-credits directory.
 title: "Free credits: "
 body:
   - type: markdown
@@ -75,6 +75,9 @@ body:
         - AI and developer tools
         - Cloud and infrastructure
         - Other perks
+        - Ambassador programs
+        - Partner programs
+        - Open-source programs
     validations:
       required: true
   - type: input

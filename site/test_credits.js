@@ -353,10 +353,21 @@ test('the reduced-motion override comes after every transition it cancels', () =
   assert.doesNotMatch(css, /transition:\s*all/);
 });
 
-test('the directory lists credit programs only, in three fixed categories', () => {
-  assert.deepEqual(credits.CATEGORIES.map(category => category.id), ['ai-tools', 'cloud', 'other-perks']);
+test('the directory lists claimable programs in six fixed categories', () => {
+  assert.deepEqual(credits.CATEGORIES.map(category => category.id), ['ai-tools', 'cloud', 'other-perks', 'ambassador', 'partner', 'oss']);
   assert.ok(!data().programs.some(entry => entry.slug === 'cofound-solo'));
-  assert.match(problemsFor(program({ category: 'investment' })).join('\n'), /category must be one of: ai-tools, cloud, other-perks/);
+  assert.match(problemsFor(program({ category: 'investment' })).join('\n'), /category must be one of: ai-tools, cloud, other-perks, ambassador, partner, oss/);
+});
+
+test('claimable program chips count their own listings and hide empty categories', () => {
+  const page = buildFixture([
+    program({ category: 'ambassador', audience: ['ambassadors'] }),
+    program({ slug: 'oss', url: 'https://oss.example/', category: 'oss', audience: ['open-source'] }),
+  ]);
+  const html = page.files.get(credits.HTML_FILE);
+  assert.match(html, /data-category="ambassador" aria-pressed="false">Ambassador <span class="cr-chip-count">1<\/span>/);
+  assert.match(html, /data-category="oss" aria-pressed="false">OSS <span class="cr-chip-count">1<\/span>/);
+  assert.doesNotMatch(html, /data-category="partner"/);
 });
 
 test('the sort control matches the other controls and names its value', () => {
