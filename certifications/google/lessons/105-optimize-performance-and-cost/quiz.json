@@ -1,0 +1,78 @@
+{
+  "lesson": "105-optimize-performance-and-cost",
+  "title": "Optimize Performance and Cost",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which denominator captures delivered value for a RAG endpoint with retries?",
+      "options": [
+        "Total number of deployed app versions",
+        "Total regional quota",
+        "Eligible successful operations",
+        "Total attempts including failed retries"
+      ],
+      "correct": 2,
+      "explanation": "Cost per success includes costs of attempts but divides by value actually delivered."
+    },
+    {
+      "stage": "check",
+      "question": "Which workload can best absorb Spot interruptions?",
+      "options": [
+        "Critical single-instance payment jobs",
+        "Jobs without retry support",
+        "Jobs holding progress only in memory",
+        "Checkpointed jobs that can resume"
+      ],
+      "correct": 3,
+      "explanation": "Resumability and retry make interruptions tolerable."
+    },
+    {
+      "stage": "check",
+      "question": "Before buying a long-lived usage commitment, what should the team establish?",
+      "options": [
+        "A stable baseline expected to persist",
+        "The current oldest log retention date",
+        "The dashboard's average chart refresh time",
+        "The highest traffic spike ever observed"
+      ],
+      "correct": 0,
+      "explanation": "A commitment should match predictable consumption, not uncertain peaks."
+    },
+    {
+      "stage": "check",
+      "question": "A smaller context saves tokens but leads to more retries. Which metric tests the change?",
+      "options": [
+        "Models listed in the catalog",
+        "Quality and unit cost per success",
+        "Average output length for failed tasks",
+        "Tokens in the shortest request observed"
+      ],
+      "correct": 1,
+      "explanation": "Task outcomes and total attributable cost can show whether extra retries erase the savings."
+    },
+    {
+      "stage": "post",
+      "question": "Two inference configurations reduce spend; one exceeds the answer-latency p95 limit. What should advance?",
+      "options": [
+        "Neither candidate regardless of quality",
+        "The slower candidate to maximize headroom",
+        "The candidate meeting both limits",
+        "Both lower-cost candidates"
+      ],
+      "correct": 2,
+      "explanation": "An agreed p95 ceiling remains a promotion gate even when total cost improves."
+    },
+    {
+      "stage": "post",
+      "question": "What should owners validate before accepting a recommendation to remove standby capacity?",
+      "options": [
+        "Whether the billing report uses the new time zone",
+        "Whether autoscaling charts have consistent colors",
+        "Whether the VM labels follow a new convention",
+        "Whether tested recovery depends on the standby"
+      ],
+      "correct": 3,
+      "explanation": "Standby capacity may be intentionally idle and still necessary for recovering service."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "116-compute-purchasing",
+  "answerOrder": "balanced-shuffle",
+  "title": "Compute Purchasing",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does an EC2 Capacity Reservation address for a planned GPU evaluation run?",
+      "options": [
+        "A commitment discount by itself",
+        "Savings on every AWS service",
+        "Guaranteed retention of Spot capacity",
+        "Availability of specified capacity"
+      ],
+      "correct": 3,
+      "explanation": "A capacity reservation makes matching capacity available and does not itself guarantee a discount."
+    },
+    {
+      "stage": "check",
+      "question": "Which workload is a good candidate for Spot?",
+      "options": [
+        "A strict always-on capacity baseline",
+        "A checkpointed retryable render job",
+        "A synchronous request that cannot retry",
+        "The lone database writer instance"
+      ],
+      "correct": 1,
+      "explanation": "Checkpointing allows the workload to resume after interruptions rather than losing all progress."
+    },
+    {
+      "stage": "check",
+      "question": "What is the key obligation of a Savings Plan?",
+      "options": [
+        "Using a fixed instance for all jobs",
+        "Accepting all unused Spot capacity",
+        "A predictable hourly spend commitment",
+        "Running only at scheduled times"
+      ],
+      "correct": 2,
+      "explanation": "Savings Plans trade a commitment to eligible hourly usage spend for discounts."
+    },
+    {
+      "stage": "check",
+      "question": "Which observation should precede a compute commitment?",
+      "options": [
+        "Measure baseline usage and headroom",
+        "Buy additional zones without measurement",
+        "Ignore memory and burst performance",
+        "Commit to the maximum forecast first"
+      ],
+      "correct": 0,
+      "explanation": "Rightsizing and recurring baseline estimates prevent locking in usage that may not materialize."
+    },
+    {
+      "stage": "post",
+      "question": "Which pricing option can interrupt an instance?",
+      "options": [
+        "EC2 Spot Instances",
+        "A Compute Savings Plan",
+        "An AWS Budgets notification",
+        "An On-Demand Capacity Reservation"
+      ],
+      "correct": 0,
+      "explanation": "Spot capacity can be reclaimed, making graceful interruption handling necessary."
+    },
+    {
+      "stage": "post",
+      "question": "What is a likely consequence of migration after buying a commitment?",
+      "options": [
+        "Capacity automatically doubles for less",
+        "Every service becomes an eligible SKU",
+        "Eligible hourly usage may decline",
+        "A commitment expires on deployment"
+      ],
+      "correct": 2,
+      "explanation": "A shift in eligible demand can strand committed spend that was justified by an earlier workload."
+    }
+  ]
+}

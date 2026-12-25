@@ -1,0 +1,253 @@
+{
+  "id": "google-gai-l-diagnostic",
+  "version": 1,
+  "track": "google-gai-l",
+  "kind": "diagnostic",
+  "title": "Generative AI Leader Diagnostic",
+  "timeLimitMinutes": 20,
+  "questions": [
+    {
+      "id": "gai-l-diag-001",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Match business needs to supervised ML, unsupervised ML, reinforcement learning, or generative AI",
+      "type": "single",
+      "prompt": "A regional utility wants to predict next-month electricity demand in megawatts using five years of labeled hourly weather and consumption tables. Which machine learning paradigm is the strongest primary fit?",
+      "options": [
+        "Zero-shot image diffusion models",
+        "Unsupervised clustering over unformatted customer service audio recordings",
+        "Prompt chaining inside a general text chatbot with no historical training",
+        "Supervised ML trained on historical labeled tabular records"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Forecasting continuous numeric values from labeled historical tables is a classic supervised regression problem where tabular ML models outperform general-purpose generative text or image models on accuracy and cost.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-diag-002",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Evaluate data types, data quality dimensions, and foundation model limitations",
+      "type": "single",
+      "prompt": "An internal assistant confidently invents a nonexistent employee reimbursement rule from last month because its base weights predate the policy update. Which two foundation-model limits explain this behavior?",
+      "options": [
+        "Knowledge cutoff and hallucination without external evidence",
+        "Structured SQL schema locking and missing spreadsheet pivot tables",
+        "GPU overheating and network latency",
+        "Video frame-rate limits and compressed image resolution ceilings"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Base foundation models stop learning at their training knowledge cutoff and can generate plausible-sounding but false statements (hallucinations) unless grounded in current, verified enterprise policy documents.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-diag-003",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Differentiate foundation models, modalities, and the five-layer AI landscape",
+      "type": "single",
+      "prompt": "In Google Cloud's five-layer generative AI landscape, which layer provides managed model hosting, prompt tooling, evaluation pipelines, and RAG APIs for engineering teams building custom applications?",
+      "options": [
+        "The end-user office applications layer inside consumer email clients",
+        "The platforms layer represented by Gemini Enterprise Agent Platform",
+        "The raw hardware networking layer inside regional fiber optic cables",
+        "The physical infrastructure layer only"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The five-layer AI landscape separates infrastructure, models, platforms, agents, and applications. Gemini Enterprise Agent Platform sits at the platforms layer, providing managed tooling to build and govern custom AI apps.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits",
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "gai-l-diag-004",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Compare Google's foundation model families (Gemini, Gemma, Imagen, Veo) and Model Garden",
+      "type": "single",
+      "prompt": "A defense contractor requires a lightweight open-weight model that its team can fine-tune and deploy inside an isolated regional environment with full control over weights. Which Google model family fits best?",
+      "options": [
+        "Google Workspace Vids because it renders narrated executive slide decks",
+        "Veo for promotional video clips",
+        "Gemma for lightweight open-weight customization and isolated hosting",
+        "Imagen because it specializes in photorealistic product photography editing"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Gemma is Google's family of lightweight open-weight models designed for teams that need full weight control, local or isolated regional deployment, and domain-specific customization.",
+      "references": [
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "gai-l-diag-005",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Match scenarios to Google Workspace with Gemini, NotebookLM, Gemini Enterprise, pre-trained APIs, and Gemini Enterprise Agent Platform",
+      "type": "single",
+      "prompt": "An HR department wants employees to search across Google Drive, SharePoint, and ServiceNow with source permissions respected and run simple no-code agents without building custom software. Which offering fits best?",
+      "options": [
+        "Raw Cloud Storage archive buckets configured for cold compliance storage",
+        "Building a proprietary transformer model from internal email backups",
+        "Custom TPU training pipelines",
+        "Gemini Enterprise for ACL-aware enterprise search and no-code agents"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Gemini Enterprise provides turnkey multimodal enterprise search across SaaS connectors while preserving document access controls and enabling no-code agents without custom engineering.",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-diag-006",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Apply Google Cloud grounding offerings including Agent Search, RAG APIs, and Grounding with Google Search",
+      "type": "single",
+      "prompt": "A travel assistant needs to answer questions about live airport weather delays and breaking public airline advisories with verifiable web links. Which Google Cloud grounding offering matches this data tier?",
+      "options": [
+        "Grounding with Google Search for live public world data",
+        "Static internal HR handbook indexing inside a private intranet folder",
+        "Local CSV lookup tables uploaded manually at the start of each quarter",
+        "Offline fine-tuning once per year"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Live public web events belong to the world-data tier. Grounding with Google Search connects Gemini to current public web results and supplies verifiable citations.",
+      "references": [
+        "certifications/google/lessons/03-grounding-and-retrieval"
+      ]
+    },
+    {
+      "id": "gai-l-diag-007",
+      "domain": "improving-genai-output",
+      "objective": "Apply prompt patterns including zero-shot, few-shot, role prompting, chaining, chain-of-thought, and ReAct",
+      "type": "single",
+      "prompt": "A single long prompt attempts to extract contract clauses, check five compliance rules, and draft an executive summary at once, repeatedly skipping rules. Which prompting technique fixes this most reliably?",
+      "options": [
+        "Raising sampling temperature to 1.2",
+        "Prompt chaining across focused sequential extraction and review steps",
+        "Removing all formatting instructions so the model improvises freely",
+        "Compressing the entire multi-stage workflow into one vague sentence"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Prompt chaining breaks a complex multi-stage workflow into smaller sequential prompts where each step's verified output feeds the next stage, drastically reducing dropped instructions.",
+      "references": [
+        "certifications/google/lessons/02-prompts-and-context"
+      ]
+    },
+    {
+      "id": "gai-l-diag-008",
+      "domain": "improving-genai-output",
+      "objective": "Use grounding and RAG versus fine-tuning to improve factuality, freshness, and citations",
+      "type": "single",
+      "prompt": "A retailer changes product return rules every two weeks and requires its support bot to cite the exact current policy paragraph. Why is RAG preferred over fine-tuning alone?",
+      "options": [
+        "Fine-tuning deletes all token costs",
+        "Fine-tuning automatically indexes private Google Drive folders in real time",
+        "RAG retrieves live policy text at query time with direct source citations",
+        "RAG permanently rewrites base model weights every time a customer asks"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "RAG keeps facts external in an updatable store and injects current passages at query time with citations, avoiding expensive repeated fine-tuning cycles whenever policies change.",
+      "references": [
+        "certifications/google/lessons/03-grounding-and-retrieval"
+      ]
+    },
+    {
+      "id": "gai-l-diag-009",
+      "domain": "improving-genai-output",
+      "objective": "Design output evaluation metrics, drift monitoring, versioning, and human-in-the-loop review gates",
+      "type": "single",
+      "prompt": "A bank deploys a generative AI assistant to draft regulated loan underwriting memos with legally binding risk ratios. Which human-in-the-loop tier is required?",
+      "options": [
+        "Full auto-approval with zero review",
+        "Annual random sampling of three memos after loans have already closed",
+        "Removing all citations so underwriters read shorter narrative summaries",
+        "Mandatory human-in-the-loop approval by a qualified underwriter"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "High-consequence, regulated, or irreversible outputs require mandatory human-in-the-loop sign-off by an accountable domain expert before any downstream action is taken.",
+      "references": [
+        "certifications/google/lessons/04-output-evaluation-and-human-review"
+      ]
+    },
+    {
+      "id": "gai-l-diag-010",
+      "domain": "business-strategies-genai",
+      "objective": "Prioritize generative AI use cases by business impact, data readiness, feasibility, and risk",
+      "type": "single",
+      "prompt": "A leadership team evaluates four proposals. One has strong executive sponsorship, but its source documents are outdated, duplicated, and lack access permissions. What should the team do first?",
+      "options": [
+        "Remediate data hygiene, ownership, and access controls before building",
+        "Choose a larger frontier model so it guesses which policies are current",
+        "Launch immediately to all staff",
+        "Hide source links so employees cannot spot outdated policy excerpts"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Stale or ungoverned data causes hallucinated answers and security leaks in RAG systems. Data readiness and ACL hygiene must be fixed before funding the assistant build.",
+      "references": [
+        "certifications/google/lessons/31-use-case-and-workflow-prioritization"
+      ]
+    },
+    {
+      "id": "gai-l-diag-011",
+      "domain": "business-strategies-genai",
+      "objective": "Apply Google's Secure AI Framework (SAIF), IAM least privilege, privacy controls, and responsible AI principles",
+      "type": "single",
+      "prompt": "A healthcare analytics team must prepare patient notes for AI evaluation while retaining the ability for authorized compliance auditors to trace records back via a separately protected key. Which technique fits?",
+      "options": [
+        "Granting project-owner IAM roles to every analyst during the pilot phase",
+        "Pseudonymization with reversible tokens backed by a protected key",
+        "Irreversible anonymization that permanently destroys every possible linkage",
+        "Publishing raw patient names openly"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Pseudonymization replaces direct identifiers with reversible tokens whose mapping key is stored separately under strict IAM controls, whereas anonymization is irreversible.",
+      "references": [
+        "certifications/google/lessons/05-responsible-ai-and-data-governance"
+      ]
+    },
+    {
+      "id": "gai-l-diag-012",
+      "domain": "business-strategies-genai",
+      "objective": "Lead adoption, acceptable-use policies, role-based training, and shadow-AI mitigation",
+      "type": "single",
+      "prompt": "An enterprise discovers employees pasting sensitive customer notes into personal consumer chatbots because no approved tool is available. What is the strongest leadership action?",
+      "options": [
+        "Ask every business unit to train its own open-weight model from scratch",
+        "Disable all corporate email accounts",
+        "Provide sanctioned enterprise AI tools paired with clear acceptable-use rules",
+        "Ignore shadow AI because personal accounts enforce enterprise IAM policies"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Shadow AI emerges when employees lack safe, convenient enterprise tools. Providing approved Google Cloud tools alongside clear acceptable-use policies and role-based training eliminates the risk.",
+      "references": [
+        "certifications/google/lessons/32-adoption-and-change-management",
+        "certifications/google/lessons/33-business-value-and-success-metrics",
+        "certifications/google/lessons/34-leader-rollout-strategy-capstone"
+      ]
+    }
+  ]
+}

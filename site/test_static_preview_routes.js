@@ -76,6 +76,7 @@ function loadRouteRuntime(url, initialLinks = []) {
   }, { filename: 'header.js' });
   return {
     api: window.AIFSRouteLinks,
+    navigation: window.AIFSNavigation,
     click(link) {
       for (const listener of listeners.get('click') || []) listener({ target: link });
     },
@@ -173,4 +174,66 @@ test('all page links use clean production URLs and remain usable in static previ
   const link = testLink('project.html?id=dataset-split-auditor&stage=03-split-groups');
   production.mutate({ type: 'childList', addedNodes: [link] });
   assert.equal(link.value(), 'project?id=dataset-split-auditor&stage=03-split-groups');
+});
+
+test('the free credits link opens its generated page in a static preview and stays clean in production', () => {
+  const preview = loadRouteRuntime('http://127.0.0.1:8080/index.html');
+  const production = loadRouteRuntime('https://aiengineeringfromscratch.com/');
+  assert.equal(preview.api.adaptHref('/free-credits'), '/hubs/index/free-credits.html');
+  assert.equal(preview.api.adaptHref('/free-credits#program-aws-activate'), '/hubs/index/free-credits.html#program-aws-activate');
+  assert.equal(production.api.adaptHref('/free-credits'), '/free-credits');
+  const rootPreview = loadRouteRuntime('http://localhost:8000/site/index.html');
+  assert.equal(rootPreview.api.adaptHref('/free-credits#program-aws-activate'), '/site/hubs/index/free-credits.html#program-aws-activate');
+  const filePreview = loadRouteRuntime('file:///tmp/ai-engineering-from-scratch/site/catalog.html');
+  assert.equal(filePreview.api.adaptHref('/free-credits'), '/tmp/ai-engineering-from-scratch/site/hubs/index/free-credits.html');
+});
+
+function navigationKey(href) {
+  const target = href.charAt(0) === '#' ? `index.html${href}` : href;
+  const parsed = new URL(target, 'https://aiengineeringfromscratch.com/');
+  let file = parsed.pathname.split('/').pop() || 'index.html';
+  if (!file.includes('.')) file += '.html';
+  return file === 'index.html' ? file + parsed.hash : file;
+}
+
+function menuDestinations() {
+  const { SITE_HEADER } = require('./build-hubs');
+  const navs = fs.readdirSync(__dirname).filter(name => name.endsWith('.html')).map(name => fs.readFileSync(path.join(__dirname, name), 'utf8')).concat(SITE_HEADER)
+    .map(source => (source.match(/<nav class="header-nav"[^>]*>([\s\S]*?)<\/nav>/) || [])[1] || '');
+  const hrefs = navs.flatMap(nav => Array.from(nav.matchAll(/<a href="([^"]+)"/g), match => match[1])).filter(href => !/^https?:/.test(href) && href !== '/');
+  const ensured = Array.from(headerSource.matchAll(/ensureNavigationLink\(nav, '([^']+)'/g), match => match[1]);
+  return Array.from(new Set(hrefs.concat(ensured).map(navigationKey).concat('newsletter')));
+}
+
+test('the menu places every destination exactly once, in a group, with its own inline icon', () => {
+  const { navigation } = loadRouteRuntime('https://aiengineeringfromscratch.com/');
+  const order = Array.from(navigation.order);
+  assert.equal(new Set(order).size, order.length);
+  const fallback = navigation.iconHtml('not-a-destination');
+  for (const key of menuDestinations()) {
+    assert.equal(order.filter(item => item === key).length, 1, key);
+    const icon = navigation.iconHtml(key);
+    assert.match(icon, /^<svg class="header-nav-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1\.25"[^>]* aria-hidden="true" focusable="false"><path d="[^"]+"\/><\/svg>$/, key);
+    assert.notEqual(icon, fallback, key);
+  }
+  assert.deepEqual(Array.from(navigation.groups, group => group.label), ['Learn', 'Reference', 'Yours', '']);
+  assert.equal(navigation.groups[navigation.groupIndex('free-credits.html')].keys[0], 'free-credits.html');
+  assert.doesNotMatch(headerSource, /<img|\.woff|icon-font|https:\/\/[^'"]*\.svg/);
+});
+
+test('the menu opens with a short animation only for pointer clicks and honours reduced motion', () => {
+  assert.match(headerSource, /toggle\.addEventListener\('click', function \(event\) \{ setOpen\(!open, false, event\.detail > 0\); \}\)/);
+  assert.match(headerSource, /nav\.classList\.toggle\('header-nav-animate', open && !!animate\)/);
+  const styles = fs.readFileSync(path.join(__dirname, 'style.css'), 'utf8');
+  assert.doesNotMatch(styles, /transition:\s*all/);
+  const animation = styles.match(/\.header-nav\.header-nav-animate \{\n  animation: header-nav-in (\d+)ms var\(--ease-out\);\n  transform-origin: top right;\n\}/);
+  assert.ok(animation && Number(animation[1]) <= 200);
+  assert.match(styles, /@keyframes header-nav-in \{\n  from \{\n    opacity: 0;\n    transform: scale\(0\.97\);/);
+  const reduced = styles.lastIndexOf('@media (prefers-reduced-motion: reduce) {\n  .header-nav.header-nav-animate {\n    animation: none;');
+  assert.ok(reduced > styles.indexOf(animation[0]));
+  assert.match(styles, /\.header-nav a \{\n  transition: transform var\(--motion-press\) var\(--ease-out\)/);
+  assert.match(styles, /\.header-nav a:active \{\n  transform: scale\(0\.97\);/);
+  assert.match(styles, /\.header-nav a,\n\.header-nav \.header-github \{[^}]*min-height: 44px;/);
+  assert.doesNotMatch(styles, /^\.header-nav a:hover/m);
+  assert.match(styles, /@media \(hover: hover\) and \(pointer: fine\) \{\n  \.header-nav a:hover \{\n    background: var\(--blueprint-tint\);/);
 });

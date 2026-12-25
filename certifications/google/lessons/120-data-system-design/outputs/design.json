@@ -1,0 +1,23 @@
+{
+  "allowed_regions": [
+    "eu"
+  ],
+  "datasets": {
+    "raw": "eu",
+    "curated": "eu"
+  },
+  "grants": {
+    "reader": [
+      "curated.read"
+    ],
+    "writer": [
+      "raw.read",
+      "curated.write"
+    ]
+  },
+  "rpo": 15,
+  "rto": 60,
+  "loss": 8,
+  "recovery": 41,
+  "environment_isolated": true
+}

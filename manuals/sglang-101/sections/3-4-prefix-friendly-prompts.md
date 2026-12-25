@@ -6,6 +6,8 @@ A team runs DeepSeek-V4 for long agent sessions on eight GPUs, with hierarchical
 
 When you finish this section, you can predict which prompts hit the prefix cache before you send them. You can also prove the hit rate with `cached_tokens`, the scheduler log, and `/metrics`.
 
+**Measured on SGLang 0.5.22.** The logs and numbers in this section come from our runs on SGLang 0.5.22. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+
 ## The experiment: one identifier, three places
 
 The capture kit sends one 2,999-token system prompt and one short question, five times in each of three forms. The server runs with `--enable-cache-report`, so each response reports its cached tokens to the client. The kit sends two warm-up requests first.
@@ -101,4 +103,4 @@ The lessons on [prompt caching](phases/11-llm-engineering/15-prompt-caching) and
 - Check routing when the prompt is stable and the hit rate is still low.
 ```
 
-Sources: python/sglang/srt/mem_cache/radix_cache.py (RadixKey, match_prefix), python/sglang/srt/managers/schedule_batch.py (_compute_max_prefix_len), python/sglang/srt/arg_groups/fields/serving.py (enable_cache_report), python/sglang/srt/entrypoints/openai/serving_chat.py at v0.5.22, capture/out/cache-experiment.txt, capture/out/server-default.log, capture/out/generate.txt, capture/out/metrics.txt, capture/out/no-radix-cache-metrics.txt, issue #35129, the Jarvislabs report of 2026-08-26.
+Sources: python/sglang/srt/mem_cache/radix_cache.py (RadixKey, match_prefix), python/sglang/srt/managers/schedule_batch.py (_compute_max_prefix_len), python/sglang/srt/arg_groups/fields/serving.py (enable_cache_report), python/sglang/srt/entrypoints/openai/serving_chat.py at v1.0.0, capture/out/cache-experiment.txt, capture/out/server-default.log, capture/out/generate.txt, capture/out/metrics.txt, capture/out/no-radix-cache-metrics.txt, issue #35129, the Jarvislabs report of 2026-08-26; capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

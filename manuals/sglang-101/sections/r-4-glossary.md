@@ -38,8 +38,8 @@ Every term is defined once, in the section the last column names. The meanings c
 | L1, L2, L3 | The HiCache tiers: the GPU pool, a pool in pinned host memory, and an optional shared storage backend | [3.5](#s-eviction-policies-and-hicache) |
 | Logprob | The log probability of a token under the distribution the server sampled from | [4.6](#s-deterministic-inference-and-logprobs) |
 | Mamba layer | A state-space or linear-attention layer that keeps one fixed-size state per sequence | [3.6](#s-hybrid-models-and-the-cache) |
-| Match rate | The characters of a new request that match the gateway tree, divided by the request length | [6.4](#s-sgl-model-gateway) |
-| Memory release | `POST /release_memory_occupation` frees GPU memory by tag, and `POST /resume_memory_occupation` gives it back | [7.2](#s-sglang-as-an-rl-rollout-engine) |
+| Match rate | In the 0.5.22 gateway, the characters of a new request that match its tree, divided by the request length. `sgl-router` matches tokens instead | [6.4](#s-sgl-model-gateway) |
+| Memory release | `POST /release_memory_occupation` frees GPU memory by tag, and `POST /resume_memory_occupation` gives it back. At 1.0 both need the admin key | [7.2](#s-sglang-as-an-rl-rollout-engine) |
 | Model world | The set of GPUs that together hold one copy of the model | [6.1](#s-tp-size-dp-size-and-attn-dp-size) |
 | Multi-head latent attention (MLA) | DeepSeek attention, which stores one compressed latent per token in place of keys and values per head | [3.1](#s-kv-bytes-per-token-and-the-kv-pool) |
 | Native API | The SGLang endpoints, mainly `POST /generate` | [2.5](#s-streaming-stop-strings-and-the-openai-api) |
@@ -48,7 +48,7 @@ Every term is defined once, in the section the last column names. The meanings c
 | Online quantization | SGLang converts full-precision weights at load time | [4.3](#s-quantization) |
 | OpenAI API | The `/v1/chat/completions`, `/v1/completions`, and `/v1/models` endpoints in the OpenAI format | [2.5](#s-streaming-stop-strings-and-the-openai-api) |
 | Overlap scheduling | Running the CPU work for one batch at the same time as the GPU work of another batch | [2.4](#s-the-overlap-scheduler) |
-| Pause and resume | `POST /pause_generation` with a mode, whose default `abort` ends every running request | [7.2](#s-sglang-as-an-rl-rollout-engine) |
+| Pause and resume | `POST /pause_generation` with a mode, whose default `abort` ends every running request. At 1.0 it needs the admin key | [7.2](#s-sglang-as-an-rl-rollout-engine) |
 | Peak concurrent requests | The largest count of requests active at any point inside one second of a benchmark run | [5.1](#s-sglang-benchmark-serving) |
 | Pipeline parallelism (PP) | Whole layers go to different GPUs in order, and `--pp-size` sets the number of stages | [6.1](#s-tp-size-dp-size-and-attn-dp-size) |
 | Prefill | The forward pass over the whole prompt, which computes its keys and values and the first output token | [1.3](#s-what-the-server-does-with-your-request) |
@@ -72,6 +72,6 @@ Every term is defined once, in the section the last column names. The meanings c
 | Two-batch overlap (TBO) | The scheduler cuts a batch into two micro-batches, so one runs attention while the other waits on communication | [6.2](#s-moe-serving-deepep-and-eplb) |
 | Verify pass | One forward of the target model over all proposed tokens, which accepts the longest matching prefix and adds one token | [4.4](#s-speculative-decoding) |
 | Weight quantization | Storing the model weights in fewer bits, such as FP8, FP4, or INT4 | [4.3](#s-quantization) |
-| Weight-update session | `begin_weight_update`, one or more `update_weights_from_*` calls, then `end_weight_update` | [7.2](#s-sglang-as-an-rl-rollout-engine) |
+| Weight-update session | `begin_weight_update`, one or more `update_weights_from_*` calls, then `end_weight_update`, all behind the admin key at 1.0 | [7.2](#s-sglang-as-an-rl-rollout-engine) |
 
 Sources: the term definitions in every file under sections/; front.md.

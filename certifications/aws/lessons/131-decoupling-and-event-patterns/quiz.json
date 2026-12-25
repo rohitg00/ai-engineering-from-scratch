@@ -1,0 +1,79 @@
+{
+  "lesson": "131-decoupling-and-event-patterns",
+  "title": "Decouple Components with Queues, Topics, and Events",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A chat API waits on embedding, retrieval, generation, and a grounding scorer in sequence. What is the main risk?",
+      "options": [
+        "Chunks arrive out of order at the queue",
+        "The event bus rejects unmatched patterns",
+        "A slow grounding scorer slows every answer",
+        "The topic drops copies for new subscribers"
+      ],
+      "correct": 2,
+      "explanation": "Every synchronous hop is on the user's path, so the slowest downstream step sets chat latency even when the answer is already generated."
+    },
+    {
+      "stage": "check",
+      "question": "A grounding scorer, an analytics writer, and a feedback collector must each process every RAG answer at their own pace. Which integration fits?",
+      "options": [
+        "One SQS standard queue shared by all three",
+        "One EventBridge rule targeting only the scorer",
+        "A synchronous call to each consumer in turn",
+        "An SNS topic with one SQS queue per consumer"
+      ],
+      "correct": 3,
+      "explanation": "SNS delivers a copy to each subscriber, and a queue per consumer buffers and retries independently."
+    },
+    {
+      "stage": "check",
+      "question": "Only answers with a low retrieval score should reach a human review function. What avoids invoking it for every answer?",
+      "options": [
+        "A larger timeout on the review function",
+        "An SQS FIFO queue with one message group",
+        "An EventBridge rule with a content pattern",
+        "An SNS topic with no subscription filter"
+      ],
+      "correct": 2,
+      "explanation": "EventBridge rules match event content and route only matching events to the target."
+    },
+    {
+      "stage": "check",
+      "question": "Edits to the same source document must be re-embedded in order by one worker. Which choice fits?",
+      "options": [
+        "SQS FIFO queue using the document as group",
+        "SQS standard queue with a batch size of 1",
+        "EventBridge rule on a schedule each minute",
+        "SNS standard topic with an email target"
+      ],
+      "correct": 0,
+      "explanation": "FIFO queues preserve order within a message group, so using the document ID as the group ID keeps its edits ordered."
+    },
+    {
+      "stage": "post",
+      "question": "A chat path is sync, async, sync. How many components does the user wait on in the lesson's model?",
+      "options": [
+        "No component",
+        "One component",
+        "Two components",
+        "Three components"
+      ],
+      "correct": 1,
+      "explanation": "The caller waits on hops up to the first asynchronous boundary, which is after the first hop."
+    },
+    {
+      "stage": "post",
+      "question": "A bulk upload of 5,000 manuals now lands in an SQS queue in front of the embedding worker. What new responsibility appears?",
+      "options": [
+        "Workers must tolerate duplicate chunk messages",
+        "The API must return every embedding inline",
+        "The topic must order chunks for each user",
+        "The queue must keep a synchronous connection"
+      ],
+      "correct": 0,
+      "explanation": "Standard queues deliver at least once, so the embedding worker must make processing safe to repeat, for example by keying writes on the chunk ID."
+    }
+  ]
+}

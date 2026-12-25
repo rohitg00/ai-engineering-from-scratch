@@ -1,0 +1,78 @@
+{
+  "lesson": "208-data-protection-and-key-operations",
+  "title": "Data protection and key operations",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A recovery role sees an encrypted embedding object's metadata but cannot read its contents. What else is needed?",
+      "options": [
+        "Permission for the applicable KMS operation",
+        "A higher per-bucket request quota",
+        "A longer CloudFront cache TTL",
+        "Permission to create a VPC endpoint"
+      ],
+      "correct": 0,
+      "explanation": "Resource access and key access are separate gates for many encrypted workflows."
+    },
+    {
+      "stage": "check",
+      "question": "Which control protects traffic on a hop?",
+      "options": [
+        "An EBS snapshot copy rule",
+        "TLS for that connection",
+        "S3 object lifecycle transitions",
+        "CloudWatch logs retention"
+      ],
+      "correct": 1,
+      "explanation": "Encryption at rest does not secure packets on a network connection."
+    },
+    {
+      "stage": "check",
+      "question": "What keeps a private S3 REST origin accessible through CloudFront?",
+      "options": [
+        "A routing policy on a private zone",
+        "Public reads for every bucket object",
+        "OAC with a scoped bucket policy",
+        "A global security group ingress rule"
+      ],
+      "correct": 2,
+      "explanation": "CloudFront can authenticate origin requests without allowing direct public reads."
+    },
+    {
+      "stage": "check",
+      "question": "A secret rotates but requests keep using its old value. What should you check?",
+      "options": [
+        "The hosted zone delegation set",
+        "The subnet's default route",
+        "The archive vault retention period",
+        "Client cache refresh behavior"
+      ],
+      "correct": 3,
+      "explanation": "Rotation updates source material; consumers still have to fetch and use the new version."
+    },
+    {
+      "stage": "post",
+      "question": "Which evidence distinguishes key state from authorization failure?",
+      "options": [
+        "Inspect whether the key is enabled",
+        "Count the number of KMS aliases",
+        "Read the resource description field",
+        "Measure DNS propagation time"
+      ],
+      "correct": 0,
+      "explanation": "An authorized operation can fail when a key is disabled; state and policies need separate checks."
+    },
+    {
+      "stage": "post",
+      "question": "For cross-account decrypt in this model, what must agree?",
+      "options": [
+        "Both accounts' billing alerts",
+        "Caller IAM and owning key policy",
+        "An instance profile and a public subnet",
+        "CloudWatch and CloudTrail retention"
+      ],
+      "correct": 1,
+      "explanation": "Key ownership and caller permissions need to line up; granting only one side is insufficient."
+    }
+  ]
+}

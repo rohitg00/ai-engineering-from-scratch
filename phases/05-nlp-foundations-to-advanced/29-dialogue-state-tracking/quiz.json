@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does dialogue state tracking maintain across turns?",
       "options": [
-        "A free-text history only",
-        "A POS-tagged transcript",
-        "An embedding of the conversation",
-        "A slot-value dictionary representing the user's current goal, updated after every turn"
+        "A free-text history only, kept as one growing prompt string",
+        "A POS-tagged transcript of each user and system utterance",
+        "An embedding of the whole conversation, refreshed on each turn",
+        "A slot-value dictionary of the user's goal, updated each turn"
       ],
       "correct": 3,
       "explanation": "DST keeps a structured slot-value map that the backend can act on."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What does Joint Goal Accuracy (JGA) measure?",
       "options": [
-        "Fraction of turns where every slot is exactly correct (all-or-nothing)",
-        "Cosine similarity",
-        "Latency per turn",
-        "Average slot accuracy"
+        "Fraction of turns with every slot exactly correct",
+        "Cosine similarity of predicted and gold state vectors",
+        "Latency per turn, from user input to state output",
+        "Average slot accuracy over all slots across all turns"
       ],
       "correct": 0,
       "explanation": "JGA is the strict per-turn match across all slots; per-slot accuracy is more lenient."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why does regenerating the whole state from history each turn handle user corrections naturally?",
       "options": [
-        "It uses fewer tokens",
-        "It runs on GPU",
-        "It avoids embeddings",
-        "Reading the full history lets the model re-derive the final state including 'actually...' corrections without explicit rollback logic"
+        "It uses fewer tokens, since earlier turns are compressed into slot values",
+        "It runs on GPU, so corrections are applied in parallel across all turns",
+        "It avoids embeddings, so no stale vector can keep an old slot value alive",
+        "The model re-reads the history, so 'actually...' fixes need no rollback"
       ],
       "correct": 3,
       "explanation": "Full-history regeneration absorbs corrections by recomputing the final state from the entire conversation."
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "Which 2026 pattern gives a guaranteed-valid slot dict in 5 lines of code?",
       "options": [
-        "Hand-written regex",
-        "LLM + Instructor + Pydantic schema with constrained or validated output",
-        "TF-IDF classifier",
-        "BM25 retrieval"
+        "BM25 retrieval",
+        "Hand-written regex over every possible slot value phrasing",
+        "LLM + Instructor + Pydantic schema with validated output",
+        "A TF-IDF classifier that predicts one label per slot value"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Pydantic schema + Instructor validates the LLM's state output against the slot ontology automatically."
     },
     {
       "stage": "check",
       "question": "Why version your DST schema?",
       "options": [
-        "Adding new slots post-hoc invalidates older training data and breaks longitudinal evaluation",
-        "Reduce token count",
-        "Required by JSON",
-        "Speed gains"
+        "New slots invalidate older training data and past evaluations",
+        "Reduce token count by pruning unused slot names from the prompt",
+        "Required by JSON, which rejects schemas without a version key",
+        "Speed gains, since versioned schemas are cached by the model"
       ],
       "correct": 0,
       "explanation": "Unversioned schema changes silently break training data alignment and eval comparability."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why must DST for compliance-sensitive domains include a rule-based check alongside LLM extraction?",
       "options": [
-        "LLMs are slower",
-        "Rules avoid embeddings",
-        "LLM-only DST can mis-extract destructive parameters (amount, account, date); a rules layer enforces deterministic constraints",
-        "Rules are multilingual"
+        "LLMs are slower, so rules finish the extraction for every request instead",
+        "Rules avoid embeddings, which compliance auditors do not accept as evidence",
+        "LLM-only DST can mis-extract amounts or accounts; rules enforce hard limits",
+        "Rules are multilingual, covering languages the LLM did not see in training"
       ],
       "correct": 2,
       "explanation": "Compliance domains require deterministic enforcement; rules catch slot errors that LLMs introduce."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "What is the cost concern with regenerating state on every turn via LLM?",
       "options": [
-        "Embedding drift",
-        "More embeddings",
-        "Re-reading the full history each turn yields O(n^2) total token usage; cap or summarize older turns",
-        "Cosine costs"
+        "Embedding drift that grows as the history gets longer each turn",
+        "More embeddings stored for each turn of the conversation history",
+        "Re-reading the whole history each turn costs O(n^2) tokens in total",
+        "Cosine costs that rise with the number of slots tracked per turn"
       ],
       "correct": 2,
       "explanation": "Full-history regeneration is quadratic in turns; cap history or use rolling summaries."
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "Why are explicit confirmation flows required before destructive backend actions?",
       "options": [
-        "Confirmation increases JGA",
-        "Even good DST has nonzero slot-error rates; a deterministic confirmation prevents wrong-account or wrong-amount actions",
-        "Required by tokenizers",
-        "Latency"
+        "Confirmation raises JGA by adding extra slot examples to score",
+        "Even good DST makes slot errors, and a confirmation step catches them",
+        "Required by tokenizers, which cannot split destructive action names",
+        "Latency: an extra confirmation turn shortens the response time"
       ],
       "correct": 1,
       "explanation": "Destructive actions need user confirmation because DST is never error-free."

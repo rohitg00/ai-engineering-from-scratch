@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What is a 1D convolutional filter of width 3 over word embeddings effectively learning?",
       "options": [
-        "A learnable bigram detector",
+        "A learnable bigram (n-gram) detector",
         "A learnable trigram (n-gram) detector",
-        "A position embedding",
-        "A unigram count"
+        "A learned position embedding table",
+        "A raw unigram count for each word"
       ],
       "correct": 1,
       "explanation": "A width-3 filter spans three consecutive tokens, acting as a learnable trigram detector."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why does an LSTM use a cell state with mostly additive interactions?",
       "options": [
-        "Faster softmax",
-        "To avoid matrix inversion",
-        "Additive flow lets gradients propagate through long sequences without vanishing or exploding",
-        "It saves memory"
+        "It gives a faster softmax by reusing the cell state as logits",
+        "To avoid the matrix inversion needed in each gate's update rule",
+        "Additive updates keep gradients from vanishing over long sequences",
+        "It saves memory by discarding earlier hidden states during the pass"
       ],
       "correct": 2,
       "explanation": "The cell-state highway keeps gradients stable across hundreds of steps, fixing vanishing-gradient issues."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why does TextCNN use global max-pooling after the convolutional layer?",
       "options": [
-        "To reduce vocabulary",
-        "Max-pool gives a fixed-size, position-invariant representation by selecting the strongest activation per filter",
-        "To enable backpropagation",
-        "To remove embeddings"
+        "To reduce the vocabulary size by pooling rare words into one embedding",
+        "It gives a fixed-size, position-invariant vector from each filter's peak",
+        "To enable backpropagation through the convolution, which has no gradient",
+        "To remove the embedding layer's weights from the model after convolution"
       ],
       "correct": 1,
       "explanation": "Global max-pool produces a fixed-size feature vector regardless of input length, with position invariance."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is the main advantage of a bidirectional RNN over a one-way RNN for sequence labeling?",
       "options": [
-        "Cheaper memory",
-        "Avoids embeddings",
-        "Each token's representation sees both left and right context, which is essential for tagging",
-        "Faster training"
+        "Cheaper memory, since both directions share a hidden state",
+        "Avoids the embedding layer by reading raw characters directly",
+        "Each token's representation sees both left and right context",
+        "Faster training, because it needs half as many epochs to converge"
       ],
       "correct": 2,
       "explanation": "Bidirectional networks concatenate forward + backward hidden states so labels can use full context."
@@ -54,22 +54,22 @@
       "stage": "check",
       "question": "Why does max-pooling over an LSTM's outputs often beat using just the last hidden state for classification?",
       "options": [
-        "Max-pool removes capitalization",
-        "Last-state pool ignores padding",
-        "Max-pool is differentiable; last-state is not",
-        "Information at the end of a long sequence tends to dominate the last state, hiding earlier evidence"
+        "The last state is reset to zero at every new sentence start",
+        "Max-pool removes capitalization effects from the outputs",
+        "The last state is dominated by the end of the sequence",
+        "Max-pool is differentiable while the last state is not"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Max-pool aggregates strongest signal across positions; last-state can lose earlier evidence."
     },
     {
       "stage": "post",
       "question": "Which limitation of LSTM/RNN encoder-decoders motivated attention?",
       "options": [
-        "They require subword tokenizers",
-        "The decoder sees only a fixed-size encoder state, losing detail on long inputs; recurrence also serializes training",
-        "They cannot embed tokens",
-        "They cannot use embeddings"
+        "They require subword tokenizers that fail on long input sentences",
+        "The decoder sees one fixed-size encoder state, losing long-input detail",
+        "They cannot embed tokens longer than a fixed number of characters",
+        "They cannot take pretrained embeddings in the decoder half of the model"
       ],
       "correct": 1,
       "explanation": "Fixed-size summarization plus serial training were two failures attention removed."
@@ -78,22 +78,22 @@
       "stage": "post",
       "question": "When does a TextCNN or BiLSTM still beat a transformer in 2026?",
       "options": [
-        "Whenever the dataset is multilingual",
-        "Edge / on-device, streaming token-by-token inputs, or tiny-data baselines",
-        "When latency requirements are extremely loose",
-        "On image inputs"
+        "Whenever the dataset is multilingual, since filters share weights",
+        "On image inputs, where convolutional filters are the standard fit",
+        "When latency requirements are extremely loose and compute is cheap",
+        "On-device use, streaming token-by-token input, or tiny-data baselines"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Small architectures still win on edge inference, streaming inputs, and rapid baselines."
     },
     {
       "stage": "post",
       "question": "What is the vanishing gradient problem in plain RNNs?",
       "options": [
-        "Inputs become zero",
-        "Repeated multiplication by recurrent weights smaller than 1 makes gradients toward early steps shrink toward zero",
-        "Loss becomes negative",
-        "Embedding matrix becomes singular"
+        "Inputs become zero after the embedding layer normalizes them",
+        "Recurrent weights below 1 shrink gradients toward early steps",
+        "Loss becomes negative once the predictions overshoot the labels",
+        "The embedding matrix becomes singular after many large updates"
       ],
       "correct": 1,
       "explanation": "Long-product gradients vanish (or explode) without gating; this is why LSTMs and GRUs exist."

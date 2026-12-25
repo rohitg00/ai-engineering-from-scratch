@@ -8,7 +8,7 @@ The repo is a curriculum, not a SaaS app. The lessons are the product. Every rul
 
 ## Philosophy
 
-542 lessons. 20 phases. Every algorithm built from raw math before a single framework gets imported. You write backprop, the tokenizer, the attention mechanism, and the agent loop by hand in Python, TypeScript, Rust, or Julia. Then you run the same operation through the production library so the framework stops being a black box. The "Build It / Use It" split is the spine. Each lesson ships a reusable artifact you can plug into your daily workflow.
+542 lessons. 20 phases. Every algorithm built from raw math before a single framework gets imported. You write backprop, the tokenizer, the attention mechanism, and the agent loop by hand in Python, TypeScript, Rust, Julia, or Go. Then you run the same operation through the production library so the framework stops being a black box. The "Build It / Use It" split is the spine. Each lesson ships a reusable artifact you can plug into your daily workflow.
 
 ---
 
@@ -111,7 +111,9 @@ The `**Languages:**` field must match the languages with a `main.*` file in `cod
 
 Exactly 6 questions: 1 pre + 3 check + 2 post. `correct` is zero-indexed. The site renderer only understands this shape — legacy `q/choices/answer` schemas crash silently.
 
-Keep the distractors comparable in length to the correct option. When the correct answer is the longest by a wide margin, a reader can guess it without knowing the material. `scripts/check_quiz_bias.py --check` gates this, and `scripts/debias_quizzes.py` spreads the correct option across positions.
+Keep the distractors comparable in length to the correct option, or a reader can guess the answer without knowing the material. `python3 scripts/check_quiz_bias.py --check` flags a question when its correct option is strictly the longest and beats the next-longest option by at least max(10 characters, 20%). Length is the visible text: code ticks and Markdown emphasis are stripped, whitespace is collapsed, and Unicode characters are counted. Ties never flag. A question whose options are all code, numbers, or formulas is exempt. Empty, duplicate, or out-of-range options fail the check.
+
+Questions that predate the gate are listed in `scripts/quiz_bias_baseline.json`, keyed by quiz path and a hash of the question text. A new or reworded question must pass. When you fix a listed question, the check fails until you run `python3 scripts/check_quiz_bias.py --update-baseline`, which only removes entries. To fix flagged questions in bulk, `python3 scripts/rebalance_quiz_lengths.py export --out-dir <dir>` writes them as JSONL per phase, and `python3 scripts/rebalance_quiz_lengths.py apply --phase <phase> <file>` validates the reviewed rewrite and writes it back. Shorten the correct option first, then give the distractors specific, wrong content of similar length. Change option text before you run `python3 scripts/debias_quizzes.py`, which spreads the correct option across positions and reshuffles any question whose options changed.
 
 ### Claude certification contract
 
@@ -198,6 +200,14 @@ website and is intentionally outside the book-generation pipeline.
 It remains English-only and is intentionally outside the machine-translation
 pipeline as well.
 
+For Google Cloud certification preparation, follow
+`skills/google-certification/SKILL.md`. Teach published tracks from their
+route manifests, and point learners to official sources for planned tracks.
+
+For AWS certification preparation, follow `skills/aws-certification/SKILL.md`.
+Use the offline shared core and published routes only; refer to official AWS
+guides for planned tracks.
+
 ### Interview practice learner mode
 
 When a user asks for a mock interview, an interview question, an incident
@@ -241,6 +251,7 @@ python3 scripts/check_readme_counts.py        # advisory — CI fixes on merge
 node --test site/test_manuals.js && node scripts/audit_manuals.js   # when manuals/ changes
 node site/build-cheatsheets.js --check && node site/build-cheatsheets.js --check-quality   # when cheatsheets/ or lessons change
 node site/build.js && node --test site/test_*.js   # when site/ changes; then git checkout -- site/data.js
+CHROME_PATH=<chrome> NODE_PATH=<dir with puppeteer-core>/node_modules node scripts/audit_lesson_figures.js   # when site/figures*.js or site/lesson-figures.js changes; must print TOTAL 0
 
 # For each lesson touched:
 cd phases/NN-phase/MM-lesson/code

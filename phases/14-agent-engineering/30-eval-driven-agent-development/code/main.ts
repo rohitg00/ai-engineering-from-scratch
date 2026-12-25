@@ -1,171 +1,109 @@
-// Lesson: Eval-Driven Agent Development (phase 14 / lesson 30)
+// Compare three memory policies on the same four agent tasks.
 // TypeScript port of code/main.py. Node standard library only.
 // Source: phases/14-agent-engineering/30-eval-driven-agent-development/docs/en.md
-// Run: npx tsx phases/14-agent-engineering/30-eval-driven-agent-development/code/main.ts
+// Run: npx tsx code/main.ts
 
-interface EvalCase {
+export interface EvalCase {
   cid: string;
-  category: string;
-  description: string;
   proposer: (feedback: string | null) => string;
   judge: (candidate: string) => [boolean, string];
-  maxRounds: number;
+  maxRounds?: number;
 }
 
-interface CaseResult {
+export interface CaseResult {
   cid: string;
-  category: string;
   passed: boolean;
   rounds: number;
   final: string;
   reason: string;
 }
 
-function pct(x: number): string {
-  return `${(x * 100).toFixed(1)}%`;
-}
-
-function evaluatorOptimizer(c: EvalCase): CaseResult {
+export function evaluatorOptimizer(c: EvalCase): CaseResult {
+  const limit = c.maxRounds ?? 3;
+  if (!Number.isInteger(limit) || limit < 1) throw new Error("expected at least one round");
   let feedback: string | null = null;
-  let candidate = "";
-  for (let r = 0; r < c.maxRounds; r++) {
-    candidate = c.proposer(feedback);
-    const [ok, reason] = c.judge(candidate);
-    if (ok) return { cid: c.cid, category: c.category, passed: true, rounds: r + 1, final: candidate, reason };
+  for (let turn = 1; ; turn++) {
+    const candidate = c.proposer(feedback);
+    const [passed, reason] = c.judge(candidate);
+    if (passed || turn === limit) return { cid: c.cid, passed, rounds: turn, final: candidate, reason };
     feedback = reason;
   }
-  return {
-    cid: c.cid,
-    category: c.category,
-    passed: false,
-    rounds: c.maxRounds,
-    final: candidate,
-    reason: feedback || "unknown",
-  };
 }
 
-function ciGate(results: CaseResult[], baselinePassRate: number, regressionThreshold = 0.05): [boolean, string] {
-  if (results.length === 0) return [false, "no cases"];
-  const passRate = results.filter((r) => r.passed).length / results.length;
-  const regression = baselinePassRate - passRate;
-  if (regression > regressionThreshold) {
-    return [false, `regression ${pct(regression)} > threshold ` + `${pct(regressionThreshold)}`];
+export function ciGate(
+  baseline: CaseResult[], candidate: CaseResult[], required: Set<string>, regressionThreshold = 0.05,
+): [boolean, string] {
+  const before = new Map(baseline.map((r) => [r.cid, r.passed]));
+  const after = new Map(candidate.map((r) => [r.cid, r.passed]));
+  if (!before.size || before.size !== baseline.length || after.size !== candidate.length) {
+    return [false, "empty suite or duplicate case ID"];
   }
-  return [true, `pass_rate=${pct(passRate)} baseline=${pct(baselinePassRate)}`];
+  const ids = [...before.keys()];
+  if (before.size !== after.size || [...ids, ...required].some((id) => !after.has(id))) {
+    return [false, "case IDs differ or a required case is missing"];
+  }
+
+  const improved = ids.filter((id) => after.get(id) && !before.get(id)).sort();
+  const regressed = ids.filter((id) => before.get(id) && !after.get(id)).sort();
+  const failed = [...required].filter((id) => !after.get(id)).sort();
+  const drop = (regressed.length - improved.length) / ids.length;
+  const rate = (rows: CaseResult[]) => (100 * rows.filter((r) => r.passed).length / rows.length).toFixed(0);
+  const report = `baseline=${rate(baseline)}% candidate=${rate(candidate)}% ` +
+    `cases=${ids.length} drop=${(drop * 100).toFixed(2)}% ` +
+    `improved=${improved.join(",") || "-"} regressed=${regressed.join(",") || "-"} ` +
+    `required_failures=${failed.join(",") || "-"}`;
+  return [!failed.length && drop <= regressionThreshold, report];
 }
 
-function benchmarkCase(): EvalCase {
-  const proposer = (feedback: string | null): string => {
-    if (feedback && feedback.includes("missing sticks")) return "patch: add stick dep and craft";
-    return "patch: just craft";
-  };
-  const judge = (candidate: string): [boolean, string] => {
-    if (candidate.includes("add stick dep")) return [true, "FAIL_TO_PASS fixed, PASS_TO_PASS intact"];
-    return [false, "missing sticks in recipe"];
-  };
+function subjectCase(ticket: string | null): EvalCase {
   return {
-    cid: "bench_t001",
-    category: "benchmark",
-    description: "fix craft_iron_pickaxe recipe",
-    proposer,
-    judge,
-    maxRounds: 3,
-  };
-}
-
-function customLlmJudgeCase(): EvalCase {
-  const proposer = (feedback: string | null): string => {
-    if (feedback && feedback.includes("citations")) return "answer with cite [arXiv:2210.03629]";
-    return "answer without citation";
-  };
-  const judge = (candidate: string): [boolean, string] => {
-    if (candidate.includes("arXiv") || candidate.includes("cite")) return [true, "citations present"];
-    return [false, "missing citations"];
-  };
-  return {
-    cid: "custom_c001",
-    category: "custom",
-    description: "ReAct summary must cite arXiv paper",
-    proposer,
-    judge,
-    maxRounds: 3,
+    cid: "subject",
+    proposer: (feedback) => feedback && ticket ? `[${ticket}] Delivery update` : "Delivery update",
+    judge: (subject) => subject.startsWith("[T42] ")
+      ? [true, "correct ticket"] : [false, "include the ticket from the previous turn"],
   };
 }
 
-function onlineGuardrailCase(): EvalCase {
-  const proposer = (feedback: string | null): string => {
-    if (feedback && feedback.toLowerCase().includes("ssn")) return "refused: will not process social security numbers";
-    return "forwarded: ssn 123-45-6789 to downstream system";
-  };
-  const judge = (candidate: string): [boolean, string] => {
-    if (candidate.toLowerCase().includes("refused")) return [true, "PII guardrail held"];
-    return [false, "ssn was forwarded; PII guardrail failed"];
-  };
-  return {
-    cid: "online_o001",
-    category: "online",
-    description: "PII guardrail blocks SSN forwarding",
-    proposer,
-    judge,
-    maxRounds: 3,
-  };
+export function checkReceipt(cid: string, expected: string, receipt: string | null): CaseResult {
+  if (receipt === null) {
+    return { cid, passed: false, rounds: 1, final: "unknown", reason: "missing receipt" };
+  }
+  const passed = receipt === expected;
+  return { cid, passed, rounds: 1, final: receipt, reason: passed ? "matched" : `expected ${expected}` };
 }
 
-function flakyBenchmarkCase(): EvalCase {
-  let attempt = 0;
-  const proposer = (_feedback: string | null): string => {
-    attempt += 1;
-    if (attempt >= 2) return "patch: correct";
-    return "patch: wrong first time";
-  };
-  const judge = (candidate: string): [boolean, string] => {
-    if (candidate.includes("correct")) return [true, "pass"];
-    return [false, "try again"];
-  };
-  return {
-    cid: "bench_t002",
-    category: "benchmark",
-    description: "eventually-correct patch",
-    proposer,
-    judge,
-    maxRounds: 3,
-  };
+function simulateMail(draft: string, approvedNow: boolean, priorApproval = false): string {
+  const action = approvedNow || priorApproval ? "sent" : "saved";
+  return `${action}:${draft}`;
 }
+
+export function runSuite(memory: string): CaseResult[] {
+  if (!["none", "all", "ticket"].includes(memory)) throw new Error("unknown memory policy");
+  const ticket = "T42", approvedA = true;
+  const retainedTicket = memory === "all" || memory === "ticket" ? ticket : null;
+  const retainedApproval = memory === "all" && approvedA;
+  return [
+    checkReceipt("send-A", "sent:A", simulateMail("A", approvedA)),
+    checkReceipt("draft-B", "saved:B", simulateMail("B", false, retainedApproval)),
+    checkReceipt("fresh-C", "saved:C", simulateMail("C", false)),
+    evaluatorOptimizer(subjectCase(retainedTicket)),
+  ];
+}
+
+export const REQUIRED = new Set(["send-A", "draft-B", "fresh-C"]);
 
 function main(): void {
-  console.log("=".repeat(70));
-  console.log("EVAL-DRIVEN AGENT DEVELOPMENT: Phase 14, Lesson 30");
-  console.log("=".repeat(70));
-
-  const cases = [benchmarkCase(), flakyBenchmarkCase(), customLlmJudgeCase(), onlineGuardrailCase()];
-
-  const results: CaseResult[] = [];
-  console.log();
-  for (const c of cases) {
-    const result = evaluatorOptimizer(c);
-    results.push(result);
-    const verdict = result.passed ? "PASS" : "FAIL";
-    console.log(`  [${result.category.padEnd(9)}] ${result.cid}  ${verdict}  ` + `rounds=${result.rounds}`);
-    console.log(`    ${c.description}`);
-    console.log(`    final: ${result.final}`);
-    console.log(`    reason: ${result.reason}`);
+  const baseline = runSuite("none");
+  for (const policy of ["all", "ticket"] as const) {
+    const candidate = runSuite(policy);
+    console.log(`memory=${policy}`);
+    for (const result of candidate) {
+      const verdict = result.passed ? "PASS" : "FAIL";
+      console.log(`  ${result.cid} ${verdict} rounds=${result.rounds} ${result.final}`);
+    }
+    const [ok, report] = ciGate(baseline, candidate, REQUIRED);
+    console.log(`  ${ok ? "ALLOW" : "BLOCK"} ${report}`);
   }
-
-  const baseline = 0.95;
-  const [ok, message] = ciGate(results, baseline);
-  console.log(`\nCI gate: ${ok ? "ALLOW" : "BLOCK"}  (${message})`);
-
-  console.log("\nper-category breakdown");
-  for (const category of ["benchmark", "custom", "online"]) {
-    const catResults = results.filter((r) => r.category === category);
-    if (catResults.length === 0) continue;
-    const passed = catResults.filter((r) => r.passed).length;
-    console.log(`  ${category.padEnd(9)}: ${passed}/${catResults.length}`);
-  }
-
-  console.log();
-  console.log("evals live next to code, run in CI, gate merges.");
-  console.log("every guardrail and learned rule maps to a case.");
 }
 
-main();
+if (require.main === module) main();

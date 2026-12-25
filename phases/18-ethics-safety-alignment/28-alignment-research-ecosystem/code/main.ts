@@ -66,7 +66,7 @@ function main(): void {
   console.log("TAKEAWAY: external evaluation provides structural credibility.");
   console.log("lab-internal evaluations alone have a conflict of interest;");
   console.log("multi-org publications (e.g., Apollo + OpenAI, Redwood + Anthropic)");
-  console.log("are the quality control. MATS is the talent pipeline. UK AISI / CAISI");
+  console.log("are the quality control. MATS is the talent pipeline. UK AISI / CAISSI");
   console.log("are the regulatory counterparts (Lesson 24).");
   console.log("=".repeat(78));
 }

@@ -4,7 +4,7 @@ const path = require('path');
 const { figure } = require('../../../_shared/figkit.js');
 const { chart, legend, load } = require('../../../_shared/chart.js');
 
-const runs = load(path.join(__dirname, '../../capture/gpu/summary/l4.json')).load;
+const runs = load(path.join(__dirname, '../../capture/gpu/summary/v0.5.22/l4.json')).load;
 const series = [
   { key: 'default', name: 'one L4, 24,094-token pool', hue: 'plum' },
   { key: 'dp2', name: '--dp-size 2, pools of 24,094 and 2,925', hue: 'rose' },

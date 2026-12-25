@@ -1,0 +1,78 @@
+{
+  "lesson": "00-exam-guides-and-versions",
+  "title": "Exam Guides And Versions",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which field distinguishes two public editions of a credential?",
+      "options": [
+        "The exam code",
+        "The provider logo",
+        "The course name",
+        "The testing vendor"
+      ],
+      "correct": 0,
+      "explanation": "The code identifies the edition; credential names can persist across updates."
+    },
+    {
+      "stage": "check",
+      "question": "Where should you confirm what a domain tests?",
+      "options": [
+        "A prior booking email",
+        "The current exam guide",
+        "A vendor pricing page",
+        "A course completion badge"
+      ],
+      "correct": 1,
+      "explanation": "The public guide describes tasks and scored domains."
+    },
+    {
+      "stage": "check",
+      "question": "The guide code matches but your language is absent. What next?",
+      "options": [
+        "Pick the previous code blindly",
+        "Use a translated question bank",
+        "Check language availability",
+        "Change the guide language only"
+      ],
+      "correct": 2,
+      "explanation": "Guide translation and delivery availability are different."
+    },
+    {
+      "stage": "check",
+      "question": "A source lists a beta start date. What does that establish?",
+      "options": [
+        "When prior badges expire",
+        "When all languages launch",
+        "When standard delivery ends",
+        "When beta delivery begins"
+      ],
+      "correct": 3,
+      "explanation": "Beta delivery does not establish the general release date."
+    },
+    {
+      "stage": "post",
+      "question": "How should you use a domain weight?",
+      "options": [
+        "Prioritize practice areas",
+        "Convert to a pass mark",
+        "Ignore smaller domains",
+        "Predict individual items"
+      ],
+      "correct": 0,
+      "explanation": "Weight describes scored coverage, not a required score or exact items."
+    },
+    {
+      "stage": "post",
+      "question": "Which combination best supports booking?",
+      "options": [
+        "Matching badge and logo",
+        "Matching code and language",
+        "Matching domain and glossary",
+        "Matching title and publisher"
+      ],
+      "correct": 1,
+      "explanation": "Check the edition and your language rather than branding or course terms."
+    }
+  ]
+}

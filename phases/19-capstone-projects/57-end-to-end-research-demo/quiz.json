@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "What is the demo's job in this lesson?",
       "options": [
-        "To benchmark the scheduler against a baseline",
-        "To call a real language model on each branch",
-        "To replace the earlier lessons with a single new framework",
+        "To benchmark the scheduler against a baseline run and report the speedup",
+        "To call a real language model on each branch and score the papers it writes",
+        "To replace the earlier lessons with a single new framework built on one class",
         "To compose the primitives from the earlier lessons through plain Python imports"
       ],
       "correct": 3,
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why does the lesson load earlier lessons via importlib instead of a normal package import?",
       "options": [
-        "Because importlib is faster",
-        "Because each earlier lesson is a standalone code/ folder, not an installed package; importlib loads them by file path",
-        "Because asyncio requires importlib",
-        "Because the lessons share a module name and would collide"
+        "Because importlib is faster than import since it skips the module cache entirely",
+        "Because each lesson is a standalone code/ folder, not an installed package",
+        "Because asyncio requires importlib to load coroutine modules from other folders",
+        "Because the lessons share a module name and would collide when imported"
       ],
       "correct": 1,
       "explanation": "The lessons are not installed packages. Each ships a main.py inside its own code/ folder. importlib.util.spec_from_file_location loads them by path without polluting the global module namespace."
@@ -30,21 +30,21 @@
       "stage": "check",
       "question": "How does the best-result picker decide between branches when more than one triggered a paper?",
       "options": [
-        "It picks the branch with the highest mean reward, breaking ties alphabetically by branch id",
-        "It picks the branch with the most experiments run",
-        "It picks at random for fairness",
-        "It picks the first triggered branch"
+        "It picks the branch with the most experiments run, breaking ties by highest reward",
+        "It picks the first triggered branch, breaking ties by the earliest trigger timestamp",
+        "It picks at random for fairness, drawing from a generator seeded by the scheduler config",
+        "It picks the highest mean reward branch, breaking ties alphabetically by branch id"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Highest mean wins. Ties break on branch id so the demo is deterministic. Random would defeat the determinism test."
     },
     {
       "stage": "check",
       "question": "What error does the picker raise when the scheduler reports zero paper triggers?",
       "options": [
-        "ValueError",
-        "It returns None",
-        "PaperValidationError",
+        "ValueError, which the scheduler raises when it has no result to rank",
+        "It returns None, and the writer then produces a paper with no sections",
+        "PaperValidationError, which the writer raises for a missing section",
         "NoTriggerError, which short-circuits the demo before the writer runs"
       ],
       "correct": 3,
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Why does the demo run twice with the same seed in the determinism test?",
       "options": [
-        "To catch a memory leak",
+        "To catch a memory leak by comparing the resident size of the process after each run",
         "To assert that the picked branch, reward, and paper section ids are identical across runs",
-        "To exercise asyncio twice",
-        "To prove that the scheduler is fair"
+        "To exercise asyncio twice so both the cold and warm event loop start paths are covered",
+        "To prove that the scheduler is fair by giving each branch equal dispatch counts"
       ],
       "correct": 1,
       "explanation": "Determinism is part of the contract. Two runs with the same seed must produce the same artifacts. The test pins that."
@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "What does the demo report contain after a successful run?",
       "options": [
-        "Only the final LaTeX file",
-        "Just the experiment count and a status string",
-        "A model prompt and completion log",
+        "Only the final LaTeX file and the BibTeX bibliography that was compiled alongside it",
+        "Just the experiment count and a status string, with no per-branch detail or paper data",
+        "A model prompt and completion log for every critic call and every prose generation",
         "scheduler_report, best_branch, best_reward, critic_result, paper_manifest, and stop_reason"
       ],
       "correct": 3,

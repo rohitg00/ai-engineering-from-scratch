@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does a production RAG endpoint need both lexical and semantic retrieval at once?",
       "options": [
-        "Lexical search is required by law for compliance",
-        "Semantic retrieval is always more accurate",
-        "It halves the index size",
-        "The query distribution mixes literal-identifier and paraphrased queries; one modality fails on each class"
+        "Lexical search is required by law for compliance, so semantic retrieval is added on top of it",
+        "Semantic retrieval is always more accurate, but lexical search is kept as a cheap fallback",
+        "It halves the index size because the lexical and semantic indexes share one posting list",
+        "The query mix has literal-identifier and paraphrased queries; one modality fails on each class"
       ],
       "correct": 3,
       "explanation": "BM25 dominates on literal symbols; dense dominates on paraphrases. A real endpoint receives both classes from the same users."
@@ -18,9 +18,9 @@
       "stage": "pre",
       "question": "What is the BM25 parameter b at the default 0.75?",
       "options": [
-        "The number of fields in the document",
-        "A query-time exponent on cosine similarity",
-        "A multiplier on the IDF term",
+        "The number of fields in the document that the lexical index scores per query",
+        "A query-time exponent on cosine similarity that sharpens the fused ranking score",
+        "A multiplier on the IDF term that boosts rare words in each matched document",
         "A length-normalization knob: longer documents are penalized but not linearly"
       ],
       "correct": 3,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why is rank-based fusion preferred over a linear interpolation of BM25 and cosine scores?",
       "options": [
-        "Cosine scores are unbounded",
-        "BM25 scores are unbounded and corpus-dependent; cosine is bounded in -1 to 1; the score scales are not comparable across corpora",
-        "BM25 scores cannot be sorted",
-        "Linear interpolation requires GPU support"
+        "Cosine scores are unbounded while BM25 scores sit between 0 and 1, so interpolation overweights cosine",
+        "BM25 scores are unbounded and corpus-dependent while cosine is bounded in -1 to 1, so scales do not compare",
+        "BM25 scores cannot be sorted when two documents tie, so linear interpolation breaks the order",
+        "Linear interpolation requires GPU support for the matrix multiplications over both score lists"
       ],
       "correct": 1,
       "explanation": "Score interpolation breaks every reindex because the score distributions shift; ranks are comparable across modalities by construction."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What happens to RRF when you make the constant k very small?",
       "options": [
-        "The fusion becomes equivalent to a linear score sum",
+        "The fusion becomes equivalent to a linear score sum over the min-max normalised ranks",
         "The top-1 contribution dominates the fusion; deep ranks contribute almost nothing",
-        "Out-of-corpus terms get a positive score",
-        "The fusion ignores the second modality"
+        "Out-of-corpus terms get a positive score from the smoothing term in the denominator",
+        "The fusion ignores the second modality once its ranks pass the cutoff of ten documents"
       ],
       "correct": 1,
       "explanation": "Small k concentrates the rank-1 contribution; large k flattens the contribution curve and lets deep candidates vote."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which failure mode does field weighting through token repetition specifically avoid?",
       "options": [
-        "Adding a second score-aggregation step at query time; the math stays identical and per-field-score combination logic is not needed",
-        "Out-of-vocabulary embeddings",
+        "Adding a second score-aggregation step at query time; the math stays identical",
+        "Out-of-vocabulary embeddings, because repeated tokens give rare words a known vector",
         "BM25 IDF collapsing to zero",
-        "Cosine similarity going negative"
+        "Cosine similarity going negative, because repeated tokens flip the sign of the vector"
       ],
       "correct": 0,
       "explanation": "Repeating tokens at index time multiplies term frequency, which lets the BM25 scoring math stay one summation rather than a separate field-score combinator."

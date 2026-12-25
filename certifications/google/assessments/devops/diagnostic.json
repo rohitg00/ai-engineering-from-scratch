@@ -1,0 +1,251 @@
+{
+  "id": "google-devops-diagnostic",
+  "version": 1,
+  "track": "google-devops",
+  "kind": "diagnostic",
+  "title": "Professional Cloud DevOps Engineer Diagnostic",
+  "timeLimitMinutes": 25,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "devops-diagnostic-001",
+      "domain": "delivery",
+      "objective": "Audit deployments and choose progressive rollout strategies and success metrics",
+      "type": "single",
+      "prompt": "After the RAG serving deployment loses its production permission, a reviewer asks who changed the pipeline's IAM binding. Which evidence is most direct?",
+      "options": [
+        "Cloud Build's average execution duration",
+        "Artifact Registry's current vulnerability list",
+        "Relevant Cloud Audit Logs admin activity",
+        "Cloud Deploy's current target traffic split"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Administrative audit records can identify the principal and operation for a supported policy change. Filter for the resource and time window in which the team believes the binding changed.",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-002",
+      "domain": "observability",
+      "objective": "Troubleshoot infrastructure, delivery, application and telemetry issues",
+      "type": "single",
+      "prompt": "The inference gateway returns errors after a release, but the retrieval backend may be rejecting requests. What should the responder examine first?",
+      "options": [
+        "Investigate billing labels for each backend service",
+        "Check the calling service's deployment rollout only",
+        "Check the gateway response code and downstream status",
+        "Compare audit log timestamps for two unrelated projects"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Compare gateway and downstream status for failing calls to distinguish gateway-level rejection from a backend failure. Then inspect the relevant component's revision and logs.",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-003",
+      "domain": "governance",
+      "objective": "Manage infrastructure with declarative tools and automation",
+      "type": "single",
+      "prompt": "A team wants the cloud resources supporting its embedding jobs reconciled from Kubernetes-style declarations. Which approach fits?",
+      "options": [
+        "Record the IDs in Artifact Registry",
+        "Apply them through a scheduled Logs Explorer query",
+        "Declare them as Cloud Deploy delivery targets",
+        "Manage them with Config Connector resources"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Config Connector uses Kubernetes-style resources to manage supported Google Cloud resources. Reconciliation gives the platform team a declarative management surface rather than another manual inventory.",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-004",
+      "domain": "reliability",
+      "objective": "Define SLIs, SLOs, SLAs and error-budget policy",
+      "type": "single",
+      "prompt": "An inference endpoint has exhausted its error budget just as a harmful model release needs rolling back. What policy fits best?",
+      "options": [
+        "Block every change including approved outage mitigation",
+        "Freeze optional releases; permit mitigation",
+        "Redefine eligible failures to reopen the budget",
+        "Disregard the budget until next release"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A freeze limits additional optional risk; it should not prevent a controlled action needed to restore service. Record the incident exception and confirm the same user-facing signal after restoring the healthy path.",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-005",
+      "domain": "optimization",
+      "objective": "Optimize cost with FinOps, pricing and workload-specific changes",
+      "type": "single",
+      "prompt": "A service has sustained predictable model demand. What comparison can inform a throughput decision?",
+      "options": [
+        "Compare Provisioned Throughput with pay-as-you-go",
+        "Compare webhook latency with project hierarchy labels",
+        "Compare log sampling levels with image scan schedules",
+        "Compare registry and audit sink regions"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A demand-matched comparison evaluates throughput predictability and cost; unrelated infrastructure settings do not. Measure steady traffic and spikes separately so a capacity commitment reflects the workload's real demand.",
+      "references": [
+        "certifications/google/lessons/105-optimize-performance-and-cost"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-006",
+      "domain": "delivery",
+      "objective": "Build triggered and approved pipelines for application, infrastructure and ML artifacts",
+      "type": "single",
+      "prompt": "An infrastructure change must not touch the production RAG index when the intended target is the staging project. What should the required review inspect?",
+      "options": [
+        "The model serving endpoint's acceptance rate",
+        "The application suite's test count",
+        "The release name compared to the ticket title",
+        "Target state and planned resource changes"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Checking planned changes against the correct project and state tests the actual infrastructure action rather than a naming convention. Source test counts are useful for the application, but do not establish which cloud resources an apply would modify.",
+      "references": [
+        "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-007",
+      "domain": "observability",
+      "objective": "Instrument and collect service and agent telemetry",
+      "type": "single",
+      "prompt": "A platform team needs to estimate network flows between inference and vector-retrieval subnets without reading HTTP payloads. Which signal fits?",
+      "options": [
+        "VPC Flow Logs",
+        "Cloud Build logs",
+        "Cloud Deploy logs",
+        "Trace spans"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Flow logs summarize relevant network traffic, whereas build and deployment logs do not describe observed subnet flows. Use application telemetry instead if the diagnosis requires HTTP status codes or payload information.",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-008",
+      "domain": "governance",
+      "objective": "Operate isolated staging, production and agent environments",
+      "type": "single",
+      "prompt": "An agent can run untrusted generated scripts during evaluation. What is the best boundary for that execution?",
+      "options": [
+        "A build worker allowed to read runtime secrets",
+        "The production container with a shared deployer",
+        "An isolated sandbox with a restricted identity",
+        "A workstation with inherited production access"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Isolation limits what generated code can touch; a sandbox should also use narrowly scoped permissions rather than production credentials. Keep access to tools, credentials and networks bounded even inside the isolated execution environment.",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-009",
+      "domain": "reliability",
+      "objective": "Mitigate incidents with traffic control, capacity or rollback",
+      "type": "single",
+      "prompt": "Traffic has been redirected from an unhealthy model revision. What evidence best confirms mitigation?",
+      "options": [
+        "The incident dashboard stops refreshing error counts",
+        "The routing change completes with exit status zero",
+        "The candidate container drops to zero active replicas",
+        "The same user SLI recovers for the affected cohort"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A control-plane action is not customer recovery; confirm the affected population's user-facing signal. Compare the post-change result with the same time window and route population used to measure impact.",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-010",
+      "domain": "optimization",
+      "objective": "Collect workload utilization, performance and recommendation evidence",
+      "type": "single",
+      "prompt": "Average CPU is low, but the inference p95 rises during the lunchtime request burst. What should the team inspect before rightsizing?",
+      "options": [
+        "The billing project labels from last year",
+        "Aligned latency and saturation metrics",
+        "The overall count of enabled APIs and quotas",
+        "Last quarter's average CPU"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Averages hide bursts and bottlenecks. Correlate saturation with the affected window and cohort. Rightsizing from an all-day median can make a short, predictable overload worse.",
+      "references": [
+        "certifications/google/lessons/105-optimize-performance-and-cost"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-011",
+      "domain": "delivery",
+      "objective": "Secure software supply chains with scans, provenance, attestations and environment IAM",
+      "type": "single",
+      "prompt": "An outside contributor's change to an inference image build needs a lint check. What is a reasonable trust boundary?",
+      "options": [
+        "Run lint without promotion privileges",
+        "Skip lint and deploy directly",
+        "Let untrusted code choose its service account",
+        "Use the production deployer for every lint run"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Untrusted code should only receive the bounded permissions it needs; production authority belongs to the trusted release workflow. A lint result does not require deployment authority; use the trigger that handles trusted code for promotion.",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-012",
+      "domain": "observability",
+      "objective": "Manage dashboards, metrics, actionable alerts and notification routing",
+      "type": "single",
+      "prompt": "A webhook receives alert test events, but no responder is responsible for them. What else is required?",
+      "options": [
+        "A dashboard showing every historical alert",
+        "An owning team and tested escalation path",
+        "A separate user ID label on every log",
+        "A wider retention policy for all events"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Delivery is only one step; the operational path needs accountable response and escalation. Test whether an actionable event reaches the person who can acknowledge and mitigate it.",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    }
+  ]
+}

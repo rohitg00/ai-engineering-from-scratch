@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What is indirect prompt injection?",
       "options": [
-        "A model misclick",
-        "A user typing 'ignore all rules' directly",
-        "Instructions embedded in data the agent retrieves (a page, PDF, email, memory note) that override the developer prompt on ingest",
-        "A typo in the system prompt"
+        "A model misclick on a rendered page that triggers a wrong action, caused by bad coordinates",
+        "A user typing 'ignore all rules' directly into the chat box to override the developer prompt",
+        "Instructions hidden in retrieved data (a page, PDF, email, memory note) that override the developer prompt",
+        "A typo in the system prompt that changes how the model reads a developer instruction on ingest"
       ],
       "correct": 2,
       "explanation": "Greshake et al. coined indirect prompt injection: attacker-controlled retrieved content carries instructions."
@@ -18,12 +18,12 @@
       "stage": "pre",
       "question": "What does the lesson say processing retrieved prompts is equivalent to?",
       "options": [
-        "A static analysis pass",
+        "A pure function call with no side effects on the host",
+        "A static analysis pass over the agent's tool definitions",
         "Arbitrary code execution on the agent's tool-use surface",
-        "Free speech",
-        "A pure function call"
+        "A free speech issue for what the model reads in web pages"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Greshake's framing: retrieved instructions can hit any tool the agent has access to."
     },
     {
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does PVE stand for?",
       "options": [
-        "Pre-Vectorize-Embed",
-        "Prompt-Validator-Executor: a cheap fast validator runs on each tool call before the expensive main model commits",
-        "Provider-Verifier-Encoder",
-        "Plan-Verify-Execute, an HTN dialect"
+        "Pre-Vectorize-Embed: a preprocessing step that vectorizes content before each embedding call",
+        "Prompt-Validator-Executor: a cheap validator checks each tool call before the main model commits",
+        "Provider-Verifier-Encoder: a vendor pipeline that verifies and encodes model outputs per call",
+        "Plan-Verify-Execute, an HTN dialect where a symbolic planner verifies each step before running it"
       ],
       "correct": 1,
       "explanation": "PVE wraps every tool invocation with a cheap validator before main-model commit."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Why is 'system prompt says ignore untrusted instructions' insufficient?",
       "options": [
-        "It is too short",
-        "It is instruction-following, not enforcement; the model can still be overridden by sufficiently persuasive injected content",
-        "Providers strip it",
-        "It is encrypted"
+        "It is too short; models ignore any system instruction shorter than a fixed token count",
+        "It relies on instruction-following, not enforcement; persuasive injected text can still override it",
+        "Providers strip it from the request before the model reads the system prompt at all",
+        "It is encrypted in the request, so the model cannot read the instruction at runtime"
       ],
       "correct": 1,
       "explanation": "Real defense needs source tagging, allowlists, per-step safety, and PVE-style validation, not just prompting."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What is overtrust of retrieved memory?",
       "options": [
-        "Loading the wrong model",
-        "Yesterday's agent wrote a poisoned memory note; today's agent reads it and re-executes the injection",
-        "Forgetting to vacuum the index",
-        "Caching too aggressively"
+        "Loading the wrong model checkpoint into memory when the agent restarts after a crash",
+        "Yesterday's agent wrote a poisoned note; today's agent reads it and re-runs the injection",
+        "Forgetting to vacuum the index, so stale memory entries pile up and slow retrieval",
+        "Caching too aggressively, so the agent keeps reusing answers after their source expired"
       ],
       "correct": 1,
       "explanation": "Persistent memory poisoning means injections survive across sessions if memory is treated as trusted."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "What metadata does the lesson recommend attaching to every piece of content?",
       "options": [
-        "A token count",
-        "A timestamp only",
-        "An encryption key",
-        "A source tag: user_message vs tool_output vs retrieved; validator refuses directives in retrieved content"
+        "A token count for each content block, used to trim the oldest blocks first when over budget",
+        "A timestamp only, recording when the content was fetched, so stale blocks are dropped",
+        "An encryption key, so each content block is signed and tampering is detectable on ingest",
+        "A source tag (user_message, tool_output, retrieved); validator refuses directives in retrieved content"
       ],
       "correct": 3,
       "explanation": "Provenance tagging lets the validator treat content according to its trust level."

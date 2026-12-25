@@ -6,7 +6,7 @@
       "stage": "pre",
       "question": "A model service answers every request with HTTP 200 and normal latency. What can it still hide?",
       "options": [
-        "Nothing, because a healthy service always returns correct predictions",
+        "Nothing, because a healthy service returns correct predictions",
         "Memory leaks, because HTTP 200 responses never allocate new memory",
         "Wrong predictions, because the data moved away from the training data",
         "Slow queries, because an HTTP 200 status means the request took over one second"

@@ -1,0 +1,79 @@
+{
+  "lesson": "225-multi-account-and-fleet-automation",
+  "title": "Multi-Account and Fleet Automation",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the purpose of an organizational unit?",
+      "options": [
+        "Store replicas of a database",
+        "Group accounts for governance",
+        "Bundle images for registry expiry",
+        "Group metrics for an alarm"
+      ],
+      "correct": 1,
+      "explanation": "Organizations uses OUs to group accounts and apply inherited governance policies."
+    },
+    {
+      "stage": "check",
+      "question": "What does a service control policy do in a member account?",
+      "options": [
+        "Create role identity permissions",
+        "Replace permission set assignments",
+        "Bound maximum available permissions",
+        "Deploy a rotation Lambda function"
+      ],
+      "correct": 2,
+      "explanation": "SCPs set a ceiling in member accounts, rather than granting new permissions."
+    },
+    {
+      "stage": "check",
+      "question": "What deploys a common CloudFormation baseline to several accounts?",
+      "options": [
+        "Config rules only",
+        "Metric filters",
+        "Nested stacks only",
+        "StackSets"
+      ],
+      "correct": 3,
+      "explanation": "StackSets independently target AWS accounts and Regions for a common template."
+    },
+    {
+      "stage": "check",
+      "question": "What applies desired managed-node configuration on a schedule?",
+      "options": [
+        "A one-time Run Command",
+        "A single human SSH session",
+        "An image lifecycle policy",
+        "A State Manager association"
+      ],
+      "correct": 3,
+      "explanation": "A recurring State Manager association is better suited than one-time actions."
+    },
+    {
+      "stage": "post",
+      "question": "Why cap concurrency in a fleet update?",
+      "options": [
+        "Limit simultaneous changes",
+        "Remove all audit evidence",
+        "Combine the OUs automatically",
+        "Increase permissions gradually"
+      ],
+      "correct": 0,
+      "explanation": "A concurrency limit constrains how many targets can change simultaneously."
+    },
+    {
+      "stage": "post",
+      "question": "The pilot selected three nodes and has no errors, but only two results. What is safest?",
+      "options": [
+        "Declare the third node successful",
+        "Start the entire fleet update",
+        "Wait for the remaining evidence",
+        "Raise the allowed pilot error count"
+      ],
+      "correct": 2,
+      "explanation": "Missing evidence means the pilot has not demonstrated that all targeted nodes succeeded."
+    }
+  ]
+}

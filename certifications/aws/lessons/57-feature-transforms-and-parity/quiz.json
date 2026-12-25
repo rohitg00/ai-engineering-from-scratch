@@ -1,0 +1,78 @@
+{
+  "lesson": "57-feature-transforms-and-parity",
+  "title": "Keep Feature Transforms Consistent from Training to Serving",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What training artifact is needed to reproduce median imputation?",
+      "options": [
+        "The fitted training median",
+        "The latest production median",
+        "The missing validation count",
+        "The raw prediction probability"
+      ],
+      "correct": 0,
+      "explanation": "A fitted transform uses training statistics and applies them unchanged outside training. Re-fitting on production traffic makes inference use a different coordinate system."
+    },
+    {
+      "stage": "check",
+      "question": "Which join prevents the training set from seeing future updates?",
+      "options": [
+        "A join on upload order alone",
+        "A feature join as of event time",
+        "A join after the label is known",
+        "An equality join to the newest row"
+      ],
+      "correct": 1,
+      "explanation": "An as-of join uses data already known at the example timestamp. Joining the latest row or waiting for the label can expose future values that will not exist when serving."
+    },
+    {
+      "stage": "check",
+      "question": "What should an endpoint use for low-latency retrieval by entity?",
+      "options": [
+        "A notebook result cache",
+        "An offline training snapshot",
+        "An online feature store",
+        "A partition discovery crawler"
+      ],
+      "correct": 2,
+      "explanation": "An online store is designed for low-latency access to individual entities. The offline store supports historical data, training, and larger scans rather than endpoint lookups."
+    },
+    {
+      "stage": "check",
+      "question": "Identical feature names hide different null handling. What catches this?",
+      "options": [
+        "Compare only the input schema names",
+        "Remove missing examples from the test",
+        "Recompute medians in every environment",
+        "Replay null cases through both transforms"
+      ],
+      "correct": 3,
+      "explanation": "Sending the same missing-value fixtures through both versions compares actual numeric inputs to the model. Structural schemas do not encode fitted statistics or fallback behavior."
+    },
+    {
+      "stage": "post",
+      "question": "Training substitutes 12 and serving substitutes 9. How much skew is measured?",
+      "options": [
+        "3",
+        "1",
+        "9",
+        "12"
+      ],
+      "correct": 0,
+      "explanation": "The decision model uses absolute difference. The serving fallback differs from the fitted value by three, which exceeds the example's one-unit tolerance."
+    },
+    {
+      "stage": "post",
+      "question": "The endpoint receives an unfamiliar transform version. What should the release gate do?",
+      "options": [
+        "Compare only the endpoint model name",
+        "Stop and inspect feature compatibility",
+        "Accept if the vector dimensions match",
+        "Skip validation for numeric features"
+      ],
+      "correct": 1,
+      "explanation": "A version mismatch can silently alter familiar columns. Halt the release until compatibility is established with the model's declared transform contract and replay evidence."
+    }
+  ]
+}

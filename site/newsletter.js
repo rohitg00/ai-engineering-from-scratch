@@ -107,7 +107,7 @@
     const placements = {
       'learning-paths': ['#overview', 'after', 'Keep building your AI skills, every week.', 'learning-paths-container'],
       catalog: ['.catalog-header', 'append', 'Get practical lessons and the week’s AI updates.'],
-      certifications: ['.cert-hero', 'after', 'Keep learning as AI tools and practices evolve.', 'cert-container'],
+      certifications: ['#certProgramSections', 'after', 'Keep learning as AI tools and practices evolve.', 'cert-container'],
       certification: ['#trackProgramNotice', 'before', 'Keep building beyond your study plan.', 'cert-container'],
       glossary: ['.glossary-explorer', 'after', 'Turn AI concepts into practical skills.'],
       roadmap: ['.roadmap-workspace', 'after', 'Keep your learning connected to what’s next.', 'roadmap-container'],
@@ -154,7 +154,7 @@
     enableDialog();
     const readers = document.querySelector('.learners-strip');
     if (readers) {
-      readers.before(signupSection('home'));
+      readers.after(signupSection('home'));
       const colophon = document.querySelector('.colophon p');
       if (colophon) colophon.textContent = colophon.textContent.replace('No paywall, no signup.', 'No paywall, no account required.');
     } else {

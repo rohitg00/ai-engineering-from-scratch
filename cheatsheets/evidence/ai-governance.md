@@ -12,8 +12,8 @@ Abbreviations: P18 = phases/18-ethics-safety-alignment. L19 = P18/19-model-welfa
 7. 2 August 2027 legacy GPAI and embedded high-risk: L24/d:36, L24/c:28
 
 ## Four regimes side by side (comparison, 6 rows)
-- Body or law: EU AI Act L24/d:23-25, CAISI under NIST L24/d:60, AI Security Institute L24/d:56, AI Framework Act L24/d:62-64
-- Key date: 1 August 2024 L24/d:25, June 2025 L24/d:58, February 2025 L24/d:54, effective January 2026 L24/d:64
+- Body or law: EU AI Act L24/d:23-25, CAISSI under NIST L24/d:60, AI Security Institute L24/d:56, AI Framework Act L24/d:62-64
+- Key date: 1 August 2024 L24/d:25, June 2025 and 2026 L24/d:58, 60, February 2025 L24/d:54, effective January 2026 L24/d:64
 - Posture: strict, risk-tiered L24/d:75, pro-growth L24/d:60, narrow security focus L24/d:77, MSIT-led L24/d:78
 - Main duty: risk tiers and Article 50 L24/d:25-30, standards and innovation L24/d:60, frontier capability security L24/d:56, local representatives for foreign AI companies L24/d:67
 - Extra: penalties 15M EUR / 3% L24/d:35, states fill federal gaps L24/d:76, open-sourced Inspect L24/d:56, consolidates 19 AI bills L24/d:64
@@ -89,7 +89,7 @@ Abbreviations: P18 = phases/18-ethics-safety-alignment. L19 = P18/19-model-welfa
 
 ## Abbreviations (glossary, 8)
 - GPAI: L24/d:29, 115
-- CAISI: L24/d:60, 118
+- CAISSI: L24/d:60, 118
 - MSIT: L24/d:66
 - TDM: L27/d:43, 103
 - CPRA: L27/d:39

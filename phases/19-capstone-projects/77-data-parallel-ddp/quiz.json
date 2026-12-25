@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does DDP broadcast parameters at construction instead of relying on the same seed across ranks?",
       "options": [
-        "Broadcast saves memory",
-        "Broadcast is faster than seeding",
-        "PyTorch forbids same-seed init",
-        "Same-seed init drifts by float epsilon across ranks; broadcast guarantees byte-equal weights before training starts"
+        "Broadcast saves memory because ranks 1 to N-1 do not need to allocate their own initial weights",
+        "Broadcast is faster than seeding because it avoids running the random number generator per rank",
+        "PyTorch forbids same-seed init in distributed jobs and raises an error at process group setup",
+        "Same-seed init can drift by float epsilon across ranks; broadcast guarantees byte-equal weights"
       ],
       "correct": 3,
       "explanation": "Float ops on different hardware (or even different process orders) can differ at the bit level. A broadcast from rank 0 is the only way to get byte-equal weights everywhere."
@@ -19,9 +19,9 @@
       "question": "What does DDP do after backward and before optimizer.step?",
       "options": [
         "Allreduce-SUM every parameter's gradient and divide by world_size to get the mean gradient",
-        "Nothing",
-        "Saves a checkpoint",
-        "Broadcasts logits"
+        "Nothing; each rank steps on its own local gradient and the weights re-sync at the next epoch",
+        "Saves a checkpoint of the gradients so that a failed rank can restart from the last step",
+        "Broadcasts logits from rank 0 so that every rank computes the same loss on the next batch"
       ],
       "correct": 0,
       "explanation": "The mean gradient is invariant to world_size so a learning rate tuned at one rank works at N ranks."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why divide by world_size after allreduce-SUM instead of using allreduce-MEAN?",
       "options": [
-        "Allreduce-MEAN does not exist in gloo",
+        "Allreduce-MEAN does not exist in gloo, so the division has to be added by the user code",
         "world_size is unknown",
-        "Division by world_size on each rank is a local op; allreduce-MEAN would be implemented the same way under the hood",
-        "Division produces NaN"
+        "Division by world_size on each rank is a local op; allreduce-MEAN would do the same underneath",
+        "Division produces NaN when the gradient buffer holds fewer than world_size elements"
       ],
       "correct": 2,
       "explanation": "Both approaches yield the same arithmetic. NCCL ships allreduce-AVG since 2.10; gloo does not, so divide locally after SUM."
@@ -43,9 +43,9 @@
       "question": "What does gradient bucketing in production DDP achieve?",
       "options": [
         "Coalesces many small allreduces into one large allreduce, amortising the per-call latency floor",
-        "Frees gradient memory",
+        "Frees gradient memory by deleting each parameter's gradient as soon as its bucket is reduced",
         "Quantises gradients to int8",
-        "Skips backward"
+        "Skips backward for the buckets whose parameters did not receive any gradient this step"
       ],
       "correct": 0,
       "explanation": "A 1B-parameter model has thousands of grad tensors; one allreduce per tensor pays gloo or NCCL latency thousands of times."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Why does no_sync() exist in PyTorch DDP?",
       "options": [
-        "To switch backends",
-        "To turn off DDP",
-        "To debug",
-        "Gradient accumulation over K microbatches needs to skip the post-backward allreduce for K-1 of them; no_sync wraps that pause"
+        "To switch backends from gloo to NCCL in the middle of a training run without rebuilding the process group",
+        "To turn off DDP for the evaluation loop so that the wrapped model runs on a single rank without a group",
+        "To debug hangs by letting each rank run its backward without waiting on the slowest rank in the group",
+        "Gradient accumulation over K microbatches skips the post-backward allreduce on K-1 of them; no_sync wraps that"
       ],
       "correct": 3,
       "explanation": "Without no_sync the allreduce fires K times per accumulated step and throughput drops to the floor."
@@ -67,9 +67,9 @@
       "question": "Why does this lesson's reference implementation walk every rank's micro-batch sequentially in one process?",
       "options": [
         "It is the only way to use gloo",
-        "Single-process is faster",
-        "It saves memory",
-        "It gives a byte-equal baseline: the sequential mean gradient must equal DDP's allreduced mean gradient at every step"
+        "Single-process is faster because it avoids the sockets and the allreduce latency of gloo across ranks",
+        "It saves memory because one shared copy of the model and optimizer state serves all ranks",
+        "It gives a byte-equal baseline: the sequential mean gradient must equal DDP's allreduced one at every step"
       ],
       "correct": 3,
       "explanation": "Equivalence to the reference loop is the load-bearing correctness test; without it gradient sync bugs hide until step 10000."

@@ -23,11 +23,11 @@ test('search crawlers receive an authored collection and current local article U
   assert.equal(collection.author.url, origin + '/about');
   assert.equal(collection.mainEntity.numberOfItems, 1);
   assert.deepEqual(collection.mainEntity.itemListElement, [
-    { '@type': 'ListItem', position: 1, name: item.title, url: origin + item.id },
+    { '@type': 'ListItem', position: 1, name: item.title, url: origin + item.id.replace(/\/$/, '') },
   ]);
   assert.equal(collection.breadcrumb['@id'], breadcrumbs['@id']);
   assert.equal(breadcrumbs.itemListElement[1].item, collection.url);
-  assert.match(html, /<h2><a href="\/blog\/example\/">Inside an agent loop<\/a><\/h2>/);
+  assert.match(html, /<h2><a href="\/blog\/example">Inside an agent loop<\/a><\/h2>/);
   assert.match(html, /name="robots" content="index,\s*follow,\s*max-image-preview:large"/);
   assert.match(html, /name="twitter:image"/);
   assert.match(html, /property="og:site_name"/);

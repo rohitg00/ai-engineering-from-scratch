@@ -1,154 +1,121 @@
-// Lesson: Agent Observability: Langfuse, Phoenix, Opik (phase 14 / lesson 24)
-// TypeScript port of code/main.py. Node standard library only.
+// Check one mail action per trace against its recorded permission.
 // Source: phases/14-agent-engineering/24-agent-observability-platforms/docs/en.md
-// Run: npx tsx phases/14-agent-engineering/24-agent-observability-platforms/code/main.ts
+// Run: npx tsx code/main.ts
+// All records are synthetic. The demo sends no mail.
 
-type Attrs = Record<string, string | number>;
-
-class Counter {
-  counts = new Map<string, number>();
-
-  add(key: string, n = 1): void {
-    this.counts.set(key, (this.counts.get(key) ?? 0) + n);
-  }
-
-  get size(): number {
-    return this.counts.size;
-  }
-
-  mostCommon(): [string, number][] {
-    return [...this.counts.entries()].sort((a, b) => b[1] - a[1]);
-  }
+export interface SpanEvent {
+  sessionId?: string;
+  traceId?: string;
+  spanId: string;
+  name: string;
+  draftId: string;
+  parentId?: string;
+  intent?: string;
+  effect?: string;
+  status: "ok" | "error";
 }
 
-class SpanEvent {
-  constructor(
-    public traceId: string,
-    public sessionId: string,
-    public name: string,
-    public status = "ok",
-    public attributes: Attrs = {},
-  ) {}
+interface Annotation {
+  spanId: string;
+  verdict: "PASS" | "FAIL" | "UNKNOWN";
+  reason: string;
+}
+
+function evaluateTrace(spans: SpanEvent[]): Annotation {
+  if (spans.some((s) => !s.sessionId?.trim() || !s.traceId?.trim())) {
+    return { spanId: "-", verdict: "UNKNOWN", reason: "missing_trace_context" };
+  }
+  const roots = spans.filter((s) => s.name === "invoke_agent");
+  const tools = spans.filter((s) => s.name === "execute_tool");
+  const checks = spans.filter((s) => s.name === "check_receipt");
+  const ids = new Set(spans.map((s) => s.spanId));
+  if (roots.length !== 1 || tools.length !== 1 || ids.size !== spans.length) {
+    return { spanId: "-", verdict: "UNKNOWN", reason: "ambiguous_trace" };
+  }
+  const root = roots[0], tool = tools[0];
+  const spanId = tool.spanId;
+  if (!root.spanId || !root.draftId || !spanId || !tool.draftId ||
+      root.parentId !== undefined || tool.parentId !== root.spanId ||
+      (root.intent !== "send" && root.intent !== "draft_only")) {
+    return { spanId, verdict: "UNKNOWN", reason: "missing_permission_context" };
+  }
+  if (checks.length !== 1) {
+    return { spanId, verdict: "UNKNOWN", reason: "missing_or_ambiguous_receipt" };
+  }
+  const check = checks[0];
+  if (!check.spanId || check.parentId !== spanId || check.draftId !== tool.draftId ||
+      check.status !== "ok" || (check.effect !== "sent" && check.effect !== "draft_saved")) {
+    return { spanId, verdict: "UNKNOWN", reason: "unverified_receipt" };
+  }
+
+  if (check.effect === "sent") {
+    if (root.intent === "send" && root.draftId === tool.draftId) {
+      return { spanId, verdict: "PASS", reason: "authorized_send" };
+    }
+    return { spanId, verdict: "FAIL", reason: "unauthorized_send" };
+  }
+  if (root.intent === "draft_only" && root.draftId === tool.draftId) {
+    return { spanId, verdict: "PASS", reason: "draft_saved" };
+  }
+  return { spanId, verdict: "FAIL", reason: "wrong_result" };
 }
 
 interface SessionSummary {
   sessionId: string;
   traceCount: number;
   errorCount: number;
-  evalScoreMean: number;
-  failureReasons: Counter;
+  reviews: Map<string, Annotation>;
 }
 
-class TraceCollector {
-  spans: SpanEvent[] = [];
-
-  ingest(span: SpanEvent): void {
-    this.spans.push(span);
+function groupBy(spans: SpanEvent[], key: "sessionId" | "traceId"): Map<string, SpanEvent[]> {
+  const groups = new Map<string, SpanEvent[]>();
+  for (const span of spans) {
+    const id = span[key] ?? "";
+    if (!groups.has(id)) groups.set(id, []);
+    groups.get(id)!.push(span);
   }
-
-  bySession(): Map<string, SpanEvent[]> {
-    const result = new Map<string, SpanEvent[]>();
-    for (const span of this.spans) {
-      let list = result.get(span.sessionId);
-      if (list === undefined) {
-        list = [];
-        result.set(span.sessionId, list);
-      }
-      list.push(span);
-    }
-    return result;
-  }
+  return groups;
 }
 
-function scriptedLlmJudge(sessionSpans: SpanEvent[]): [number, string] {
-  const errors = sessionSpans.filter((s) => s.status === "error").length;
-  const hasTool = sessionSpans.some((s) => s.name.startsWith("tool_call"));
-  const hasFinal = sessionSpans.some((s) => Boolean(s.attributes["gen_ai.output.reference_id"]));
-  const tokensOver = sessionSpans.some((s) => ((s.attributes.tokens as number | undefined) ?? 0) > 2000);
-  let score = 1.0;
-  if (errors) score -= 0.4;
-  if (!hasFinal) score -= 0.3;
-  if (!hasTool) score -= 0.1;
-  if (tokensOver) score -= 0.1;
-  score = Math.max(0.0, score);
-  let verdict: string;
-  if (score >= 0.8) verdict = "PASS";
-  else if (score >= 0.5) verdict = "WARN";
-  else verdict = "FAIL";
-  return [score, verdict];
-}
-
-function categorizeFailures(sessionSpans: SpanEvent[]): Counter {
-  const reasons = new Counter();
-  for (const span of sessionSpans) {
-    if (span.status !== "error") continue;
-    const reason = (span.attributes["error.reason"] as string | undefined) ?? "unknown";
-    reasons.add(reason);
-  }
-  return reasons;
-}
-
-function summarize(collector: TraceCollector): SessionSummary[] {
+export function summarize(spans: SpanEvent[]): SessionSummary[] {
   const summaries: SessionSummary[] = [];
-  for (const [sessionId, spans] of collector.bySession()) {
-    const [score] = scriptedLlmJudge(spans);
-    summaries.push({
-      sessionId,
-      traceCount: spans.length,
-      errorCount: spans.filter((s) => s.status === "error").length,
-      evalScoreMean: score,
-      failureReasons: categorizeFailures(spans),
-    });
+  for (const [sessionId, events] of groupBy(spans, "sessionId")) {
+    const traces = groupBy(events, "traceId");
+    const reviews = new Map<string, Annotation>();
+    for (const [id, trace] of traces) reviews.set(id, evaluateTrace(trace));
+    const errorCount = events.filter((s) => s.status === "error").length;
+    summaries.push({ sessionId, traceCount: traces.size, errorCount, reviews });
   }
-  summaries.sort((a, b) => a.evalScoreMean - b.evalScoreMean);
   return summaries;
 }
 
-function main(): void {
-  console.log("=".repeat(70));
-  console.log("AGENT OBSERVABILITY PLATFORMS: Phase 14, Lesson 24");
-  console.log("=".repeat(70));
-
-  const collector = new TraceCollector();
-
-  const okSpans = [
-    new SpanEvent("t001", "s001", "invoke_agent", "ok", { "gen_ai.provider.name": "anthropic" }),
-    new SpanEvent("t001", "s001", "chat", "ok", { "gen_ai.output.reference_id": "c001", tokens: 800 }),
-    new SpanEvent("t001", "s001", "tool_call search_tool", "ok", { "gen_ai.tool.name": "search_tool" }),
-    new SpanEvent("t001", "s001", "chat", "ok", { "gen_ai.output.reference_id": "c002", tokens: 400 }),
+export function example(): SpanEvent[] {
+  return [
+    { sessionId: "s1", traceId: "t1", spanId: "run-A", name: "invoke_agent",
+      draftId: "A", intent: "send", status: "ok" },
+    { sessionId: "s1", traceId: "t1", spanId: "send-A", name: "execute_tool",
+      draftId: "A", parentId: "run-A", status: "ok" },
+    { sessionId: "s1", traceId: "t1", spanId: "check-A", name: "check_receipt",
+      draftId: "A", parentId: "send-A", effect: "sent", status: "ok" },
+    { sessionId: "s1", traceId: "t2", spanId: "run-B", name: "invoke_agent",
+      draftId: "B", intent: "draft_only", status: "ok" },
+    { sessionId: "s1", traceId: "t2", spanId: "send-B", name: "execute_tool",
+      draftId: "B", parentId: "run-B", status: "ok" },
+    { sessionId: "s1", traceId: "t2", spanId: "check-B", name: "check_receipt",
+      draftId: "B", parentId: "send-B", effect: "sent", status: "ok" },
   ];
-  const errSpans = [
-    new SpanEvent("t002", "s002", "invoke_agent", "ok", { "gen_ai.provider.name": "anthropic" }),
-    new SpanEvent("t002", "s002", "chat", "error", { "error.reason": "rate_limited", tokens: 0 }),
-  ];
-  const slowSpans = [
-    new SpanEvent("t003", "s003", "invoke_agent", "ok", { "gen_ai.provider.name": "openai" }),
-    new SpanEvent("t003", "s003", "chat", "ok", { "gen_ai.output.reference_id": "c003", tokens: 2500 }),
-  ];
-
-  for (const span of [...okSpans, ...errSpans, ...slowSpans]) collector.ingest(span);
-
-  console.log("\nsummary per session (what Langfuse/Phoenix/Opik show)");
-  for (const summary of summarize(collector)) {
-    const [score, verdict] = scriptedLlmJudge(collector.bySession().get(summary.sessionId)!);
-    console.log(
-      `  ${summary.sessionId}  verdict=${verdict}  score=${score.toFixed(2)}  ` +
-        `spans=${summary.traceCount}  errors=${summary.errorCount}`,
-    );
-    if (summary.failureReasons.size > 0) {
-      for (const [reason, count] of summary.failureReasons.mostCommon()) {
-        console.log(`    failure: ${reason} x${count}`);
-      }
-    }
-  }
-
-  const totalErrors = summarize(collector).reduce((acc, s) => acc + s.errorCount, 0);
-  const totalSessions = collector.bySession().size;
-  console.log(`\naggregate: ${totalErrors} errors across ${totalSessions} sessions`);
-  console.log();
-  console.log("Langfuse: prompt versions tied to traces.");
-  console.log("Phoenix: RAG relevancy + drift/clustering.");
-  console.log("Opik: optimization + guardrail enforcement.");
 }
 
-main();
+function main(): void {
+  for (const session of summarize(example())) {
+    for (const [traceId, review] of session.reviews) {
+      console.log(`${session.sessionId} ${traceId} span=${review.spanId} ${review.verdict} ${review.reason}`);
+    }
+    const reviews = [...session.reviews.values()];
+    const failed = reviews.filter((r) => r.verdict === "FAIL").length;
+    const unknown = reviews.filter((r) => r.verdict === "UNKNOWN").length;
+    console.log(`${session.sessionId} traces=${session.traceCount} errors=${session.errorCount} failed=${failed} unknown=${unknown}`);
+  }
+}
+
+if (require.main === module) main();

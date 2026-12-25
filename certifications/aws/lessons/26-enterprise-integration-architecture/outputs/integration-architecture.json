@@ -1,0 +1,45 @@
+{
+  "data_classification": "confidential",
+  "client_credentials": "cognito-tokens",
+  "apis": [
+    {
+      "name": "summarize",
+      "auth": "cognito",
+      "throttle_rps": 50
+    }
+  ],
+  "events": [
+    {
+      "name": "claim-submitted",
+      "transport": "eventbridge",
+      "consumers": [
+        "summarize",
+        "classify",
+        "notify"
+      ]
+    },
+    {
+      "name": "nightly-export",
+      "transport": "sqs",
+      "consumers": [
+        "ingest"
+      ]
+    }
+  ],
+  "network": {
+    "vpc_endpoints": [
+      "bedrock-runtime",
+      "bedrock-agent-runtime",
+      "s3",
+      "dynamodb"
+    ],
+    "internet_gateway": false
+  },
+  "pipeline": [
+    "build",
+    "deploy-test",
+    "evaluate",
+    "approve",
+    "deploy-prod"
+  ]
+}

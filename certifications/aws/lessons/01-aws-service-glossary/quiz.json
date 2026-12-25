@@ -1,0 +1,78 @@
+{
+  "lesson": "01-aws-service-glossary",
+  "title": "AWS Service Glossary",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which service fits storing named evaluation snapshots as objects?",
+      "options": [
+        "AWS CloudTrail",
+        "Amazon ECS",
+        "AWS Lambda",
+        "Amazon S3"
+      ],
+      "correct": 3,
+      "explanation": "S3 stores objects; compute and audit services have different contracts."
+    },
+    {
+      "stage": "check",
+      "question": "You need a latency alarm. Which service fits the signal?",
+      "options": [
+        "Amazon CloudWatch",
+        "AWS CloudTrail",
+        "AWS Identity and Access Management",
+        "AWS Security Token Service"
+      ],
+      "correct": 0,
+      "explanation": "CloudWatch provides operational metrics and alarms for a latency signal."
+    },
+    {
+      "stage": "check",
+      "question": "Which service should you investigate for records of API activity?",
+      "options": [
+        "Amazon ECS",
+        "AWS CloudTrail",
+        "Amazon Simple Storage Service",
+        "Amazon CloudWatch"
+      ],
+      "correct": 1,
+      "explanation": "CloudTrail records supported AWS activity; verify event collection configuration."
+    },
+    {
+      "stage": "check",
+      "question": "What is the first fit for orchestrating a containerized worker?",
+      "options": [
+        "AWS CloudTrail",
+        "Amazon CloudWatch",
+        "Amazon ECS",
+        "Amazon S3"
+      ],
+      "correct": 2,
+      "explanation": "ECS orchestrates container tasks, while the other services address storage or evidence."
+    },
+    {
+      "stage": "post",
+      "question": "A requirement only says “store data.” What should you do?",
+      "options": [
+        "Immediately provision storage",
+        "Automatically choose objects",
+        "Choose containers",
+        "Clarify the access pattern"
+      ],
+      "correct": 3,
+      "explanation": "Storage design depends on how data is read and written."
+    },
+    {
+      "stage": "post",
+      "question": "The app needs vectorization and text inference. Where do you look first?",
+      "options": [
+        "Amazon Bedrock model catalog",
+        "Amazon CloudWatch log groups",
+        "AWS CloudTrail event catalog",
+        "AWS Lambda event sources"
+      ],
+      "correct": 0,
+      "explanation": "Bedrock provides managed foundation model access; confirm capability support."
+    }
+  ]
+}

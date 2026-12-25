@@ -4,18 +4,6 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Why does ReAct's prompt grow quadratically with depth?",
-      "options": [
-        "Each step carries the full prior context including every previous thought and observation",
-        "The model re-tokenizes itself on every step",
-        "Tool schemas are duplicated per call",
-        "The provider charges per byte rather than per token"
-      ],
-      "correct": 0,
-      "explanation": "ReAct re-includes prior thoughts and observations on each step, making total prompt length grow with the square of the depth."
-    },
-    {
-      "stage": "pre",
       "question": "What is the three-role split that defines ReWOO?",
       "options": [
         "Planner, Workers, Solver",
@@ -28,63 +16,63 @@
     },
     {
       "stage": "check",
-      "question": "What headline numbers does the paper report for ReWOO vs ReAct on HotpotQA?",
+      "question": "HotpotQA accuracy rose from 40.8% to 42.4%. What was the gain in percentage points?",
       "options": [
-        "10x fewer tokens and -2 accuracy",
-        "~5x fewer tokens and +4 absolute accuracy",
-        "Same tokens and +1 accuracy",
-        "~2x more tokens and +10 accuracy"
+        "0.4 percentage points",
+        "4.0 percentage points",
+        "1.6 percentage points",
+        "3.9 percentage points"
       ],
-      "correct": 1,
-      "explanation": "ReWOO reports about a 5x token reduction and +4 absolute accuracy on HotpotQA compared to ReAct."
+      "correct": 2,
+      "explanation": "Subtract 40.8 from 42.4 to get 1.6 percentage points. Dividing 1.6 by 40.8 gives the relative gain of about 3.9%."
     },
     {
       "stage": "check",
       "question": "What does a placeholder like #E1 inside a ReWOO plan node mean?",
       "options": [
-        "A reference substituted at dispatch time with the output of an earlier worker node",
-        "A planner version identifier",
-        "An error code returned by worker 1",
-        "A retry counter for evidence fetching"
+        "A reference replaced at dispatch time by the output of an earlier worker node",
+        "A planner version identifier that tells workers which plan revision to run",
+        "An error code returned by worker 1 when its tool call fails to complete",
+        "A retry counter that limits evidence fetching attempts for the first node"
       ],
       "correct": 0,
       "explanation": "Plan nodes use evidence references like #E1, #E2 that the executor substitutes with the output of upstream workers."
     },
     {
       "stage": "check",
-      "question": "Why does ReWOO localize failures better than ReAct?",
+      "question": "E2 fails with a 503. E3 needs #E2 and E4 is independent. Which steps should the executor run next?",
       "options": [
-        "The Planner re-emits a fresh DAG after every error",
-        "Workers crash the run on any error",
-        "ReWOO retries every failed call up to ten times",
-        "An error in a worker becomes a string the Solver sees alongside the original plan, so degradation is per-node not per-step"
+        "Block E3 and run E4 with its own inputs",
+        "Run E3 with the error text and continue with E4",
+        "Stop both E3 and E4 until the service recovers",
+        "Restart the entire plan with a new model"
       ],
-      "correct": 3,
-      "explanation": "Per-node failure with the original plan in context lets the Solver degrade gracefully rather than reasoning mid-stream out of an error."
+      "correct": 0,
+      "explanation": "E3 needs a population. Passing the error text risks treating 503 as data. E4 has no dependency on E2."
     },
     {
       "stage": "post",
       "question": "Which task shape best fits Plan-and-Act over plain ReWOO?",
       "options": [
-        "A pure arithmetic question",
+        "A pure arithmetic question with a single numeric answer",
         "A 40-step web or mobile navigation trajectory",
-        "A two-step factoid lookup",
-        "A single-turn classification"
+        "A two-step factoid lookup from one search page",
+        "A single-turn classification of one short message"
       ],
       "correct": 1,
-      "explanation": "Plan-and-Act is built for long-horizon (over 30 steps) web and mobile agents where a single ReAct trajectory loses coherence."
+      "explanation": "Plan-and-Act trains a planner from action sequences. Its executor uses those plans to guide individual actions during a long task."
     },
     {
       "stage": "post",
       "question": "What does ReWOO's planner distillation result imply for production agents?",
       "options": [
-        "Frontier models must be used at every step",
-        "A small planner (around 7B) can match a large teacher because the planner never sees observations",
-        "Planning quality drops below 7B parameters",
-        "Distillation requires gradient-based RL data"
+        "Frontier models must be used at every step, including the final answer synthesis",
+        "A smaller model can learn to plan from examples produced by a larger model",
+        "Planning quality drops sharply once the planner falls below 7B parameters",
+        "Distillation requires gradient-based RL data collected from live tool calls"
       ],
       "correct": 1,
-      "explanation": "Because the planner does not see observations, plan traces from a large teacher transfer cleanly to a small fine-tuned planner."
+      "explanation": "The authors used plans from a 175B model to train a 7B planner. Check the smaller model on your own tasks before replacing the teacher."
     }
   ]
 }

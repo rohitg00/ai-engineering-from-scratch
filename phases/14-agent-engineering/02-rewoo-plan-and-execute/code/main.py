@@ -1,18 +1,14 @@
-"""Toy ReWOO — Planner, Workers, Solver. Stdlib only.
-
-Demonstrates the decoupled pattern from Xu et al. (arXiv:2305.18323):
-  1. Planner emits a DAG of (tool, args) steps with references (#E1, #E2, ...).
-  2. Workers run each step in topological order.
-  3. Solver composes the final answer from question + plan + evidence.
-
-Compare run_rewoo() vs run_react() at the bottom for token-use intuition.
+"""ReWOO planner, workers and solver (standard library).
+Lesson: phases/14-agent-engineering/02-rewoo-plan-and-execute/docs/en.md
+Source: Xu et al. (arXiv:2305.18323).
+Compare the successful run with a failed lookup and a blocked calculation.
 """
 
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any, Callable, Literal
 
 
 @dataclass
@@ -27,24 +23,43 @@ class Plan:
     steps: list[PlanStep]
 
 
+@dataclass(frozen=True)
+class Failure:
+    status: Literal["error", "blocked"]
+    reason: str
+
+    def __str__(self) -> str:
+        return f"{self.status}: {self.reason}"
+
+
 class ToolRegistry:
     def __init__(self) -> None:
-        self._tools: dict[str, Callable[..., str]] = {}
+        self._tools: dict[str, Callable[..., object]] = {}
 
-    def register(self, name: str, fn: Callable[..., str]) -> None:
+    def register(self, name: str, fn: Callable[..., object]) -> None:
         self._tools[name] = fn
 
-    def dispatch(self, name: str, args: dict[str, Any]) -> str:
+    def dispatch(self, name: str, args: dict[str, Any]) -> str | Failure:
         fn = self._tools.get(name)
         if fn is None:
-            return f"error: unknown tool {name!r}"
+            return Failure("error", f"unknown tool {name!r}")
         try:
-            return fn(**args)
+            result = fn(**args)
         except Exception as e:
-            return f"error: {type(e).__name__}: {e}"
+            return Failure("error", f"{type(e).__name__}: {e}")
+        if not isinstance(result, str):
+            return Failure("error", "expected a string result")
+        if result.startswith("error:"):
+            return Failure("error", result[6:].strip())
+        return result
 
 
 REFERENCE_RE = re.compile(r"#E(\d+)")
+
+
+def dependencies(step: PlanStep) -> list[str]:
+    return [f"E{n}" for arg in step.args.values() if isinstance(arg, str)
+            for n in REFERENCE_RE.findall(arg)]
 
 
 def resolve_references(value: Any, evidence: dict[str, str]) -> Any:
@@ -57,13 +72,18 @@ def resolve_references(value: Any, evidence: dict[str, str]) -> Any:
 def topological(plan: Plan) -> list[PlanStep]:
     resolved: list[PlanStep] = []
     known: set[str] = set()
+    if len({step.id for step in plan.steps}) != len(plan.steps):
+        raise ValueError("duplicate step ID")
+    for step in plan.steps:
+        if any(arg is not None and not isinstance(arg, (str, int, float, bool))
+               for arg in step.args.values()):
+            raise ValueError(f"expected scalar arguments for {step.id}")
     pending = list(plan.steps)
     while pending:
         progress = False
         rest: list[PlanStep] = []
         for step in pending:
-            refs = REFERENCE_RE.findall(str(step.args))
-            if all(f"E{r}" in known for r in refs):
+            if all(ref in known for ref in dependencies(step)):
                 resolved.append(step)
                 known.add(step.id)
                 progress = True
@@ -75,12 +95,20 @@ def topological(plan: Plan) -> list[PlanStep]:
     return resolved
 
 
-def run_workers(plan: Plan, tools: ToolRegistry) -> dict[str, str]:
+def run_workers(plan: Plan, tools: ToolRegistry) -> dict[str, str | Failure]:
+    results: dict[str, str | Failure] = {}
     evidence: dict[str, str] = {}
     for step in topological(plan):
+        missing = [ref for ref in dependencies(step) if ref not in evidence]
+        if missing:
+            results[step.id] = Failure("blocked", ", ".join(missing))
+            continue
         bound_args = {k: resolve_references(v, evidence) for k, v in step.args.items()}
-        evidence[step.id] = tools.dispatch(step.tool, bound_args)
-    return evidence
+        result = tools.dispatch(step.tool, bound_args)
+        results[step.id] = result
+        if isinstance(result, str):
+            evidence[step.id] = result
+    return results
 
 
 class ScriptedPlanner:
@@ -95,8 +123,10 @@ class ScriptedSolver:
     def __init__(self, answer_template: str) -> None:
         self.template = answer_template
 
-    def solve(self, question: str, plan: Plan, evidence: dict[str, str]) -> str:
-        return self.template.format(**evidence)
+    def solve(self, question: str, plan: Plan, evidence: dict[str, str | Failure]) -> str:
+        values = {k: "unavailable" if isinstance(v, Failure) else v
+                  for k, v in evidence.items()}
+        return self.template.format(**values)
 
 
 def fake_search(query: str) -> str:
@@ -106,13 +136,13 @@ def fake_search(query: str) -> str:
         return "11.2 million metro"
     if "capital of germany" in query.lower():
         return "Berlin"
-    return f"no result for {query!r}"
+    return f"error: no result for {query!r}"
 
 
 def rounded_million(text: str) -> str:
-    m = re.search(r"([0-9]+\.?[0-9]*)", text)
+    m = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?) million(?: metro)?", text)
     if not m:
-        return "unknown"
+        return "error: expected a population in millions"
     return f"{round(float(m.group(1)))} million"
 
 
@@ -120,7 +150,7 @@ def rounded_million(text: str) -> str:
 class ReWOORun:
     question: str
     plan: Plan
-    evidence: dict[str, str] = field(default_factory=dict)
+    evidence: dict[str, str | Failure] = field(default_factory=dict)
     answer: str = ""
     planner_chars: int = 0
     worker_chars: int = 0
@@ -133,8 +163,7 @@ def run_rewoo(question: str, planner: ScriptedPlanner,
     planner_chars = len(question) + sum(len(s.tool) + len(str(s.args))
                                         for s in plan.steps)
     evidence = run_workers(plan, tools)
-    worker_chars = sum(len(str(s.args)) + len(v) for s, v in zip(plan.steps,
-                                                                 evidence.values()))
+    worker_chars = sum(len(str(s.args)) + len(str(evidence[s.id])) for s in plan.steps)
     answer = solver.solve(question, plan, evidence)
     solver_chars = len(question) + worker_chars + len(answer)
     return ReWOORun(question=question, plan=plan, evidence=evidence,
@@ -151,7 +180,7 @@ def run_react_mock(question: str, tools: ToolRegistry,
     for name, args in trajectory:
         total += prompt_chars + history_chars + len(name) + len(str(args))
         obs = tools.dispatch(name, args)
-        history_chars += len(name) + len(str(args)) + len(obs) + 40
+        history_chars += len(name) + len(str(args)) + len(str(obs)) + 40
     total += prompt_chars + history_chars
     return total
 
@@ -172,9 +201,9 @@ def main() -> None:
     ])
     planner = ScriptedPlanner(plan)
     solver = ScriptedSolver(
-        "The capital of France is {E1}; rounded population is {E3}."
+        "The capital of France is {E1}. Its rounded metro population is {E3}."
     )
-    run = run_rewoo("What is the population of the capital of France, rounded?",
+    run = run_rewoo("What is the metro population of the capital of France, rounded?",
                     planner, tools, solver)
 
     print("\nPLAN")
@@ -195,7 +224,14 @@ def main() -> None:
     print(f"  react total  : {react_chars}")
     print(f"  rewoo total  : {rewoo_chars}")
     print(f"  ratio        : {react_chars / max(rewoo_chars, 1):.2f}x")
-    print("\npaper claim: ~5x fewer tokens on HotpotQA. toy approximates the shape.")
+    print("\nFAILED LOOKUP")
+    tools.register("search", lambda query: "error: 503 unavailable"
+                   if query == "population of Paris" else fake_search(query))
+    extended = Plan([*plan.steps, PlanStep("E4", "search", {"query": "capital of Germany"})])
+    results = run_workers(extended, tools)
+    for key, value in results.items():
+        print(f"  {key} -> {value}")
+    print(f"\nFINAL: {solver.solve(run.question, extended, results)}")
 
 
 if __name__ == "__main__":

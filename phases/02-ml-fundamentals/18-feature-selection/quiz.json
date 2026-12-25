@@ -4,10 +4,10 @@
     "stage": "pre",
     "question": "Why can adding more features actually make a model perform worse?",
     "options": [
-      "Models have a hard limit on the number of features they can accept",
-      "More features always improve model accuracy",
-      "More features make the model run out of memory",
-      "Irrelevant features add noise, increase overfitting risk, and dilute the signal from useful features"
+      "Models have a hard limit on the number of input features set by their layers",
+      "More features always improve model accuracy on both train and test data",
+      "More features make the model run out of memory and abort training midway",
+      "Irrelevant features add noise, raise overfitting risk and dilute useful signal"
     ],
     "correct": 3,
     "explanation": "Irrelevant features give the model opportunities to overfit on noise in the training data. They increase dimensionality, making the data sparser and distances less meaningful (curse of dimensionality)."
@@ -17,12 +17,12 @@
     "stage": "pre",
     "question": "What is the key difference between filter and wrapper feature selection methods?",
     "options": [
-      "Filter methods score features using statistics without a model; wrapper methods train a model to evaluate feature subsets",
-      "Filter methods are always more accurate than wrapper methods",
-      "Wrapper methods can only select one feature at a time",
-      "Filter methods use a model to evaluate features; wrapper methods use statistics"
+      "Filter methods use a model to evaluate features; wrapper methods use statistics",
+      "Filter methods are more accurate than wrapper methods on any dataset",
+      "Wrapper methods can only select one feature at a time, so no subsets are scored",
+      "Filters score features statistically; wrappers train models to evaluate subsets"
     ],
-    "correct": 0,
+    "correct": 3,
     "explanation": "Filter methods (variance threshold, mutual information, correlation) score features with statistical measures. Wrapper methods (RFE, forward selection) train models repeatedly to evaluate different feature subsets."
   },
   {
@@ -30,10 +30,10 @@
     "stage": "post",
     "question": "Mutual information can detect relationships that Pearson correlation cannot. What kind?",
     "options": [
-      "Relationships that require more than 1000 data points",
-      "Nonlinear relationships such as quadratic or periodic dependencies",
-      "Linear relationships between continuous features",
-      "Relationships between categorical features only"
+      "Relationships that need more than 1000 data points to detect",
+      "Nonlinear dependencies such as quadratic or periodic ones",
+      "Linear relationships between two continuous numeric features",
+      "Relationships that exist between categorical features only"
     ],
     "correct": 1,
     "explanation": "Pearson correlation only measures linear association. A quadratic relationship (y = x^2) has zero correlation but high mutual information. MI captures any statistical dependency between variables."
@@ -43,10 +43,10 @@
     "stage": "post",
     "question": "L1 (Lasso) regularization performs feature selection as part of training. How?",
     "options": [
-      "It removes features with low variance before training starts",
-      "It ranks features by correlation with the target",
-      "It drives the weights of irrelevant features to exactly zero, effectively eliminating them from the model",
-      "It trains separate models for each feature"
+      "It removes features with low variance before training starts, then fits",
+      "It ranks features by correlation with the target and keeps the top K",
+      "It drives weights of irrelevant features to exactly zero, removing them",
+      "It trains a separate model for each feature and keeps the best scoring ones"
     ],
     "correct": 2,
     "explanation": "L1 regularization adds |w| penalty to the loss. The geometry of the L1 constraint (diamond shape) causes some weight solutions to land exactly at zero, producing sparse models that automatically select features."
@@ -56,10 +56,10 @@
     "stage": "post",
     "question": "RFE removes the least important feature and retrains. Why is this better than just removing all low-importance features at once?",
     "options": [
-      "It is not better -- removing all at once is always preferred",
-      "Feature importances change as features are removed, so iterative removal accounts for interactions between features",
-      "Removing one at a time is only necessary for neural networks",
-      "RFE uses a different importance metric than single-step removal"
+      "It is not better -- removing all at once is preferred because it is faster",
+      "Importances change as features are removed, so iterating accounts for interactions",
+      "Removing one at a time is only necessary for neural networks and deep models",
+      "RFE uses a different, more robust importance metric than single-step removal"
     ],
     "correct": 1,
     "explanation": "Feature importances are relative. When a correlated feature is removed, the importance of its counterpart may increase. Iterative removal lets the model reassess importances at each step, capturing these interactions."

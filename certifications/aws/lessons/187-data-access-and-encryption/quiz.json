@@ -1,0 +1,78 @@
+{
+  "lesson": "187-data-access-and-encryption",
+  "title": "Data Access and Encryption Boundaries",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does authentication establish?",
+      "options": [
+        "The capability to decrypt objects",
+        "The allowed S3 object prefixes",
+        "The set of approved table columns",
+        "The acting identity or session"
+      ],
+      "correct": 3,
+      "explanation": "Identity must be established before evaluating the action."
+    },
+    {
+      "stage": "check",
+      "question": "What may be needed in addition to reading an SSE-KMS object?",
+      "options": [
+        "Permission to decrypt with the key",
+        "Permission to set all role trust",
+        "Permission to run an Athena crawler",
+        "Permission to clear delivery queues"
+      ],
+      "correct": 0,
+      "explanation": "Object access and key authorization are separate decisions."
+    },
+    {
+      "stage": "check",
+      "question": "Which mechanism scopes model evaluation readers to approved lake columns?",
+      "options": [
+        "Kinesis checkpoint tags",
+        "Lake Formation permissions",
+        "S3 Lifecycle transitions",
+        "CloudWatch metric dimensions"
+      ],
+      "correct": 1,
+      "explanation": "Supported Lake Formation integrations evaluate governed data access."
+    },
+    {
+      "stage": "check",
+      "question": "Which positive test must be paired with a negative test?",
+      "options": [
+        "A source log has the weekday value",
+        "A bucket has a description field",
+        "Analysts can query approved data",
+        "A release contains the expected count"
+      ],
+      "correct": 2,
+      "explanation": "Also test that the principal cannot read restricted data by a different path."
+    },
+    {
+      "stage": "post",
+      "question": "How should a workload get AWS credentials by default?",
+      "options": [
+        "Store long-term keys in lesson artifacts",
+        "Share a persistent employee access key",
+        "Reuse the database administrator password",
+        "Assume a scoped role with temporary credentials"
+      ],
+      "correct": 3,
+      "explanation": "Temporary workload role credentials avoid long-lived programmatic credentials."
+    },
+    {
+      "stage": "post",
+      "question": "What wins against modeled positive grants?",
+      "options": [
+        "An explicit deny on the request",
+        "An unrelated log stream status",
+        "An older successful query result",
+        "A caller's newer display name"
+      ],
+      "correct": 0,
+      "explanation": "An explicit deny prevents the modeled action."
+    }
+  ]
+}

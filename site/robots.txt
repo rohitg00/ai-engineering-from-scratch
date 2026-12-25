@@ -36,9 +36,12 @@ User-agent: YouBot
 Allow: /
 
 # --- Allowed: AI grounding / answer engines (drive citations) ---
-# Google-Extended gates AI Overviews + Gemini grounding (highest-volume AI
-# answer surface); ClaudeBot now also serves Claude retrieval. Allowing them
-# trades training opt-out for citation reach.
+# Google-Extended controls whether Google may use this site to train Gemini
+# and its other generative AI products, and to ground them outside Search. It
+# does not change Google Search or AI Overviews, which follow Googlebot. ClaudeBot is
+# Anthropic's training crawler. Both are allowed on purpose: this site gives
+# up the training opt-out for these two in exchange for reach. GPTBot and the
+# other training-only crawlers below stay blocked.
 User-agent: Google-Extended
 Allow: /
 

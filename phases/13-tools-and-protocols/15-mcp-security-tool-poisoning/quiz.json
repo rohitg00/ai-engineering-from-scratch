@@ -9,7 +9,7 @@
         "None of the self-reported clientInfo fields",
         "clientInfo.name",
         "clientInfo.version",
-        "clientCapabilities"
+        "clientCapabilities sent on every request"
       ],
       "correct": 0,
       "explanation": "Client information and capabilities are protocol metadata, not authentication evidence."
@@ -18,22 +18,22 @@
       "stage": "check",
       "question": "What should a gateway hash after approving a tool?",
       "options": [
-        "The canonical complete descriptor, including description, schema, and relevant annotations",
-        "Only the tool name",
-        "Only the server display name",
-        "The current session identifier"
+        "The server display name and the date the tool was approved",
+        "The current session identifier and the time of the approval request",
+        "The canonical full descriptor, with description, schema, and annotations",
+        "The tool name and the server display name shown in the catalog"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Whole-descriptor pinning detects schema and annotation changes that a description-only hash misses."
     },
     {
       "stage": "check",
       "question": "How should a gateway expose two backend tools both named search?",
       "options": [
-        "Ask the model to infer the server",
-        "Randomly choose a backend",
+        "Ask the model to infer the right server from the tool description",
+        "Randomly choose one backend for each call and cache that pick",
         "Use stable qualified names such as notes.search and issues.search",
-        "Keep the last discovered tool"
+        "Keep the last discovered tool and drop the earlier duplicate one"
       ],
       "correct": 2,
       "explanation": "Qualified names make routing, approval, auditing, and header validation refer to one stable tool."
@@ -43,9 +43,9 @@
       "question": "Which client capability declarations support an MCP form elicitation?",
       "options": [
         "Either elicitation: {} implicitly or elicitation: {form: {}} explicitly",
-        "Any non-empty extensions object",
-        "Only a protocol session with form enabled",
-        "Only elicitation.url"
+        "Any non-empty extensions object, whatever extensions keys it contains",
+        "Only a protocol session that the client opened with form mode enabled",
+        "elicitation: {url: {}} explicitly"
       ],
       "correct": 0,
       "explanation": "An empty elicitation object implies form support, while form: {} states it explicitly. URL-only support is insufficient for a form request."
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Why must requestState be integrity protected and bound to exact arguments?",
       "options": [
-        "To select a cache scope",
-        "To replace OAuth",
-        "To stop a client from reusing or altering confirmation for another action",
-        "To make JSON smaller"
+        "To select a cache scope for the response sent back to the client",
+        "To replace OAuth by proving who the user is on later requests",
+        "To stop a client altering or reusing a confirmation for another action",
+        "To make the JSON smaller so the retry request is cheaper to send"
       ],
       "correct": 2,
       "explanation": "requestState round-trips through an untrusted peer, so the server must detect tampering and context changes. A shared atomic nonce claim prevents reuse across handler instances."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which is the correct order for a modern gateway?",
       "options": [
-        "Trust clientInfo, execute, then audit",
-        "Accept declared capabilities as permission",
-        "Authenticate, validate wire and headers, check capability compatibility, authorize, then execute",
-        "Create a session, route by discovery order, then authorize"
+        "Trust clientInfo, execute the call, audit it afterwards, then revoke on failure",
+        "Accept declared capabilities as permission, authenticate, then execute the call",
+        "Authenticate, validate the request, check capabilities, authorize, then execute",
+        "Create a session, route by discovery order, authorize, then audit and execute"
       ],
       "correct": 2,
       "explanation": "Wire ambiguity and identity must be resolved before authorization and execution."

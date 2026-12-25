@@ -4,7 +4,7 @@ const path = require('node:path');
 const { stampCards } = require('../lib/og-cards');
 const { nestedPages } = require('./clean-urls');
 
-const HUB_DIRS = ['hubs/glossary', 'hubs/phase'];
+const HUB_DIRS = ['hubs/glossary', 'hubs/phase', 'hubs/compare', 'hubs/how-to', 'hubs/index'];
 const CARD_DIRS = ['interviews'];
 
 function htmlFiles(dir) {
@@ -25,6 +25,9 @@ function versionHtml(html, siteRoot, versions = new Map()) {
       const [location, fragment = ''] = url.split('#', 2);
       const [pathname, query = ''] = location.split('?', 2);
       if (!/\.(?:js|css)$/i.test(pathname)) return match;
+      if (/^(?:\.?\/)?playground\/dist\//.test(pathname)) {
+        throw new Error(`${pathname} gets a new name on every build. Load it through playground-loader.js, which reads the name from playground-map.json.`);
+      }
       const filename = path.resolve(siteRoot, decodeURIComponent(pathname).replace(/^\//, ''));
       if (!filename.startsWith(path.resolve(siteRoot) + path.sep)) {
         throw new Error(`Asset is outside the site: ${pathname}`);

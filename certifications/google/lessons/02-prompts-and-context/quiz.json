@@ -1,0 +1,78 @@
+{
+  "lesson": "02-prompts-and-context",
+  "title": "Control Model Behavior with Prompt Design, Context, and Sampling",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A compliance team wants a model to extract invoice fields into an exact JSON structure with minimal variation between identical runs. Which temperature setting fits best?",
+      "options": [
+        "Disabling safety settings so extraction ignores all formatting limits",
+        "Removing every output length cap so the model explores extra schema fields",
+        "A low temperature near 0.0 to 0.2 for repeatable deterministic output",
+        "High temperature near 1.0 for creative variety"
+      ],
+      "correct": 2,
+      "explanation": "Lowering temperature concentrates probability on the highest-likelihood tokens, making structured extraction consistent and repeatable."
+    },
+    {
+      "stage": "check",
+      "question": "A support classifier keeps mislabeling edge-case refund tickets when given a single-sentence instruction. What is the strongest first prompting upgrade?",
+      "options": [
+        "Remove the role description so the model relies purely on raw pre-training",
+        "Raise temperature to widen label variety",
+        "Replace the text prompt with a diffusion model for support ticket routing",
+        "Use few-shot prompting with labeled edge-case examples"
+      ],
+      "correct": 3,
+      "explanation": "Few-shot prompting supplies concrete input-output demonstrations that clarify boundaries and formatting without retraining the model."
+    },
+    {
+      "stage": "check",
+      "question": "A single giant prompt tries to extract clauses, check three regulatory rules, and draft a client memo all at once, frequently dropping rules. Which technique solves this best?",
+      "options": [
+        "Prompt chaining across extraction, verification, and drafting steps",
+        "Compressing the entire multi-stage workflow into one unformatted sentence",
+        "Raising temperature to 0.9 so every regulatory rule appears creatively",
+        "Zero-shot prompting with a larger token cap"
+      ],
+      "correct": 0,
+      "explanation": "Prompt chaining decomposes a complex multi-stage workflow into focused sequential steps where each verified output feeds the next prompt."
+    },
+    {
+      "stage": "check",
+      "question": "Which prompting pattern interleaves step-by-step reasoning with external tool actions and observations to answer questions requiring live data?",
+      "options": [
+        "One-shot formatting examples without intermediate reasoning or lookups",
+        "ReAct prompting pairing reasoning traces with external tool calls",
+        "Top-p nucleus sampling configured for creative marketing copywriting",
+        "Zero-shot role prompting with static rules"
+      ],
+      "correct": 1,
+      "explanation": "ReAct (Reason + Act) pairs reasoning traces with tool calls and observations so the model can gather live facts during problem solving."
+    },
+    {
+      "stage": "post",
+      "question": "What does the top-p (nucleus sampling) parameter control during text generation?",
+      "options": [
+        "The number of few-shot examples automatically injected from cloud storage",
+        "Maximum input tokens inside the context window",
+        "The cumulative probability cutoff for candidate tokens",
+        "The retention window for safety audit logs inside Google Cloud projects"
+      ],
+      "correct": 2,
+      "explanation": "Top-p limits sampling to the smallest set of top-ranked tokens whose cumulative probability reaches p, pruning low-probability tail tokens."
+    },
+    {
+      "stage": "post",
+      "question": "A financial analyst asks a model to evaluate a multi-step eligibility rule with five conditions and wants to verify the logic before accepting the result. Which technique helps most?",
+      "options": [
+        "Using zero-shot brainstorming with maximum temperature and wide top-p",
+        "Capping output length to 20 tokens only",
+        "Removing all context delimiters so the model blends prior conversations",
+        "Chain-of-thought prompting requesting intermediate reasoning steps"
+      ],
+      "correct": 3,
+      "explanation": "Chain-of-thought prompting elicits intermediate reasoning steps, improving accuracy on multi-constraint logic and making verification easier."
+    }
+  ]
+}

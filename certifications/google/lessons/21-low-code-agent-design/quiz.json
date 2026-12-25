@@ -1,0 +1,78 @@
+{
+  "lesson": "21-low-code-agent-design",
+  "title": "Low-Code Agent Design With Workflow Builder and CX Agent Studio",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why should a low-code customer support agent use explicit pages and transition routes instead of one system prompt?",
+      "options": [
+        "Single-prompt agents cannot connect to enterprise data stores in Gemini Enterprise",
+        "Pages automatically grant every backend webhook full project editor IAM permissions",
+        "Transition routes remove the need for system instructions or grounding guardrails",
+        "Pages enforce deterministic step order and required parameters outside model judgment"
+      ],
+      "correct": 3,
+      "explanation": "Pages and transition routes enforce mandatory prerequisites such as order verification deterministically so conversational steering cannot skip steps."
+    },
+    {
+      "stage": "check",
+      "question": "Which Google Cloud low-code tool is best suited for a customer-facing voice and chat returns flow with live-agent handoff?",
+      "options": [
+        "Customer Experience Agent Studio (CX Agent Studio)",
+        "Cloud Trace with custom OpenTelemetry spans for webhook calls",
+        "Memorystore for Redis with manual session key expiration",
+        "BigQuery scheduled queries with SQL stored procedures"
+      ],
+      "correct": 0,
+      "explanation": "CX Agent Studio is designed for conversational customer-facing channels with turn-by-turn pages, slot filling, event handlers, and live-agent handoff."
+    },
+    {
+      "stage": "check",
+      "question": "A backend eligibility webhook times out twice during a CX Agent Studio conversation. Which mechanism prevents an infinite loop?",
+      "options": [
+        "Switching the console prompt template from few-shot to zero-shot formatting",
+        "A tool-error event handler with a capped retry count and escalation fallback",
+        "Removing required parameters from the verification page before calling tools",
+        "A longer system instruction asking the model to stay patient on errors"
+      ],
+      "correct": 1,
+      "explanation": "Bounded event handlers for tool errors and no-match events guarantee deterministic recovery and handoff to a human agent."
+    },
+    {
+      "stage": "check",
+      "question": "When should you add few-shot examples to an in-console prompt template in Workflow Builder?",
+      "options": [
+        "When a page has zero required parameters and no downstream routing decisions",
+        "When you want to replace deterministic transition routes with prose rules",
+        "When edge-case triage classification or structured output formatting drifts",
+        "When you need to bypass Agent Identity permission checks on internal APIs"
+      ],
+      "correct": 2,
+      "explanation": "Few-shot examples anchor classification boundaries and output structure across tricky cases while keeping state transitions in the workflow graph."
+    },
+    {
+      "stage": "post",
+      "question": "What was Gemini Enterprise Workflow Builder previously called before the Gemini Enterprise Agent Platform rebranding?",
+      "options": [
+        "Model Garden Studio",
+        "Vertex AI Pipelines",
+        "Cloud Endpoints",
+        "Agent Designer"
+      ],
+      "correct": 3,
+      "explanation": "Google's Professional Agentic Architect exam guide explicitly notes that Workflow Builder was formerly called Agent Designer."
+    },
+    {
+      "stage": "post",
+      "question": "A team needs custom Python multi-agent A2A negotiation and dynamic tool discovery. What is the right architectural move?",
+      "options": [
+        "Build the custom orchestration in ADK rather than stretching low-code tooling",
+        "Disable event handlers so the low-code flow can retry arbitrary subagent calls",
+        "Move all negotiation rules into a single few-shot prompt inside CX Agent Studio",
+        "Keep adding nested pages in Workflow Builder until all branches are covered"
+      ],
+      "correct": 0,
+      "explanation": "Low-code builders fit structured state flows and managed connectors; custom A2A protocols and complex Python loops belong in Agent Development Kit (ADK)."
+    }
+  ]
+}

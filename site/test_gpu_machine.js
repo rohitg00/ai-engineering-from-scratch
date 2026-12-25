@@ -3,6 +3,7 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
+const { lessonCleanPath } = require('../lib/hub-routes');
 
 const root = path.resolve(__dirname, '..');
 const dir = path.join(root, 'scripts', 'gpu-machine');
@@ -18,7 +19,7 @@ test('the default L4 run serves one request with the measured BF16 numbers', asy
   assert.deepEqual(run.run, { set: 'l4', key: 'load.default' });
   assert.equal(run.outcome.status, 'served');
   assert.deepEqual({ fits: run.admission.fits, running: run.admission.running, queued: run.admission.queued }, { fits: 37, running: 8, queued: 0 });
-  assert.equal(run.serve.tokS, 112.62);
+  assert.equal(run.serve.tokS, 112.48);
   assert.equal(run.serve.stepMs, 66.01);
   assert.equal(run.decode.weightsGB, 16.41);
   assert.equal(run.decode.share, 0.86);
@@ -31,7 +32,7 @@ test('one user on the L4: the weight read is most of the step', async () => {
   assert.equal(run.decode.floorMs, 55);
   assert.equal(run.point.tpot, 60.16);
   assert.equal(run.decode.share, 0.91);
-  assert.deepEqual(run.launch, { on: 60.16, off: 60.63, delta: 0.47 });
+  assert.deepEqual(run.launch, { on: 60.16, off: 60.65, delta: 0.49 });
 });
 
 test('BF16 at 64 users fills the pool and FP8 does not', async () => {
@@ -39,13 +40,13 @@ test('BF16 at 64 users fills the pool and FP8 does not', async () => {
   const bf16 = M.simulate({ users: 64 });
   assert.equal(types(bf16).split(' ')[2], 'queue');
   assert.deepEqual([bf16.admission.running, bf16.admission.queued], [37, 27]);
-  assert.equal(bf16.point.tokS, 250.85);
-  assert.equal(bf16.point.ttft, 18348.57);
+  assert.equal(bf16.point.tokS, 255.4);
+  assert.equal(bf16.point.ttft, 18328.23);
   assert.equal(bf16.outcome.status, 'queued');
   const fp8 = M.simulate({ users: 64, dtype: 'fp8' });
   assert.equal(fp8.pool, 142369);
   assert.equal(fp8.admission.queued, 0);
-  assert.equal(fp8.point.tokS, 735.91);
+  assert.equal(fp8.point.tokS, 736.22);
   assert.equal(fp8.memory.weightsGiB, 8.81);
   assert.ok(fp8.memory.kvCells > bf16.memory.kvCells && fp8.memory.weightCells < bf16.memory.weightCells);
 });
@@ -56,12 +57,12 @@ test('at a memory fraction of 0.74 the BF16 prefixes stop fitting and FP8 keeps 
   assert.equal(bf16.pool, 6559);
   assert.equal(bf16.admission.prefixFits, false);
   assert.equal(bf16.outcome.status, 'recomputed');
-  assert.equal(bf16.point.ttft, 12576.16);
+  assert.equal(bf16.point.ttft, 12219.76);
   const fp8 = M.simulate({ workload: 'shared', shared: 2048, frac: '0.74', dtype: 'fp8' });
   assert.equal(fp8.pool, 107299);
   assert.equal(fp8.admission.matched, 2048);
   assert.ok(types(fp8).includes('reuse'));
-  assert.equal(fp8.point.tokS, 155.07);
+  assert.equal(fp8.point.tokS, 154.07);
   const near = M.simulate({ workload: 'shared', shared: 1024, frac: '0.74' });
   assert.equal(near.admission.prefixFits, true);
 });
@@ -69,10 +70,10 @@ test('at a memory fraction of 0.74 the BF16 prefixes stop fitting and FP8 keeps 
 test('the radix cache off and a hot card both match their measured runs', async () => {
   const M = await load();
   const off = M.simulate({ workload: 'shared', shared: 4096, radix: false });
-  assert.equal(off.point.ttft, 14706.12);
+  assert.equal(off.point.ttft, 14537.19);
   assert.equal(off.totals.chunks, 2);
   const on = M.simulate({ workload: 'shared', shared: 4096 });
-  assert.equal(on.point.ttft, 478.78);
+  assert.equal(on.point.ttft, 486.11);
   const hot = M.simulate({ clock: 'hot', users: 1 });
   assert.deepEqual(hot.run, { set: 'l4-hot', key: 'load.default' });
   assert.equal(hot.point.tpot, 103.38);
@@ -167,7 +168,11 @@ test('every lesson and manual section the inspector links to exists', async () =
   for (const [part, info] of Object.entries(INFO)) {
     const href = info.lesson.href;
     if (href.startsWith('manual-sglang-101.html#')) assert.ok(sections.includes(href.split('#')[1]), `${part}: ${href}`);
-    else assert.ok(fs.existsSync(path.join(root, decodeURIComponent(href.split('path=')[1]), 'docs', 'en.md')), `${part}: ${href}`);
+    else {
+      assert.ok(fs.existsSync(path.join(root, info.lesson.path, 'docs', 'en.md')), `${part}: ${href}`);
+      assert.match(href, /^\/learn\/[a-z0-9-]+\/[a-z0-9-]+$/, part);
+      assert.equal(href, lessonCleanPath(info.lesson.path), part);
+    }
   }
 });
 

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Which five prerequisites does the lesson require before running chaos in production?",
       "options": [
-        "Slack channel, sticker pack, mascot, hashtag, blog post",
-        "Vector database only",
+        "Slack channel, sticker pack, mascot, hashtag, announcement blog post",
+        "Vector database only, with runbooks and incident history embedded in it",
         "SLI/SLO, observability, automated rollback, structured runbooks, on-call",
-        "Three frontier models"
+        "Three frontier models, each from a different provider, for cross-checking"
       ],
       "correct": 2,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "Which four planes does the chaos architecture have, plus the feedback loop?",
       "options": [
-        "Frontend, backend, mobile, web",
-        "Ingest, transform, store, serve",
-        "Train, eval, deploy, archive",
-        "Control, target, safety, observability — with feedback into SLO adjustments"
+        "Frontend, backend, mobile, web, with feedback into the release train",
+        "Ingest, transform, store, serve, with feedback into pipeline scheduling",
+        "Train, eval, deploy, archive, with feedback into the training dataset",
+        "Control, target, safety, observability, with feedback into SLO adjustments"
       ],
       "correct": 3,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What does the burn-rate alert guardrail do during chaos experiments?",
       "options": [
-        "Pauses the experiment when daily error-budget burn exceeds roughly 2x expected",
-        "Auto-promotes the experiment to production",
-        "Disables observability",
-        "Speeds up the experiment"
+        "Pauses the experiment when daily error-budget burn passes ~2x expected",
+        "Auto-promotes the experiment to production when the burn rate stays low",
+        "Disables observability for the target services during the experiment run",
+        "Speeds up the experiment by raising fault intensity every few minutes"
       ],
       "correct": 0,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Which is an LLM-specific chaos experiment listed in the lesson?",
       "options": [
-        "Random fan-speed reduction",
-        "Reboot the entire datacenter",
+        "Random fan-speed reduction on the GPU servers in the target pool",
+        "Reboot the entire datacenter during the peak traffic window",
         "KV eviction storm that forces vLLM block-budget saturation",
-        "Drop all DNS"
+        "Drop all DNS responses for the cluster's internal service names"
       ],
       "correct": 2,
       "explanation": ""
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "Which cadence does the lesson recommend for chaos exercises?",
       "options": [
-        "Yearly only",
-        "Daily full-prod outages",
-        "Never",
+        "Yearly, as one large production exercise run by the platform team",
+        "Daily full-prod outages, each taking down a region to test failover without any warning",
+        "Never in production, since real incidents already provide enough failure data to learn from",
         "Weekly small canary, monthly game day with postmortem, quarterly cross-team resilience audit"
       ],
       "correct": 3,
@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "What LLM-specific failure mode does the malformed-prompt experiment uncover?",
       "options": [
-        "Tokenizer stalls that lock up a worker on inputs like deeply nested unicode or huge UTF-8 codepoints",
-        "GPU undervolt",
-        "Network packet loss",
+        "Tokenizer stalls locking up a worker on inputs like nested unicode or huge UTF-8 codepoints",
+        "GPU undervolt events that make the card throttle clocks under sustained decode load",
+        "Network packet loss between the gateway and the engine causing retried streaming requests",
         "Disk I/O contention"
       ],
       "correct": 0,

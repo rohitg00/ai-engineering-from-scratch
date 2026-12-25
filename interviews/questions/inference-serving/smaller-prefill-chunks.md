@@ -38,10 +38,10 @@ Each run sent 48 prompts of 1,024 to 4,096 tokens with 256 tokens of output, at 
 | GB10, Qwen3-30B-A3B | 1,024 | 0.5 | 68.1 | 1,253 ms | 1,977 ms |
 | GB10, Qwen3-30B-A3B | 8,192 | 2 | 129.3 | 269 ms | 312 ms |
 | GB10, Qwen3-30B-A3B | 1,024 | 2 | 130.1 | 256 ms | 260 ms |
-| L4, Qwen3-8B | 4,096 | 0.5 | 44.1 | 36.0 s | 2,579 ms |
-| L4, Qwen3-8B | 1,024 | 0.5 | 43.3 | 37.4 s | 2,922 ms |
+| L4, Qwen3-8B | 4,096 | 0.5 | 48.8 | 20.9 s | 2,227 ms |
+| L4, Qwen3-8B | 1,024 | 0.5 | 56.5 | 19.9 s | 1,419 ms |
 
-At 1 and 2 per second on the GB10 the sizes were inside the seed spread of each other. At 0.5 per second the small chunk lost, and the seed ranges did not overlap. On the L4 the workload was more than the card could serve at any rate: output stayed near 44 tokens per second, the first token took 36 to 62 seconds, and the worst gap stayed between 2.5 and 2.9 s with either chunk.
+At 1 and 2 per second on the GB10 the sizes were inside the seed spread of each other. At 0.5 per second the small chunk lost, and the seed ranges did not overlap. On the L4 the workload was more than the card could serve at any rate: output stayed between 49 and 59 tokens per second and the first token took 20 to 47 seconds. The 1,024 chunk had the shorter worst gap, 1.4 against 2.2 s, but it ran on the cooler of two cards at a 31 percent higher clock, so the pair does not separate the chunk from the card.
 
 ### Why the small chunk lost on a mixture-of-experts model
 

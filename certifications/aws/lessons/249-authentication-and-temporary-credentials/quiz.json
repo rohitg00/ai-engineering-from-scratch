@@ -1,0 +1,79 @@
+{
+  "lesson": "249-authentication-and-temporary-credentials",
+  "title": "Authentication and Temporary Credentials",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which service should workforce users use to sign in to many AWS accounts?",
+      "options": [
+        "Amazon Cognito user pools",
+        "IAM Identity Center",
+        "IAM users with access keys",
+        "AWS Directory Service only"
+      ],
+      "correct": 1,
+      "explanation": "Identity Center federates workforce identities and assigns permission sets across accounts."
+    },
+    {
+      "stage": "check",
+      "question": "A job in a data center needs AWS credentials without a long-lived key. What fits?",
+      "options": [
+        "A Cognito identity pool guest role",
+        "An S3 presigned URL for each call",
+        "IAM Roles Anywhere with a certificate",
+        "An IAM user with a rotated key"
+      ],
+      "correct": 2,
+      "explanation": "Roles Anywhere exchanges an X.509 certificate from a registered trust anchor for temporary role credentials."
+    },
+    {
+      "stage": "check",
+      "question": "Which trust policy condition prevents the confused deputy for a SaaS vendor?",
+      "options": [
+        "aws:MultiFactorAuthPresent set to true",
+        "aws:SecureTransport set to true",
+        "aws:RequestedRegion set to one Region",
+        "sts:ExternalId with a unique value"
+      ],
+      "correct": 3,
+      "explanation": "A unique external ID ensures the vendor assumes your role only for your tenant."
+    },
+    {
+      "stage": "check",
+      "question": "An AssumeRole call returns AccessDenied. Which is a likely cause?",
+      "options": [
+        "The target account has no VPC",
+        "The trust policy does not trust the caller",
+        "The role has too many managed policies",
+        "GuardDuty is turned off in the account"
+      ],
+      "correct": 1,
+      "explanation": "Assume-role failures usually come from the trust policy, its conditions, or the caller's own permissions."
+    },
+    {
+      "stage": "post",
+      "question": "Which option lets a user download one private object for a few minutes?",
+      "options": [
+        "An S3 presigned URL",
+        "A KMS grant for the user",
+        "A permanent IAM user",
+        "A public bucket policy"
+      ],
+      "correct": 0,
+      "explanation": "A presigned URL grants time-limited access to a specific object using the signer's permissions."
+    },
+    {
+      "stage": "post",
+      "question": "Where do you find a record of failed assume-role attempts?",
+      "options": [
+        "AWS Artifact",
+        "Amazon Inspector",
+        "VPC Flow Logs",
+        "AWS CloudTrail"
+      ],
+      "correct": 3,
+      "explanation": "STS calls, including failures, are recorded as CloudTrail events."
+    }
+  ]
+}

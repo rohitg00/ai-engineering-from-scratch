@@ -1,0 +1,78 @@
+{
+  "lesson": "203-elasticity-and-high-availability",
+  "title": "Elasticity and high availability",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which metric fits a queue-driven GPU inference fleet?",
+      "options": [
+        "Load balancer listener count",
+        "Cumulative lifetime enqueue count",
+        "Backlog per ready worker",
+        "Number of enabled log groups"
+      ],
+      "correct": 2,
+      "explanation": "Dividing by workers gives a signal that changes with capacity and maps to likely wait."
+    },
+    {
+      "stage": "check",
+      "question": "Four ready targets are all in one zone. What is still at risk?",
+      "options": [
+        "Exceeding DNS record length",
+        "Rotating the source AMI",
+        "Losing the account alias",
+        "Loss of the entire zone"
+      ],
+      "correct": 3,
+      "explanation": "More capacity inside a single zone shares that zone's failure boundary."
+    },
+    {
+      "stage": "check",
+      "question": "TCP passes but the readiness endpoint returns 503. What should the check measure?",
+      "options": [
+        "The expected HTTP readiness response",
+        "The worker's historical CPU usage",
+        "The endpoint's certificate age alone",
+        "The subnet route table ID"
+      ],
+      "correct": 0,
+      "explanation": "Application-level readiness can fail while the host still accepts TCP connections."
+    },
+    {
+      "stage": "check",
+      "question": "What does a traditional RDS Multi-AZ DB instance standby provide?",
+      "options": [
+        "A dedicated analytics read endpoint",
+        "A target for database failover",
+        "A cross-account query scheduler",
+        "An object archive for logs"
+      ],
+      "correct": 1,
+      "explanation": "The traditional standby supports availability, not application reads."
+    },
+    {
+      "stage": "post",
+      "question": "When will warmup matter for scaling?",
+      "options": [
+        "When a backup enters cold storage",
+        "After every subnet CIDR is allocated",
+        "Before new capacity contributes useful work",
+        "While DNS records are being registered"
+      ],
+      "correct": 2,
+      "explanation": "New instances should not count as ordinary ready capacity before they have initialized."
+    },
+    {
+      "stage": "post",
+      "question": "What proves the app survives a zone loss?",
+      "options": [
+        "A bill with two subnet-related entries",
+        "A diagram with two named zones",
+        "A dashboard showing desired capacity",
+        "A recovery drill with successful requests"
+      ],
+      "correct": 3,
+      "explanation": "Measure request outcomes and recovery time under a controlled fault."
+    }
+  ]
+}

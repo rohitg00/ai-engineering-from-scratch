@@ -11,7 +11,7 @@
   <link rel="canonical" href="https://aiengineeringfromscratch.com/skills.html">
   <link rel="alternate" type="text/markdown" href="https://aiengineeringfromscratch.com/skills.md">
   <meta property="og:title" content="Skills · AI Engineering from Scratch">
-  <meta property="og:description" content="18 skills for your coding agent: course lessons, level tests, certification prep, and figure and manual tools.">
+  <meta property="og:description" content="20 skills for your coding agent: course lessons, level tests, certification prep, and figure and manual tools.">
   <meta property="og:image" content="https://aiengineeringfromscratch.com/og/page/skills.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,11 +22,11 @@
   <meta property="og:url" content="https://aiengineeringfromscratch.com/skills.html">
   <meta property="og:type" content="website">
   <meta name="twitter:title" content="Skills · AI Engineering from Scratch">
-  <meta name="twitter:description" content="18 skills for your coding agent: course lessons, level tests, certification prep, and figure and manual tools.">
+  <meta name="twitter:description" content="20 skills for your coding agent: course lessons, level tests, certification prep, and figure and manual tools.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261015a">
+  <link rel="stylesheet" href="style.css?v=20261208a">
   <script>
     (function () {
       var root = document.documentElement;
@@ -115,10 +115,10 @@
 .sk-eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blueprint); margin: 0 0 12px; }
 .sk h1 { font-family: var(--font-display); font-size: clamp(3rem, 9vw, 6rem); line-height: 0.9; letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 18px; color: var(--ink); }
 .sk-lede { max-width: 58ch; font-size: 1.15rem; line-height: 1.55; margin: 0 0 24px; color: var(--ink); }
-.sk-install { max-width: 720px; border: 1px solid var(--rule-soft); background: var(--bg-surface); font-family: var(--font-mono); font-size: 0.84rem; }
+.sk-install { max-width: 720px; border: 1px solid var(--rule); box-shadow: var(--shadow-hard); background: var(--bg); font-family: var(--font-mono); font-size: 0.84rem; }
 .sk-install-bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; border-bottom: 1px solid var(--rule-soft); color: var(--ink-mute); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
 .sk-install pre { margin: 0; padding: 14px 12px; overflow-x: auto; background: none; border: 0; }
-.sk-install pre code { font-size: 0.95rem; color: var(--ink); }
+.sk-install pre code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; color: var(--ink); }
 .sk-install p { margin: 0; padding: 10px 12px 12px; border-top: 1px solid var(--paper-rule); font-family: var(--font-body); font-size: 0.9rem; color: var(--ink-soft); }
 .sk-index { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
 .sk-index a { display: inline-flex; gap: 8px; align-items: baseline; padding: 6px 12px; border: 1px solid var(--rule-soft); background: var(--bg); color: var(--ink); text-decoration: none; font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; transition: border-color var(--motion-feedback) ease; }
@@ -145,7 +145,7 @@
 .sk-card footer { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--paper-rule); font-family: var(--font-mono); font-size: 0.74rem; }
 .sk-card footer a { color: var(--blueprint); text-decoration: none; }
 .sk-card footer a:hover { text-decoration: underline; }
-.sk-copy { min-height: 30px; padding: 4px 10px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background-color var(--motion-feedback) ease, color var(--motion-feedback) ease; }
+.sk-copy { min-height: 40px; padding: 4px 10px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background-color var(--motion-feedback) ease, color var(--motion-feedback) ease; }
 .sk-copy:hover, .sk-copy:focus-visible { background: var(--ink); color: var(--bg); }
 .sk-copy:active { transform: scale(0.97); }
 
@@ -223,7 +223,11 @@
 .sk-btn--primary:hover, .sk-btn--primary:focus-visible { background: var(--accent-hover); color: #fff; }
 
 @media (max-width: 760px) {
-  .sk { padding-top: 88px; }
+  .sk { padding-top: 84px; }
+  .sk-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(144px, 100%), 1fr)); }
+  .sk-index a { min-height: 44px; align-items: center; padding: 6px 8px; }
+  .sk-lede { font-size: 1.02rem; margin-bottom: 18px; }
+  .sl-head button, .sk-copy { min-height: 44px; }
   .sk-card--example { display: flex; }
   .sk-group-head { grid-template-columns: 48px 1fr; }
   .sk-num { font-size: 2rem; }
@@ -267,12 +271,12 @@
 
   <main id="main" class="sk">
     <section class="sk-hero container">
-      <div class="dither sk-band" data-seed="skills" data-label="18 skills · for your agent" aria-hidden="true"></div>
+      <div class="dither sk-band" data-seed="skills" data-label="20 skills · for your agent" aria-hidden="true"></div>
       <p class="sk-eyebrow">FIG_SKL · Skills for your coding agent</p>
       <h1>Skills</h1>
-      <p class="sk-lede">A skill is a short instruction file. Your agent reads it when your request matches the skill, then follows its steps. These 18 skills teach the course, test your level, and make figures and manuals.</p>
+      <p class="sk-lede">A skill is a short instruction file. Your agent reads it when your request matches the skill, then follows its steps. These 20 skills teach the course, test your level, and make figures and manuals.</p>
       <div class="sk-install">
-        <div class="sk-install-bar"><span>Install all 18</span><button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch">Copy</button></div>
+        <div class="sk-install-bar"><span>Install all 20</span><button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch">Copy</button></div>
         <pre><code>npx skills add rohitg00/ai-engineering-from-scratch</code></pre>
         <p>One skill: add <code>--skill &lt;name&gt;</code>. List them first: add <code>--list</code>. Works with Claude, Cursor, Codex, OpenClaw, Hermes, or any agent that reads SKILL.md.</p>
       </div>
@@ -293,7 +297,6 @@
             <dt>Say</dt><dd><q>start learning</q> <q>set up the course</q></dd>
             <dt>Writes</dt><dd>LEARNING.md</dd>
           </dl>
-          
           <footer>
             <button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch --skill start-learning" aria-label="Copy the install command for start-learning">Copy install</button>
             <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/start-learning/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
@@ -306,7 +309,6 @@
             <dt>Say</dt><dd><q>find my level</q> <q>where should I start</q></dd>
             <dt>Writes</dt><dd>Nothing. It prints a starting point.</dd>
           </dl>
-          
           <footer>
             <button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch --skill find-your-level" aria-label="Copy the install command for find-your-level">Copy install</button>
             <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/find-your-level/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
@@ -319,7 +321,6 @@
             <dt>Say</dt><dd><q>which lesson covers RAG</q> <q>I am stuck on attention</q></dd>
             <dt>Writes</dt><dd>Nothing. It points you to lessons.</dd>
           </dl>
-          
           <footer>
             <button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch --skill course-guide" aria-label="Copy the install command for course-guide">Copy install</button>
             <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/course-guide/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
@@ -340,7 +341,6 @@
             <dt>Say</dt><dd><q>/learn</q> <q>teach me the next lesson</q></dd>
             <dt>Writes</dt><dd>LEARNING.md</dd>
           </dl>
-          
           <footer>
             <button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch --skill learn" aria-label="Copy the install command for learn">Copy install</button>
             <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/learn/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
@@ -353,7 +353,6 @@
             <dt>Say</dt><dd><q>open the lesson screen</q> <q>build a figure for this lesson</q></dd>
             <dt>Writes</dt><dd>A .lesson-screen folder with each screen it showed</dd>
           </dl>
-          
           <footer>
             <button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch --skill lesson-screen" aria-label="Copy the install command for lesson-screen">Copy install</button>
             <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/lesson-screen/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
@@ -366,7 +365,6 @@
             <dt>Say</dt><dd><q>quiz me on phase 3</q> <q>check my understanding</q></dd>
             <dt>Writes</dt><dd>Nothing. It prints your score and what to review.</dd>
           </dl>
-          
           <footer>
             <button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch --skill check-understanding" aria-label="Copy the install command for check-understanding">Copy install</button>
             <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/check-understanding/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
@@ -379,7 +377,6 @@
             <dt>Say</dt><dd><q>build a project</q> <q>continue my project</q></dd>
             <dt>Writes</dt><dd>PROJECTS-LEARNING.md</dd>
           </dl>
-          
           <footer>
             <button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch --skill build-project" aria-label="Copy the install command for build-project">Copy install</button>
             <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/build-project/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
@@ -400,7 +397,6 @@
             <dt>Say</dt><dd><q>teach me MCP</q> <q>continue the MCP path</q></dd>
             <dt>Writes</dt><dd>MCP-LEARNING.md</dd>
           </dl>
-          
           <footer>
             <button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch --skill learn-mcp" aria-label="Copy the install command for learn-mcp">Copy install</button>
             <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/learn-mcp/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
@@ -413,7 +409,6 @@
             <dt>Say</dt><dd><q>teach me agent skills</q> <q>continue the skills path</q></dd>
             <dt>Writes</dt><dd>AGENT-SKILLS-LEARNING.md</dd>
           </dl>
-          
           <footer>
             <button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch --skill learn-agent-skills" aria-label="Copy the install command for learn-agent-skills">Copy install</button>
             <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/learn-agent-skills/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
@@ -426,7 +421,6 @@
             <dt>Say</dt><dd><q>teach me reverse engineering</q> <q>continue the reverse engineering path</q></dd>
             <dt>Writes</dt><dd>REVERSE-ENGINEERING-LEARNING.md</dd>
           </dl>
-          
           <footer>
             <button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch --skill learn-reverse-engineering" aria-label="Copy the install command for learn-reverse-engineering">Copy install</button>
             <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/learn-reverse-engineering/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
@@ -447,7 +441,6 @@
             <dt>Say</dt><dd><q>prepare for the Claude certification</q> <q>resume my certification</q></dd>
             <dt>Writes</dt><dd>CLAUDE-CERTIFICATION.md</dd>
           </dl>
-          
           <footer>
             <button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch --skill claude-certification" aria-label="Copy the install command for claude-certification">Copy install</button>
             <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/claude-certification/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
@@ -460,10 +453,33 @@
             <dt>Say</dt><dd><q>prepare for MCPA</q> <q>MCPA practice exam</q></dd>
             <dt>Writes</dt><dd>MCPA-CERTIFICATION.md</dd>
           </dl>
-          
           <footer>
             <button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch --skill mcpa-certification" aria-label="Copy the install command for mcpa-certification">Copy install</button>
             <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/mcpa-certification/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
+          </footer>
+        </article>
+        <article class="sk-card" id="google-certification">
+          <header><h3><code>/google-certification</code></h3><span class="sk-version">v1.1.0</span></header>
+          <p class="sk-line">Choose a Google Cloud credential, find official sources, and study a published route one lesson at a time.</p>
+          <dl>
+            <dt>Say</dt><dd><q>prepare for a Google Cloud certification</q> <q>choose a Google Cloud certification</q></dd>
+            <dt>Writes</dt><dd>GOOGLE-CERTIFICATION.md</dd>
+          </dl>
+          <footer>
+            <button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch --skill google-certification" aria-label="Copy the install command for google-certification">Copy install</button>
+            <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/google-certification/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
+          </footer>
+        </article>
+        <article class="sk-card" id="aws-certification">
+          <header><h3><code>/aws-certification</code></h3><span class="sk-version">v1.0.0</span></header>
+          <p class="sk-line">Choose an AWS exam edition and study the offline AWS foundations one lesson at a time.</p>
+          <dl>
+            <dt>Say</dt><dd><q>prepare for an AWS certification</q> <q>start the AWS foundations</q></dd>
+            <dt>Writes</dt><dd>AWS-CERTIFICATION.md</dd>
+          </dl>
+          <footer>
+            <button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch --skill aws-certification" aria-label="Copy the install command for aws-certification">Copy install</button>
+            <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/aws-certification/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
           </footer>
         </article>
         </div>
@@ -481,7 +497,6 @@
             <dt>Say</dt><dd><q>mock interview</q> <q>run an incident scenario</q></dd>
             <dt>Writes</dt><dd>INTERVIEW-LEARNING.md</dd>
           </dl>
-          
           <footer>
             <button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch --skill interview-prep" aria-label="Copy the install command for interview-prep">Copy install</button>
             <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/interview-prep/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
@@ -592,11 +607,11 @@
             <div class="sl-head"><span>Skill loader · one agent session</span><button type="button" class="sl-replay">Replay</button></div>
             <p class="sl-note">Pick a request. The agent always holds every skill's name and description. It reads a full SKILL.md, then the references it names, only when a request matches.</p>
             <div class="sl-asks" role="group" aria-label="Requests"><button type="button" class="sl-ask" data-ask="0" aria-pressed="true">find my level</button><button type="button" class="sl-ask" data-ask="1" aria-pressed="false">teach me MCP</button><button type="button" class="sl-ask" data-ask="2" aria-pressed="false">draw a figure of the request path</button><button type="button" class="sl-ask" data-ask="3" aria-pressed="false">write a manual for this tool</button></div>
-            <div class="sl-pane"><h4><span>Always loaded</span><span>18 descriptions · 2,009 tokens</span></h4><ol class="sl-always"><li data-skill="start-learning"><span>start-learning</span><b>92</b></li><li data-skill="find-your-level"><span>find-your-level</span><b>79</b></li><li data-skill="course-guide"><span>course-guide</span><b>108</b></li><li data-skill="learn"><span>learn</span><b>102</b></li><li data-skill="lesson-screen"><span>lesson-screen</span><b>158</b></li><li data-skill="check-understanding"><span>check-understanding</span><b>51</b></li><li data-skill="build-project"><span>build-project</span><b>113</b></li><li data-skill="learn-mcp"><span>learn-mcp</span><b>95</b></li><li data-skill="learn-agent-skills"><span>learn-agent-skills</span><b>86</b></li><li data-skill="learn-reverse-engineering"><span>learn-reverse-engineering</span><b>125</b></li><li data-skill="claude-certification"><span>claude-certification</span><b>132</b></li><li data-skill="mcpa-certification"><span>mcpa-certification</span><b>115</b></li><li data-skill="interview-prep"><span>interview-prep</span><b>180</b></li><li data-skill="course-style"><span>course-style</span><b>121</b></li><li data-skill="blueprint-figure"><span>blueprint-figure</span><b>104</b></li><li data-skill="motion-figure"><span>motion-figure</span><b>120</b></li><li data-skill="isometric-explainer"><span>isometric-explainer</span><b>112</b></li><li data-skill="write-manual"><span>write-manual</span><b>116</b></li></ol></div>
+            <div class="sl-pane"><h4><span>Always loaded</span><span>20 descriptions · 2,155 tokens</span></h4><ol class="sl-always"><li data-skill="start-learning"><span>start-learning</span><b>92</b></li><li data-skill="find-your-level"><span>find-your-level</span><b>79</b></li><li data-skill="course-guide"><span>course-guide</span><b>108</b></li><li data-skill="learn"><span>learn</span><b>102</b></li><li data-skill="lesson-screen"><span>lesson-screen</span><b>158</b></li><li data-skill="check-understanding"><span>check-understanding</span><b>51</b></li><li data-skill="build-project"><span>build-project</span><b>113</b></li><li data-skill="learn-mcp"><span>learn-mcp</span><b>95</b></li><li data-skill="learn-agent-skills"><span>learn-agent-skills</span><b>86</b></li><li data-skill="learn-reverse-engineering"><span>learn-reverse-engineering</span><b>125</b></li><li data-skill="claude-certification"><span>claude-certification</span><b>132</b></li><li data-skill="mcpa-certification"><span>mcpa-certification</span><b>115</b></li><li data-skill="google-certification"><span>google-certification</span><b>110</b></li><li data-skill="aws-certification"><span>aws-certification</span><b>36</b></li><li data-skill="interview-prep"><span>interview-prep</span><b>180</b></li><li data-skill="course-style"><span>course-style</span><b>121</b></li><li data-skill="blueprint-figure"><span>blueprint-figure</span><b>104</b></li><li data-skill="motion-figure"><span>motion-figure</span><b>120</b></li><li data-skill="isometric-explainer"><span>isometric-explainer</span><b>112</b></li><li data-skill="write-manual"><span>write-manual</span><b>116</b></li></ol></div>
             <div class="sl-pane"><h4><span>Loaded for this request</span><span data-loaded-total></span></h4><ol class="sl-loaded" data-loaded></ol></div>
             <div class="sl-meter"><p><span>Context used</span><span data-meter-label></span></p><div class="sl-track"><i data-meter></i></div></div>
             <p class="sl-verdict" data-verdict aria-live="polite"></p>
-            <script type="application/json" class="sl-data">{"skills":[{"name":"start-learning","tokens":92},{"name":"find-your-level","tokens":79},{"name":"course-guide","tokens":108},{"name":"learn","tokens":102},{"name":"lesson-screen","tokens":158},{"name":"check-understanding","tokens":51},{"name":"build-project","tokens":113},{"name":"learn-mcp","tokens":95},{"name":"learn-agent-skills","tokens":86},{"name":"learn-reverse-engineering","tokens":125},{"name":"claude-certification","tokens":132},{"name":"mcpa-certification","tokens":115},{"name":"interview-prep","tokens":180},{"name":"course-style","tokens":121},{"name":"blueprint-figure","tokens":104},{"name":"motion-figure","tokens":120},{"name":"isometric-explainer","tokens":112},{"name":"write-manual","tokens":116}],"requests":[{"say":"find my level","skill":"find-your-level","files":[{"path":"find-your-level/SKILL.md","tokens":1873},{"path":"references/answer-key.md","tokens":373}]},{"say":"teach me MCP","skill":"learn-mcp","files":[{"path":"learn-mcp/SKILL.md","tokens":2441}]},{"say":"draw a figure of the request path","skill":"blueprint-figure","files":[{"path":"blueprint-figure/SKILL.md","tokens":2412},{"path":"references/kinds.md","tokens":1272},{"path":"references/grammar.md","tokens":1824},{"path":"references/checks.md","tokens":1218}]},{"say":"write a manual for this tool","skill":"write-manual","files":[{"path":"write-manual/SKILL.md","tokens":3313},{"path":"references/manual-json.md","tokens":1554},{"path":"references/section-template.md","tokens":940},{"path":"references/research-and-sources.md","tokens":1232},{"path":"references/prose-rules.md","tokens":899}]}],"full":91488}</script>
+            <script type="application/json" class="sl-data">{"skills":[{"name":"start-learning","tokens":92},{"name":"find-your-level","tokens":79},{"name":"course-guide","tokens":108},{"name":"learn","tokens":102},{"name":"lesson-screen","tokens":158},{"name":"check-understanding","tokens":51},{"name":"build-project","tokens":113},{"name":"learn-mcp","tokens":95},{"name":"learn-agent-skills","tokens":86},{"name":"learn-reverse-engineering","tokens":125},{"name":"claude-certification","tokens":132},{"name":"mcpa-certification","tokens":115},{"name":"google-certification","tokens":110},{"name":"aws-certification","tokens":36},{"name":"interview-prep","tokens":180},{"name":"course-style","tokens":121},{"name":"blueprint-figure","tokens":104},{"name":"motion-figure","tokens":120},{"name":"isometric-explainer","tokens":112},{"name":"write-manual","tokens":116}],"requests":[{"say":"find my level","skill":"find-your-level","files":[{"path":"find-your-level/SKILL.md","tokens":1873},{"path":"references/answer-key.md","tokens":373}]},{"say":"teach me MCP","skill":"learn-mcp","files":[{"path":"learn-mcp/SKILL.md","tokens":2441}]},{"say":"draw a figure of the request path","skill":"blueprint-figure","files":[{"path":"blueprint-figure/SKILL.md","tokens":2412},{"path":"references/kinds.md","tokens":1272},{"path":"references/grammar.md","tokens":1824},{"path":"references/checks.md","tokens":1218}]},{"say":"write a manual for this tool","skill":"write-manual","files":[{"path":"write-manual/SKILL.md","tokens":5068},{"path":"references/manual-json.md","tokens":1554},{"path":"references/section-template.md","tokens":940},{"path":"references/research-and-sources.md","tokens":1232},{"path":"references/prose-rules.md","tokens":899}]}],"full":95417}</script>
           </figure><span>Live: pick a request. Token counts are file bytes divided by 4, read from the real skill files.</span></div>
           <footer>
             <button type="button" class="sk-copy" data-copy="npx skills add rohitg00/ai-engineering-from-scratch --skill motion-figure" aria-label="Copy the install command for motion-figure">Copy install</button>
@@ -617,7 +632,7 @@
           </footer>
         </article>
         <article class="sk-card sk-card--example" id="write-manual">
-          <header><h3><code>/write-manual</code></h3><span class="sk-version">v1.0.0</span></header>
+          <header><h3><code>/write-manual</code></h3><span class="sk-version">v1.1.0</span></header>
           <p class="sk-line">A long manual about one tool at one pinned version, with sources, a table of contents, offline captures of every listing, figures, and an audit.</p>
           <dl>
             <dt>Say</dt><dd><q>write a manual for this tool</q> <q>start a 101 manual</q></dd>
@@ -669,7 +684,7 @@ python3 scripts/install_skills.py .skills --type all --dry-run</code></pre>
         <a href="catalog.html">Catalog</a>
         <a href="skills.html">Skills</a>
         <a href="glossary.html">Glossary</a>
-        <a href="https://github.com/rohitg00/ai-engineering-from-scratch/issues/new/choose" target="_blank" rel="noopener">Report</a>
+        <a href="https://github.com/rohitg00/ai-engineering-from-scratch/issues/new?template=bug_report.yml&amp;title=%5Bbug%5D%20skills%20page%3A%20" target="_blank" rel="noopener">Report</a>
         <a href="sponsors.html">Sponsor us</a>
       </div>
     </div>
@@ -694,7 +709,7 @@ python3 scripts/install_skills.py .skills --type all --dry-run</code></pre>
       });
     })();
   </script>
-  <script src="header.js?v=20261103a" defer></script>
+  <script src="header.js?v=20261207a" defer></script>
   <script src="dither.js?v=20261013a" defer></script>
   <script src="skills-demo.js?v=20261013a" defer></script>
 </body>

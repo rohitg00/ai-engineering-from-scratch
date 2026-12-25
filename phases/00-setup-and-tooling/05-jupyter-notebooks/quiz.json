@@ -3,14 +3,14 @@
     {
       "stage": "pre",
       "question": "What is a Jupyter notebook?",
-      "options": ["An interactive document that mixes executable code cells with markdown text and inline outputs", "A package manager for Python libraries", "A version control system for data science projects", "A text editor for writing Python scripts"],
+      "options": ["An interactive document mixing code cells, text, and outputs", "A package manager that installs Python libraries for you", "A version control system built for data science projects", "A text editor for writing and linting Python scripts"],
       "correct": 0,
       "explanation": "A Jupyter notebook (.ipynb) is an interactive environment where you can write and execute code in cells, see outputs inline, and mix code with formatted text explanations."
     },
     {
       "stage": "pre",
       "question": "What does the Jupyter kernel do?",
-      "options": ["Runs the code in cells and keeps variables in memory between executions", "Connects the notebook to GitHub for version control", "Manages file storage for the notebook", "Formats markdown cells into HTML"],
+      "options": ["Runs cell code and keeps variables in memory between cells", "Connects the notebook to GitHub to version each cell", "Renders markdown cells into HTML when you open the file", "Manages file storage and autosaves for the notebook"],
       "correct": 0,
       "explanation": "The kernel is a separate Python process that executes cell code and maintains state (variables, imports) in memory. All cells in a notebook share the same kernel."
     },
@@ -24,15 +24,15 @@
     {
       "stage": "post",
       "question": "What is the most common cause of a notebook working on your machine but failing when someone runs it top to bottom?",
-      "options": ["Missing the %matplotlib inline magic command", "Using too many markdown cells", "Out-of-order cell execution creating hidden dependencies on execution order", "Using a different Python version"],
-      "correct": 2,
+      "options": ["Cells were run out of order, leaving hidden state", "Too many markdown cells slowing the kernel at startup", "Missing the %matplotlib inline magic in the first cell", "Running it on a different Python minor version"],
+      "correct": 0,
       "explanation": "Running cells out of order creates hidden state dependencies. A variable might exist because you ran cell 5 before cell 2. Kernel > Restart & Run All verifies linear execution."
     },
     {
       "stage": "post",
       "question": "When should you move code from a notebook into a .py script?",
-      "options": ["Never -- notebooks are always better for AI work", "Only when you need to run on a GPU", "As soon as you write more than 10 lines of code", "When the code is a reusable utility, training pipeline, or production code"],
-      "correct": 3,
+      "options": ["Never -- notebooks are always better for AI work, even in production", "When it is reusable, a training pipeline, or production code", "As soon as a notebook cell grows past 10 lines of code", "When the code needs a GPU, since notebooks run on CPU"],
+      "correct": 1,
       "explanation": "The rule is 'explore in notebooks, ship in scripts.' Reusable utilities, training pipelines, and anything running in production should be .py files. Notebooks are for exploration and prototyping."
     }
   ]

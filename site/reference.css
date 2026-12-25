@@ -1,0 +1,57 @@
+.reference-walkthrough {
+  margin-block-start: 12px;
+  border-block: 1px solid var(--rule-soft);
+}
+
+.reference-walkthrough summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  list-style: none;
+  cursor: pointer;
+  min-height: 48px;
+  padding-block: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--blueprint);
+}
+
+.reference-walkthrough summary::-webkit-details-marker { display: none; }
+.reference-walkthrough summary::after { content: "+"; font: 1.25rem var(--font-mono); }
+.reference-walkthrough[open] summary::after { content: "−"; }
+
+.reference-walkthrough summary:focus-visible {
+  outline: 2px solid var(--blueprint);
+  outline-offset: 3px;
+}
+
+.reference-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 32px;
+  padding-block: 10px 24px;
+}
+
+.reference-steps h2 {
+  font: 700 1.08rem/1.4 var(--font-body);
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.reference-steps p {
+  margin-block-start: 6px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.reference-steps a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .reference-steps { grid-template-columns: 1fr; }
+}

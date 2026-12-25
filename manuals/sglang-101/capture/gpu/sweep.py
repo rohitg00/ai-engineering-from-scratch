@@ -4,6 +4,7 @@ import json
 import os
 import shutil
 import signal
+import socket
 import statistics
 import subprocess
 import sys
@@ -87,18 +88,33 @@ def configs(profile):
     }
 
 
-def healthy(port):
+def healthy(port, path="/health"):
     try:
-        with urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=2) as response:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}{path}", timeout=2) as response:
             return response.status == 200
     except OSError:
         return False
 
 
-def require_free(*ports):
+def bindable(port):
+    with socket.socket() as probe:
+        probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try:
+            probe.bind(("127.0.0.1", port))
+        except OSError:
+            return False
+    return True
+
+
+def require_free(*ports, timeout=90):
     for port in ports:
         if healthy(port):
             raise RuntimeError(f"another server already answers on port {port}")
+        deadline = time.time() + timeout
+        while not bindable(port):
+            if time.time() > deadline:
+                raise RuntimeError(f"port {port} is still in use after {timeout} s")
+            time.sleep(2)
 
 
 def start_server(model, flags, port, fraction, log_path, env=None):
@@ -132,16 +148,23 @@ def launch(command, log_path, env):
     return subprocess.Popen(command, stdout=open(log_path, "w"), stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env={**os.environ, **env}, start_new_session=True)
 
 
-def wait_healthy(ports, processes, log_dir):
+def wait_healthy(ports, processes, log_dir, path="/health"):
     deadline = time.time() + 1800
     while time.time() < deadline:
         for process in processes:
             if process.poll() is not None:
                 raise RuntimeError(f"a process exited with {process.returncode}, see {log_dir}")
-        if all(healthy(port) for port in ports):
+        if all(healthy(port, path) for port in ports):
             return
         time.sleep(2)
     raise RuntimeError(f"servers did not become healthy, see {log_dir}")
+
+
+def router_command(model, port, prefill_port, decode_port):
+    router = shutil.which("sgl-router")
+    if not router:
+        raise RuntimeError("the pd configs need the sgl-router command, install it with pip install sgl-router==0.1.0")
+    return [router, "--model-id", model, "--worker-urls", f"http://127.0.0.1:{prefill_port}", f"http://127.0.0.1:{decode_port}", "--host", "127.0.0.1", "--port", str(port)]
 
 
 def start_pd(model, port, fraction, directory, swap=False):
@@ -157,8 +180,8 @@ def start_pd(model, port, fraction, directory, swap=False):
         started.append(launch([*common, "--port", str(prefill_port), "--disaggregation-mode", "prefill", "--disaggregation-bootstrap-port", str(bootstrap)], directory / "server-prefill.log", {"CUDA_VISIBLE_DEVICES": first}))
         started.append(launch([*common, "--port", str(decode_port), "--disaggregation-mode", "decode"], directory / "server-decode.log", {"CUDA_VISIBLE_DEVICES": second}))
         wait_healthy([prefill_port, decode_port], started, directory)
-        started.insert(0, launch([PYTHON, "-m", "sglang_router.launch_router", "--pd-disaggregation", "--prefill", f"http://127.0.0.1:{prefill_port}", str(bootstrap), "--decode", f"http://127.0.0.1:{decode_port}", "--host", "127.0.0.1", "--port", str(port)], directory / "router.log", {}))
-        wait_healthy([port], started, directory)
+        started.insert(0, launch(router_command(model, port, prefill_port, decode_port), directory / "router.log", {}))
+        wait_healthy([port], started, directory, "/readyz")
     except BaseException:
         for process in started:
             stop_server(process, port)

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Certification Preparation - AI Engineering from Scratch</title>
-  <meta name="description" content="Free, independent, open-source preparation paths for AI engineering certifications.">
+  <meta name="description" content="Compare AWS, Claude, Google Cloud and MCPA certification tracks by exam code, length and question count. Practice with free hands-on labs and timed mock exams.">
   <link rel="canonical" href="https://aiengineeringfromscratch.com/certifications.html">
   <meta property="og:title" content="Certification Preparation · AI Engineering from Scratch">
   <meta property="og:description" content="Study the systems, practice the decisions, and measure your readiness with original open-source material.">
@@ -19,8 +19,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261015a">
-  <link rel="stylesheet" href="certifications.css?v=20260925a">
+  <link rel="stylesheet" href="style.css?v=20261208a">
+  <link rel="stylesheet" href="certification-badges.css">
+  <link rel="stylesheet" href="certifications.css?v=20261213a">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -38,29 +39,371 @@
         <a href="about.html">About</a>
         <a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener" class="header-github"><span>GitHub</span><span class="star-count" data-loading="true">…</span></a>
       </nav>
-      <button class="search-toggle" type="button" data-cmd-palette aria-label="Search"><span aria-hidden="true">⌕</span></button>
+      <button class="search-toggle" type="button" data-cmd-palette aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="20" y2="20"/></svg></button>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" type="button"><span class="theme-icon" id="themeIcon">N</span></button>
     </div>
   </header>
 
   <main id="main" class="cert-page">
     <section class="cert-hero cert-container" aria-labelledby="certProgramTitle">
-      <div class="cert-eyebrow" id="certProgramKicker">AI CERTIFICATION PREPARATION</div>
-      <h1 id="certProgramTitle">AI certification curriculum</h1>
-      <p class="cert-lede" id="certProgramSummary">Free, independent learning paths for the certifications shaping AI engineering.</p>
-      <div class="cert-meta-row" id="certProgramMeta"></div>
-      <div class="cert-track-hero-actions" aria-label="Certification learning options">
-        <a class="cert-action" href="#certProgramSections">Choose a certification</a>
-        <a class="cert-action secondary" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/README.md" target="_blank" rel="noopener" aria-label="Browse every certification curriculum on GitHub, opens in a new tab">Browse the curricula on GitHub</a>
-        <span class="cert-action cert-coming-soon" role="status">More certifications coming soon</span>
+      <div class="cert-intro">
+        <div class="cert-eyebrow">Free, independent study</div>
+        <h1 id="certProgramTitle">AI certification prep</h1>
+        <p class="cert-lede">Run the labs, take a timed mock exam and revisit the lessons behind each mistake.</p>
+        <div class="cert-track-hero-actions">
+          <a class="cert-action" href="#certDirectory">Choose a track <span aria-hidden="true">↓</span></a>
+          <a class="cert-action secondary" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/README.md" target="_blank" rel="noopener">GitHub guide <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
+      <div id="certTrackIndex" role="group" aria-label="Filter tracks by program" hidden></div>
     </section>
 
-    <div class="cert-program-sections" id="certProgramSections" aria-live="polite">
+    <div id="certDirectory" tabindex="-1" class="cert-container">
+      <div id="certFilters" class="cert-filters" role="search" aria-label="Find certification tracks" hidden>
+        <label class="cert-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="certTrackSearch" type="search" placeholder="Search by exam name or code" aria-label="Search by exam name or code" autocapitalize="none" spellcheck="false" autocomplete="off">
+        </label>
+        <span id="certResultCount" role="status" aria-atomic="true"></span>
+        <button type="button" id="certReset" hidden>Clear filters</button>
+      </div>
+      <p class="cert-empty" id="certNoResults" hidden>No matching tracks. Try a shorter name or clear the filters to see every program.</p>
+    </div>
+
+    <div class="cert-program-sections" id="certProgramSections">
           <!-- GENERATED:CERTIFICATION-DISCOVERY:START -->
+        <section class="cert-container cert-section cert-program-section" data-generated-discovery="certification-program" aria-labelledby="certProgram-aws-certifications">
+          <div class="cert-section-heading"><div><div class="cert-eyebrow">Amazon Web Services</div><h2 id="certProgram-aws-certifications">AWS Certification Curriculum</h2></div><p>Start with ten credential-free AWS foundations lessons, or choose a published exam route with offline labs, a diagnostic, and at least one timed mock.</p></div>
+          <aside class="cert-access-notice" aria-label="AWS official exam access"><div><strong>Official AWS exam guides</strong><p>Use the AWS guide for your exam code. Start with a published route or the shared AWS foundations.</p></div><div class="cert-source-links" aria-label="Official certification sources"><a href="https://aws.amazon.com/certification/" target="_blank" rel="noopener">AWS Certification ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html" target="_blank" rel="noopener">AWS Certification Exam Guides ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html" target="_blank" rel="noopener">AI Practitioner (AIF-C01) guide ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html" target="_blank" rel="noopener">Generative AI Developer - Professional (AIP-C01) guide ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html" target="_blank" rel="noopener">Machine Learning Engineer - Associate (MLA-C02) guide ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html" target="_blank" rel="noopener">Solutions Architect Associate (SAA-C03) guide ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html" target="_blank" rel="noopener">Developer - Associate (DVA-C03) guide ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html" target="_blank" rel="noopener">Security - Specialty (SCS-C03) guide ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html" target="_blank" rel="noopener">AI Business Strategist (AIB-C01) guide ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html" target="_blank" rel="noopener">Solutions Architect - Professional (SAP-C03) guide ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html" target="_blank" rel="noopener">Data Engineer - Associate (DEA-C01) guide ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html" target="_blank" rel="noopener">CloudOps Engineer - Associate (SOA-C03) guide ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html" target="_blank" rel="noopener">DevOps Engineer - Professional (DOP-C02) guide ↗</a></div></aside>
+          <div class="cert-track-hero-actions cert-program-actions"><a class="cert-action secondary" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/GETTING_STARTED.md" target="_blank" rel="noopener" aria-label="Study with a GitHub tutor for AWS (opens in a new tab)">Study with a GitHub tutor</a><a class="cert-action secondary" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/aws-certification/SKILL.md" target="_blank" rel="noopener" aria-label="Read the tutor skill for AWS on GitHub (opens in a new tab)">Read the tutor skill</a></div>
+          <h3>Shared foundations</h3><ol><li><a href="lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions">Exam Guides and Versions</a></li><li><a href="lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary">AWS Service Glossary</a></li><li><a href="lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions">Accounts and Regions</a></li><li><a href="lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials">IAM and Temporary Credentials</a></li><li><a href="lesson?path=certifications%2Faws%2Flessons%2F04-cost-guardrails">Cost Guardrails</a></li><li><a href="lesson?path=certifications%2Faws%2Flessons%2F05-teardown-and-evidence">Teardown and Evidence</a></li><li><a href="lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals">Amazon Bedrock Fundamentals</a></li><li><a href="lesson?path=certifications%2Faws%2Flessons%2F07-model-selection">Model Selection</a></li><li><a href="lesson?path=certifications%2Faws%2Flessons%2F08-offline-simulator-harness">Offline Simulator Harness</a></li><li><a href="lesson?path=certifications%2Faws%2Flessons%2F09-shared-responsibility">Shared Responsibility</a></li></ol>
+          <div class="cert-track-grid">
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-aif-c01">AWS Certified AI Practitioner</a></h3>
+              <p>AWS Certified AI Practitioner: Build foundational AI, ML, and generative AI judgment on AWS, from service fit and evaluation to responsible rollout.</p>
+              <ul aria-label="AWS Certified AI Practitioner lessons">
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F40-exam-orientation&amp;track=aws-aif-c01">AI Practitioner Exam Orientation</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F41-ai-ml-use-cases&amp;track=aws-aif-c01">Choose AI and ML for a Business Task</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F42-ml-data-and-learning&amp;track=aws-aif-c01">Data, Labels, and Learning Paradigms</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F43-ml-lifecycle&amp;track=aws-aif-c01">The ML Lifecycle on AWS</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F44-generative-ai-fundamentals&amp;track=aws-aif-c01">Tokens, Context, and Foundation Models</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F45-genai-value-and-limits&amp;track=aws-aif-c01">GenAI Capabilities, Limits, and Business Value</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F46-aws-ai-service-selection&amp;track=aws-aif-c01">Choose an AWS AI Service</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F47-foundation-model-design-and-rag&amp;track=aws-aif-c01">Foundation Model Selection and RAG</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F48-prompt-engineering&amp;track=aws-aif-c01">Prompt Design and Versioning</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F49-foundation-model-adaptation&amp;track=aws-aif-c01">Training and Adapting Foundation Models</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F50-foundation-model-evaluation&amp;track=aws-aif-c01">Evaluate Foundation Model Applications</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F51-responsible-ai-and-explainability&amp;track=aws-aif-c01">Responsible AI, Fairness, and Explainability</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F52-ai-security-and-data-protection&amp;track=aws-aif-c01">Secure AI Data and Permissions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F53-ai-governance-and-compliance&amp;track=aws-aif-c01">Governance, Compliance, and Audit Evidence</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F54-ai-practitioner-capstone&amp;track=aws-aif-c01">AI Practitioner Pilot Review</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-aip">AWS Certified Generative AI Developer - Professional</a></h3>
+              <p>AWS Certified Generative AI Developer - Professional: Design, build, secure, optimize, and evaluate production GenAI applications on AWS, then ship a guarded…</p>
+              <ul aria-label="AWS Certified Generative AI Developer - Professional lessons">
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions&amp;track=aws-aip">Exam Guides and Versions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary&amp;track=aws-aip">AWS Service Glossary</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions&amp;track=aws-aip">Accounts and Regions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials&amp;track=aws-aip">IAM and Temporary Credentials</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F04-cost-guardrails&amp;track=aws-aip">Cost Guardrails</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F05-teardown-and-evidence&amp;track=aws-aip">Teardown and Evidence</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals&amp;track=aws-aip">Amazon Bedrock Fundamentals</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F07-model-selection&amp;track=aws-aip">Model Selection</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F08-offline-simulator-harness&amp;track=aws-aip">Offline Simulator Harness</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F09-shared-responsibility&amp;track=aws-aip">Shared Responsibility</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F10-aip-exam-blueprint-and-route&amp;track=aws-aip">Read the AIP-C01 Blueprint and Plan the Route</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F11-genai-solution-design&amp;track=aws-aip">Design a GenAI Solution from Requirements</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F12-dynamic-model-routing-and-switching&amp;track=aws-aip">Route and Switch Foundation Models Without Redeploying</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F13-cross-region-resilience&amp;track=aws-aip">Build Resilient FM Calls Across Regions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F14-custom-model-lifecycle&amp;track=aws-aip">Manage the Lifecycle of a Customized Model</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F15-data-validation-and-multimodal-inputs&amp;track=aws-aip">Validate and Prepare Data for FM Consumption</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F16-vector-store-design&amp;track=aws-aip">Design and Maintain a Vector Store for Retrieval</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F17-chunking-embeddings-and-hybrid-search&amp;track=aws-aip">Tune Chunking, Embeddings, and Hybrid Search</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F18-query-handling-and-retrieval-access&amp;track=aws-aip">Transform Queries and Expose Retrieval as a Tool</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F19-prompt-management-and-governance&amp;track=aws-aip">Govern Prompts as Versioned, Tested Assets</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F20-strands-agents-and-agent-squad&amp;track=aws-aip">Build Agents with Strands and Route with Agent Squad</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F21-safeguarded-agent-workflows&amp;track=aws-aip">Bound Agent Loops with Stops, Limits, and Human Review</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F22-mcp-servers-on-lambda-and-ecs&amp;track=aws-aip">Host MCP Tools on Lambda and Amazon ECS</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F23-agentcore-runtime-gateway-memory&amp;track=aws-aip">Run Agents on AgentCore Runtime, Gateway, and Memory</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F24-fm-api-integration-patterns&amp;track=aws-aip">Integrate Foundation Model APIs: Sync, Streaming, and Async</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F25-model-deployment-and-capacity&amp;track=aws-aip">Choose Model Deployment and Capacity Options</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F26-enterprise-integration-architecture&amp;track=aws-aip">Connect GenAI Services to Enterprise Systems</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F27-bedrock-guardrails&amp;track=aws-aip">Configure Amazon Bedrock Guardrails</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F28-prompt-injection-and-output-validation&amp;track=aws-aip">Defend Against Prompt Injection and Validate Outputs</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F29-data-security-and-privacy&amp;track=aws-aip">Protect Data and Privacy in GenAI Workloads</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F30-ai-governance-and-responsible-ai&amp;track=aws-aip">Govern GenAI Systems and Apply Responsible AI</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F31-genai-monitoring-and-observability&amp;track=aws-aip">Monitor and Trace GenAI Applications</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F32-token-and-cost-optimization&amp;track=aws-aip">Optimize Token Use and Cost</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F33-latency-and-throughput-optimization&amp;track=aws-aip">Reduce Latency and Raise Throughput</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F34-retrieval-and-pipeline-performance&amp;track=aws-aip">Tune Retrieval and Pipeline Performance</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F35-genai-evaluation-systems&amp;track=aws-aip">Build Evaluation Systems for Foundation Model Outputs</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F36-rag-and-agent-evaluation&amp;track=aws-aip">Evaluate RAG Pipelines and Agent Trajectories</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F37-troubleshooting-genai-applications&amp;track=aws-aip">Troubleshoot GenAI Applications</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F38-aip-scenario-strategy-and-review&amp;track=aws-aip">Read AIP-C01 Scenarios and Review Weak Domains</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone&amp;track=aws-aip">Capstone: Ship a Guarded Strands Agent with an MCP Tool on AgentCore</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-mla-c02">AWS Certified Machine Learning Engineer - Associate</a></h3>
+              <p>AWS Certified Machine Learning Engineer - Associate: Prepare for MLA-C02 with credential-free SageMaker AI and Bedrock labs. The two 85-item mocks match the…</p>
+              <ul aria-label="AWS Certified Machine Learning Engineer - Associate lessons">
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions&amp;track=aws-mla-c02">Exam Guides and Versions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary&amp;track=aws-mla-c02">AWS Service Glossary</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions&amp;track=aws-mla-c02">Accounts and Regions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials&amp;track=aws-mla-c02">IAM and Temporary Credentials</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F04-cost-guardrails&amp;track=aws-mla-c02">Cost Guardrails</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F05-teardown-and-evidence&amp;track=aws-mla-c02">Teardown and Evidence</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals&amp;track=aws-mla-c02">Amazon Bedrock Fundamentals</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F07-model-selection&amp;track=aws-mla-c02">Model Selection</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F08-offline-simulator-harness&amp;track=aws-mla-c02">Offline Simulator Harness</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F09-shared-responsibility&amp;track=aws-mla-c02">Shared Responsibility</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F55-batch-and-stream-ingestion&amp;track=aws-mla-c02">Choose a Batch or Streaming Ingestion Path</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F56-data-layout-and-vector-stores&amp;track=aws-mla-c02">Lay Out a Data Lake and Choose a Vector Store</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F57-feature-transforms-and-parity&amp;track=aws-mla-c02">Keep Feature Transforms Consistent from Training to Serving</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F58-prepare-documents-and-embeddings&amp;track=aws-mla-c02">Prepare Documents for Retrieval and Embedding</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F59-foundation-model-training-data&amp;track=aws-mla-c02">Prepare Data for Adaptation, Pretraining, and Distillation</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F60-data-quality-leakage-and-bias&amp;track=aws-mla-c02">Gate Training Data for Quality, Leakage, and Bias</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F61-choose-modeling-approaches&amp;track=aws-mla-c02">Choose a Traditional Model, Foundation Model, or Retrieval</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F62-training-and-hyperparameter-tuning&amp;track=aws-mla-c02">Train and Tune a Model with Measurable Objectives</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F63-prompting-and-model-customization&amp;track=aws-mla-c02">Select Prompting or Foundation Model Customization</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F64-retrieval-and-embedding-optimization&amp;track=aws-mla-c02">Optimize Retrieval Without Hiding Its Failure Modes</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F65-model-evaluation-and-registry&amp;track=aws-mla-c02">Evaluate a Model and Record Its Release Evidence</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F66-human-and-rag-evaluation&amp;track=aws-mla-c02">Evaluate Foundation Models and Retrieval with Separate Evidence</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F67-inference-modes-and-rollouts&amp;track=aws-mla-c02">Select a SageMaker AI Inference Mode and Safe Rollout</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F68-foundation-model-hosting-and-capacity&amp;track=aws-mla-c02">Choose Foundation Model Hosting and Capacity</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F69-knowledge-base-indexing-and-refresh&amp;track=aws-mla-c02">Configure and Refresh a Bedrock Knowledge Base</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F70-agent-deployment-and-state&amp;track=aws-mla-c02">Deploy an Agent with Boundaries Around State and Tools</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F71-sagemaker-pipelines-and-orchestration&amp;track=aws-mla-c02">Orchestrate Reproducible ML Work with SageMaker Pipelines</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F72-release-gates-for-ml-and-ai&amp;track=aws-mla-c02">Release Models, Prompts, Agents, and Retrieval Changes Safely</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F73-drift-alerts-and-response&amp;track=aws-mla-c02">Detect Data and Model Drift and Respond with Evidence</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F74-agent-and-foundation-model-observability&amp;track=aws-mla-c02">Trace Foundation Model and Agent Failures</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F75-endpoint-scaling-and-training-cost&amp;track=aws-mla-c02">Manage Endpoint Capacity, Scaling, and Training Costs</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F76-agent-token-and-vector-cost&amp;track=aws-mla-c02">Control Token, Agent, and Vector Workload Costs</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F77-workload-identity-and-networking&amp;track=aws-mla-c02">Secure Workload Identity, Secrets, and Network Paths</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F78-guardrails-scans-and-audit-evidence&amp;track=aws-mla-c02">Apply Guardrails and Collect Security Release Evidence</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F79-operate-an-existing-ml-workflow&amp;track=aws-mla-c02">Capstone: Release and Operate an Existing ML and AI Workflow</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-scs-c03">AWS Certified Security - Specialty</a></h3>
+              <p>AWS Certified Security - Specialty: Detect, respond to, and prevent security events in a multi-account Amazon Bedrock assistant, with offline labs, a…</p>
+              <ul aria-label="AWS Certified Security - Specialty lessons">
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions&amp;track=aws-scs-c03">Exam Guides and Versions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary&amp;track=aws-scs-c03">AWS Service Glossary</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions&amp;track=aws-scs-c03">Accounts and Regions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials&amp;track=aws-scs-c03">IAM and Temporary Credentials</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals&amp;track=aws-scs-c03">Amazon Bedrock Fundamentals</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F09-shared-responsibility&amp;track=aws-scs-c03">Shared Responsibility</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F240-scs-c03-blueprint-and-study-plan&amp;track=aws-scs-c03">SCS-C03 Blueprint and Study Plan</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F241-organization-logging-and-log-troubleshooting&amp;track=aws-scs-c03">Organization Logging and Log Troubleshooting</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F242-threat-detection-and-findings&amp;track=aws-scs-c03">Threat Detection and Findings</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F243-incident-response-readiness&amp;track=aws-scs-c03">Incident Response Readiness</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F244-forensics-containment-and-recovery&amp;track=aws-scs-c03">Forensics, Containment, and Recovery</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F245-edge-protection-and-waf&amp;track=aws-scs-c03">Edge Protection and AWS WAF</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F246-compute-hardening-and-vulnerability-management&amp;track=aws-scs-c03">Compute Hardening and Vulnerability Management</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F247-generative-ai-application-guardrails&amp;track=aws-scs-c03">Generative AI Application Guardrails</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F248-network-security-controls&amp;track=aws-scs-c03">Network Security Controls</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F249-authentication-and-temporary-credentials&amp;track=aws-scs-c03">Authentication and Temporary Credentials</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F250-authorization-and-policy-evaluation&amp;track=aws-scs-c03">Authorization and Policy Evaluation</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F251-data-in-transit-and-private-access&amp;track=aws-scs-c03">Data in Transit and Private Access</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F252-kms-keys-and-encryption-at-rest&amp;track=aws-scs-c03">KMS Keys and Encryption at Rest</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F253-secrets-integrity-and-retention&amp;track=aws-scs-c03">Secrets, Integrity, and Retention</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F254-multi-account-governance&amp;track=aws-scs-c03">Multi-Account Governance</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F255-secure-deployment-and-compliance-evidence&amp;track=aws-scs-c03">Secure Deployment and Compliance Evidence</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F256-security-specialty-capstone&amp;track=aws-scs-c03">Security Specialty Capstone</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-aib-c01">AWS Certified AI Business Strategist</a></h3>
+              <p>AWS Certified AI Business Strategist: Evaluate AI investments, govern responsible adoption, and scale what works. This business-level route uses local…</p>
+              <ul aria-label="AWS Certified AI Business Strategist lessons">
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F80-aib-exam-and-decision-brief&amp;track=aws-aib-c01">AIB-C01 and the AI Decision Brief</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F81-ai-literacy-and-solution-fit&amp;track=aws-aib-c01">AI Literacy and Solution Fit</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F82-genai-adaptation-and-evaluation&amp;track=aws-aib-c01">GenAI Adaptation and Evaluation</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F83-ai-portfolio-and-sourcing&amp;track=aws-aib-c01">AI Portfolio Prioritization and Sourcing</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F84-ai-business-value-and-roi&amp;track=aws-aib-c01">AI Business Value and Return on Investment</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F85-responsible-ai-and-human-oversight&amp;track=aws-aib-c01">Responsible AI and Human Oversight</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F86-ai-governance-and-risk&amp;track=aws-aib-c01">Enterprise AI Governance and Risk</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F87-ai-readiness-and-data-foundations&amp;track=aws-aib-c01">AI Readiness and Data Foundations</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F88-ai-adoption-and-scaling&amp;track=aws-aib-c01">AI Adoption, Workforce Change, and Scaling</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F89-ai-strategy-capstone&amp;track=aws-aib-c01">Capstone: Defend an AI Strategy</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-saa-c03">AWS Certified Solutions Architect - Associate</a></h3>
+              <p>AWS Certified Solutions Architect - Associate: Design secure, resilient, high-performing, cost-optimized AWS architectures through model serving, RAG…</p>
+              <ul aria-label="AWS Certified Solutions Architect - Associate lessons">
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions&amp;track=aws-saa-c03">Exam Guides and Versions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary&amp;track=aws-saa-c03">AWS Service Glossary</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions&amp;track=aws-saa-c03">Accounts and Regions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials&amp;track=aws-saa-c03">IAM and Temporary Credentials</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F04-cost-guardrails&amp;track=aws-saa-c03">Cost Guardrails</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F05-teardown-and-evidence&amp;track=aws-saa-c03">Teardown and Evidence</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F09-shared-responsibility&amp;track=aws-saa-c03">Shared Responsibility</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F100-architecture-decisions&amp;track=aws-saa-c03">Architecture Decisions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F101-federation-and-roles&amp;track=aws-saa-c03">Federation and Roles</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F102-private-network-paths&amp;track=aws-saa-c03">Private Network Paths</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F103-data-and-key-controls&amp;track=aws-saa-c03">Data and Key Controls</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F104-ingress-and-edge-protection&amp;track=aws-saa-c03">Ingress and Edge Protection</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F105-queues-events-and-workflows&amp;track=aws-saa-c03">Queues, Events, and Workflows</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F106-multi-az-availability&amp;track=aws-saa-c03">Multi-AZ Availability</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F107-backup-and-disaster-recovery&amp;track=aws-saa-c03">Backup and Disaster Recovery</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F108-scaling-and-load-distribution&amp;track=aws-saa-c03">Scaling and Load Distribution</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F109-storage-access-patterns&amp;track=aws-saa-c03">Storage Access Patterns</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F110-elastic-compute&amp;track=aws-saa-c03">Elastic Compute</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F111-relational-data-performance&amp;track=aws-saa-c03">Relational Data Performance</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F112-key-value-and-cache&amp;track=aws-saa-c03">Key-Value Stores and Caches</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F113-regional-and-global-networking&amp;track=aws-saa-c03">Regional and Global Networking</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F114-ingestion-and-transformation&amp;track=aws-saa-c03">Ingestion and Transformation</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F115-storage-lifecycle-economics&amp;track=aws-saa-c03">Storage Lifecycle Economics</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F116-compute-purchasing&amp;track=aws-saa-c03">Compute Purchasing</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F117-database-cost-models&amp;track=aws-saa-c03">Database Cost Models</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F118-network-cost-models&amp;track=aws-saa-c03">Network Cost Models</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F119-observability-and-budget-guardrails&amp;track=aws-saa-c03">Observability and Budget Guardrails</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F120-architecture-tradeoff-review&amp;track=aws-saa-c03">Architecture Trade-off Review</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F121-mcp-service-capstone&amp;track=aws-saa-c03">MCP Service Capstone</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-dva-c03">AWS Certified Developer - Associate</a></h3>
+              <p>AWS Certified Developer - Associate: Build, secure, test, deploy, and troubleshoot AWS applications, including Lambda, API Gateway, DynamoDB, messaging,…</p>
+              <ul aria-label="AWS Certified Developer - Associate lessons">
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions&amp;track=aws-dva-c03">Exam Guides and Versions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary&amp;track=aws-dva-c03">AWS Service Glossary</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions&amp;track=aws-dva-c03">Accounts and Regions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials&amp;track=aws-dva-c03">IAM and Temporary Credentials</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals&amp;track=aws-dva-c03">Amazon Bedrock Fundamentals</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F08-offline-simulator-harness&amp;track=aws-dva-c03">Offline Simulator Harness</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F130-dva-c03-exam-map&amp;track=aws-dva-c03">Map the DVA-C03 Developer Blueprint</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F131-decoupling-and-event-patterns&amp;track=aws-dva-c03">Decouple Components with Queues, Topics, and Events</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F132-sdk-retries-and-idempotency&amp;track=aws-dva-c03">Retry SDK Calls Safely with Backoff and Idempotency</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F133-api-gateway-validation-and-stages&amp;track=aws-dva-c03">Validate, Transform, and Stage APIs with API Gateway</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F134-streaming-data-with-kinesis&amp;track=aws-dva-c03">Process Ordered Streams with Kinesis Data Streams</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F135-lambda-configuration-and-vpc&amp;track=aws-dva-c03">Configure Lambda Functions and Reach Private Resources</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F136-lambda-event-sources-and-failures&amp;track=aws-dva-c03">Handle Lambda Invocation Failures by Event Source</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F137-dynamodb-keys-and-access-patterns&amp;track=aws-dva-c03">Choose Data Stores and Query DynamoDB by Its Keys</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F138-caching-and-data-lifecycle&amp;track=aws-dva-c03">Cache Reads and Expire Data on Purpose</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F139-application-auth-and-federation&amp;track=aws-dva-c03">Authenticate Users and Authorize Calls to AWS</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F140-encryption-and-sensitive-data&amp;track=aws-dva-c03">Encrypt Data and Keep Secrets and PII Out of Reach</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F141-securing-ai-service-integrations&amp;track=aws-dva-c03">Secure Applications That Call Managed AI Services</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F142-packaging-and-environment-config&amp;track=aws-dva-c03">Package Functions and Keep Configuration per Environment</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F143-tests-events-and-ai-assisted-development&amp;track=aws-dva-c03">Test with Events, Mocks, and AI-Assisted Tools</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F144-container-images-and-orchestration&amp;track=aws-dva-c03">Build Container Images and Deploy Them to ECS and EKS</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F145-iac-and-pipelines&amp;track=aws-dva-c03">Release Through Infrastructure as Code and CodePipeline</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F146-deployment-strategies-and-rollback&amp;track=aws-dva-c03">Shift Traffic Safely and Roll Back Automatically</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F147-root-cause-analysis&amp;track=aws-dva-c03">Find Root Causes in Logs, Traces, and Deployment Output</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F148-observability-and-alerts&amp;track=aws-dva-c03">Instrument Logs, Metrics, Traces, and Health Checks</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F149-performance-and-readiness-capstone&amp;track=aws-dva-c03">Tune Concurrency and Performance, Then Prove Readiness</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-sap-c03">AWS Certified Solutions Architect - Professional</a></h3>
+              <p>AWS Certified Solutions Architect - Professional: Practice multi-account AWS architecture through model serving, RAG, agent tools, and accelerator economics,…</p>
+              <ul aria-label="AWS Certified Solutions Architect - Professional lessons">
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions&amp;track=aws-sap-c03">Exam Guides and Versions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary&amp;track=aws-sap-c03">AWS Service Glossary</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions&amp;track=aws-sap-c03">Accounts and Regions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials&amp;track=aws-sap-c03">IAM and Temporary Credentials</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F04-cost-guardrails&amp;track=aws-sap-c03">Cost Guardrails</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F05-teardown-and-evidence&amp;track=aws-sap-c03">Teardown and Evidence</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals&amp;track=aws-sap-c03">Amazon Bedrock Fundamentals</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F07-model-selection&amp;track=aws-sap-c03">Model Selection</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F08-offline-simulator-harness&amp;track=aws-sap-c03">Offline Simulator Harness</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F09-shared-responsibility&amp;track=aws-sap-c03">Shared Responsibility</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F150-sap-c03-architecture-review&amp;track=aws-sap-c03">SAP-C03 Architecture Review</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F151-event-driven-and-container-platforms&amp;track=aws-sap-c03">Event-Driven and Container Platforms</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F152-bedrock-rag-and-inference&amp;track=aws-sap-c03">Bedrock, RAG, and ML Inference</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F153-agentcore-and-human-approval&amp;track=aws-sap-c03">AgentCore Tool Boundaries and Human Approval</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F154-hybrid-connectivity-and-transit&amp;track=aws-sap-c03">Hybrid Connectivity and Transit Routing</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F155-storage-data-and-database-boundaries&amp;track=aws-sap-c03">Storage, Lakehouse, and Database Boundaries</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F156-identity-and-key-separation&amp;track=aws-sap-c03">Identity and Key Separation</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F157-organization-governance-and-audit&amp;track=aws-sap-c03">Organization Governance and Audit</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F158-compliance-and-protection-controls&amp;track=aws-sap-c03">Compliance and Protection Controls</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F159-compute-and-inference-unit-economics&amp;track=aws-sap-c03">Compute and Inference Unit Economics</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F160-network-and-storage-economics&amp;track=aws-sap-c03">Network and Storage Economics</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F161-cost-allocation-and-lifecycle&amp;track=aws-sap-c03">Cost Allocation and Lifecycle</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F162-migration-waves-and-cutover&amp;track=aws-sap-c03">Migration Waves and Cutover</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F163-disaster-recovery-and-backup&amp;track=aws-sap-c03">Disaster Recovery and Backup</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F164-continuity-and-failure-experiments&amp;track=aws-sap-c03">Continuity and Failure Experiments</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F165-infrastructure-delivery-and-rollback&amp;track=aws-sap-c03">Infrastructure Delivery and Rollback</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F166-observability-evaluation-and-remediation&amp;track=aws-sap-c03">Observability, Evaluation, and Remediation</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F167-solution-architecture-packet&amp;track=aws-sap-c03">Solution Architecture Packet</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-dea-c01">AWS Certified Data Engineer - Associate</a></h3>
+              <p>AWS Certified Data Engineer - Associate: Practice DEA-C01 through AI data pipelines: ingest training features and inference events, govern evaluation data,…</p>
+              <ul aria-label="AWS Certified Data Engineer - Associate lessons">
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F175-dea-exam-blueprint&amp;track=aws-dea-c01">DEA-C01 Exam Blueprint and Service Glossary</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F176-batch-ingestion-and-cdc&amp;track=aws-dea-c01">Batch Ingestion and Change Data Capture</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F177-streaming-and-checkpoints&amp;track=aws-dea-c01">Streaming, Shard Progress, and Checkpoints</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F178-transform-and-publish&amp;track=aws-dea-c01">Transform and Publish Curated Data</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F179-orchestration-and-recovery&amp;track=aws-dea-c01">Orchestration and Bounded Recovery</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F180-data-store-selection&amp;track=aws-dea-c01">Data Store Selection by Access Pattern</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F181-catalog-and-partitions&amp;track=aws-dea-c01">Data Catalogs and Partition Pruning</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F182-data-lifecycle-and-warehouse-loading&amp;track=aws-dea-c01">Data Lifecycle and Warehouse Loading</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F183-schema-evolution-and-lineage&amp;track=aws-dea-c01">Schema Evolution and Data Lineage</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F184-sql-and-query-efficiency&amp;track=aws-dea-c01">SQL Grain and Query Efficiency</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F185-pipeline-observability&amp;track=aws-dea-c01">Pipeline Observability and Triage</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F186-data-quality-gates&amp;track=aws-dea-c01">Data Quality Gates and Quarantine</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F187-data-access-and-encryption&amp;track=aws-dea-c01">Data Access and Encryption Boundaries</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F188-audit-and-privacy&amp;track=aws-dea-c01">Audit Evidence, Privacy, and Retention</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F189-retrieval-ready-documents&amp;track=aws-dea-c01">Retrieval-Ready Document Processing</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F199-rag-data-pipeline-capstone&amp;track=aws-dea-c01">Capstone: Governed RAG Data Pipeline</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-soa-c03">AWS Certified CloudOps Engineer - Associate</a></h3>
+              <p>AWS Certified CloudOps Engineer - Associate: Practice SOA-C03 operations with offline GPU inference, RAG recovery, and training-data security labs, then work…</p>
+              <ul aria-label="AWS Certified CloudOps Engineer - Associate lessons">
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F200-cloudops-operator-workflow&amp;track=aws-soa-c03">CloudOps operator workflow</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F201-cloudwatch-metrics-logs-and-alarms&amp;track=aws-soa-c03">CloudWatch metrics, logs, and alarms</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F202-incident-remediation-and-performance&amp;track=aws-soa-c03">Incident remediation and performance</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F203-elasticity-and-high-availability&amp;track=aws-soa-c03">Elasticity and high availability</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F204-backup-restore-and-disaster-recovery&amp;track=aws-soa-c03">Backup, restore, and disaster recovery</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F205-cloudformation-and-safe-provisioning&amp;track=aws-soa-c03">CloudFormation and safe provisioning</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F206-systems-manager-and-staged-rollouts&amp;track=aws-soa-c03">Systems Manager and staged rollouts</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F207-identity-and-compliance-evidence&amp;track=aws-soa-c03">Identity and compliance evidence</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F208-data-protection-and-key-operations&amp;track=aws-soa-c03">Data protection and key operations</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F209-vpc-connectivity-and-troubleshooting&amp;track=aws-soa-c03">VPC connectivity and troubleshooting</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F210-dns-and-content-delivery&amp;track=aws-soa-c03">DNS and content delivery</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F219-cloudops-incident-capstone&amp;track=aws-soa-c03">CloudOps incident capstone</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-dop-c02">AWS Certified DevOps Engineer - Professional</a></h3>
+              <p>AWS Certified DevOps Engineer - Professional: Release and operate a RAG service: gate model changes, size GPU fleets, troubleshoot inference, and rehearse…</p>
+              <ul aria-label="AWS Certified DevOps Engineer - Professional lessons">
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions&amp;track=aws-dop-c02">Exam Guides and Versions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary&amp;track=aws-dop-c02">AWS Service Glossary</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions&amp;track=aws-dop-c02">Accounts and Regions</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials&amp;track=aws-dop-c02">IAM and Temporary Credentials</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F04-cost-guardrails&amp;track=aws-dop-c02">Cost Guardrails</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F05-teardown-and-evidence&amp;track=aws-dop-c02">Teardown and Evidence</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F09-shared-responsibility&amp;track=aws-dop-c02">Shared Responsibility</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F220-dop-orientation-and-glossary&amp;track=aws-dop-c02">DOP-C02 Orientation and Service Glossary</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F221-delivery-pipelines&amp;track=aws-dop-c02">Delivery Pipelines Across Accounts</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F222-test-gates-and-artifacts&amp;track=aws-dop-c02">Test Gates and Immutable Artifacts</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F223-progressive-deployments&amp;track=aws-dop-c02">Progressive Deployments and Rollback</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F224-infrastructure-lifecycle&amp;track=aws-dop-c02">Infrastructure as Code and Drift</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F225-multi-account-and-fleet-automation&amp;track=aws-dop-c02">Multi-Account and Fleet Automation</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F226-availability-and-scaling&amp;track=aws-dop-c02">Availability and Scaling Under Load</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F227-disaster-recovery&amp;track=aws-dop-c02">Disaster Recovery and Restore Drills</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F228-telemetry-and-log-analysis&amp;track=aws-dop-c02">Telemetry Collection and Log Analysis</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F229-alarms-and-observability&amp;track=aws-dop-c02">Actionable Alarms and Observability</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F230-event-driven-remediation&amp;track=aws-dop-c02">Event Routing and Safe Remediation</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F231-incident-triage&amp;track=aws-dop-c02">Production Incident Triage</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F232-security-and-compliance-automation&amp;track=aws-dop-c02">Security and Compliance Automation</a></li>
+                <li><a href="lesson?path=certifications%2Faws%2Flessons%2F233-devops-release-capstone&amp;track=aws-dop-c02">Capstone: Release and Recover an Inference Service</a></li>
+              </ul>
+            </article>
+          </div>
+        </section>
         <section class="cert-container cert-section cert-program-section" data-generated-discovery="certification-program" aria-labelledby="certProgram-claude-certifications">
           <div class="cert-section-heading"><div><div class="cert-eyebrow">Anthropic</div><h2 id="certProgram-claude-certifications">Claude Certification Curriculum</h2></div><p>A free, open-source path from first Claude workflows to production architecture, mapped to all four public Claude certification blueprints.</p></div>
-          <div class="cert-track-hero-actions cert-program-actions"><a class="cert-action secondary" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/claude/GETTING_STARTED.md" target="_blank" rel="noopener" aria-label="Learn Claude with an AI tutor on GitHub, opens in a new tab">Learn with an AI tutor on GitHub</a><a class="cert-action secondary" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/claude-certification/SKILL.md" target="_blank" rel="noopener" aria-label="Read the Claude tutor skill on GitHub, opens in a new tab">Read the tutor skill</a></div>
+          <div class="cert-track-hero-actions cert-program-actions"><a class="cert-action secondary" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/claude/GETTING_STARTED.md" target="_blank" rel="noopener" aria-label="Study with a GitHub tutor for Claude (opens in a new tab)">Study with a GitHub tutor</a><a class="cert-action secondary" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/claude-certification/SKILL.md" target="_blank" rel="noopener" aria-label="Read the tutor skill for Claude on GitHub (opens in a new tab)">Read the tutor skill</a></div>
           <div class="cert-track-grid">
             <article class="cert-track-card" data-generated-discovery="certification">
               <h3><a href="certification?id=claude-ccao-f">Claude Certified Associate - Foundations</a></h3>
@@ -158,9 +501,132 @@
             </article>
           </div>
         </section>
+        <section class="cert-container cert-section cert-program-section" data-generated-discovery="certification-program" aria-labelledby="certProgram-google-certifications">
+          <div class="cert-section-heading"><div><div class="cert-eyebrow">Google Cloud</div><h2 id="certProgram-google-certifications">Google Cloud Certification Curriculum</h2></div><p>Independent Google Cloud certification preparation featuring Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect, Professional Data Engineer, Professional Machine Learning Engineer, Professional Cloud DevOps Engineer, and Professional Agentic Architect, each with a published lesson route, credential-free labs, and original practice assessments.</p></div>
+          <div class="cert-track-hero-actions cert-program-actions"><a class="cert-action secondary" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/google/GETTING_STARTED.md" target="_blank" rel="noopener" aria-label="Study with a GitHub tutor for Google Cloud (opens in a new tab)">Study with a GitHub tutor</a><a class="cert-action secondary" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/google-certification/SKILL.md" target="_blank" rel="noopener" aria-label="Read the tutor skill for Google Cloud on GitHub (opens in a new tab)">Read the tutor skill</a></div>
+          <div class="cert-track-grid">
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=google-gai-l">Google Cloud Generative AI Leader</a></h3>
+              <p>Google Cloud Generative AI Leader: Lead generative AI adoption on Google Cloud by matching business workflows to the right product tier, grounding outputs,…</p>
+              <ul aria-label="Google Cloud Generative AI Leader lessons">
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F00-generative-ai-and-model-limits">Separate Generative AI Capabilities from Foundation Model Limits</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F01-gemini-models-and-model-selection">Select the Right Google Foundation Model for the Workload</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F02-prompts-and-context">Control Model Behavior with Prompt Design, Context, and Sampling</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F03-grounding-and-retrieval">Anchor Outputs in Verified Evidence with Grounding and RAG</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F04-output-evaluation-and-human-review">Evaluate Model Outputs and Design Human-in-the-Loop Controls</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F05-responsible-ai-and-data-governance">Govern AI Systems with Responsible AI, Privacy Controls, and SAIF</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F30-google-cloud-product-selection">Choose the Right Google Cloud Generative AI Product Tier</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F31-use-case-and-workflow-prioritization">Prioritize High-Value Generative AI Use Cases and Workflows</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F32-adoption-and-change-management">Drive Generative AI Adoption and Change Management</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F33-business-value-and-success-metrics">Measure Generative AI Business Value, Cost Drivers, and ROI</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F34-leader-rollout-strategy-capstone">Design an Executive Generative AI Rollout Strategy Capstone</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=google-ace">Google Cloud Associate Cloud Engineer</a></h3>
+              <p>Google Cloud Associate Cloud Engineer: Set up, deploy, and operate AI workloads on Google Cloud, then ship an authenticated policy retrieval tool for an AI…</p>
+              <ul aria-label="Google Cloud Associate Cloud Engineer lessons">
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F40-projects-billing-and-quotas">Set Up Projects, Billing, and Quotas</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F41-compute-and-deployment">Choose and Deploy Google Cloud Compute</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F42-storage-and-data-solutions">Plan and Deploy Storage and Data Services</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F43-networking-and-infrastructure-as-code">Implement Networking and Review Infrastructure as Code</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F44-operating-cloud-solutions">Operate and Troubleshoot Google Cloud Services</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F45-iam-and-workload-identity">Manage IAM and Keyless Workload Identity</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F46-cloud-run-mcp-service-capstone">Ship an Authenticated MCP Service on Cloud Run</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=google-pca">Google Cloud Professional Cloud Architect</a></h3>
+              <p>Google Cloud Professional Cloud Architect: Design and operate Google Cloud systems through two original cases: a cold-chain monitoring model and a…</p>
+              <ul aria-label="Google Cloud Professional Cloud Architect lessons">
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F60-architecture-requirements-and-tradeoffs">Turn Cloud Requirements into Architecture Decisions</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F61-hybrid-infrastructure-and-ai-workloads">Provision Hybrid Infrastructure and AI Workloads</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F62-cloud-trust-boundaries-and-compliance">Design Cloud Trust Boundaries and Prove Compliance</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F63-process-optimization-and-cost">Optimize Cloud Processes and Unit Economics</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F64-migration-and-implementation-gates">Ship a Cloud Migration with Evidence Gates</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F65-reliability-and-operations">Operate Cloud Services with SLOs and Recovery Drills</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F66-cloud-architecture-packet-capstone">Defend a Cloud Architecture Packet</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=google-pde">Google Cloud Professional Data Engineer</a></h3>
+              <p>Google Cloud Professional Data Engineer: Design governed data systems through model training, online features, inference analytics, and a rehearsed retrieval…</p>
+              <ul aria-label="Google Cloud Professional Data Engineer lessons">
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F120-data-system-design">Design a Governed Data Platform</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F121-data-migration-validation">Validate a Data Migration and Cutover</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F122-batch-data-pipelines">Build a Replayable Batch Pipeline</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F123-streaming-data-pipelines">Process Late and Duplicate Events</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F124-data-storage-selection">Choose Storage from Access Patterns</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F125-warehouse-and-lake-design">Design a Warehouse and Governed Data Lake</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F126-analytics-and-data-sharing">Serve and Share Analytics Safely</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F127-data-for-ml-and-rag">Prepare Point-in-Time Features and RAG Documents</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F128-data-workload-operations">Operate and Recover Data Workloads</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F139-data-platform-capstone">Verify a Data Platform Release</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=google-pmle">Google Cloud Professional Machine Learning Engineer</a></h3>
+              <p>Google Cloud Professional Machine Learning Engineer: Choose, train, release, and monitor predictive and generative AI models on Google Cloud. Domain…</p>
+              <ul aria-label="Google Cloud Professional Machine Learning Engineer lessons">
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F80-ml-lifecycle-and-exam-orientation">Plan a Production ML Project</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F81-low-code-model-and-api-selection">Choose Low-Code Models and AI APIs</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F82-data-features-and-experiments">Prepare ML Data and Track Experiments</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F83-training-systems-and-tuning">Scale Training and Tune Models</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F84-inference-scaling-and-rollout">Serve, Scale, and Roll Back Models</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F85-ml-pipelines-and-retraining">Orchestrate ML Pipelines and Retraining</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F86-model-monitoring-and-responsible-ai">Monitor and Protect AI Solutions</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F87-ml-release-capstone">Capstone: Release a Monitored ML Model</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=google-devops">Google Cloud Professional Cloud DevOps Engineer</a></h3>
+              <p>Google Cloud Professional Cloud DevOps Engineer: Govern and secure AI delivery environments, roll out model-serving and RAG workloads, and balance inference…</p>
+              <ul aria-label="Google Cloud Professional Cloud DevOps Engineer lessons">
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F100-govern-devops-environments">Govern DevOps Environments</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F101-build-and-secure-delivery">Build and Secure Delivery Pipelines</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F102-release-apps-infrastructure-and-models">Release Applications, Infrastructure, and Models</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F103-manage-service-reliability">Manage Service Reliability and Incidents</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F104-observe-and-troubleshoot-workloads">Observe and Troubleshoot Workloads</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F105-optimize-performance-and-cost">Optimize Performance and Cost</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F119-devops-release-capstone">Rehearse a Production DevOps Release</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=google-paa">Google Cloud Certified - Professional Agentic Architect</a></h3>
+              <p>Google Cloud Certified - Professional Agentic Architect: Design, build, evaluate, deploy, secure, and govern production agentic systems on Google Cloud using…</p>
+              <ul aria-label="Google Cloud Certified - Professional Agentic Architect lessons">
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F00-generative-ai-and-model-limits">Separate Generative AI Capabilities from Foundation Model Limits</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F01-gemini-models-and-model-selection">Select the Right Google Foundation Model for the Workload</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F02-prompts-and-context">Control Model Behavior with Prompt Design, Context, and Sampling</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F03-grounding-and-retrieval">Anchor Outputs in Verified Evidence with Grounding and RAG</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F04-output-evaluation-and-human-review">Evaluate Model Outputs and Design Human-in-the-Loop Controls</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F05-responsible-ai-and-data-governance">Govern AI Systems with Responsible AI, Privacy Controls, and SAIF</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F20-agent-patterns-and-orchestration">Agent Patterns and Orchestration on Google Cloud</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F21-low-code-agent-design">Low-Code Agent Design With Workflow Builder and CX Agent Studio</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F22-enterprise-data-and-workflow-integrations">Enterprise Data and Workflow Integrations on Google Cloud</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F23-coding-agents-on-google-cloud">Coding Agents on Google Cloud: Antigravity, Claude Code, and Sandboxes</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F24-repository-instructions-and-reusable-skills">Repository Instructions, Skills, Hooks, and Agents CLI</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F25-mcp-tool-contracts">MCP Tool Contracts, Schemas, and Progressive Discovery</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F26-adk-agent-development">Custom Agent Development With ADK and Model Selection</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F27-state-and-sessions">Sessions, Memory Bank, and Context Management</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F28-multimodal-and-structured-agent-inputs">Multimodal Ingestion and Structured Agent Inputs</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F29-a2a-delegation">Agent2Agent (A2A) Delegation and Discovery</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F30-agent-runtime-deployment">Deploying Agents on Agent Runtime</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F31-cloud-run-deployment">Deploying Custom Agents and MCP Servers on Cloud Run</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F32-agent-evaluation-datasets-and-rubrics">Agent Evaluation Datasets, Trajectories, and Rubrics</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F33-regression-testing-and-trace-debugging">Regression Testing, OpenTelemetry Traces, and CI Gates</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F34-latency-cost-and-rollout-controls">Latency, Cost, Context Caching, and Rollout Controls</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F35-agent-identity-and-policy-boundaries">Agent Identity, IAM Least Privilege, and Policy Boundaries</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F36-secrets-prompt-injection-and-data-boundaries">Model Armor, Prompt Injection Defense, and Data Boundaries</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F37-human-approval-auditability-and-governance">Human Approval, Cloud Audit Logs, and Agent Governance</a></li>
+                <li><a href="lesson?path=certifications%2Fgoogle%2Flessons%2F38-architect-capstone-deployed-adk-mcp">Architect Capstone: Deployed ADK Agent With Governed MCP</a></li>
+              </ul>
+            </article>
+          </div>
+        </section>
         <section class="cert-container cert-section cert-program-section" data-generated-discovery="certification-program" aria-labelledby="certProgram-mcpa-certification">
           <div class="cert-section-heading"><div><div class="cert-eyebrow">Agentic AI Foundation</div><h2 id="certProgram-mcpa-certification">MCPA Certification Curriculum</h2></div><p>A free, open-source path to the Model Context Protocol Associate exam, built by implementing MCP hosts, clients, servers, and tools against the 2026-07-28 specification.</p></div>
-          <div class="cert-track-hero-actions cert-program-actions"><a class="cert-action secondary" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/mcpa/GETTING_STARTED.md" target="_blank" rel="noopener" aria-label="Learn MCPA with an AI tutor on GitHub, opens in a new tab">Learn with an AI tutor on GitHub</a><a class="cert-action secondary" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/mcpa-certification/SKILL.md" target="_blank" rel="noopener" aria-label="Read the MCPA tutor skill on GitHub, opens in a new tab">Read the tutor skill</a></div>
+          <div class="cert-track-hero-actions cert-program-actions"><a class="cert-action secondary" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/mcpa/GETTING_STARTED.md" target="_blank" rel="noopener" aria-label="Study with a GitHub tutor for MCPA (opens in a new tab)">Study with a GitHub tutor</a><a class="cert-action secondary" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/mcpa-certification/SKILL.md" target="_blank" rel="noopener" aria-label="Read the tutor skill for MCPA on GitHub (opens in a new tab)">Read the tutor skill</a></div>
           <div class="cert-track-grid">
             <article class="cert-track-card" data-generated-discovery="certification">
               <h3><a href="certification?id=mcpa-f">Model Context Protocol Associate</a></h3>
@@ -208,29 +674,29 @@
     </div>
 
     <section class="cert-container cert-section cert-method" aria-labelledby="methodTitle">
-      <div class="cert-eyebrow">HOW THIS WORKS</div>
-      <h2 id="methodTitle">Learn. Build. Decide under pressure.</h2>
+      <h2 id="methodTitle">How to study for your exam</h2>
       <div class="cert-method-grid">
-        <article><span>01</span><h3>Learn the mechanism</h3><p>Study the concepts behind the blueprint instead of memorizing product vocabulary.</p></article>
-        <article><span>02</span><h3>Build the system</h3><p>Use labs and artifacts to make architecture, tooling, evaluation, and safety decisions concrete.</p></article>
-        <article><span>03</span><h3>Practice the judgment</h3><p>Use original scenarios, timed mocks, and domain feedback to find your weak decisions.</p></article>
+        <article><span>01</span><h3>Take the diagnostic</h3><p>Start with a short practice set. Pick the topic where you missed the most questions.</p></article>
+        <article><span>02</span><h3>Work through a lab</h3><p>Open the lesson linked to a missed question. Run the example, change one input and explain what changed.</p></article>
+        <article><span>03</span><h3>Try a timed mock</h3><p>Take the full practice exam. Review the explanations, then repeat the labs that exposed gaps.</p></article>
       </div>
+      <div class="cert-meta-row" id="certProgramMeta"></div>
     </section>
 
     <aside class="cert-container cert-notice" id="certProgramNotice" aria-label="Important certification notice">
       <strong>Independent preparation</strong>
-      <p>This is an independent, open-source learning resource. It is not an official exam, is not affiliated with or endorsed by any certification provider, and cannot guarantee a passing result. Registration, eligibility, fees, and official scoring remain with each exam provider.</p>
+      <p>This independent community curriculum is not affiliated with, endorsed by, sponsored by, or authorized by Anthropic, AWS, Google, the Agentic AI Foundation, or the Linux Foundation. Each provider sets its own exam fees, eligibility rules and passing scores. We do not issue credentials or guarantee a passing result.</p>
     </aside>
   </main>
 
   <footer class="site-footer"><div class="container footer-inner"><p>AI Engineering from Scratch · open source · free forever.</p><div class="footer-links"><a href="index.html">Home</a><a href="catalog.html">Course catalog</a><a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">GitHub</a><a href="sponsors.html">Sponsor us</a></div></div></footer>
 
   <script src="data.js?v=20260821c"></script>
-  <script src="certification-data.js?v=20260925a"></script>
+  <script src="certification-catalog.js"></script>
   <script src="progress.js?v=20260822a"></script>
   <script src="certification-progress.js?v=20260808c"></script>
-  <script src="header.js?v=20261103a" defer></script>
+  <script src="header.js?v=20261207a" defer></script>
   <script src="cmdpalette.js?v=20261103a" defer></script>
-  <script src="certifications.js?v=20260925b" defer></script>
+  <script src="certifications.js?v=20261213b" defer></script>
 </body>
 </html>

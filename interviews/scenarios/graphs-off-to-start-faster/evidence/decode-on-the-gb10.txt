@@ -1,6 +1,6 @@
 title: median TPOT and output with and without graphs, three seeds, 1 to 64 users
 source: manuals/sglang-101/sections/4-1-forwardmode-and-cuda-graphs.md
-lines: 95-105
+lines: 97-107
 lang: text
 note: Read the two TPOT columns row by row, then the reading under the table.
 ---

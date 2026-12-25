@@ -1,6 +1,6 @@
 title: how the SGLang manual reads the same table
 source: manuals/sglang-101/sections/5-1-sglang-benchmark-serving.md
-lines: 353-358
+lines: 360-365
 lang: text
 note: Read the last sentence.
 ---

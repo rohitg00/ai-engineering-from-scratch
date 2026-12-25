@@ -1,0 +1,16 @@
+{
+  "snapshot_offset": 100,
+  "applied_offset": 118,
+  "source_offset": 118,
+  "source": {
+    "A": 50,
+    "B": 20
+  },
+  "target": {
+    "A": 50,
+    "B": 20
+  },
+  "lag_seconds": 7,
+  "max_lag_seconds": 15,
+  "rollback_ready": true
+}

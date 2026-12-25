@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 264" role="img" aria-labelledby="fig-8-7-title fig-8-7-desc" font-family="JetBrains Mono, ui-monospace, monospace">
+  <title id="fig-8-7-title">Two spans of a restore for lab-c/o500</title>
+  <desc id="fig-8-7-desc">For trace b336aa055af904c557a5c22d9c9f70f6, atelet recorded 1.353 s in total, including 1.053 s for download. The worker saw 0.291 s inside the 0.293 s call from atelet.</desc>
+  <defs><marker id="fig-8-7-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker></defs>
+  <text x="16" y="21" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">TRACE_ID</text>
+  <text x="100" y="21" font-size="12" font-weight="700">b336aa055af904c557a5c22d9c9f70f6</text>
+  <text x="16" y="54" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">ATELET</text>
+  <text x="100" y="54" font-size="11.5">span e0126250f0d6a090</text>
+  <text x="624" y="54" font-size="13" text-anchor="end" font-weight="700" fill="var(--m-violet-ink, #5b4fa3)">total   1.353 s</text>
+  <rect x="16" y="69" width="286" height="62" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="159" y="95.25" font-size="12.5" text-anchor="middle" font-weight="700">download   1.053 s</text>
+  <text x="159" y="112.55" font-size="11" text-anchor="middle" class="m-serif" fill="var(--m-ink-soft, #4a4a4a)">fetch the memory snapshot</text>
+  <rect x="338" y="69" width="286" height="62" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="481" y="95.25" font-size="12.5" text-anchor="middle" font-weight="700">worker_restore   0.293 s</text>
+  <text x="481" y="112.55" font-size="11" text-anchor="middle" class="m-serif" fill="var(--m-ink-soft, #4a4a4a)">wait for the worker to return</text>
+  <text x="16" y="191" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">WORKER</text>
+  <text x="16" y="214" font-size="11.5">span dfc0642078b24086</text>
+  <text x="16" y="237" font-size="11.5" fill="var(--m-green-ink, #336b40)">lab-c/o500</text>
+  <rect x="338" y="177" width="286" height="70" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="481" y="199.75" font-size="12.5" text-anchor="middle" font-weight="700">inside the worker   0.291 s</text>
+  <text x="481" y="217.05" font-size="11" text-anchor="middle" class="m-serif" fill="var(--m-ink-soft, #4a4a4a)">Actor restoring    11:37:57.202</text>
+  <text x="481" y="232.05" font-size="11" text-anchor="middle" class="m-serif" fill="var(--m-ink-soft, #4a4a4a)">Actor restored     11:37:57.493</text>
+  <line x1="481" y1="131" x2="481" y2="177" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#fig-8-7-head-ink)"/>
+  <text x="469" y="158" font-size="11" text-anchor="end">same trace</text>
+</svg>

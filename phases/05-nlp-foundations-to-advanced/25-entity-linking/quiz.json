@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does entity linking add on top of NER?",
       "options": [
-        "Sentiment polarity",
-        "Part-of-speech tags",
-        "It maps each detected mention to a unique entry in a knowledge base (Wikidata, Wikipedia, or a domain KB)",
-        "Translations"
+        "Sentiment polarity for each entity mention found in the text",
+        "Part-of-speech tags for each entity mention in the sentence text",
+        "It maps each detected mention to a unique knowledge base entry",
+        "Translations of each entity mention into several other languages"
       ],
       "correct": 2,
       "explanation": "EL turns a mention into a canonical KB id, disambiguating between same-name entities."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What are the two main subtasks in entity linking?",
       "options": [
-        "Candidate generation (shortlist of plausible KB entries) and disambiguation (pick the right one given context)",
-        "Embedding and clustering",
-        "POS tagging and lemmatization",
-        "Tokenization and parsing"
+        "Candidate generation (shortlist entries) and disambiguation (pick one)",
+        "Embedding each mention, then clustering the vectors into entities",
+        "POS tagging and lemmatization of each mention before KB lookup",
+        "Tokenization and dependency parsing of the sentence around each mention"
       ],
       "correct": 0,
       "explanation": "EL decomposes into proposing candidates then ranking them by contextual fit."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why must mention recall be reported alongside disambiguation accuracy?",
       "options": [
-        "Disambiguation cannot recover from missing candidates; the pipeline is bounded by candidate-generation recall",
-        "Mention recall is mandatory by GDPR",
-        "Recall is required by spaCy",
-        "Recall replaces precision"
+        "Disambiguation cannot recover candidates that generation missed",
+        "Mention recall is mandatory under GDPR for personal data fields",
+        "Recall is required by spaCy before its entity linker will run",
+        "Recall replaces precision as the standard metric for linking"
       ],
       "correct": 0,
       "explanation": "If candidates miss the gold entity, no disambiguator can fix it; recall floors pipeline quality."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "How does GENRE perform entity linking?",
       "options": [
-        "Decodes the entity's canonical name token-by-token under constrained decoding over a trie of valid KB ids",
-        "By computing TF-IDF",
+        "Decodes the entity name token by token over a trie of valid names",
+        "By computing TF-IDF between each mention and KB entry descriptions",
         "By BM25",
-        "By PageRank"
+        "By PageRank over the hyperlink graph between knowledge base entries"
       ],
       "correct": 0,
       "explanation": "GENRE generates the canonical KB name with constrained decoding to guarantee a valid id."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What is NIL handling in entity linking?",
       "options": [
-        "Skipping every mention",
-        "Returning the entire candidate list",
-        "Lowercasing the input",
-        "Predicting a 'not in KB' label when no candidate is a real match (emerging entities, obscure people)"
+        "Skipping every mention that has more than one candidate",
+        "Returning the entire candidate list for downstream review",
+        "Lowercasing the input so candidates match case-insensitively",
+        "Predicting 'not in KB' when no candidate is a real match"
       ],
       "correct": 3,
       "explanation": "NIL prediction prevents guessing wrong KB ids for entities the KB does not cover."
@@ -66,36 +66,36 @@
       "stage": "post",
       "question": "Why does popularity bias hurt entity linking in specialized domains?",
       "options": [
-        "Models trained on web data over-predict frequent entities (e.g. basketball Jordan over the ML researcher Michael I. Jordan)",
-        "Popularity helps recall",
-        "It biases toward older entities only",
-        "Popularity removes NIL"
+        "Popularity helps recall, so specialized entries get boosted too much",
+        "Popularity removes NIL predictions by forcing every mention to link",
+        "It biases toward older entities only, as newer ones lack any pages",
+        "Web-trained models over-predict frequent entities over rarer ones"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Popularity priors skew predictions away from less-common, domain-specific name-clashes."
     },
     {
       "stage": "post",
       "question": "What is a safe LLM-EL pattern in 2026?",
       "options": [
-        "Just prompt 'find the entity'",
-        "Skip candidate generation",
-        "Free-form generation",
-        "Provide a candidate list and use constrained JSON output that the LLM can only choose from valid KB ids"
+        "Just prompt 'find the entity' and trust the generated answer",
+        "Supply candidates and constrain JSON output to valid KB ids",
+        "Free-form generation of entity names, matched afterward",
+        "Skip candidate generation and let the LLM recall ids itself"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Constraining the LLM to a valid candidate list prevents made-up KB ids and keeps output queryable."
     },
     {
       "stage": "post",
       "question": "Why must NER mention boundaries be exact for entity linking to work?",
       "options": [
-        "Boundary errors propagate: 'Bank of America' clipped to 'Bank' surfaces wrong candidates and tanks EL recall",
-        "Boundaries break Wikipedia lookups",
-        "Boundary precision only affects NER metrics, not entity-linking candidate quality",
-        "Boundaries change tokenization"
+        "Boundary precision only affects NER metrics, not link quality",
+        "Boundaries break Wikipedia lookups because titles ignore spaces",
+        "Clipping 'Bank of America' to 'Bank' surfaces wrong candidates",
+        "Boundaries change tokenization, which breaks the KB id lookups"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Mis-bounded mentions retrieve the wrong alias set, propagating errors into disambiguation."
     }
   ]

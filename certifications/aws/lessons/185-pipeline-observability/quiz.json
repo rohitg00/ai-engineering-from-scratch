@@ -1,0 +1,78 @@
+{
+  "lesson": "185-pipeline-observability",
+  "title": "Pipeline Observability and Triage",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What measures the freshness of the index the RAG assistant actually serves?",
+      "options": [
+        "Age of the newest worker image",
+        "Count of account API calls",
+        "Number of active job definitions",
+        "Age of the last valid release"
+      ],
+      "correct": 3,
+      "explanation": "The release is the evidence of what a consumer can read."
+    },
+    {
+      "stage": "check",
+      "question": "Where should operators search application diagnostics?",
+      "options": [
+        "Amazon CloudWatch Logs entries",
+        "Lake Formation grants",
+        "AWS CloudTrail event history",
+        "The AWS Billing and Cost Management console"
+      ],
+      "correct": 0,
+      "explanation": "CloudWatch Logs can hold structured workload logs."
+    },
+    {
+      "stage": "check",
+      "question": "What best describes CloudTrail evidence?",
+      "options": [
+        "The active worker's lag counter",
+        "A record of selected API activity",
+        "A complete trace of record contents",
+        "The quality gate's aggregate record rejection ratio"
+      ],
+      "correct": 1,
+      "explanation": "CloudTrail answers actor and API action questions within scope."
+    },
+    {
+      "stage": "check",
+      "question": "What does missing lag telemetry mean?",
+      "options": [
+        "Lag is certainly zero",
+        "The source is current",
+        "Current lag is unknown",
+        "The alarm has recovered"
+      ],
+      "correct": 2,
+      "explanation": "Distinguish no observation from a valid zero."
+    },
+    {
+      "stage": "post",
+      "question": "Which signal tests the path after worker success?",
+      "options": [
+        "A chart of IAM credential age",
+        "A count of crawler definitions",
+        "A list of deployed Lambda versions",
+        "A read of the published revision"
+      ],
+      "correct": 3,
+      "explanation": "Measure what the consumer can actually see."
+    },
+    {
+      "stage": "post",
+      "question": "Where should a unique per-run ID normally go?",
+      "options": [
+        "Correlated log entries",
+        "A repeated archive class label",
+        "The SQL table's business key",
+        "Every global metric dimension"
+      ],
+      "correct": 0,
+      "explanation": "Avoid uncontrolled metric cardinality while preserving traceability."
+    }
+  ]
+}

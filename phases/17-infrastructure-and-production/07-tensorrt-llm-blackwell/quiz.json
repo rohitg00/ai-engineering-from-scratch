@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "Why does the lesson recommend keeping KV cache in FP8 rather than NVFP4 on Blackwell?",
       "options": [
-        "NVFP4 KV cache is not yet supported in any engine",
-        "KV cache spans a wide dynamic range; FP4 quantization causes catastrophic accuracy loss in attention scores",
-        "FP8 uses less memory than FP4",
-        "FP8 is the only precision NVLink 5 supports"
+        "NVFP4 KV cache kernels are not yet implemented in any production inference engine",
+        "KV cache values span a wide range, so FP4 quantization degrades attention accuracy",
+        "FP8 uses less memory than FP4 because Blackwell packs eight values per register",
+        "FP8 is the only precision that NVLink 5 can carry between GPUs in all-reduce"
       ],
       "correct": 1,
       "explanation": ""
@@ -32,7 +32,7 @@
       "options": [
         "BF16 KV cache",
         "FP64 attention",
-        "INT2 weights via bitsandbytes",
+        "INT2 weights quantized on load via bitsandbytes",
         "Day-0 FP4 weights shipped by model providers"
       ],
       "correct": 3,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is the dominant tradeoff of choosing the TRT-LLM stack per the lesson?",
       "options": [
-        "It requires fully autonomous remediation",
-        "It cannot serve MoE models",
-        "It only works at small scale",
-        "It locks you into NVIDIA hardware — no AMD, no Intel, no ARM"
+        "It requires rebuilding every engine nightly on a build cluster",
+        "It cannot serve MoE models, so dense models are the sole option",
+        "It only works at small scale, failing beyond one eight-GPU node",
+        "It locks you into NVIDIA hardware, with no AMD or Intel path"
       ],
       "correct": 3,
       "explanation": ""
@@ -56,8 +56,8 @@
       "options": [
         "Everything in BF16",
         "Weights NVFP4, activations NVFP4, KV cache FP8, attention accumulator FP32",
-        "Weights INT8, activations FP32, KV cache INT4",
-        "Weights FP4, KV cache FP4, attention in INT8"
+        "Weights INT8, activations FP32, KV cache INT4, attention accumulator FP16",
+        "Weights FP4, activations FP4, KV cache FP4, attention accumulator INT8"
       ],
       "correct": 1,
       "explanation": ""
@@ -67,9 +67,9 @@
       "question": "For reasoning-heavy workloads where NVFP4 weight conversion drops MATH accuracy a few points, what does the lesson advise?",
       "options": [
         "Switch to AMD MI300X",
-        "Disable speculative decoding",
-        "Validate task quality on your eval set per model; teams often use FP8 weights + FP4 activations or stay on H200 with FP8 throughout",
-        "Ship NVFP4 anyway because the cost win dominates"
+        "Disable speculative decoding, since draft rejections are what lower reasoning accuracy",
+        "Validate on your eval set per model; some teams use FP8 weights, or stay on H200 with FP8",
+        "Ship NVFP4 anyway because the cost savings outweigh a few points of MATH accuracy"
       ],
       "correct": 2,
       "explanation": ""

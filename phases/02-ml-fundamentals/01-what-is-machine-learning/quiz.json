@@ -4,12 +4,12 @@
     "stage": "pre",
     "question": "In supervised learning, what does the model receive during training?",
     "options": [
-      "Input-output pairs where the correct answer is provided",
-      "A set of rules written by a human expert",
-      "A reward signal for each action taken",
-      "Only input data with no labels"
+      "Input features alone, with no target column",
+      "A reward signal after each action it takes",
+      "A hand-written rule set from a domain expert",
+      "Input-output pairs with the correct answers"
     ],
-    "correct": 0,
+    "correct": 3,
     "explanation": "Supervised learning trains on input-output pairs (labeled data). The model learns to map inputs to known correct outputs."
   },
   {
@@ -17,12 +17,12 @@
     "stage": "pre",
     "question": "What is the purpose of splitting data into training and test sets?",
     "options": [
-      "To have backup data in case the training data is lost",
-      "To evaluate whether the model generalizes to data it has never seen during training",
-      "To make training faster by using less data",
-      "To balance the classes in the dataset"
+      "To estimate how well the model generalizes to unseen data",
+      "To equalize class counts by dropping majority samples",
+      "To make training faster by fitting on a smaller subset",
+      "To backup data in case training files are corrupted"
     ],
-    "correct": 1,
+    "correct": 0,
     "explanation": "The test set measures generalization. If you evaluate on training data, you measure memorization, not learning."
   },
   {
@@ -30,9 +30,9 @@
     "stage": "post",
     "question": "A model gets 98% accuracy on training data but 55% on test data. What is this an example of?",
     "options": [
-      "Data drift: the test distribution changed",
-      "Underfitting: the model is too simple",
-      "Overfitting: the model memorized training noise instead of learning general patterns",
+      "Data drift: the test distribution shifted after training",
+      "Underfitting: the model is too simple to capture patterns",
+      "Overfitting: it memorized noise instead of general patterns",
       "Good generalization: the model learned the true patterns"
     ],
     "correct": 2,

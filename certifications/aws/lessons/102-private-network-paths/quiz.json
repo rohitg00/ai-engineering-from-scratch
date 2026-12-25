@@ -1,0 +1,79 @@
+{
+  "lesson": "102-private-network-paths",
+  "answerOrder": "balanced-shuffle",
+  "title": "Private Network Paths",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "On the model download path, what does a security group track for permitted connections?",
+      "options": [
+        "Connection state for return traffic",
+        "Subnet translation of source addresses",
+        "Resource policy on each destination",
+        "Domain names used by each request"
+      ],
+      "correct": 0,
+      "explanation": "Security groups are stateful, in contrast to stateless network ACL rules."
+    },
+    {
+      "stage": "check",
+      "question": "A private subnet needs same-Region S3 without NAT. Which change fits?",
+      "options": [
+        "Add a cross-Region peering route",
+        "Attach a NAT gateway to each host",
+        "Attach a public internet gateway",
+        "Add an S3 gateway endpoint route"
+      ],
+      "correct": 3,
+      "explanation": "The gateway endpoint adds the service route to associated route tables; IAM still controls object access."
+    },
+    {
+      "stage": "check",
+      "question": "An ACL admits requests but rejects the reply port range. What should change?",
+      "options": [
+        "Disable connection tracking on hosts",
+        "Move the client into a public subnet",
+        "Authorize the application role again",
+        "Permit the needed return ACL traffic"
+      ],
+      "correct": 3,
+      "explanation": "A stateless ACL evaluates input and output directions independently."
+    },
+    {
+      "stage": "check",
+      "question": "Which mechanism can block an unsolicited flow at a subnet boundary?",
+      "options": [
+        "An object lifecycle rule",
+        "An encryption context field",
+        "A network ACL rule",
+        "An IAM role session"
+      ],
+      "correct": 2,
+      "explanation": "Network ACLs allow or deny packet flows at the subnet boundary independently of IAM."
+    },
+    {
+      "stage": "post",
+      "question": "A response is allowed by the security group but S3 denies the object read. Which layer failed?",
+      "options": [
+        "Resource authorization",
+        "Return ACL routing",
+        "Network subnet placement",
+        "Address assignment"
+      ],
+      "correct": 0,
+      "explanation": "A service response indicates the request reached it; identity and resource policy still decide access."
+    },
+    {
+      "stage": "post",
+      "question": "What is a public NAT gateway intended to enable for private instances?",
+      "options": [
+        "Unsolicited SSH from the internet",
+        "Initiated outbound IPv4 access",
+        "Cross-account role federation",
+        "Inbound object reads without IAM"
+      ],
+      "correct": 1,
+      "explanation": "NAT lets private resources initiate connections but does not expose them for arbitrary incoming connections."
+    }
+  ]
+}

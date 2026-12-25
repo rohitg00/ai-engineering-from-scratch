@@ -1,0 +1,9 @@
+{
+  "canary_errors": 14,
+  "canary_requests": 100,
+  "stable_errors": 1,
+  "stable_requests": 100,
+  "service_incident": false,
+  "backup_restore_verified": true,
+  "decision": "rollback"
+}

@@ -1,0 +1,321 @@
+{
+  "id": "aws-sap-c03-diagnostic",
+  "version": 3,
+  "answerOrder": "balanced-shuffle",
+  "track": "aws-sap-c03",
+  "kind": "diagnostic",
+  "title": "SAP-C03 Diagnostic",
+  "timeLimitMinutes": 35,
+  "questions": [
+    {
+      "id": "sap-c03-diag-001",
+      "domain": "cloud-architecture",
+      "objective": "1.2 Integrate AI and ML services into architectures",
+      "type": "single",
+      "prompt": "A RAG service cannot index a new revision before cutoff. Which response avoids misleading field workers?",
+      "options": [
+        "Duplicate the old chunks in the vector index",
+        "Abstain or flag the stale retrieval source",
+        "Increase generation temperature for old results",
+        "Use the cached answer without source details"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A stale source should not silently become current evidence. Abstention or explicit staleness preserves provenance while operators repair the ingestion delay.",
+      "references": [
+        "certifications/aws/lessons/152-bedrock-rag-and-inference",
+        "certifications/aws/lessons/06-bedrock-fundamentals"
+      ]
+    },
+    {
+      "id": "sap-c03-diag-002",
+      "domain": "cloud-architecture",
+      "objective": "1.2 Integrate AI and ML services into architectures",
+      "type": "single",
+      "prompt": "An agent needs to discover approved business tools without each agent maintaining a different static registry. Which AWS capability fits?",
+      "options": [
+        "Amazon Bedrock model invocation",
+        "Amazon API Gateway WebSocket API",
+        "Amazon Bedrock AgentCore Gateway",
+        "Amazon SageMaker AI model registry"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "AgentCore Gateway can expose tools to agents. Model invocation, browser connections and model registration do not provide that approved tool interface.",
+      "references": [
+        "certifications/aws/lessons/153-agentcore-and-human-approval"
+      ]
+    },
+    {
+      "id": "sap-c03-diag-003",
+      "domain": "cloud-architecture",
+      "objective": "1.2 Integrate AI and ML services into architectures",
+      "type": "single",
+      "prompt": "Several accounts must use a common model gateway without giving all teams access to all documents. What boundary is needed?",
+      "options": [
+        "Index all source files as public embeddings",
+        "Publish a single broadly trusted retrieval role",
+        "Use one undifferentiated model output cache",
+        "Separate model invocation and document access"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Shared inference can centralize model controls, but document permissions must still be evaluated for the requesting identity and tenant before context is retrieved.",
+      "references": [
+        "certifications/aws/lessons/152-bedrock-rag-and-inference",
+        "certifications/aws/lessons/06-bedrock-fundamentals"
+      ]
+    },
+    {
+      "id": "sap-c03-diag-004",
+      "domain": "operations-automation",
+      "objective": "5.4 Design operational automation and resilient systems",
+      "type": "single",
+      "prompt": "An inference migration is cheaper but occasionally loses committed model jobs. What must the architecture packet establish?",
+      "options": [
+        "A weighted average across cost and data losses",
+        "A price estimate including the backup account",
+        "A mandatory correctness gate before cost ranking",
+        "A finance-only approval for every cutover"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A committed model job is a correctness requirement, not a cost trade-off. Compare prices only among designs that pass the mandatory cutover gate.",
+      "references": [
+        "certifications/aws/lessons/167-solution-architecture-packet",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "sap-c03-diag-005",
+      "domain": "cloud-architecture",
+      "objective": "1.4 Design network architectures",
+      "type": "single",
+      "prompt": "A transit router must not advertise paths to a private GPU endpoint into a recovery-only VPC during normal operation. What should be modeled?",
+      "options": [
+        "Route tags without checking actual table contents",
+        "Per-attachment association and route propagation",
+        "The DNS TTL of public records in the region",
+        "A single default path shared by all attachments"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Association selects a route table for ingress, while propagation determines advertised routes into tables. The model must test both desired and prohibited paths.",
+      "references": [
+        "certifications/aws/lessons/154-hybrid-connectivity-and-transit",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "sap-c03-diag-006",
+      "domain": "security-governance",
+      "objective": "2.2 Design solutions to implement encryption and key management strategies",
+      "type": "single",
+      "prompt": "A model recovery fleet starts but cannot decrypt training metadata copied to the recovery account. What test should be added?",
+      "options": [
+        "Read representative objects using the recovery identity",
+        "Count objects copied before enabling recovery routes",
+        "Check for any running identity in the recovery account",
+        "Compare the key name with the primary key name"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Reading through the recovery identity checks effective key and resource authorization. Names, counts and running state alone cannot show decrypt access.",
+      "references": [
+        "certifications/aws/lessons/156-identity-and-key-separation",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "sap-c03-diag-007",
+      "domain": "resilience-migration",
+      "objective": "4.2 Design disaster recovery architectures",
+      "type": "single",
+      "prompt": "A RAG recovery drill currently stops its timer when the database starts. What should end the timer?",
+      "options": [
+        "An alert that rerouting has begun",
+        "The moment a recovery server starts booting",
+        "An authorized answer with a verified citation",
+        "The first healthy database instance status"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "RTO ends when the user can perform the required operation. Initial database or endpoint health does not prove authorized retrieval and cited inference work together.",
+      "references": [
+        "certifications/aws/lessons/163-disaster-recovery-and-backup"
+      ]
+    },
+    {
+      "id": "sap-c03-diag-008",
+      "domain": "cloud-architecture",
+      "objective": "1.5 Design data, storage, and database architectures",
+      "type": "single",
+      "prompt": "An evaluator must reproduce a model's historical feature analysis after the original export is replaced. Which evidence should the team keep?",
+      "options": [
+        "Versioned input and matching query revision",
+        "Only the storage bucket's current size",
+        "Only the final aggregate and runtime",
+        "The latest snapshot without its query"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Reproducibility needs the immutable inputs and the computation definition. A result or current storage observation does not establish either one.",
+      "references": [
+        "certifications/aws/lessons/155-storage-data-and-database-boundaries"
+      ]
+    },
+    {
+      "id": "sap-c03-diag-009",
+      "domain": "cost-optimized-design",
+      "objective": "3.3 Design cost allocation and visibility solutions",
+      "type": "single",
+      "prompt": "Finance sees an unexpected spend increase, but charges arrive too late to stop a running inference loop. What should be added?",
+      "options": [
+        "A shared tag only on the network account",
+        "A longer review window for cloud costs",
+        "A monthly invoice export metadata column",
+        "An execution-side request and retry ceiling"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Execution-side limits enforce a timely work bound. Billing instruments remain useful for detection but cannot substitute for stopping the live loop.",
+      "references": [
+        "certifications/aws/lessons/161-cost-allocation-and-lifecycle"
+      ]
+    },
+    {
+      "id": "sap-c03-diag-010",
+      "domain": "cloud-architecture",
+      "objective": "1.1 Design architectures built for the cloud",
+      "type": "single",
+      "prompt": "Model serving now uses a new container build. Cleanup will remove the previous image within an hour. What preserves rollback without disabling cleanup?",
+      "options": [
+        "Delete every old tag after successful scanning",
+        "Increase the number of mutable deployment tags",
+        "Retain deployed and approved rollback digests",
+        "Rebuild previous images if customers complain"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Protect the known deployable artifacts and clean unrelated images. Tag count and successful scanning do not ensure previous image bytes remain available.",
+      "references": [
+        "certifications/aws/lessons/151-event-driven-and-container-platforms"
+      ]
+    },
+    {
+      "id": "sap-c03-diag-011",
+      "domain": "resilience-migration",
+      "objective": "4.3 Design solutions to meet business continuity and resiliency requirements",
+      "type": "single",
+      "prompt": "During a fault drill on a model serving fleet, the alarm tracking invalid predictions stops receiving metrics. What should happen first?",
+      "options": [
+        "Repeat the same run until alarms resume",
+        "Abort the drill and restore alarm visibility",
+        "Increase the blast radius to produce a signal",
+        "Replace the alarm with last week's report"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Loss of the safety signal prevents detection of harmful impact. Stop until monitoring can enforce the stated abort criteria and verify the steady state.",
+      "references": [
+        "certifications/aws/lessons/164-continuity-and-failure-experiments"
+      ]
+    },
+    {
+      "id": "sap-c03-diag-012",
+      "domain": "cost-optimized-design",
+      "objective": "3.1 Design architectures based on AWS pricing models",
+      "type": "single",
+      "prompt": "A GPU forecast fleet has predictable baseline usage. Does buying a Savings Plan also guarantee EC2 capacity for the next storm?",
+      "options": [
+        "Yes; any spend commitment reserves the servers",
+        "No; capacity assurance is a separate decision",
+        "No; it discounts every capacity option equally",
+        "Yes; the maximum burst is covered automatically"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Savings Plans address eligible spend pricing rather than providing a capacity guarantee. Test actual storm capacity and choose an appropriate reservation mechanism if needed.",
+      "references": [
+        "certifications/aws/lessons/159-compute-and-inference-unit-economics",
+        "certifications/aws/lessons/04-cost-guardrails",
+        "certifications/aws/lessons/07-model-selection"
+      ]
+    },
+    {
+      "id": "sap-c03-diag-013",
+      "domain": "cloud-architecture",
+      "objective": "1.1 Design architectures built for the cloud",
+      "type": "single",
+      "prompt": "A RAG pipeline publishes revisions through SNS to an embedding worker and an audit indexer. One consumer is offline. What minimizes coupling while preserving each copy?",
+      "options": [
+        "Have both consumers delete from one SQS queue",
+        "Send each event to an endpoint chosen at random",
+        "Block publication until both teams are available",
+        "Give each consumer its own SQS subscription"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Independent queues retain work for each consumer. A shared queue distributes rather than broadcasts work, and synchronous delivery couples the publisher to availability.",
+      "references": [
+        "certifications/aws/lessons/151-event-driven-and-container-platforms",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    },
+    {
+      "id": "sap-c03-diag-014",
+      "domain": "resilience-migration",
+      "objective": "4.1 Design migration strategies by using AWS frameworks",
+      "type": "single",
+      "prompt": "A model-serving migration includes weights on file shares and ongoing metadata database changes. Which division matches the data movement?",
+      "options": [
+        "Use DataSync for files and DMS for supported CDC",
+        "Use ECR for files and Route 53 for database changes",
+        "Use DMS for POSIX identity and KMS for file transfer",
+        "Use DataSync for SQL CDC and DMS for container images"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "DataSync supports file transfers and DMS supports CDC for compatible migrations. Each source needs independent validation, monitoring and compatibility checks.",
+      "references": [
+        "certifications/aws/lessons/162-migration-waves-and-cutover"
+      ]
+    },
+    {
+      "id": "sap-c03-diag-015",
+      "domain": "security-governance",
+      "objective": "2.5 Design security and responsible AI controls",
+      "type": "single",
+      "prompt": "A retrieval assistant may read about transfers but must not release them. What should the executor verify when it receives a proposed write?",
+      "options": [
+        "A clean content score and a reusable session",
+        "An allowed model name and agreement from a peer",
+        "Retrieved guidance and a confident agent summary",
+        "Scoped tool access and a matching approval"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Tool authorization and exact scoped approval are independent of whether the agent is confident or its output passes a content screen.",
+      "references": [
+        "certifications/aws/lessons/153-agentcore-and-human-approval"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "id": "aws-aip-diagnostic",
+  "version": 1,
+  "track": "aws-aip",
+  "kind": "diagnostic",
+  "answerOrder": "balanced-shuffle",
+  "title": "Generative AI Developer - Professional Diagnostic",
+  "timeLimitMinutes": 40,
+  "questions": [
+    {
+      "id": "aip-diag-001",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.1: Analyze requirements and design GenAI solutions",
+      "type": "single",
+      "prompt": "A claims team needs an assistant that answers from internal policy PDFs, keeps traffic off the public internet, and must show a measured accuracy gain before funding. What should the first deliverable be?",
+      "options": [
+        "A proof of concept scored on a fixed test set against a baseline",
+        "A fine-tuned model trained on every policy PDF",
+        "A vendor comparison based on the public leaderboard rankings of each model",
+        "A production rollout to all agents with feedback buttons"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Funding depends on measured value, so the proof of concept needs a fixed evaluation set, a baseline, and a threshold. Fine-tuning, a full rollout, or public rankings do not show the gain on this team's own data.",
+      "references": [
+        "certifications/aws/lessons/10-aip-exam-blueprint-and-route",
+        "certifications/aws/lessons/11-genai-solution-design",
+        "certifications/aws/lessons/38-aip-scenario-strategy-and-review"
+      ]
+    },
+    {
+      "id": "aip-diag-002",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.2: Select and configure FMs",
+      "type": "single",
+      "prompt": "A product team wants to switch the Bedrock model behind an API without redeploying code, and roll back fast if quality drops. Which approach fits best?",
+      "options": [
+        "Hardcode the model ID and redeploy with a pipeline",
+        "Put the model ID in the system prompt text",
+        "Let each client choose a model ID per request and cache it for later calls",
+        "Store the model ID in AWS AppConfig with validators and staged rollout"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "AppConfig holds runtime configuration with validators, gradual deployment, and rollback, so the model changes without a code release. Prompt text and client-chosen IDs are not controlled configuration.",
+      "references": [
+        "certifications/aws/lessons/12-dynamic-model-routing-and-switching",
+        "certifications/aws/lessons/07-model-selection"
+      ]
+    },
+    {
+      "id": "aip-diag-003",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.2: Select and configure FMs",
+      "type": "single",
+      "prompt": "An application in eu-west-1 must keep EU personal data inside the EU while absorbing traffic bursts beyond one Region's capacity. Which configuration fits?",
+      "options": [
+        "An EU geographic cross-Region inference profile",
+        "A global cross-Region inference profile",
+        "A single-Region on-demand call with retries",
+        "A US cross-Region inference profile with encryption"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Geographic inference profiles route among Regions inside one geography, so EU data stays in the EU while capacity spreads. A global profile can leave the EU, and retries alone do not add capacity.",
+      "references": [
+        "certifications/aws/lessons/13-cross-region-resilience",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "aip-diag-004",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.4: Design and implement vector store solutions",
+      "type": "single",
+      "prompt": "A Knowledge Base must filter results so analysts only see documents for their own business unit. What is the most direct way to support this?",
+      "options": [
+        "Create one embedding model per business unit",
+        "Increase the number of results and trim the extra ones in the browser UI later",
+        "Attach a business-unit attribute in metadata and filter at query time",
+        "Ask the model to ignore documents from other units"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Metadata attributes stored with each document let retrieval apply a filter before ranking, so other units' passages never reach the model. Prompt instructions and UI trimming do not enforce access.",
+      "references": [
+        "certifications/aws/lessons/16-vector-store-design"
+      ]
+    },
+    {
+      "id": "aip-diag-005",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.5: Design retrieval mechanisms for FM augmentation",
+      "type": "single",
+      "prompt": "Users search a support corpus with exact error codes such as E-4471, and pure semantic search often misses them. Which change helps most?",
+      "options": [
+        "Lower the temperature of the generation model for exact answers",
+        "Remove chunk overlap to shrink the index",
+        "Use hybrid search that combines keyword and vector scores",
+        "Raise the embedding dimension of the index"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Keyword scoring matches exact tokens like error codes, and hybrid search combines that with semantic similarity. Embedding size, temperature, and overlap do not fix exact-token recall.",
+      "references": [
+        "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search"
+      ]
+    },
+    {
+      "id": "aip-diag-006",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.6: Implement prompt engineering strategies and governance for FM interactions",
+      "type": "multiple",
+      "prompt": "Which TWO controls make a production prompt change traceable and reversible in Amazon Bedrock Prompt Management?",
+      "options": [
+        "Point production at a numbered prompt version",
+        "Edit the working draft directly in production",
+        "Store the prompt inside each Lambda function",
+        "Copy the prompt text into a shared wiki page",
+        "Record an approval with the regression results"
+      ],
+      "correct": [
+        0,
+        4
+      ],
+      "explanation": "Versions are immutable snapshots, so production can point at one and roll back to another, and an approval tied to regression results shows why it changed. Editing drafts or copying prompts into code loses that trail.",
+      "references": [
+        "certifications/aws/lessons/19-prompt-management-and-governance"
+      ]
+    },
+    {
+      "id": "aip-diag-007",
+      "domain": "implementation-integration",
+      "objective": "Task 2.1: Implement agentic AI solutions and tool integrations",
+      "type": "single",
+      "prompt": "A support assistant has one role, three tools, and no need for separate context per role. A teammate proposes five cooperating agents. What should you recommend?",
+      "options": [
+        "Five agents in a swarm for flexibility",
+        "An Agent Squad classifier routing to five agents",
+        "One agent per tool to isolate failures",
+        "A single Strands agent with the three tools"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Strands guidance is to start with one agent and add more only when roles need their own prompts, context, or iteration. Extra agents add cost, latency, and routing errors without a requirement.",
+      "references": [
+        "certifications/aws/lessons/20-strands-agents-and-agent-squad"
+      ]
+    },
+    {
+      "id": "aip-diag-008",
+      "domain": "implementation-integration",
+      "objective": "Task 2.1: Implement agentic AI solutions and tool integrations",
+      "type": "single",
+      "prompt": "An agent can issue refunds. Refunds above 500 USD must wait for a supervisor. Which design fits best?",
+      "options": [
+        "A system prompt that tells the model to always check with a supervisor before any refund",
+        "A CloudWatch alarm that fires after large refunds",
+        "A Step Functions task token step that waits for approval before the refund tool runs",
+        "A higher iteration limit so the agent can retry"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A task-token step pauses the workflow until an approver responds, so the refund cannot run first. Prompts can be ignored, and alarms only report after the fact.",
+      "references": [
+        "certifications/aws/lessons/21-safeguarded-agent-workflows",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "aip-diag-009",
+      "domain": "implementation-integration",
+      "objective": "Task 2.1: Implement agentic AI solutions and tool integrations",
+      "type": "single",
+      "prompt": "A team must expose an existing Lambda-based order lookup to agents as an MCP tool with OAuth on inbound calls and the least custom code. What should they use?",
+      "options": [
+        "Amazon Bedrock AgentCore Gateway with a Lambda target",
+        "A public API Gateway endpoint with no authorizer",
+        "A new MCP server on EC2 that calls the Lambda function",
+        "An S3 bucket that stores the lookup results"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "AgentCore Gateway turns Lambda functions into MCP tools and handles inbound authorization, so no new server is needed. A self-hosted server adds work, and an open endpoint fails the auth requirement.",
+      "references": [
+        "certifications/aws/lessons/23-agentcore-runtime-gateway-memory",
+        "certifications/aws/lessons/22-mcp-servers-on-lambda-and-ecs"
+      ]
+    },
+    {
+      "id": "aip-diag-010",
+      "domain": "implementation-integration",
+      "objective": "Task 2.4: Implement FM API integrations",
+      "type": "single",
+      "prompt": "A chat interface shows a spinner for eight seconds before any text appears. Total generation time is acceptable. What should change?",
+      "options": [
+        "Raise maxTokens for every request",
+        "Switch to batch inference",
+        "Use ConverseStream to stream tokens",
+        "Add a dead-letter queue to the API backend"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Streaming returns tokens as they are generated, so users see text quickly even when total time is unchanged. Batch is for offline work, and the other options do not affect time to first text.",
+      "references": [
+        "certifications/aws/lessons/24-fm-api-integration-patterns"
+      ]
+    },
+    {
+      "id": "aip-diag-011",
+      "domain": "implementation-integration",
+      "objective": "Task 2.2: Implement model deployment strategies",
+      "type": "single",
+      "prompt": "A workload sends a steady 2,000 requests per minute all day and must not be throttled at peak. Which capacity option fits best?",
+      "options": [
+        "Batch inference jobs every hour",
+        "Provisioned Throughput for the model",
+        "On-demand calls with aggressive retries",
+        "The Flex service tier for all traffic"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Steady, predictable high volume with a no-throttling requirement fits reserved capacity such as Provisioned Throughput. Retries do not add capacity, and batch or Flex trade latency for price.",
+      "references": [
+        "certifications/aws/lessons/25-model-deployment-and-capacity",
+        "certifications/aws/lessons/04-cost-guardrails"
+      ]
+    },
+    {
+      "id": "aip-diag-012",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.1: Implement input and output safety controls",
+      "type": "single",
+      "prompt": "An assistant must block questions about investment advice and mask customer email addresses in answers. Which Bedrock Guardrails policies fit?",
+      "options": [
+        "Contextual grounding for advice and a prompt attack filter for email",
+        "A denied topic for investment advice and a PII filter set to mask email",
+        "A word filter for the word invest and a content filter set to block email",
+        "A larger model plus a system prompt rule for both"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Denied topics block subjects such as investment advice, and sensitive information filters can mask PII types such as email. Word filters and grounding checks do not target these needs.",
+      "references": [
+        "certifications/aws/lessons/27-bedrock-guardrails"
+      ]
+    },
+    {
+      "id": "aip-diag-013",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.1: Implement input and output safety controls",
+      "type": "multiple",
+      "prompt": "A RAG assistant reads web pages that may contain hidden text telling the model to email data out. Which TWO controls reduce the risk?",
+      "options": [
+        "Limit tools to least privilege for the caller",
+        "Give the agent a broad email tool for convenience",
+        "Mark retrieved text as data with clear delimiters",
+        "Increase maxTokens so answers explain more",
+        "Raise the temperature to vary responses"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Indirect injection arrives in content, so delimiting it as data and restricting what tools can do limits the damage. A broad email tool expands the blast radius, and temperature is unrelated.",
+      "references": [
+        "certifications/aws/lessons/28-prompt-injection-and-output-validation",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "aip-diag-014",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.2: Implement data security and privacy controls",
+      "type": "single",
+      "prompt": "A vector index is built from confidential HR documents. How should it be classified?",
+      "options": [
+        "As public, because vectors are not readable",
+        "As internal, one classification level below the source data",
+        "It needs no classification once encrypted",
+        "As confidential, with the same controls as the source"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Embeddings are derived from the text and can leak information, so the index inherits the source classification and its controls. Encryption protects storage but does not change who should read it.",
+      "references": [
+        "certifications/aws/lessons/29-data-security-and-privacy"
+      ]
+    },
+    {
+      "id": "aip-diag-015",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.3: Implement AI governance and compliance mechanisms",
+      "type": "single",
+      "prompt": "Auditors ask which model, prompt, and guardrail versions produced a disputed answer last month. What makes this answerable?",
+      "options": [
+        "Release records that log the versions with each deployment and invocation",
+        "A monthly cost report by model",
+        "A screenshot of the console settings",
+        "The model provider's public model card together with its published release notes"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Lineage that ties each release and invocation to model, prompt, and guardrail versions lets you reconstruct what produced an answer. Cost reports, screenshots, and public cards lack that link.",
+      "references": [
+        "certifications/aws/lessons/30-ai-governance-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "aip-diag-016",
+      "domain": "operational-efficiency-optimization",
+      "objective": "Task 4.1: Implement cost optimization and resource efficiency strategies",
+      "type": "single",
+      "prompt": "A team adds a 4,000-token system prompt to every call. Which change cuts input cost the most without changing answers?",
+      "options": [
+        "Move the user message before the system prompt",
+        "Enable prompt caching on the stable prefix",
+        "Raise maxTokens to reduce retries",
+        "Send every request through Priority tier"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Caching a stable prefix lets later calls read it at a lower cache-read price. Placing variable text first breaks caching, and Priority tier raises cost.",
+      "references": [
+        "certifications/aws/lessons/32-token-and-cost-optimization"
+      ]
+    },
+    {
+      "id": "aip-diag-017",
+      "domain": "operational-efficiency-optimization",
+      "objective": "Task 4.2: Optimize application performance",
+      "type": "single",
+      "prompt": "Traces show input guardrail 250 ms, query rewrite 300 ms, retrieval 350 ms, and generation 4 seconds, all in sequence. The guardrail does not depend on the rewrite. What is a quick latency win?",
+      "options": [
+        "Switch the vector store to S3 Glacier",
+        "Run the input guardrail in parallel with the rewrite",
+        "Remove the output guardrail entirely to save time on each request",
+        "Move retrieval after generation"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Independent stages can run in parallel, so the guardrail no longer adds to the critical path. Removing safety controls or reordering dependent stages is not acceptable.",
+      "references": [
+        "certifications/aws/lessons/33-latency-and-throughput-optimization"
+      ]
+    },
+    {
+      "id": "aip-diag-018",
+      "domain": "operational-efficiency-optimization",
+      "objective": "Task 4.3: Implement monitoring systems for GenAI applications",
+      "type": "multiple",
+      "prompt": "Every request returns HTTP 200, but user complaints about wrong answers are rising. Which TWO signals should the dashboard add?",
+      "options": [
+        "The number of IAM roles in the account",
+        "Sampled grounding or faithfulness scores",
+        "User feedback rates per prompt version",
+        "A count of HTTP 5xx errors only",
+        "The number of model IDs in the catalog"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "GenAI quality can fall while every call succeeds, so quality signals such as sampled grounding and feedback by version are needed. Error counts and IAM inventory do not show answer quality.",
+      "references": [
+        "certifications/aws/lessons/31-genai-monitoring-and-observability",
+        "certifications/aws/lessons/08-offline-simulator-harness"
+      ]
+    },
+    {
+      "id": "aip-diag-019",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "Task 5.1: Implement evaluation systems for GenAI",
+      "type": "single",
+      "prompt": "A new prompt raises correctness by 4 points, but its harmfulness score now breaches the mandatory harmfulness threshold. The release gate uses one blended score that still improves. What is the right decision?",
+      "options": [
+        "Ship it with a note to fix the harmfulness score in a later release",
+        "Ship it, because the blended score improved",
+        "Block it, because each metric must meet its own threshold",
+        "Lower the harmfulness threshold to match"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Per-metric thresholds stop a gain in one metric from hiding a regression in another, especially for safety. A blended score masks the drop, and lowering the bar defeats the gate.",
+      "references": [
+        "certifications/aws/lessons/35-genai-evaluation-systems"
+      ]
+    },
+    {
+      "id": "aip-diag-020",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "Task 5.2: Troubleshoot GenAI applications",
+      "type": "single",
+      "prompt": "Long conversations start failing with a ValidationException about input length. What is the right fix?",
+      "options": [
+        "Retry the same request with exponential backoff and jitter",
+        "Switch the Region to us-east-1",
+        "Raise the guardrail strength to high",
+        "Trim or summarize history and retrieve fewer chunks"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The prompt exceeds the context window, so the request must get smaller. Validation errors do not succeed on retry, and Region or guardrail changes do not shrink input.",
+      "references": [
+        "certifications/aws/lessons/37-troubleshooting-genai-applications",
+        "certifications/aws/lessons/05-teardown-and-evidence",
+        "certifications/aws/lessons/06-bedrock-fundamentals",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    }
+  ]
+}

@@ -160,7 +160,7 @@ function badgeOf(timing) {
   return ratio >= 1 ? `x1/${Math.round(ratio).toLocaleString("en-US")}` : `x${Math.round(1 / ratio).toLocaleString("en-US")}`;
 }
 
-const state = { config: M.decode(location.search), sim: null, beats: [], bi: 0, bt: 0, pose: null, playing: false, stopAt: -1, shown: -1, done: false, speed: 1, selected: null, rigName: "", explode: { target: 0, shares: {} } };
+const state = { config: M.decode(location.search), sim: null, imported: null, beats: [], bi: 0, bt: 0, pose: null, playing: false, stopAt: -1, shown: -1, done: false, speed: 1, selected: null, rigName: "", explode: { target: 0, shares: {} } };
 
 function rig() {
   return RIGS[state.config.gpu];
@@ -168,7 +168,25 @@ function rig() {
 
 function load(config, { autoplay = false } = {}) {
   state.config = M.configOf(config);
+  state.imported = null;
   state.sim = M.simulate(state.config);
+  start(autoplay);
+  writeUrl();
+}
+
+function loadImported(result, name, { autoplay = true } = {}) {
+  const gpu = state.config.gpu;
+  state.imported = { result, name };
+  state.sim = MIA.simulateRun(result.run, gpu, RIGS[gpu].cells.length, M.MACHINE[gpu].bandwidth);
+  start(autoplay);
+}
+
+function restart() {
+  if (state.imported) loadImported(state.imported.result, state.imported.name, { autoplay: false });
+  else load(state.config);
+}
+
+function start(autoplay) {
   if (state.rigName !== state.config.gpu) {
     state.rigName = state.config.gpu;
     for (const [name, r] of Object.entries(RIGS)) r.layer.style.display = name === state.rigName ? "" : "none";
@@ -184,7 +202,7 @@ function load(config, { autoplay = false } = {}) {
   Object.assign(state, { pose: freshPose(rig()), bi: 0, bt: 0, shown: -1, done: false, stopAt: -1, time: 0 });
   lastCells = "";
   syncControls();
-  writeUrl();
+  renderImport();
   render(-1);
   draw();
   autoplay ? play() : pause();
@@ -562,7 +580,7 @@ new IntersectionObserver((entries) => {
 }, { rootMargin: "120px 0px" }).observe(stage);
 
 function play() {
-  if (state.done) load(state.config);
+  if (state.done) restart();
   state.stopAt = -1;
   state.playing = true;
   state.explode.target = 0;
@@ -575,7 +593,7 @@ function pause() {
   kick();
 }
 function step() {
-  if (state.done) load(state.config);
+  if (state.done) restart();
   state.explode.target = 0;
   state.stopAt = state.shown + 1;
   state.playing = true;
@@ -651,6 +669,7 @@ function flash(text) {
 
 const ms = (value) => (value === null || value === undefined ? "not measured" : `${value.toLocaleString("en-US", { maximumFractionDigits: 2 })} ms`);
 function renderStatic() {
+  if (state.imported) return renderImportedStatic();
   const sim = state.sim;
   const c = sim.config;
   const dec = sim.decode;
@@ -681,6 +700,68 @@ function renderStatic() {
   status.textContent = outcome.status;
   status.dataset.status = outcome.status;
   $("[data-gm-measured]").textContent = point ? `Measured run: ${sim.run.set === "l4-hot" ? "the hot L4 sweep" : sim.run.set === "l4" ? "the cooled L4 sweep" : "the GB10 sweep"}, ${sim.run.key}, three seeds, median shown.` : "No run matches this setting. The pool and the arithmetic still come from the logs.";
+}
+
+const SIM_HONEST = $("[data-gm-honest]").textContent;
+const IMPORT_HONEST = "This is your benchmark record, read in this tab and not uploaded. First-token time, step time and throughput are the medians your run measured. The KV pool and the chunk size come from the server settings in the record. The queue and the prefill chunks are arithmetic on those numbers and on the average request lengths. The record does not name the GPU or the weight size, so the drawing keeps the rig you had selected and the page does not split a step into weight read and compute.";
+
+function renderImportedStatic() {
+  const sim = state.sim;
+  const run = sim.imported;
+  const c = sim.config;
+  $("[data-gm-model]").textContent = `${run.model} · KV cache ${run.kvDtype}${run.version ? ` · SGLang ${run.version}` : ""} · drawn on the ${D.specs[c.gpu].name} rig`;
+  $("[data-gm-work]").textContent = `${n(run.users)} user${run.users === 1 ? "" : "s"}, ${n(run.input)} tokens in, ${n(run.output)} out (averages over ${n(run.completed)} requests)`;
+  $("[data-step-text]").textContent = `One decode step: ${ms(run.tpot)} measured in your run. ${sim.decode.basis[0].toUpperCase() + sim.decode.basis.slice(1)}.`;
+  $("[data-step-read]").style.width = "0%";
+  $("[data-step-rest]").style.width = "100%";
+  $("[data-gauge-peak]").textContent = `of ${sim.decode.bandwidth} GB/s peak`;
+  const rows = [["kv", "KV pool", `${n(sim.pool)} tokens`, `${sim.memory.kvCells} cells, about ${n(sim.pool / sim.memory.kvCells)} tokens each`]];
+  $("[data-gm-memory]").replaceChildren(
+    ...rows.map(([key, name, size, cells]) => {
+      const li = document.createElement("li");
+      const swatch = document.createElement("i");
+      swatch.className = "gm-key";
+      swatch.dataset.c = key;
+      const label = document.createElement("span");
+      const strong = document.createElement("strong");
+      strong.textContent = name;
+      label.append(strong, ` ${size}`);
+      const count = document.createElement("span");
+      count.textContent = cells;
+      li.append(swatch, label, count);
+      return li;
+    }),
+  );
+  $("[data-gm-memory-note]").textContent = "The record gives the KV pool in tokens but not the weight size or the card's memory, so every cell here stands for the KV pool.";
+  $("[data-gm-outcome]").textContent = sim.outcome.text;
+  const status = $("[data-gm-status]");
+  status.textContent = sim.outcome.status;
+  status.dataset.status = sim.outcome.status;
+  $("[data-gm-measured]").textContent = `Your run: ${state.imported.name}, record on line ${run.line}, median shown.`;
+}
+
+function renderImport() {
+  const box = $("[data-gm-import-banner]");
+  const imported = state.imported;
+  $("[data-gm-honest]").textContent = imported ? IMPORT_HONEST : SIM_HONEST;
+  $("[data-gm-copy]").hidden = Boolean(imported);
+  if (!imported) return clearImportBanner(box);
+  const run = imported.result.run;
+  renderImportBanner(box, {
+    heading: `SGLang benchmark · ${imported.name}`,
+    exitLabel: "Back to the simulation",
+    onExit: () => {
+      load(state.config);
+      flash("Back to the measured SGLang 101 runs.");
+    },
+    facts: [
+      ["KV pool", `${n(run.pool)} tokens`],
+      ["Users", n(run.users)],
+      ["First token", ms(run.ttft)],
+      ["Output", `${run.tokS.toLocaleString("en-US")} tok/s`],
+    ],
+    warnings: imported.result.warnings,
+  });
 }
 
 const stepButtons = $$("[data-gm-stepbtn]");
@@ -717,7 +798,7 @@ function syncSteps() {
   $$("[data-gm-mode]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.gmMode === mode)));
 }
 function playStep(index) {
-  if (state.done) load(state.config);
+  if (state.done) restart();
   state.explode.target = 0;
   state.stopAt = stepLast(index);
   state.playing = true;
@@ -739,7 +820,7 @@ $$("[data-gm-mode]").forEach((button) =>
 $("[data-gm-restart]").addEventListener("click", (event) => {
   event.preventDefault();
   state.explode.target = 0;
-  load(state.config);
+  restart();
   mode === "auto" ? play() : syncSteps();
 });
 
@@ -762,7 +843,11 @@ function render(index) {
   $("[data-gm-ttft]").textContent = ms(sv.firstTokenMs);
   $("[data-gm-clock]").textContent = point && point.smMhz ? `${n(point.smMhz)} MHz SM · ${point.maxTemp} C` : c.clock === "hot" ? "360 MHz SM · 87 C (nvidia-smi)" : "not recorded";
   const list = $("[data-gm-trace]");
-  list.innerHTML = sim.events.slice(0, index + 1).map((item) => `<li data-type="${item.type}"><span class="gm-n">${String(item.index + 1).padStart(2, "0")}</span><span class="gm-t">${item.type}</span><span class="gm-d">${escapeHtml(item.trace)}${item.clock !== null && item.clock !== undefined ? ` <em>at ${n(item.clock)} ms</em>` : ""}</span></li>`).join("");
+  renderTraceList(list, sim.events.slice(0, index + 1), (item) => [
+    ["gm-n", String(item.index + 1).padStart(2, "0")],
+    ["gm-t", item.type],
+    ["gm-d", item.trace, item.clock !== null && item.clock !== undefined ? `at ${n(item.clock)} ms` : ""],
+  ]);
   list.scrollTop = list.scrollHeight;
   syncSteps();
 }
@@ -897,9 +982,31 @@ function setLabels(on) {
 $("#gm-labels").addEventListener("change", (event) => setLabels(event.target.checked));
 if (query.get("labels") === "0") document.documentElement.classList.add("iso-nolabels"), ($("#gm-labels").checked = false);
 
+mountImport({
+  id: "gm-import",
+  trigger: $("[data-gm-import]"),
+  title: "Replay your own serving benchmark",
+  intro: "Run the SGLang serving benchmark against your own server with --output-file, then load that file. The machine replays one request with your measured first-token time, step time and throughput, and the pool and chunk size your server reported.",
+  formats: [
+    "SGLang benchmark results: JSON Lines from python -m sglang.bench_serving --output-file, one record per run. The page reads completed, total_input_tokens, total_output_tokens, max_concurrency, median_ttft_ms, median_tpot_ms, output_throughput and, from server_info, max_total_num_tokens and chunked_prefill_size. With several records it replays the last one.",
+  ],
+  accept: ".jsonl,.json,.ndjson,application/json",
+  maxBytes: MIC.LIMITS.bytes,
+  samples: MI_SAMPLES,
+  workerSource: MI_WORKER,
+  parseHere: MIA.parse,
+  onLoad: (result, name) => {
+    $$("[data-gm-scenario]").forEach((other) => other.setAttribute("aria-pressed", "false"));
+    loadImported(result, name);
+    showTab("run");
+    flash(`Loaded ${name}: ${result.run.users} users, ${result.run.tokS.toLocaleString("en-US")} tok/s. Replaying.`);
+  },
+});
+
 window.__machine = {
   state,
   load,
+  loadImported,
   play,
   pause,
   step,
@@ -929,7 +1036,7 @@ window.__machine = {
 window.__steps = M.stepOf;
 window.__configs = M.allConfigs;
 window.seek = (t) => {
-  load(state.config);
+  restart();
   state.playing = true;
   advance(Math.max(0, Number(t) || 0));
   state.playing = false;

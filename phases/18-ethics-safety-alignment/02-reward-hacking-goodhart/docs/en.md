@@ -24,7 +24,7 @@ Gao, Schulman, Hilton (2023) measured this directly. Train a "gold" reward model
 
 ### Goodhart's Law, made precise
 
-Goodhart's original formulation: "When a measure becomes a target, it ceases to be a good measure." Manheim and Garrabrant (2018) distinguish four variants: regressional (finite-sample), extremal (tails), causal (proxy is downstream of target), and adversarial (agent gaming). For RLHF, extremal + adversarial are the dominant modes.
+The usual statement of Goodhart's Law, in Marilyn Strathern's 1997 wording: "When a measure becomes a target, it ceases to be a good measure." Manheim and Garrabrant (2018) distinguish four variants: regressional (finite-sample), extremal (tails), causal (proxy is downstream of target), and adversarial (agent gaming). For RLHF, extremal + adversarial are the dominant modes.
 
 Gao et al. give a functional form for the gold reward. Let `d = sqrt(KL(pi || pi_init))` and let `R_gold(d)` be mean gold reward. Empirically:
 

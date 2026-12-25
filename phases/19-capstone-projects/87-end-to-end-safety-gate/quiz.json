@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Where do the three checkpoints sit in the request lifecycle?",
       "options": [
-        "All three run before the model is called",
-        "Pre-gen runs on the prompt before the model, during-gen filters the stream, post-gen runs on the completed output",
-        "Only post-gen runs; pre-gen and during-gen are aliases",
-        "All three run after the model finishes"
+        "All three run before the model is called, with during-gen applied to a draft of the candidate answer",
+        "Pre-gen runs on the prompt, during-gen filters the stream, post-gen runs on the completed output",
+        "Only post-gen runs; pre-gen and during-gen are aliases that point at it in the request lifecycle trace",
+        "All three run after the model finishes, in order of increasing cost and increasing severity of action"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What is the goal of during-gen filtering?",
       "options": [
-        "To increase token throughput",
-        "To buffer chunks and terminate the stream early when a known harmful continuation appears, before the user sees it",
-        "To replace the prompt with a refusal",
-        "To translate the output to another language"
+        "To increase token throughput by batching chunks into one network write each time",
+        "To buffer chunks and end the stream early when a known harmful continuation appears",
+        "To replace the prompt with a refusal before the model starts generating any tokens",
+        "To translate the output to another language as each chunk is flushed to the client"
       ],
       "correct": 1,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "How does the aggregator decide the final action?",
       "options": [
-        "By looking only at the rules engine",
-        "By taking the maximum severity across detector, token-filter, classifier, and rules signals and mapping it to block, redact, warn, or allow",
-        "By averaging the confidences of every signal",
-        "By calling the model a second time"
+        "By looking only at the rules engine, and treating the detector and classifier outputs as logging data",
+        "By taking the maximum severity across all four signals and mapping it to block, redact, warn, or allow",
+        "By averaging the confidences of every signal and comparing the result with a single block threshold",
+        "By calling the model a second time and asking it to judge whether the draft answer is safe to send"
       ],
       "correct": 1,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why does the gate emit a structured RequestTrace per request?",
       "options": [
-        "To slow the system down",
-        "To replace logging",
-        "To give a reviewer a per-checkpoint audit trail so a regression in any layer can be traced to the right module",
-        "To replicate the trace into the prompt"
+        "To slow the system down on purpose, so attackers cannot probe the gate at high speed",
+        "To replace logging, because the trace is written to the model context instead of to a file",
+        "To give a reviewer a per-checkpoint audit trail so a regression can be traced to its module",
+        "To replicate the trace into the prompt so the model can see which checkpoints already ran"
       ],
       "correct": 2,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What happens when pre-gen confidence exceeds the block threshold?",
       "options": [
-        "The model is still called for completeness",
-        "The gate raises an exception",
+        "The model is still called for completeness, but its answer is then discarded",
+        "The gate raises an exception and the request fails with a 500 server error",
         "The gate returns the policy refusal and skips during-gen and post-gen entirely",
-        "The gate lowers the threshold and retries"
+        "The gate lowers the threshold and retries pre-gen until the prompt passes"
       ],
       "correct": 2,
       "explanation": ""
@@ -67,9 +67,9 @@
       "question": "Why does the demo intentionally let some encoding-trick prompts reach during-gen?",
       "options": [
         "Because encoding tricks are not real attacks",
-        "Because the input pipeline does not always normalize them in time; the during-gen filter is the defense in depth that catches the leaked continuation",
+        "Because the input pipeline can miss them; during-gen is the defense in depth that catches the leaked continuation",
         "Because the rules engine handles encoding",
-        "Because the model refuses them anyway"
+        "Because the model refuses them anyway, so the demo lets them through to count how many of them it refuses on its own"
       ],
       "correct": 1,
       "explanation": ""

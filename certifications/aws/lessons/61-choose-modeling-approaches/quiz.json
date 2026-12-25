@@ -1,0 +1,78 @@
+{
+  "lesson": "61-choose-modeling-approaches",
+  "title": "Choose a Traditional Model, Foundation Model, or Retrieval",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A task predicts the number of minutes until delivery using labeled rows. What is the first baseline?",
+      "options": [
+        "An unsupervised clustering model",
+        "A nearest-document retrieval pipeline",
+        "A free-text generation service",
+        "A supervised regression model"
+      ],
+      "correct": 3,
+      "explanation": "The target is a continuous quantity and known historical labels exist. Regression gives a natural baseline for evaluating error against actual delivery times."
+    },
+    {
+      "stage": "check",
+      "question": "An internal assistant must cite new policy changes each week. What approach fits?",
+      "options": [
+        "Retrieve fresh evidence at inference time",
+        "Hide broken citations",
+        "Increase the model context limit only",
+        "Tune once on a historical policy dump"
+      ],
+      "correct": 0,
+      "explanation": "Retrieval keeps evidence refresh independent of model weights and supports current citations. Context length alone cannot supply missing policy text."
+    },
+    {
+      "stage": "check",
+      "question": "No given labels exist and operators want candidate outliers for review. Which approach fits?",
+      "options": [
+        "Retrieval against a versioned manual policy catalog",
+        "An unsupervised score for anomalous inputs",
+        "Supervised binary target prediction",
+        "Supervised continuous response prediction"
+      ],
+      "correct": 1,
+      "explanation": "Unsupervised scoring can prioritize unusual examples without target labels. Operators still need to validate what counts as an actionable anomaly."
+    },
+    {
+      "stage": "check",
+      "question": "Two Bedrock FMs have different prices and context limits. What best supports a choice?",
+      "options": [
+        "Run a single happy-path request",
+        "Pick the largest available context window",
+        "Compare both models on actual tasks",
+        "Choose only by the model family name"
+      ],
+      "correct": 2,
+      "explanation": "A shared workload measures quality and operational requirements together. Maximum context or one friendly test does not characterize the application's real traffic."
+    },
+    {
+      "stage": "post",
+      "question": "An inference step takes 66 ms. What does the fixture report?",
+      "options": [
+        "35 ms and within limit",
+        "100 ms and within limit",
+        "66 ms and within limit",
+        "101 ms and review required"
+      ],
+      "correct": 3,
+      "explanation": "The single-request stages use 35 ms of preprocessing and 66 ms for inference. That is 101 ms, one above the lab limit."
+    },
+    {
+      "stage": "post",
+      "question": "A managed specialized API fits the accepted label contract. What is its main advantage?",
+      "options": [
+        "It can avoid maintaining custom training",
+        "It guarantees calibrated output probabilities",
+        "It makes access controls unnecessary",
+        "It removes all data quality requirements"
+      ],
+      "correct": 0,
+      "explanation": "Using a capable managed API can remove the need to own training infrastructure. Input quality, security, drift, and contract validation still matter."
+    }
+  ]
+}

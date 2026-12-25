@@ -28,7 +28,7 @@ module.exports = figure('plate-sglang-request', {
   const quad = (part, u0, u1, k0, k1, hue, opacity) => face(part, [[u0, part.box.d, k0], [u1, part.box.d, k0], [u1, part.box.d, k1], [u0, part.box.d, k1]], hue, opacity);
   const flat = (part, u, v, w, d, hue, opacity) => face(part, [[u, v, part.box.h], [u + w, v, part.box.h], [u + w, v + d, part.box.h], [u, v + d, part.box.h]], hue, opacity);
 
-  f.kicker(20, 18, 'host CPU · three SGLang 0.5.22 processes');
+  f.kicker(20, 18, 'host CPU · three SGLang 1.0.0 processes');
   f.text(620, 18, 'Qwen3-8B', { size: 11, anchor: 'end', hue: 'ink-soft' });
   const procs = [
     { cx: 105, w: 170, title: 'TokenizerManager', sub: 'text to token ids' },

@@ -1,0 +1,78 @@
+{
+  "lesson": "03-iam-and-temporary-credentials",
+  "title": "IAM And Temporary Credentials",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does a valid temporary session establish on its own?",
+      "options": [
+        "Every denial is overridden",
+        "Any resource is readable",
+        "A caller can authenticate",
+        "All actions are permitted"
+      ],
+      "correct": 2,
+      "explanation": "Authentication does not imply authorization for a specific request."
+    },
+    {
+      "stage": "check",
+      "question": "Both allow and deny match a fresh request. Which wins in the fixture?",
+      "options": [
+        "The longest session",
+        "The newest resource",
+        "The matching allow",
+        "The explicit deny"
+      ],
+      "correct": 3,
+      "explanation": "Explicit deny beats a matching allow in the lesson model."
+    },
+    {
+      "stage": "check",
+      "question": "In an unexpired session, the requested pair has no matching allow or deny. What is the result?",
+      "options": [
+        "Implicit deny",
+        "Request allowed",
+        "Explicit deny",
+        "Expired session"
+      ],
+      "correct": 0,
+      "explanation": "A fresh request needs a grant; the absence of a grant is implicit denial."
+    },
+    {
+      "stage": "check",
+      "question": "What should you check first when the fixture time equals expiry?",
+      "options": [
+        "Whether the resource name exists",
+        "Whether the session is valid",
+        "Whether the policy grants write",
+        "Whether the allow replaces deny"
+      ],
+      "correct": 1,
+      "explanation": "At the expiry boundary the session is invalid before policy evaluation."
+    },
+    {
+      "stage": "post",
+      "question": "What is the preferred pattern for a workload on AWS?",
+      "options": [
+        "A shared long-lived access key",
+        "A human root access key",
+        "A role with temporary credentials",
+        "Credentials committed with the code"
+      ],
+      "correct": 2,
+      "explanation": "Use a workload role rather than distributing permanent keys."
+    },
+    {
+      "stage": "post",
+      "question": "Which test most directly checks resource scope?",
+      "options": [
+        "A read against the granted path",
+        "A repeat before the expiry",
+        "A comparison of role names",
+        "A read against another path"
+      ],
+      "correct": 3,
+      "explanation": "Keeping the operation the same isolates the resource boundary."
+    }
+  ]
+}

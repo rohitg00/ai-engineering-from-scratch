@@ -5,7 +5,7 @@ code: RR
 subtitle: Pick, build and stop an agent reasoning loop. ReAct, ReWOO, Reflexion, ToT, LATS, Self-Refine, CRITIC and CoT.
 hue: 280
 sources: phases/14-agent-engineering/01-the-agent-loop, phases/14-agent-engineering/02-rewoo-plan-and-execute, phases/14-agent-engineering/03-reflexion-verbal-rl, phases/14-agent-engineering/04-tree-of-thoughts-lats, phases/14-agent-engineering/05-self-refine-and-critic, phases/11-llm-engineering/02-few-shot-cot
-source_hash: f39d998186f057e3
+source_hash: 8cb6d6572563ba45
 ---
 
 ## Four patterns side by side
@@ -18,18 +18,18 @@ from: phases/14-agent-engineering/01-the-agent-loop/docs/en.md, phases/14-agent-
 | Roles | Thought, Action, Observation | Planner, Workers, Solver | Actor, Evaluator, Self-Reflector | Policy, value function, search |
 | LLM calls | One for each step | One plan, one solve | One run for each trial | One for each node |
 | Observations | In every step | Not in the planner | As reflections in the next trial | Mixed into the value function |
-| Token cost | Grows with depth | About 5x fewer on HotpotQA | Grows with the buffer | 100-1000x CoT |
-| Paper result | ALFWorld +34 points | HotpotQA +4 accuracy | Beats ReAct on ALFWorld | Game of 24: 4% to 74% |
+| Token cost | Grows with depth | ~1/5 of ReAct on HotpotQA | Grows with the buffer | 100-1000x CoT |
+| Paper result | ALFWorld +34 points | HotpotQA 40.8% to 42.4% | Beats ReAct on ALFWorld | Game of 24: 4% to 74% |
 | Main failure | Loop length explosion | Static plan | Memory rot | Noisy evaluator |
 
 ## Use each pattern when
 type: concepts
 from: phases/14-agent-engineering/02-rewoo-plan-and-execute/docs/en.md, phases/14-agent-engineering/03-reflexion-verbal-rl/docs/en.md, phases/14-agent-engineering/04-tree-of-thoughts-lats/docs/en.md, phases/14-agent-engineering/05-self-refine-and-critic/docs/en.md
 
-- **ReAct**: short tasks, unknown environment, reactive exception handling.
-- **ReWOO**: structured tasks with known tools and parallel evidence.
-- **Plan-and-Execute**: like ReWOO, with replanning after partial execution.
-- **Plan-and-Act**: long horizon (>30 steps), web, mobile or computer use.
+- **ReAct**: each result determines the next action.
+- **ReWOO**: you know the dependencies before calling any tools.
+- **Plan-and-Execute**: a result can change the remaining steps.
+- **Plan-and-Act**: you can train on long web or mobile action sequences.
 - **Reflexion**: a clear failure signal and a task class that repeats.
 - **ToT / LATS**: a cheap, reliable value function. Correctness beats wall-clock.
 - **Self-Refine**: no external verifier. One model generates and critiques.
@@ -52,12 +52,12 @@ type: architecture
 from: phases/14-agent-engineering/02-rewoo-plan-and-execute/code/main.py, phases/14-agent-engineering/02-rewoo-plan-and-execute/docs/en.md
 
 ```arch
-node | q | 1,2 | Question | user_question | client
+node | q | 1,2 | Question | user request | client
 node | plan | 2,2 | Planner | plan DAG, no observations | model
 node | e1 | 3,1 | Worker E1 | search capital | process
 node | e2 | 3,2 | Worker E2 | population of #E1 | process
 node | e3 | 3,3 | Worker E3 | round_million #E2 | process
-node | solve | 4,2 | Solver | question, plan, evidence | model
+node | solve | 4,2 | Solver | plan and worker results | model
 edge | q | plan |
 edge | plan | e1 | topological
 edge | e1 | e2 | #E1
@@ -143,13 +143,14 @@ from: phases/14-agent-engineering/01-the-agent-loop/code/main.py, phases/14-agen
 
 ## Troubleshooting
 type: troubleshooting
-from: phases/14-agent-engineering/01-the-agent-loop/docs/en.md, phases/14-agent-engineering/02-rewoo-plan-and-execute/code/main.py, phases/14-agent-engineering/03-reflexion-verbal-rl/docs/en.md, phases/14-agent-engineering/04-tree-of-thoughts-lats/docs/en.md, phases/14-agent-engineering/05-self-refine-and-critic/docs/en.md
+from: phases/14-agent-engineering/01-the-agent-loop/docs/en.md, phases/14-agent-engineering/02-rewoo-plan-and-execute/code/main.py, phases/14-agent-engineering/02-rewoo-plan-and-execute/docs/en.md, phases/14-agent-engineering/03-reflexion-verbal-rl/docs/en.md, phases/14-agent-engineering/04-tree-of-thoughts-lats/docs/en.md, phases/14-agent-engineering/05-self-refine-and-critic/docs/en.md
 
 | Symptom | Cause | Fix |
 |---|---|---|
 | Agent hallucinates success on 400 errors | Error not fed back | Turn each error into an observation string |
 | A web page gives the agent orders | Trust boundary collapse | Only direct user instructions count as permission |
-| "cyclic plan or unresolved reference" | A step refers to a missing node | Fix the #E references in the plan |
+| "cyclic plan or unresolved reference" | A cycle or missing node | Fix the #E references in the plan |
+| E3 reports `blocked: E2` | The population lookup failed | Check E2. Let E4 finish |
 | Reruns get slower, stale advice | Memory rot | Compaction or TTL on reflections |
 | Reflection does not help | External failure, network down | Do not store one-off flaky runs |
 | Critique always says looks good | Rubber-stamp loop | Use structurally different prompts |
@@ -159,7 +160,7 @@ from: phases/14-agent-engineering/01-the-agent-loop/docs/en.md, phases/14-agent-
 type: qa
 from: phases/14-agent-engineering/02-rewoo-plan-and-execute/docs/en.md, phases/14-agent-engineering/04-tree-of-thoughts-lats/docs/en.md, phases/14-agent-engineering/05-self-refine-and-critic/docs/en.md, phases/11-llm-engineering/02-few-shot-cot/docs/en.md
 
-- **Why does ReWOO use fewer tokens?** ReAct prompts carry every prior step. ReWOO workers get only the tool call.
+- **When does ReWOO save tokens?** Workers can run without a model call. ReAct can read the full history on every turn.
 - **Why can a 7B model plan?** The planner does not see observations. It learns from 175B teacher plans.
 - **What does LATS add to ToT?** MCTS. The LLM is policy, value function and self-reflector.
 - **Why does Self-Refine keep history?** Refine sees prior outputs and critiques. Without history, quality drops sharply.
@@ -170,6 +171,7 @@ from: phases/14-agent-engineering/02-rewoo-plan-and-execute/docs/en.md, phases/1
 type: tips
 from: phases/14-agent-engineering/02-rewoo-plan-and-execute/docs/en.md, phases/14-agent-engineering/04-tree-of-thoughts-lats/outputs/skill-search-policy.md, phases/14-agent-engineering/05-self-refine-and-critic/docs/en.md
 
-- Start with the simplest pattern. One tool call plus a summary needs no ReWOO.
-- Stop a refine loop when the verifier passes. Also cap it with `max_iterations`.
-- Keep branching factor K at 3-5. K=10 explodes cost.
+- Use a direct call for a single lookup.
+- Recompute E3 when E2 changes.
+- Stop on success or at `max_iterations`.
+- Try K=3 to 5. K=10 costs more.

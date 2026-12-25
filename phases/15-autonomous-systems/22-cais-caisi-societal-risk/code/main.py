@@ -32,7 +32,7 @@ MITIGATIONS = {
     "ai_races": [
         "scaling policy with standing Risk Reports (Lessons 19, 20)",
         "public Frontier Safety Roadmap with declared cadence",
-        "external capability evaluation by METR / CAISI (Lesson 21)",
+        "external capability evaluation by METR / CAISSI (Lesson 21)",
     ],
     "organizational_risks": [
         "internal safety culture; escalation paths without career cost",

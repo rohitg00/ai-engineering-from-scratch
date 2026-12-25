@@ -1,5 +1,7 @@
 # AI Engineering from Scratch API and MCP documentation
 
+> For AI agents: the index of this site is [/llms.txt](https://aiengineeringfromscratch.com/llms.txt). Each page listed there is also served as Markdown: append .md to its URL, or send Accept: text/markdown. Search the course at https://aiengineeringfromscratch.com/.well-known/search?q=<question>.
+
 Canonical documentation: https://aiengineeringfromscratch.com/developer.html
 
 Search the public curriculum and read its original Markdown from your own tools.
@@ -13,9 +15,63 @@ There are no write endpoints or webhooks. Browser progress stays in the browser.
 Do not send credentials or learner data. Contact the maintainers through the
 [public contact page](https://aiengineeringfromscratch.com/contact.html).
 
+## Search
+
+`GET /.well-known/search?q=<keywords or a question>` searches the full text of
+lessons, projects, glossary terms, cheat sheets, practice tasks, manuals, and
+interview questions. It returns retrieved passages, not a generated answer.
+
+```bash
+curl 'https://aiengineeringfromscratch.com/.well-known/search?q=how+does+attention+work'
+```
+
+The response is Markdown: one `##` heading per passage with a score from 0 to 1,
+then `Source:` with the page URL, `Kind:`, and the passage text. Send
+`Accept: application/json` for `{ "query", "results": [{ "url", "title",
+"section", "kind", "text", "score" }] }`. `limit` is 1 to 20 and defaults to 8.
+At most two passages come from one page. `q` is at most 300 characters.
+
+Ranking is BM25 over passage text, section headings, and page titles. Not every
+word has to match. When scores are close, a lesson passage ranks above other
+kinds. Passages are plain text of at most 1400 characters and leave
+out code blocks. Every page that `/llms.txt` and `/llms-full.txt` link returns
+the whole page as Markdown, as described under Markdown and recovery. The
+index is English only.
+
+The endpoint also accepts the HTTP `QUERY` method
+([RFC 10008](https://www.rfc-editor.org/rfc/rfc10008.html)) with the question as
+a plain-text body or as JSON `{"q": "..."}`. `QUERY` responses are not cached.
+`/api/v1/search` is the same handler.
+
+Every HTML page names this endpoint in `agent:instructions`, `agent:endpoint`,
+`agent:method`, and `agent:documentation` meta tags. The Markdown form of the
+navigation pages carries the same four fields, and the `/llms.txt` URL as
+`index`, in YAML front matter under `agent`.
+
+Every HTML page also starts with one visually hidden sentence for agents that
+links `/llms.txt` and names the search endpoint. Every Markdown page has the
+same directions in a blockquote under its first heading.
+
+[`/llms.txt`](https://aiengineeringfromscratch.com/llms.txt) is a short index of
+the site. [`/llms-full.txt`](https://aiengineeringfromscratch.com/llms-full.txt)
+lists every lesson, glossary term, cheat sheet, project, practice task,
+interview question, and manual section.
+
+## Agent skill
+
+[`/skill.md`](https://aiengineeringfromscratch.com/skill.md) is an Agent Skills
+file that tells an agent how to search and read this site. The same file is at
+`/.well-known/agent-skills/ai-engineering-from-scratch/SKILL.md`, with a
+discovery index at `/.well-known/agent-skills/index.json` and the older index
+form at `/.well-known/skills/index.json`. The skills that teach the course from
+a local clone are listed at [/skills](https://aiengineeringfromscratch.com/skills).
+
 ## REST API v1
 
 - [OpenAPI 3.1](https://aiengineeringfromscratch.com/openapi.json)
+- `GET /api/v1`: JSON index of these endpoints, with links to the OpenAPI
+  document, these docs, the MCP server, and llms.txt. `GET /api` with
+  `Accept: application/json` returns the same index.
 - `GET /api/v1/catalog?q=attention&kind=lesson&limit=10&offset=0`
 - `GET /api/v1/resource?path=phases%2F00-setup-and-tooling%2F01-dev-environment`
 - `GET /api/v1/resource?path=phases%2F00-setup-and-tooling%2F01-dev-environment&lang=hi`
@@ -39,27 +95,32 @@ Errors use [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html)
 `application/problem+json`: `type`, `title`, `status`, `code`, `detail`, and `hint`.
 Unknown API paths return 404, invalid parameters 400, unsupported methods 405,
 unsupported representations 406, exhausted quotas 429, and unavailable content 503.
+Page URLs use the same problem details when `Accept` prefers `application/json`:
+an unknown path, lesson, or certification track returns 404, a write method on a
+lesson or certification page returns 405, and a page that cannot be assembled
+returns 500.
 Platform-level failures may occur before the application runs.
 
 ## Rate limits
 
-Catalog, resource, and MCP handlers each enforce 120 requests per client per
+Search, catalog, resource, API index, and MCP handlers each enforce 120 requests per client per
 60-second fixed window on each running function instance. A client is one IPv4
 address or one IPv6 /64 prefix. One client's requests do not consume another
 client's allowance. Clients sharing a public IPv4 address or an IPv6 /64 share a
 quota.
-Uncached responses send `RateLimit-Policy: "client-instance";q=120;w=60` and
+Every response from these handlers, including successful ones, sends
+`RateLimit-Policy: "client-instance";q=120;w=60` and
 `RateLimit: "client-instance";r=119;t=60`, where `r` is requests remaining and `t`
 is seconds until reset. A rejected request gets 429 and `Retry-After` in seconds.
 These structured fields follow
 [draft-ietf-httpapi-ratelimit-headers-10](https://www.ietf.org/archive/id/draft-ietf-httpapi-ratelimit-headers-10.html),
 an Internet-Draft, not a published RFC.
 
-Successful catalog and resource responses are public and cacheable
-(`Cache-Control: public, max-age=300, s-maxage=86400`). The CDN can answer a repeated
-request without running the function, so these responses omit the per-instance
-`RateLimit` fields. Content changes only when the site deploys, and each deploy
-clears the CDN cache. Errors and MCP responses are not cached.
+Successful GET search, catalog, resource, and API index responses send
+`Cache-Control: private, max-age=300`. The CDN does not store them, so every request
+reaches the function and the `RateLimit` fields describe the request just counted.
+Your own client may reuse a response for five minutes; content changes only when
+the site deploys. Errors and MCP responses are not cached.
 
 The application trusts Vercel's platform-supplied `x-vercel-forwarded-for` only
 when running on Vercel. Local servers use the socket address and ignore forwarding
@@ -69,8 +130,9 @@ when full, new addresses receive 429 until reset. Addresses are not persisted by
 this limiter. Cold starts and scaling create independent windows, so these
 headers describe the local guard, not a distributed quota.
 
-Normal page URLs, static assets, and the cacheable navigation representation
-handler do not consume this local quota. This application guard does not reject
+Unknown `/api/` paths count against the same kind of local quota. Normal page
+URLs, static assets, and the cacheable navigation representation handler do not
+consume it. This application guard does not reject
 requests before function invocation or enforce a global request or spending cap.
 
 Clients must handle platform 429 responses that may lack JSON or the application's
@@ -91,15 +153,39 @@ redirects or promise that individual lesson content remains unchanged.
 
 ## Markdown and recovery
 
-The homepage and public navigation pages return Markdown when the `Accept` header
-names `text/markdown`, including their `.html` URLs. HTML remains the default for
-browsers and wildcard Accept. Both representations are static files served from
-the CDN, and responses send `Vary: Accept, Accept-Encoding`. For full quality-value
-negotiation, including 406 for rejected types, use `/api/v1/markdown?path=/docs`.
-Lesson pages at `/lesson?path=...` also return the lesson Markdown when `Accept`
-prefers `text/markdown`, and send `Vary: Accept, Accept-Encoding`. Lesson source is
-also available through `/api/v1/resource`. Certification routes keep their HTML
-rendering and canonical redirects.
+Every page that `/llms.txt` and `/llms-full.txt` link has a Markdown form, and
+there are two ways to request it:
+
+- Send `Accept: text/markdown` to the page URL. HTML remains the default for
+  browsers and wildcard Accept.
+- Append `.md` to the path of the page URL, before any query string:
+  `/glossary/attention.md`, `/learn/<phase>/<lesson>.md`,
+  `/lesson.md?path=<lesson path>`, `/certification.md?id=<track>`. The homepage
+  is `/index.md`.
+
+Both forms return the same Markdown. A `.md` URL also sends
+`X-Robots-Tag: noindex` and a `Link` header with `rel="alternate"` that names
+the HTML page, so search engines keep the HTML page as the canonical one.
+Responses on page URLs send `Vary: Accept, Accept-Encoding`. Navigation pages
+also answer on their `.html` URLs. The homepage negotiates full quality values,
+so `text/html, text/markdown;q=0.5` gets HTML. For the same negotiation on other
+navigation pages, including 406 for rejected types, use
+`/api/v1/markdown?path=/docs`. With `Accept: application/json` that endpoint
+returns `{"path", "url", "markdown"}`.
+
+Course and certification lesson pages return a JSON document when `Accept`
+prefers `application/json`: `path`, `kind`, `title`, `description`, `url`,
+`sourceUrl`, `lang`, and `markdown`, where `markdown` is the same text served for
+`Accept: text/markdown`.
+
+Blog and guide articles under `/blog/` and `/guides/` are HTML only. The
+Markdown of a manual page such as `/manual-<id>` is the list of its sections;
+each section has its own Markdown page.
+
+The Markdown of a lesson page is the lesson source with four changes: the
+directions for agents under the title, a line with the phase or program, a
+`Canonical page:` line, and relative links rewritten to absolute GitHub URLs.
+`/api/v1/resource` returns the source without those changes.
 
 ```bash
 curl -H 'Accept: text/markdown' https://aiengineeringfromscratch.com/docs
@@ -113,7 +199,7 @@ fr, pt, pt-BR, tr, vi, and fa. The translations live on the public `translations
 branch, never on main. The exact list per lesson comes from that branch's
 translation records and appears as `translations` in catalog and resource results.
 
-- Reader page: `/lesson?path=<lesson path>&lang=<code>`. It renders the translation,
+- Reader page: `/learn/<phase>/<lesson>?lang=<code>`. It renders the translation,
   sets `lang` and `dir` on the page, uses its own canonical URL, and lists hreflang
   alternates for English, `x-default`, and every translation of that lesson.
 - Markdown: request the reader page with `Accept: text/markdown`, or call
@@ -128,8 +214,9 @@ reader. If the translations branch does not answer, the API returns 503 and the
 reader serves the English lesson with the English canonical URL. Certification
 lessons, projects, and site pages are English only.
 
-Missing pages return a real 404: the HTML recovery page for browsers, and short
-Markdown recovery links from `/api/v1/markdown`. Start at the
+Missing pages return a real 404 on any URL: the HTML recovery page for browsers,
+short Markdown recovery links for `Accept: text/markdown`, and RFC 9457 problem
+details for `Accept: application/json`. Start at the
 [curriculum index](https://aiengineeringfromscratch.com/llms.txt),
 [sitemap](https://aiengineeringfromscratch.com/sitemap.xml), or
 [API docs](https://aiengineeringfromscratch.com/docs).

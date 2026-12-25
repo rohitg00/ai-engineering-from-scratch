@@ -12,21 +12,21 @@
     {
       "stage": "check",
       "question": "A discovery probe returns -32022 with a mutually supported version. What should the client do?",
-      "options": ["Retry modern discovery at the supported version", "Send initialize", "Open HTTP GET", "Ignore the server"],
+      "options": ["Retry discovery at the supported version", "Send initialize and fall back to legacy", "Open an HTTP GET stream to the server", "Ignore the server and mark it failed"],
       "correct": 0,
       "explanation": "-32022 is recognized modern evidence, so the client stays modern and retries."
     },
     {
       "stage": "check",
       "question": "Which condition is sufficient to select the legacy era?",
-      "options": ["Any -32601 error", "The peer is on a legacy allowlist", "The peer is allowlisted and a bounded initialize probe returns a valid supported legacy result", "A discovery timeout by itself"],
-      "correct": 2,
+      "options": ["Any -32601 error", "The peer is allowlisted and a bounded initialize probe returns a valid legacy result", "The peer appears on a legacy allowlist, with no initialize probe needed to confirm it", "A discovery timeout by itself, since slow servers are assumed to speak the legacy era"],
+      "correct": 1,
       "explanation": "The allowlist permits a probe, but only a structurally valid positive initialize result for a configured legacy revision proves the legacy era."
     },
     {
       "stage": "check",
       "question": "How should a client handle two tools named search?",
-      "options": ["Silently overwrite one", "Trust startup order", "Prefix or reject by declared policy", "Create a protocol session"],
+      "options": ["Silently overwrite one with the other", "Trust startup order to pick the winner", "Prefix or reject by declared policy", "Create a protocol session per tool"],
       "correct": 2,
       "explanation": "Explicit prefix or rejection keeps routing visible and deterministic."
     },

@@ -1,0 +1,78 @@
+{
+  "lesson": "05-teardown-and-evidence",
+  "title": "Teardown And Evidence",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What should a cleanup plan start with?",
+      "options": [
+        "Latest billing screenshot",
+        "An application success log",
+        "Owned resource inventory",
+        "A single delete response"
+      ],
+      "correct": 2,
+      "explanation": "Inventory tells you which resources to reconcile after the lab."
+    },
+    {
+      "stage": "check",
+      "question": "A deletion request succeeded. What can you mark in the report?",
+      "options": [
+        "Scope not needed",
+        "Retention approved",
+        "Verified absence",
+        "Deletion requested"
+      ],
+      "correct": 3,
+      "explanation": "Request acknowledgment is not evidence of resource absence."
+    },
+    {
+      "stage": "check",
+      "question": "An owned log has no observation. What is its status?",
+      "options": [
+        "Missing evidence",
+        "Retention accepted",
+        "Verified absent",
+        "Outside the inventory"
+      ],
+      "correct": 0,
+      "explanation": "An absent observation leaves the owned log open."
+    },
+    {
+      "stage": "check",
+      "question": "The artifact is kept intentionally. What should the report record?",
+      "options": [
+        "A deletion timestamp and proof",
+        "A retention owner and review date",
+        "A generic success marker only",
+        "A cost assumption with no owner"
+      ],
+      "correct": 1,
+      "explanation": "Known retention needs ownership, justification, and later review."
+    },
+    {
+      "stage": "post",
+      "question": "The read-only inspection was denied. What conclusion is justified?",
+      "options": [
+        "The resource was never created",
+        "Billing is now complete",
+        "Absence was not established",
+        "The resource was deleted"
+      ],
+      "correct": 2,
+      "explanation": "An authorization failure does not prove absence."
+    },
+    {
+      "stage": "post",
+      "question": "What is the proper role of a later billing review?",
+      "options": [
+        "Infer the exact deletion time",
+        "Approve every retained object",
+        "Replace resource verification",
+        "Catch unexpected ongoing charges"
+      ],
+      "correct": 3,
+      "explanation": "Cost reporting complements but does not replace scoped inventory evidence."
+    }
+  ]
+}

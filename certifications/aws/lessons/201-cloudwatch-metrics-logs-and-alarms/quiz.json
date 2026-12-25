@@ -1,0 +1,78 @@
+{
+  "lesson": "201-cloudwatch-metrics-logs-and-alarms",
+  "title": "CloudWatch metrics, logs, and alarms",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which statistic best exposes the slow tail of inference requests?",
+      "options": [
+        "Minimum duration",
+        "p95 of request time",
+        "Total request count",
+        "Mean payload size"
+      ],
+      "correct": 1,
+      "explanation": "The 95th percentile describes a boundary near the slow end of the request distribution."
+    },
+    {
+      "stage": "check",
+      "question": "Which CloudWatch field separates an inference latency metric by workload?",
+      "options": [
+        "Log group retention settings",
+        "Dashboard text widgets",
+        "Dimension name-value pairs",
+        "CloudTrail event names"
+      ],
+      "correct": 2,
+      "explanation": "A dimension is a name-value pair. Within the same namespace and metric name, Workload=embeddings and Workload=generation identify separate time series."
+    },
+    {
+      "stage": "check",
+      "question": "What should a missing expected heartbeat signify?",
+      "options": [
+        "A signal to delete the metric",
+        "Definitive evidence of zero errors",
+        "Proof the API served all clients",
+        "A possible telemetry or workload fault"
+      ],
+      "correct": 3,
+      "explanation": "An expected heartbeat can disappear because either the monitored system or its producer failed."
+    },
+    {
+      "stage": "check",
+      "question": "What emits a count from matching new log events?",
+      "options": [
+        "A log events metric filter",
+        "A dashboard search expression",
+        "An API activity trail",
+        "A log retention policy"
+      ],
+      "correct": 0,
+      "explanation": "A metric filter turns matching events into metrics that alarms can evaluate."
+    },
+    {
+      "stage": "post",
+      "question": "For a two-of-three threshold, what is enough in this model?",
+      "options": [
+        "Three consecutive periods",
+        "Two breaching periods",
+        "One breaching period",
+        "One missing datapoint"
+      ],
+      "correct": 1,
+      "explanation": "Two actual breaches meet the configured count even if nonconsecutive."
+    },
+    {
+      "stage": "post",
+      "question": "Which comparison makes sparse p95 interpretable?",
+      "options": [
+        "Read IAM policy counts across accounts",
+        "Chart only the metric names alphabetically",
+        "Inspect request count for the same period",
+        "Compare only last month's log volume"
+      ],
+      "correct": 2,
+      "explanation": "Sample size matters; a tail estimate based on a few requests is not like one based on thousands."
+    }
+  ]
+}

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Which four orchestration patterns does the lesson list?",
       "options": [
-        "Push, pull, batch, stream",
+        "Push, pull, batch, stream, each with its own queue broker",
         "Supervisor-worker, swarm/peer-to-peer, hierarchical, debate",
-        "Sequential, parallel, distributed, federated",
-        "Plan, act, reflect, refine"
+        "Sequential, parallel, distributed, federated, plus a scheduler",
+        "Plan, act, reflect, refine, as one inner loop per agent"
       ],
       "correct": 1,
       "explanation": "Supervisor-worker, swarm, hierarchical, and debate recur across 2026 frameworks."
@@ -19,9 +19,9 @@
       "question": "What is the 2026 LangChain recommendation regarding supervision?",
       "options": [
         "Always use create_supervisor",
-        "Avoid supervision entirely",
-        "Prefer direct tool calls over create_supervisor for finer context-engineering control",
-        "Run supervisors on GPUs"
+        "Avoid supervision and let each agent act without any router",
+        "Prefer direct tool calls over create_supervisor for finer context control",
+        "Run supervisors on dedicated GPUs so routing decisions stay under a second"
       ],
       "correct": 2,
       "explanation": "Tool-call-based supervision gives you precise control over what each specialist sees."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What distinguishes a swarm from a supervisor-worker topology?",
       "options": [
-        "Swarm runs on cron only",
-        "Swarm has no central router; agents hand off directly via a shared tool surface",
-        "Swarm uses GPUs",
-        "Swarm is single-agent"
+        "Swarm runs on cron only, with agents woken by a nightly scheduler",
+        "Swarm has no central router; agents hand off directly via shared tools",
+        "Swarm uses GPUs for routing, while a supervisor routes on CPUs",
+        "Swarm is single-agent, with one model that plays every role in turn"
       ],
       "correct": 1,
       "explanation": "Swarm is peer-to-peer; supervisor centralizes routing through one LLM."
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "When is hierarchical orchestration justified?",
       "options": [
-        "Never; it is an antipattern",
-        "Only with GPUs",
-        "When a single supervisor's context budget cannot hold descriptions of all specialists",
-        "Always; it scales for free"
+        "When one supervisor's context budget cannot hold descriptions of every specialist",
+        "Whenever agent count grows; each layer adds capacity without any cost",
+        "With GPUs, as manager agents need accelerators to route messages",
+        "Never; extra layers only add latency and hide errors"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Nested supervisors are for large specialist populations that exceed one supervisor's budget."
     },
     {
       "stage": "check",
       "question": "What is the recommended decision order Anthropic supports?",
       "options": [
-        "Start with a single agent plus workflow patterns; add topology only when needed; supervisor before swarm before hierarchical; debate when accuracy beats cost",
-        "Start with debate",
-        "Always start with hierarchical multi-agent",
-        "Start with swarm and contract toward single"
+        "One agent plus workflows first; add supervisor, swarm, then hierarchy only as needed; debate when accuracy beats cost",
+        "Start with a swarm of peer agents and contract toward a single agent as the design settles and costs fall",
+        "Always start with hierarchical multi-agent teams, then remove supervisor layers once latency becomes a problem",
+        "Start with debate between several frontier models, and drop to a single agent once costs rise too far"
       ],
       "correct": 0,
       "explanation": "Anthropic's guidance is to build the right system for your needs, not the most sophisticated."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What is fake hierarchy in this lesson?",
       "options": [
-        "Three layers of supervisors because 'enterprise' when there are only two actual teams; collapse it",
-        "An orchestrator written in TypeScript",
-        "Mislabelled YAML",
-        "A test fixture"
+        "Three supervisor layers for show when two real teams exist; collapse them",
+        "An orchestrator in TypeScript that mimics a supervisor but routes nothing",
+        "Mislabelled YAML that makes agents appear to belong to the wrong team",
+        "A test fixture that fakes a supervisor so evals can run without a model"
       ],
       "correct": 0,
       "explanation": "Layers that do not correspond to real teams add operational complexity without payoff."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "How do you mitigate bouncing handoffs in a swarm (A -> B -> A -> B)?",
       "options": [
-        "Pin the temperature to 0",
-        "Lower the rate limit",
+        "Pin the temperature to 0 on every swarm agent",
+        "Lower the rate limit on handoff tool calls",
         "Add a hop counter and refuse after N transfers",
-        "Disable tracing"
+        "Disable tracing so loops stop being recorded"
       ],
       "correct": 2,
       "explanation": "A hop counter caps swarm cycles before they loop indefinitely."

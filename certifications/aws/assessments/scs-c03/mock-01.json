@@ -1,0 +1,1324 @@
+{
+  "id": "aws-scs-c03-mock-01",
+  "version": 1,
+  "track": "aws-scs-c03",
+  "kind": "mock",
+  "title": "Security Specialty Full Mock",
+  "timeLimitMinutes": 170,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "scs-c03-mock-01-001",
+      "domain": "detection",
+      "objective": "Design and implement monitoring and alerting solutions for an AWS account or organization",
+      "type": "single",
+      "prompt": "An ML platform spans 40 AWS accounts. The security team wants GuardDuty findings in one place and wants new member accounts covered automatically. What should it configure?",
+      "options": [
+        "A GuardDuty detector in each account that emails findings to the team",
+        "An SCP that requires GuardDuty to be enabled before each account is created",
+        "A delegated GuardDuty administrator with auto-enable for the organization",
+        "An EventBridge rule in the management account that copies findings"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A delegated administrator manages GuardDuty across the organization, and auto-enable turns it on for new member accounts without manual work.",
+      "references": [
+        "certifications/aws/lessons/242-threat-detection-and-findings"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-002",
+      "domain": "detection",
+      "objective": "Design and implement monitoring and alerting solutions for an AWS account or organization",
+      "type": "single",
+      "prompt": "Security Hub reports the same exposed grounding corpus bucket in three findings from different checks. The on-call engineer wants one ticket at the highest severity. What logic should the router use?",
+      "options": [
+        "Deduplicate by resource and keep the highest severity",
+        "Keep the first finding received and drop the rest",
+        "Route each finding separately so that responders keep full detail",
+        "Average the severities and route the mean value"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Grouping by resource with the highest severity gives one actionable ticket while keeping the most urgent signal. Lesson 242 (Threat Detection and Findings) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/242-threat-detection-and-findings"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-003",
+      "domain": "detection",
+      "objective": "Design and implement monitoring and alerting solutions for an AWS account or organization",
+      "type": "single",
+      "prompt": "The AI governance team must discover personal data already present in candidate S3 training corpora across its organization. Which service is best suited?",
+      "options": [
+        "Amazon Macie",
+        "AWS Firewall Manager",
+        "Amazon Inspector",
+        "Amazon Detective"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Macie uses managed and custom data identifiers to find sensitive data in S3 and reports findings that can flow into Security Hub.",
+      "references": [
+        "certifications/aws/lessons/242-threat-detection-and-findings",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-004",
+      "domain": "detection",
+      "objective": "Design and implement monitoring and alerting solutions for an AWS account or organization",
+      "type": "single",
+      "prompt": "The model-serving platform needs an alert within minutes of a high-severity GuardDuty finding. What is the simplest design?",
+      "options": [
+        "A weekly Athena query over exported findings in Amazon S3",
+        "An EventBridge rule on high severity findings that targets an SNS topic",
+        "A CloudWatch dashboard of finding counts that the security team reviews each morning",
+        "A Config rule that checks whether GuardDuty is turned on"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "GuardDuty publishes findings to EventBridge, so a rule with a severity filter can notify responders in near real time. Lesson 242 (Threat Detection and Findings) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/242-threat-detection-and-findings"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-005",
+      "domain": "detection",
+      "objective": "Design and implement logging solutions",
+      "type": "single",
+      "prompt": "Security investigators need CloudTrail, VPC Flow Logs, and Route 53 Resolver logs from ML workloads in a common schema for several analytics tools. Which service fits?",
+      "options": [
+        "Amazon Security Lake",
+        "Amazon Inspector",
+        "Amazon Detective",
+        "AWS Audit Manager"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Security Lake centralizes security data from AWS sources and normalizes it to the Open Cybersecurity Schema Framework for subscribers. Lesson 241 (Organization Logging and Log Troubleshooting) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-006",
+      "domain": "detection",
+      "objective": "Design and implement logging solutions",
+      "type": "single",
+      "prompt": "Responders need to see which domain names a compromised inference worker resolved. Which log source provides that?",
+      "options": [
+        "CloudTrail management events",
+        "VPC Flow Logs for the subnet",
+        "Elastic Load Balancing access logs",
+        "Route 53 Resolver query logs"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Resolver query logs record DNS queries from VPC resources; flow logs show IP traffic but not the domain names that were resolved.",
+      "references": [
+        "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-007",
+      "domain": "detection",
+      "objective": "Design and implement logging solutions",
+      "type": "single",
+      "prompt": "Auditors want evidence that delivered CloudTrail files documenting training-data access have not been modified. What should the team enable?",
+      "options": [
+        "Log file integrity validation on the trail",
+        "CloudTrail Insights on the organization trail",
+        "Amazon Macie scanning of the log bucket",
+        "S3 Transfer Acceleration on the log bucket"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Integrity validation creates signed digest files so you can detect whether a delivered log file was changed or deleted. Lesson 241 (Organization Logging and Log Troubleshooting) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-008",
+      "domain": "detection",
+      "objective": "Troubleshoot security monitoring, logging, and alerting solutions",
+      "type": "single",
+      "prompt": "An organization trail is single-Region and shows no events from a member account's new embedding Region. What should change?",
+      "options": [
+        "Add a second bucket in the new Region",
+        "Disable log file validation in that Region",
+        "Make the trail a multi-Region trail",
+        "Turn on data events for the account"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A single-Region trail records only its home Region, so a multi-Region trail is needed to capture activity everywhere. Lesson 241 (Organization Logging and Log Troubleshooting) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-009",
+      "domain": "detection",
+      "objective": "Troubleshoot security monitoring, logging, and alerting solutions",
+      "type": "multiple",
+      "prompt": "A CloudWatch alarm tied to a log metric filter for denied corpus writes never enters ALARM, although denial messages are present in the logs. Which two causes should the team check?",
+      "options": [
+        "The alarm on the metric uses the wrong statistic or threshold",
+        "The log group is encrypted with a customer managed KMS key",
+        "The filter pattern does not match the log event format",
+        "The log group retention period is shorter than one year"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "A visible denial message does not prove it matches the filter's expected structure. If the filter emits a metric for the corpus denials, verify the alarm is evaluating it with the intended statistic and threshold.",
+      "references": [
+        "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-010",
+      "domain": "detection",
+      "objective": "Design and implement monitoring and alerting solutions for an AWS account or organization",
+      "type": "single",
+      "prompt": "A study plan gives Detection 16% of hours. Which domain should get the largest share for a learner with equal confidence in all six?",
+      "options": [
+        "Identity and Access Management",
+        "Security Foundations and Governance",
+        "Incident Response",
+        "Detection"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "With equal confidence, hours follow the blueprint weights, and Identity and Access Management carries the highest weight at 20%. Lesson 240 (SCS-C03 Blueprint and Study Plan) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan",
+        "certifications/aws/lessons/00-exam-guides-and-versions"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-011",
+      "domain": "incident-response",
+      "objective": "Design and test an incident response plan",
+      "type": "single",
+      "prompt": "The assistant's security team is drafting an incident response plan, before any model-serving incident. Which item belongs in it?",
+      "options": [
+        "A list of instances that will be terminated during response",
+        "The root cause for the next incident that will happen",
+        "Named owners, contact paths, and tested break-glass access",
+        "The final customer notice wording for every possible event"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Preparation means people, access, and procedures are ready and tested; outcomes like root cause come after an incident. Lesson 243 (Incident Response Readiness) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/243-incident-response-readiness"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-012",
+      "domain": "incident-response",
+      "objective": "Design and test an incident response plan",
+      "type": "single",
+      "prompt": "Every finding type that pages the inference on-call team must have a runbook. How can the team verify this continuously?",
+      "options": [
+        "Count the total number of runbooks stored in the wiki",
+        "Compare paging finding types with the set of runbook triggers",
+        "Ask each on-call engineer about missing runbooks at the monthly retrospective",
+        "Review the runbooks that were used in the last quarter"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A set difference between routed finding types and runbook triggers shows exactly which pages have no procedure. Lesson 243 (Incident Response Readiness) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/243-incident-response-readiness"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-013",
+      "domain": "incident-response",
+      "objective": "Design and test an incident response plan",
+      "type": "single",
+      "prompt": "An ML platform team wants to test its automated response to a stopped training instance without waiting for an actual event. Which service helps?",
+      "options": [
+        "AWS Trusted Advisor resilience checks",
+        "AWS Artifact",
+        "Amazon Macie",
+        "AWS Fault Injection Service"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Fault Injection Service runs controlled experiments that inject failures, which lets teams exercise response and recovery procedures. Lesson 243 (Incident Response Readiness) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/243-incident-response-readiness"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-014",
+      "domain": "incident-response",
+      "objective": "Respond to security events",
+      "type": "single",
+      "prompt": "A responder must revoke existing sessions of a compromised model-deployment IAM role without deleting the role. What should they do?",
+      "options": [
+        "Change the role's name so its ARN no longer matches",
+        "Rotate the access keys of every IAM user in the account",
+        "Detach the role's trust policy and wait one hour",
+        "Revoke active sessions so older tokens are denied"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Revoking sessions adds a policy that denies requests from sessions issued before the revocation time, while new legitimate sessions still work.",
+      "references": [
+        "certifications/aws/lessons/244-forensics-containment-and-recovery"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-015",
+      "domain": "incident-response",
+      "objective": "Respond to security events",
+      "type": "multiple",
+      "prompt": "Which two steps preserve evidence from a compromised self-hosted inference instance before containment?",
+      "options": [
+        "Capture memory before stopping the instance",
+        "Rebuild the instance from the original AMI",
+        "Terminate the instance to stop the attacker",
+        "Snapshot the instance's EBS volumes"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Snapshots keep disk state and memory capture keeps volatile state; terminating or rebuilding destroys both kinds of evidence. Lesson 244 (Forensics, Containment, and Recovery) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/244-forensics-containment-and-recovery"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-016",
+      "domain": "incident-response",
+      "objective": "Respond to security events",
+      "type": "single",
+      "prompt": "After containing an embedding worker, the team rebuilds it from a hardened image and rotates its secrets. Which phase does this belong to?",
+      "options": [
+        "Eradication and recovery",
+        "Detection",
+        "Preparation",
+        "Evidence collection and preservation"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Removing the attacker's foothold and restoring service from known-good components happens after containment, in eradication and recovery. Lesson 244 (Forensics, Containment, and Recovery) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/244-forensics-containment-and-recovery"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-017",
+      "domain": "incident-response",
+      "objective": "Respond to security events",
+      "type": "single",
+      "prompt": "Which service helps investigators visualize relationships between IAM roles, IP addresses, and API calls during an investigation?",
+      "options": [
+        "Amazon Inspector",
+        "AWS Config",
+        "AWS Shield",
+        "Amazon Detective"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Detective builds behavior graphs from logs and findings so investigators can trace activity across entities and time. Lesson 244 (Forensics, Containment, and Recovery) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/244-forensics-containment-and-recovery"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-018",
+      "domain": "incident-response",
+      "objective": "Design and test an incident response plan",
+      "type": "single",
+      "prompt": "Public access on training-data S3 buckets must be remediated automatically within minutes of detection. Which design fits?",
+      "options": [
+        "A Trusted Advisor check viewed in the console",
+        "A monthly script run by the storage team",
+        "An AWS Artifact report about S3 public access block controls",
+        "A Config rule with a remediation Automation runbook"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Config detects the noncompliant bucket and can invoke a Systems Manager Automation runbook to apply the public access block. Lesson 243 (Incident Response Readiness) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/243-incident-response-readiness"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-019",
+      "domain": "incident-response",
+      "objective": "Design and test an incident response plan",
+      "type": "single",
+      "prompt": "An automated response blocked the wrong IAM user during a review of suspicious model artifact access. What should the team add to its remediation Lambda workflow?",
+      "options": [
+        "A larger memory setting for the Lambda function",
+        "An allow list check and an approval step for high-impact actions",
+        "A longer EventBridge retry window with exponential backoff between attempts",
+        "A second Lambda function that runs the same block"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "High-impact automated actions need guards against known safe cases and human approval, so false positives do not cause outages. Lesson 243 (Incident Response Readiness) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/243-incident-response-readiness"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-020",
+      "domain": "infrastructure-security",
+      "objective": "Design, implement, and troubleshoot security controls for network edge services",
+      "type": "multiple",
+      "prompt": "Traffic is reaching the inference API's ALB directly, bypassing the WAF web ACL on CloudFront. Which two defensive controls stop that bypass?",
+      "options": [
+        "Move the web ACL from CloudFront to an Amazon S3 bucket policy",
+        "Allow only the CloudFront managed prefix list in the ALB security group",
+        "Have CloudFront add a secret header and reject requests without it at the ALB",
+        "Enable Shield Standard on the ALB to filter the direct traffic"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Restricting the ALB to CloudFront addresses and checking a secret origin header both ensure traffic passes through the distribution and its web ACL.",
+      "references": [
+        "certifications/aws/lessons/245-edge-protection-and-waf"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-021",
+      "domain": "infrastructure-security",
+      "objective": "Design, implement, and troubleshoot security controls for network edge services",
+      "type": "single",
+      "prompt": "The team wants to measure which draft requests a new WAF rule would block before enforcing it. Which action should the rule use first?",
+      "options": [
+        "Allow",
+        "Count",
+        "CAPTCHA",
+        "Block"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Count records matches without terminating evaluation, so the team can review the impact before changing the action to Block. Lesson 245 (Edge Protection and AWS WAF) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/245-edge-protection-and-waf"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-022",
+      "domain": "infrastructure-security",
+      "objective": "Design, implement, and troubleshoot security controls for network edge services",
+      "type": "single",
+      "prompt": "CloudFront serves synthetic evaluation examples from a regular S3 bucket origin, but clients can fetch them directly from S3. What fixes this?",
+      "options": [
+        "Add a WAF rate-based rule to the CloudFront distribution",
+        "Use origin access control and allow only CloudFront in the bucket policy",
+        "Turn on S3 Versioning and require MFA delete on the bucket",
+        "Enable S3 Transfer Acceleration on the bucket that CloudFront uses as origin"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Origin access control lets CloudFront sign requests to S3, and a private origin bucket policy scoped to that distribution authorizes the signed reads without granting public S3 access.",
+      "references": [
+        "certifications/aws/lessons/245-edge-protection-and-waf"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-023",
+      "domain": "infrastructure-security",
+      "objective": "Design, implement, and troubleshoot security controls for network edge services",
+      "type": "single",
+      "prompt": "A public inference API needs support from a DDoS response team and protection against eligible scaling charges during attacks. Which offering fits?",
+      "options": [
+        "AWS WAF managed rules",
+        "AWS Shield Standard",
+        "AWS Shield Advanced",
+        "AWS Network Firewall"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Shield Advanced adds enhanced protections, access to the Shield Response Team, and cost protection; Shield Standard is automatic with no response team.",
+      "references": [
+        "certifications/aws/lessons/245-edge-protection-and-waf"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-024",
+      "domain": "infrastructure-security",
+      "objective": "Design, implement, and troubleshoot security controls for compute workloads",
+      "type": "single",
+      "prompt": "Administrators need shell access to private GPU training workers without opening port 22 or managing SSH keys. What should they use?",
+      "options": [
+        "A shared key pair stored in Amazon S3",
+        "A bastion host with an open port 22",
+        "An internet gateway with a public IP",
+        "Systems Manager Session Manager"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Session Manager gives audited shell access through the Systems Manager agent, with no inbound ports or long-lived SSH keys. Lesson 246 (Compute Hardening and Vulnerability Management) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/246-compute-hardening-and-vulnerability-management"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-025",
+      "domain": "infrastructure-security",
+      "objective": "Design, implement, and troubleshoot security controls for compute workloads",
+      "type": "single",
+      "prompt": "An inference image pipeline must block promotion when the container has critical vulnerabilities. Which service provides scan results?",
+      "options": [
+        "AWS Shield",
+        "Amazon Macie",
+        "AWS Artifact",
+        "Amazon Inspector"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Inspector scans container images in Amazon ECR and EC2 instances for software vulnerabilities, and its findings can gate a pipeline.",
+      "references": [
+        "certifications/aws/lessons/246-compute-hardening-and-vulnerability-management"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-026",
+      "domain": "infrastructure-security",
+      "objective": "Design, implement, and troubleshoot security controls for compute workloads",
+      "type": "single",
+      "prompt": "Two vulnerabilities have the same severity. One is on an internet-facing host with a public exploit. How should patching be prioritized?",
+      "options": [
+        "Patch both hosts in the next maintenance window",
+        "Patch neither host until the vendor rates them again",
+        "Patch the internal host first because it holds data",
+        "Patch the internet-facing host with the exploit first"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Reachability and exploit availability raise real risk, so the exposed host with a known exploit should be patched sooner. Lesson 246 (Compute Hardening and Vulnerability Management) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/246-compute-hardening-and-vulnerability-management"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-027",
+      "domain": "infrastructure-security",
+      "objective": "Design, implement, and troubleshoot security controls for compute workloads",
+      "type": "multiple",
+      "prompt": "A chatbot built on Bedrock reads untrusted web pages. A page contains hidden instructions to reveal internal data. Which two controls reduce this risk?",
+      "options": [
+        "Higher temperature settings for responses",
+        "A larger model context window for the agent",
+        "Bedrock Guardrails prompt attack filters on input",
+        "Least-privilege tool access for the agent"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Indirect prompt injection is reduced by filtering prompt attacks and limiting what the agent can do even if an injected instruction gets through.",
+      "references": [
+        "certifications/aws/lessons/247-generative-ai-application-guardrails",
+        "certifications/aws/lessons/06-bedrock-fundamentals"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-028",
+      "domain": "infrastructure-security",
+      "objective": "Design, implement, and troubleshoot security controls for compute workloads",
+      "type": "single",
+      "prompt": "An AI agent can call a tool that deletes customer records. What should the design require before that tool runs?",
+      "options": [
+        "Human approval for the destructive action",
+        "A separate model for delete requests",
+        "A shorter system prompt for the agent",
+        "A cache of earlier delete operations"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Excessive agency is limited by scoping tools and requiring human approval for high-impact actions. Lesson 247 (Generative AI Application Guardrails) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/247-generative-ai-application-guardrails"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-029",
+      "domain": "infrastructure-security",
+      "objective": "Design and troubleshoot network security controls",
+      "type": "single",
+      "prompt": "Inference replicas should accept connections only from their load balancer, even when its IPs change. How should the security group rule be written?",
+      "options": [
+        "Allow 0.0.0.0/0 and rely on the network ACL",
+        "Allow the whole VPC CIDR block as the source range for the rule",
+        "Allow the current load balancer private IPs",
+        "Reference the load balancer's security group as the source"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Referencing a security group allows traffic from any resource in that group, so the rule keeps working when addresses change.",
+      "references": [
+        "certifications/aws/lessons/248-network-security-controls"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-030",
+      "domain": "infrastructure-security",
+      "objective": "Design and troubleshoot network security controls",
+      "type": "single",
+      "prompt": "A security team needs to inspect and filter traffic between its training and serving VPCs using stateful domain-based rules. Which service fits?",
+      "options": [
+        "Amazon VPC Reachability Analyzer",
+        "AWS Network Firewall",
+        "Network access control lists",
+        "AWS Shield Standard"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Network Firewall provides stateful inspection with domain and protocol rules; network ACLs are stateless and work only with IPs and ports.",
+      "references": [
+        "certifications/aws/lessons/248-network-security-controls"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-031",
+      "domain": "infrastructure-security",
+      "objective": "Design and troubleshoot network security controls",
+      "type": "single",
+      "prompt": "A platform team wants to find internet paths to its RAG databases without sending traffic. Which tool helps?",
+      "options": [
+        "VPC Flow Logs",
+        "Amazon Inspector",
+        "Network Access Analyzer",
+        "IAM Access Analyzer"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Network Access Analyzer evaluates network configuration to find paths that match a scope, such as internet access to database subnets.",
+      "references": [
+        "certifications/aws/lessons/248-network-security-controls"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-032",
+      "domain": "identity-and-access-management",
+      "objective": "Design, implement, and troubleshoot authentication strategies",
+      "type": "single",
+      "prompt": "Two thousand employees use a corporate identity provider and need AWS console access across 60 ML accounts. What should the company use?",
+      "options": [
+        "IAM Identity Center federated with the identity provider",
+        "A shared IAM user per team with MFA turned on",
+        "One IAM user per employee in every account that the employee needs",
+        "Long-lived access keys distributed by the help desk"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Identity Center federates the workforce once and provides temporary credentials to many accounts through permission sets. Lesson 249 (Authentication and Temporary Credentials) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/249-authentication-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-033",
+      "domain": "identity-and-access-management",
+      "objective": "Design, implement, and troubleshoot authentication strategies",
+      "type": "single",
+      "prompt": "An on-premises preprocessing job needs short-lived AWS credentials to upload training data, has a certificate from the corporate CA, and cannot store access keys. What fits?",
+      "options": [
+        "IAM Roles Anywhere",
+        "Amazon Cognito user pools",
+        "A long-lived IAM user key",
+        "An EC2 instance profile"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Roles Anywhere exchanges an X.509 certificate from a trusted CA for temporary credentials for an IAM role. Lesson 249 (Authentication and Temporary Credentials) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/249-authentication-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-034",
+      "domain": "identity-and-access-management",
+      "objective": "Design, implement, and troubleshoot authentication strategies",
+      "type": "single",
+      "prompt": "A mobile app needs users to sign up, sign in, and get limited AWS credentials to upload photos. Which service fits?",
+      "options": [
+        "IAM Identity Center",
+        "IAM Roles Anywhere",
+        "Amazon Cognito",
+        "AWS Directory Service"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Cognito user pools handle app user sign-up and sign-in, and identity pools can exchange tokens for limited AWS credentials. Lesson 249 (Authentication and Temporary Credentials) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/249-authentication-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-035",
+      "domain": "identity-and-access-management",
+      "objective": "Design, implement, and troubleshoot authentication strategies",
+      "type": "single",
+      "prompt": "A partner needs to download one synthetic model evaluation report from S3 within the next hour without AWS credentials. What is the simplest option?",
+      "options": [
+        "A VPC endpoint shared with the partner",
+        "A public bucket policy for one hour",
+        "An IAM user created for the partner",
+        "A presigned URL that expires in one hour"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A presigned URL grants time-limited access to one object using the signer's permissions, without giving the partner credentials. Lesson 249 (Authentication and Temporary Credentials) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/249-authentication-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-036",
+      "domain": "identity-and-access-management",
+      "objective": "Design, implement, and troubleshoot authentication strategies",
+      "type": "single",
+      "prompt": "A role trust policy must allow assumption only when the caller signed in with MFA. Which condition key should it use?",
+      "options": [
+        "aws:SourceVpce",
+        "aws:MultiFactorAuthPresent",
+        "aws:PrincipalOrgID",
+        "aws:SecureTransport"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "aws:MultiFactorAuthPresent is true when the request uses credentials obtained with MFA, so the trust policy can require it. Lesson 249 (Authentication and Temporary Credentials) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/249-authentication-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-037",
+      "domain": "identity-and-access-management",
+      "objective": "Design, implement, and troubleshoot authorization strategies",
+      "type": "single",
+      "prompt": "A cross-account role reads a bucket in another account. The role's identity policy allows the read, but the bucket policy does not mention it. What happens?",
+      "options": [
+        "The request is denied only when the bucket uses KMS keys",
+        "The request is allowed if both accounts share one organization",
+        "The request is denied because both sides must allow it",
+        "The request is allowed because the identity policy allows it"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Cross-account access requires an allow in the caller's identity policy and in the resource policy of the other account. Lesson 250 (Authorization and Policy Evaluation) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-038",
+      "domain": "identity-and-access-management",
+      "objective": "Design, implement, and troubleshoot authorization strategies",
+      "type": "single",
+      "prompt": "One policy should let engineers access only resources tagged for their assigned ML project. Which approach fits?",
+      "options": [
+        "One IAM group per project with a separate policy for each",
+        "A permissions boundary listing every project's resource ARNs",
+        "ABAC with a condition comparing principal and resource tags",
+        "An SCP for each project attached to the account's OU"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "ABAC compares tags such as aws:PrincipalTag/project with aws:ResourceTag/project, so new projects need no policy changes. Lesson 250 (Authorization and Policy Evaluation) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-039",
+      "domain": "identity-and-access-management",
+      "objective": "Design, implement, and troubleshoot authorization strategies",
+      "type": "single",
+      "prompt": "A delegated ML account administrator creates job roles. How can the company ensure those roles never exceed a set of permissions?",
+      "options": [
+        "Attach a session policy to the administrator's own role",
+        "Grant the administrator read-only access in production",
+        "Require MFA when the administrator signs in to the console",
+        "Require a permissions boundary on every role they create"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Requiring a boundary on created roles caps the permissions of anything the delegated administrator creates. Lesson 250 (Authorization and Policy Evaluation) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-040",
+      "domain": "identity-and-access-management",
+      "objective": "Design, implement, and troubleshoot authorization strategies",
+      "type": "single",
+      "prompt": "A role session is assumed with a session policy that allows only s3:GetObject. The role's policy allows all S3 actions. What can the session do?",
+      "options": [
+        "All S3 actions",
+        "Only s3:GetObject",
+        "No S3 actions",
+        "All read actions"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Session permissions are the intersection of the role's identity policy and the session policy. Lesson 250 (Authorization and Policy Evaluation) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-041",
+      "domain": "identity-and-access-management",
+      "objective": "Design, implement, and troubleshoot authorization strategies",
+      "type": "multiple",
+      "prompt": "Before deploying a new IAM policy, a team wants to confirm that it denies iam:CreateUser for developers. Which two tools can help?",
+      "options": [
+        "AWS Trusted Advisor cost checks",
+        "IAM Access Analyzer policy validation and checks",
+        "Amazon Inspector network reachability",
+        "IAM policy simulator"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "The policy simulator tests requests against policies, and Access Analyzer validates policies and can check them for specific access before deployment.",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-042",
+      "domain": "identity-and-access-management",
+      "objective": "Design, implement, and troubleshoot authorization strategies",
+      "type": "single",
+      "prompt": "An SCP denies s3:DeleteBucket, but the policy on a training bucket allows a member-account role to delete it. Can the role delete the bucket?",
+      "options": [
+        "No, the SCP deny applies",
+        "No, unless it is the root user",
+        "Yes, the bucket policy wins",
+        "Yes, if the role has MFA"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "An SCP deny applies to principals in member accounts regardless of what identity or resource policies allow, including the root user.",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-043",
+      "domain": "identity-and-access-management",
+      "objective": "Design, implement, and troubleshoot authorization strategies",
+      "type": "single",
+      "prompt": "Access Analyzer reports that the training corpus KMS key policy allows a principal from an unknown account. What should the team do first?",
+      "options": [
+        "Rotate the key material and keep the policy as it is",
+        "Archive the finding so it no longer appears in reports",
+        "Confirm whether the access is intended, then remove it if not",
+        "Delete the KMS key immediately along with all of the data it protects"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Each external access finding should be reviewed as intended or not; unintended access is removed by editing the policy. Lesson 250 (Authorization and Policy Evaluation) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-044",
+      "domain": "identity-and-access-management",
+      "objective": "Design, implement, and troubleshoot authentication strategies",
+      "type": "single",
+      "prompt": "Which pattern should replace long-lived keys used by the embedding-trigger Lambda function?",
+      "options": [
+        "A key in the function's code package",
+        "An execution role for the function",
+        "A key rotated by a scheduled script",
+        "A key stored in an environment variable"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Lambda functions receive temporary credentials from their execution role, so no long-lived keys are needed. Lesson 249 (Authentication and Temporary Credentials) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/249-authentication-and-temporary-credentials",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-045",
+      "domain": "data-protection",
+      "objective": "Design and implement controls for data in transit",
+      "type": "single",
+      "prompt": "The training VPC's S3 endpoint must not allow data copies to buckets outside the organization. What enforces this for requests using the endpoint?",
+      "options": [
+        "A bucket policy on the company buckets requiring the endpoint",
+        "An endpoint policy that allows only buckets in the organization",
+        "A security group on the gateway endpoint that blocks S3",
+        "A route table entry that sends S3 traffic to a NAT gateway"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The endpoint policy controls which resources can be reached through the endpoint, which blocks exfiltration to outside buckets. Lesson 251 (Data in Transit and Private Access) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/251-data-in-transit-and-private-access"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-046",
+      "domain": "data-protection",
+      "objective": "Design and implement controls for data in transit",
+      "type": "single",
+      "prompt": "An inference API's ALB must reject clients negotiating TLS 1.0 or 1.1. What should change?",
+      "options": [
+        "The listener's security policy",
+        "The ALB access log settings",
+        "The target group's health check",
+        "The VPC's network ACL rules"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "ELB security policies set the protocol versions and ciphers a listener accepts, so choosing a TLS 1.2 or later policy rejects old clients.",
+      "references": [
+        "certifications/aws/lessons/251-data-in-transit-and-private-access"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-047",
+      "domain": "data-protection",
+      "objective": "Design and implement controls for data in transit",
+      "type": "single",
+      "prompt": "An internal inference provider wants consumers in other VPCs to reach its model gateway privately without VPC peering. Which option fits?",
+      "options": [
+        "A transit gateway shared through AWS Resource Access Manager",
+        "AWS Client VPN for each consumer's application traffic",
+        "AWS PrivateLink with an endpoint service",
+        "A public Network Load Balancer with an IP allow list"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "PrivateLink exposes a service through interface endpoints in consumer VPCs without opening networks to each other. Lesson 251 (Data in Transit and Private Access) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/251-data-in-transit-and-private-access"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-048",
+      "domain": "data-protection",
+      "objective": "Design and implement controls for data at rest",
+      "type": "single",
+      "prompt": "A model artifact stored in S3 must be encrypted with a KMS key whose policy the company controls and can share with a deployment account. Which key type is required?",
+      "options": [
+        "An AWS owned KMS key",
+        "An AWS managed KMS key",
+        "A customer managed KMS key",
+        "An S3 managed key"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Only customer managed keys let you edit the key policy, which is required to allow use from another account. Lesson 252 (KMS Keys and Encryption at Rest) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-049",
+      "domain": "data-protection",
+      "objective": "Design and implement controls for data at rest",
+      "type": "single",
+      "prompt": "A key policy has been changed so that no principal can manage the key. Why should the team plan key policies carefully?",
+      "options": [
+        "A key policy without administrators can make the key unmanageable",
+        "A key policy limits which Regions can store the encrypted data",
+        "A key policy change triggers automatic key deletion after seven days pass",
+        "A key policy controls the cost of each encryption API request"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The key policy is the primary control; if it removes every administrator, IAM policies alone cannot restore management of the key.",
+      "references": [
+        "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-050",
+      "domain": "data-protection",
+      "objective": "Design and implement controls for data at rest",
+      "type": "multiple",
+      "prompt": "Backups of approved training inputs must remain recoverable even if an attacker gains administrator access to the workload account. Which two controls help?",
+      "options": [
+        "Copies of backups in a separate account",
+        "AWS Backup Vault Lock in compliance mode",
+        "A lifecycle rule that moves backups to cold storage",
+        "A CloudWatch alarm on the AWS Backup job failures"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "After the compliance lock's grace period, retained recovery points cannot be deleted early. A copy in a separately controlled account limits the compromised workload administrator's reach. Lesson 253 (Secrets, Integrity, and Retention) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/253-secrets-integrity-and-retention"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-051",
+      "domain": "data-protection",
+      "objective": "Design and implement controls for data at rest",
+      "type": "single",
+      "prompt": "Model approval records are protected by S3 Object Lock in governance mode. Which statement about early deletion is accurate?",
+      "options": [
+        "No user can delete protected versions until the retention period ends",
+        "It works on buckets without S3 Versioning enabled at the time",
+        "It applies only to objects stored in the S3 Glacier storage classes",
+        "Users with bypass permission can delete protected versions by sending a header"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Governance mode protects versions from most users, but those with s3:BypassGovernanceRetention can override it by explicitly requesting the bypass. Lesson 253 (Secrets, Integrity, and Retention) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/253-secrets-integrity-and-retention"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-052",
+      "domain": "data-protection",
+      "objective": "Design and implement controls for data at rest",
+      "type": "single",
+      "prompt": "A regulation requires approved training inputs to be unreadable to the storage service itself. Which approach fits?",
+      "options": [
+        "Server-side encryption with an S3 key",
+        "Server-side encryption with a KMS key",
+        "Client-side encryption before upload",
+        "Default encryption on the bucket"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "With client-side encryption, data reaches the service already encrypted, so the service never handles the plaintext. Lesson 252 (KMS Keys and Encryption at Rest) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-053",
+      "domain": "data-protection",
+      "objective": "Design and implement controls to protect confidential data, credentials, secrets, and cryptographic key materials",
+      "type": "single",
+      "prompt": "The retrieval database credential must rotate every 30 days without downtime for the assistant. Which approach fits?",
+      "options": [
+        "A Parameter Store string parameter edited by an operator monthly",
+        "A CloudFormation stack update that changes the password template parameter",
+        "A cron job that updates a config file on each application server",
+        "Secrets Manager rotation with the app fetching the secret at run time"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Secrets Manager can rotate the retrieval database credential on a schedule. Use a rotation strategy that keeps connections available, such as alternating users where supported, and have the assistant refresh cached credentials and reconnect.",
+      "references": [
+        "certifications/aws/lessons/253-secrets-integrity-and-retention"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-054",
+      "domain": "data-protection",
+      "objective": "Design and implement controls to protect confidential data, credentials, secrets, and cryptographic key materials",
+      "type": "single",
+      "prompt": "A company imported its own key material into KMS. The material expired. What is true?",
+      "options": [
+        "KMS generates new material automatically for the key",
+        "The key is deleted automatically after a waiting period of seven days",
+        "Data is unreadable until the same material is imported again",
+        "Data stays readable because KMS keeps a backup copy"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "When imported material expires, the key cannot be used until you import the same material again; KMS does not keep its own copy.",
+      "references": [
+        "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-055",
+      "domain": "data-protection",
+      "objective": "Design and implement controls to protect confidential data, credentials, secrets, and cryptographic key materials",
+      "type": "single",
+      "prompt": "A draft assistant sometimes writes payment card numbers to CloudWatch Logs. The team will stop logging them at the source; which additional log control reduces exposure?",
+      "options": [
+        "A subscription filter that forwards logs to S3",
+        "A CloudWatch Logs data protection policy that masks the data",
+        "A shorter log group retention period of one day",
+        "A metric filter that counts lines with card numbers"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A data protection policy detects and masks sensitive fields in newly ingested events for viewers without unmask permission. It does not retroactively mask older events or replace source-side redaction.",
+      "references": [
+        "certifications/aws/lessons/253-secrets-integrity-and-retention"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-056",
+      "domain": "data-protection",
+      "objective": "Design and implement controls to protect confidential data, credentials, secrets, and cryptographic key materials",
+      "type": "single",
+      "prompt": "A regulation requires that encryption keys stay in hardware outside AWS under company control. Which KMS option fits?",
+      "options": [
+        "An external key store",
+        "A multi-Region key",
+        "Automatic key rotation",
+        "An AWS managed key"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "An external key store keeps key material in the company's own key manager outside AWS, and KMS calls it for cryptographic operations.",
+      "references": [
+        "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-057",
+      "domain": "security-foundations-and-governance",
+      "objective": "Develop a strategy to centrally deploy and manage AWS accounts",
+      "type": "single",
+      "prompt": "Which policy type can stop outside principals from accessing a training bucket in a member account even if its bucket policy allows access?",
+      "options": [
+        "A resource control policy",
+        "A permissions boundary",
+        "A service control policy",
+        "A tag policy"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "RCPs set the maximum permissions on resources in member accounts, so they can block outside principals despite permissive resource policies.",
+      "references": [
+        "certifications/aws/lessons/254-multi-account-governance"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-058",
+      "domain": "security-foundations-and-governance",
+      "objective": "Develop a strategy to centrally deploy and manage AWS accounts",
+      "type": "single",
+      "prompt": "The organization needs to block public sharing of GPU-worker EBS snapshots across accounts, with the configuration maintained as EC2 adds APIs. What should it use?",
+      "options": [
+        "A backup policy",
+        "A declarative policy",
+        "A tag policy",
+        "An IAM group"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Declarative policies enforce service configuration in the control plane and AWS states that the configuration is maintained as new APIs are added.",
+      "references": [
+        "certifications/aws/lessons/254-multi-account-governance"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-059",
+      "domain": "security-foundations-and-governance",
+      "objective": "Develop a strategy to centrally deploy and manage AWS accounts",
+      "type": "single",
+      "prompt": "Thirty member accounts still have root user passwords stored in a vault. What reduces this risk most?",
+      "options": [
+        "Enable MFA on every IAM user in all member accounts",
+        "Change each root password every 30 days from now on",
+        "Attach an SCP that allows only the root user to sign in to member accounts",
+        "Remove member root credentials with centralized root access"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Centralized root access lets the management account or a delegated administrator remove root credentials and perform root tasks centrally. Lesson 254 (Multi-Account Governance) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/254-multi-account-governance"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-060",
+      "domain": "security-foundations-and-governance",
+      "objective": "Develop a strategy to centrally deploy and manage AWS accounts",
+      "type": "single",
+      "prompt": "A team wants to put model inference in the AWS Organizations management account. Which practice is safest for that account?",
+      "options": [
+        "Attach SCPs to the management account itself",
+        "Store member root passwords in the account",
+        "Use the management account root user daily",
+        "Run no workloads in the management account"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "SCPs do not apply to the management account, so keeping workloads out of it limits the blast radius if anything running there is compromised.",
+      "references": [
+        "certifications/aws/lessons/254-multi-account-governance",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-061",
+      "domain": "security-foundations-and-governance",
+      "objective": "Implement a secure and consistent deployment strategy for cloud resources",
+      "type": "single",
+      "prompt": "An ML pipeline must reject templates that create S3 corpus buckets without default SSE-KMS encryption using the approved key. Which tool fits before deployment?",
+      "options": [
+        "AWS Artifact reports reviewed by the release team",
+        "Amazon Detective graphs of recent deployments",
+        "AWS CloudFormation Guard rules in the pipeline",
+        "AWS Trusted Advisor checks run once each month"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "CloudFormation Guard evaluates templates against policy-as-code rules, so a pipeline can fail before a bucket without the required SSE-KMS configuration is created. S3 applies SSE-S3 by default, so the rule checks for the approved key explicitly. Lesson 255 (Secure Deployment and Compliance Evidence) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-062",
+      "domain": "security-foundations-and-governance",
+      "objective": "Implement a secure and consistent deployment strategy for cloud resources",
+      "type": "single",
+      "prompt": "An audit baseline stack must deploy to every model-serving account in an OU, including accounts created later. What should the team use?",
+      "options": [
+        "AWS Service Catalog portfolios per account",
+        "StackSets with service-managed permissions",
+        "AWS RAM shares for the template file",
+        "A script that loops over the account list"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "StackSets with service-managed permissions can deploy to new accounts in targeted OUs when automatic deployment is enabled. Lesson 255 (Secure Deployment and Compliance Evidence) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-063",
+      "domain": "security-foundations-and-governance",
+      "objective": "Implement a secure and consistent deployment strategy for cloud resources",
+      "type": "single",
+      "prompt": "The network team wants to apply WAF rules and security group policies to inference services across 50 accounts from one place. Which service fits?",
+      "options": [
+        "AWS Config",
+        "AWS Control Tower",
+        "AWS Firewall Manager",
+        "AWS Organizations"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Firewall Manager centrally applies and monitors WAF, security group, Shield Advanced, and Network Firewall policies across accounts. Lesson 255 (Secure Deployment and Compliance Evidence) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-064",
+      "domain": "security-foundations-and-governance",
+      "objective": "Evaluate the compliance of AWS resources",
+      "type": "single",
+      "prompt": "An auditor asks for AWS's own SOC reports about its infrastructure. Where can the company get them?",
+      "options": [
+        "AWS Artifact",
+        "AWS Security Hub",
+        "AWS Audit Manager",
+        "AWS Config"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Artifact provides AWS compliance reports and agreements; Audit Manager collects evidence about the customer's own use of AWS. Lesson 255 (Secure Deployment and Compliance Evidence) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-065",
+      "domain": "security-foundations-and-governance",
+      "objective": "Evaluate the compliance of AWS resources",
+      "type": "single",
+      "prompt": "A security lead must show that controls on the assistant work, not just that they were configured. Which evidence is strongest?",
+      "options": [
+        "A list of the services turned on in each account",
+        "A dated test showing the control blocked a request",
+        "A screenshot of the console home page last year",
+        "A slide that says the team follows AWS security best practices"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A dated negative test shows the control blocked a request when it was tested, while lists and slides only claim that something is in place. Current assurance still needs fresh evidence and a retest after relevant changes.",
+      "references": [
+        "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence",
+        "certifications/aws/lessons/256-security-specialty-capstone"
+      ]
+    }
+  ]
+}

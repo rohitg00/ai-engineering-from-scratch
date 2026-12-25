@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does zero-shot cross-lingual transfer mean?",
       "options": [
-        "Translating without a translation model",
-        "Tokenizing with zero merges",
-        "Fine-tune a multilingual model on one source language and evaluate on a different language with no target-language labels",
-        "Training with zero examples"
+        "Translating each input into English without a translation model first",
+        "Tokenizing text with zero merges so words stay in their source form",
+        "Fine-tune on one language, evaluate on another with no target labels",
+        "Training with zero examples of any language, relying on priors alone"
       ],
       "correct": 2,
       "explanation": "Zero-shot transfer: train on the source language, run on the target without target-language supervision."
@@ -19,8 +19,8 @@
       "question": "Which model family ships as the standard 100-language cross-lingual baseline?",
       "options": [
         "GPT-2",
-        "GloVe",
-        "DistilBERT",
+        "GloVe (static 300-d word vectors)",
+        "DistilBERT (distilled English BERT)",
         "XLM-R (e.g. XLM-RoBERTa-base, 270M)"
       ],
       "correct": 3,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why does English-as-source not always give the best transfer for a non-English target?",
       "options": [
-        "English has too little data",
-        "Language similarity (typology, script, morphology) predicts transfer quality; a closer high-resource source can outperform English",
-        "English uses BPE",
-        "English is too short"
+        "English has too little pretraining data compared with other source languages",
+        "Language similarity predicts transfer, so a closer source can beat English",
+        "English uses BPE, but most target languages are tokenized by WordPiece",
+        "English sentences are too short to carry transferable grammar features"
       ],
       "correct": 1,
       "explanation": "Typologically related sources (e.g. Hindi for Indic targets) often outperform English as a fine-tune source."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is the 'fertility tax' for low-resource languages?",
       "options": [
-        "Smaller models train slower",
-        "Tokenizers cannot handle Unicode",
-        "BPE refuses to train",
-        "Low-resource text tokenizes into more subwords per word than English, consuming context window, latency, and capacity"
+        "Smaller models train slower on low-resource text than on English",
+        "Tokenizers cannot handle Unicode scripts outside the Latin range",
+        "BPE refuses to train on corpora that lack whitespace delimiters",
+        "Low-resource text splits into more subwords per word than English"
       ],
       "correct": 3,
       "explanation": "Long-tail languages tokenize at much higher fertility, eating context and training efficiency."
@@ -54,22 +54,22 @@
       "stage": "check",
       "question": "Why is per-language evaluation required, not aggregated accuracy?",
       "options": [
-        "Aggregates run faster",
-        "Aggregates only work on classification",
-        "Aggregates ignore tokenization",
-        "Aggregate numbers hide long-tail languages where a multilingual model can be far worse than its mean suggests"
+        "Averages hide long-tail languages where the model does far worse",
+        "Aggregates run faster, so they hide the slow steps for each language",
+        "Aggregates only work on classification tasks, not on generation ones",
+        "Aggregates ignore tokenization differences between the languages"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Aggregate accuracy masks poor performance on low-resource languages; per-language scores expose it."
     },
     {
       "stage": "post",
       "question": "Why is fine-tuning learning rate critical when adapting a multilingual model with few-shot data?",
       "options": [
-        "High LR can collapse the multilingual alignment and effectively reduce the model to English-only",
-        "Lower LR wastes GPU",
-        "It changes the vocabulary",
-        "Required by tokenizers"
+        "A high LR can collapse multilingual alignment, leaving English only",
+        "It changes the vocabulary when the optimizer updates merge rules",
+        "A lower LR wastes GPU hours on steps that barely move the weights",
+        "Required by tokenizers, which read the rate from their config file"
       ],
       "correct": 0,
       "explanation": "Excessive LR drifts the shared representation; conservative LR (~2e-5) preserves cross-lingual structure."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Which mitigation directly addresses tokenizer fertility for long-tail scripts?",
       "options": [
-        "Skip stopwords",
-        "Use byte-fallback (SentencePiece byte_fallback=True) or a tokenizer with broader script coverage (e.g. XLM-V)",
-        "More training epochs",
-        "Lower batch size"
+        "Skip stopwords so that fewer tokens reach the subword tokenizer",
+        "Use byte-fallback or a tokenizer with broader script coverage",
+        "More training epochs so the model learns the long token splits",
+        "Lower batch size so that the long token sequences fit in memory"
       ],
       "correct": 1,
       "explanation": "Byte fallback and broader-vocab tokenizers reduce fertility and OOV for low-resource scripts."
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "When is a monolingual model from scratch worth trying instead of a multilingual one?",
       "options": [
-        "Only for translation",
-        "Whenever the tokenizer is BPE",
-        "Always for English",
-        "When the target language has enough data to train a monolingual model that beats the multilingual baseline; test before assuming"
+        "For translation tasks, where target text needs no shared vocabulary",
+        "Whenever the tokenizer is BPE, since BPE cannot be shared across languages",
+        "Always for English, since a multilingual model degrades English quality",
+        "When the target language has enough data to beat the multilingual baseline"
       ],
       "correct": 3,
       "explanation": "Sometimes monolingual training beats multilingual for high-resource targets; empirical comparison decides."

@@ -1,0 +1,1723 @@
+{
+  "answerOrder": "balanced-shuffle",
+  "id": "aws-aib-c01-mock-01",
+  "version": 1,
+  "track": "aws-aib-c01",
+  "kind": "mock",
+  "title": "AI Business Strategist Full Beta Mock",
+  "timeLimitMinutes": 170,
+  "questions": [
+    {
+      "id": "aib-mock-d2-04",
+      "domain": "strategy-value",
+      "objective": "Develop AI strategies that align with business objectives.",
+      "type": "single",
+      "prompt": "An eligibility form misses city codes because the field is optional. What should the owner consider first?",
+      "options": [
+        "Validate city codes in the existing form",
+        "Add a model that guesses each missing code",
+        "Generate a new code description for each form",
+        "Create an agent that approves unusual applications"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The root issue is a missing deterministic requirement at entry. Fixing the form may prevent the errors without introducing uncertainty from inferred values.",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-01",
+      "domain": "ai-literacy",
+      "objective": "Describe core AI concepts and define terminology.",
+      "type": "single",
+      "prompt": "A membership nonprofit trains a model on historical renewals, then applies it to this month's members. What is the second step?",
+      "options": [
+        "Training",
+        "Fine-tuning",
+        "Labeling",
+        "Inference"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The trained model is being applied to new examples. The operation would be training only if the system updated the model from those examples.",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit",
+        "certifications/aws/lessons/80-aib-exam-and-decision-brief"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-14",
+      "domain": "strategy-value",
+      "objective": "Measure and demonstrate AI business value.",
+      "type": "single",
+      "prompt": "A project claims 400 saved hours, but schedules cannot be changed and the team has spare capacity. Which treatment is sound?",
+      "options": [
+        "Report modeled time separately from realized financial gain",
+        "Record those hours as a confirmed decrease in payroll",
+        "Count only license spending in the final assessment",
+        "Add the same hours to revenue and cost reduction"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Labor time has not necessarily turned into cash or new output. State the redeployment assumption and verify realization before claiming a financial benefit.",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-03",
+      "domain": "strategy-value",
+      "objective": "Develop AI strategies that align with business objectives.",
+      "type": "single",
+      "prompt": "A company has unique maintenance data but no internal implementation expertise. Which partner arrangement best protects long-term options?",
+      "options": [
+        "Transfer perpetual rights without reuse limits",
+        "Agree on data rights, handover, and skills transfer",
+        "Defer documentation until the contract expires",
+        "Let the partner alone set operational acceptance criteria"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Protecting rights and developing internal capability maintains options. A partner should not own every decision or be the only party able to run the system.",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-17",
+      "domain": "ai-literacy",
+      "objective": "Describe core AI concepts and define terminology.",
+      "type": "single",
+      "prompt": "A support team adds representative multilingual examples to its training data. What outcome must it verify rather than assume?",
+      "options": [
+        "Model inference now runs without fresh inputs",
+        "More examples guarantee equal performance in use",
+        "Performance improves on separate multilingual cases",
+        "Data cleaning replaces privacy approval on new sources"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Better coverage may help, but a separate evaluation is needed to measure improvement and subgroup performance without reusing the training examples.",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-16",
+      "domain": "governance-responsible-ai",
+      "objective": "Identify enterprise AI risks and direct mitigation strategies.",
+      "type": "single",
+      "prompt": "A privacy alert appears in production. What should the runbook specify first?",
+      "options": [
+        "Who contains the issue and how to preserve evidence",
+        "How to raise the model's context-length limit",
+        "Who buys new subscriptions for affected employees",
+        "How to describe the problem without notifying governance"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Immediate containment and evidence preservation support a timely, accountable response. Technical tuning and future procurement are not substitutes for incident handling.",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-20",
+      "domain": "strategy-value",
+      "objective": "Position AI for competitive advantage.",
+      "type": "single",
+      "prompt": "A manufacturer can predict failures with unique service history. Which proposal changes its business model rather than only reducing internal cost?",
+      "options": [
+        "Draft internal meeting notes in fewer minutes",
+        "Estimate a smaller training budget for supervisors",
+        "Summarize the weekly help desk transcript sooner",
+        "Offer an uptime service tied to proactive maintenance"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An uptime service changes the customer offer and how value is delivered. Internal assistance can still be useful but does not itself create a new business model.",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-07",
+      "domain": "ai-literacy",
+      "objective": "Identify and select appropriate AI solution types.",
+      "type": "single",
+      "prompt": "An approved assistant cannot support an important language, so staff upload documents to personal tools. What is the most useful initial response?",
+      "options": [
+        "Offer an approved language path and clarify data policy",
+        "Approve a pilot based only on more sign-ups",
+        "Ban the activity without investigating unmet needs",
+        "Treat all personal assistants as approved temporarily"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Employees have a concrete workflow gap. Addressing that gap in the approved route and stating permitted data handling reduces pressure for shadow use.",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-10",
+      "domain": "strategy-value",
+      "objective": "Measure and demonstrate AI business value.",
+      "type": "single",
+      "prompt": "A pilot delivers USD 24,000 in attributable benefit on USD 20,000 in costs. What is its ROI for the period?",
+      "options": [
+        "120%",
+        "83.3%",
+        "20%",
+        "16.7%"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Subtract cost from benefit to obtain USD 4,000 net, then divide by USD 20,000 total investment. The resulting value is 20 percent.",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-15",
+      "domain": "governance-responsible-ai",
+      "objective": "Identify enterprise AI risks and direct mitigation strategies.",
+      "type": "single",
+      "prompt": "A translation assistant's performance declines in a small region while global results look stable. Which action fits lifecycle monitoring?",
+      "options": [
+        "Increase the overall response count target for every region",
+        "Keep rollout unchanged because the overall result passed",
+        "Investigate regional drift and adjust routing pending validation",
+        "Remove regional metrics from the operational dashboard"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Monitoring disaggregated performance can reveal deterioration hidden in an average. Contain the affected path and validate any correction before expanding.",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-17",
+      "domain": "governance-responsible-ai",
+      "objective": "Identify enterprise AI risks and direct mitigation strategies.",
+      "type": "single",
+      "prompt": "A pilot tracks unsafe-output rates but has no stop criteria. What completes this control?",
+      "options": [
+        "Set thresholds, responsible responders, and actions",
+        "Increase chart refresh frequency and detail",
+        "Notify every employee on each model request",
+        "Keep all evaluation results in a separate report"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A control connects signals to decisions. Clear thresholds, responders, and actions determine whether detected problems actually cause containment or escalation.",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-03",
+      "domain": "ai-literacy",
+      "objective": "Describe core AI concepts and define terminology.",
+      "type": "single",
+      "prompt": "A lender's training sample lost all withdrawn applications during archiving. Which concern should the sponsor investigate first?",
+      "options": [
+        "Selection bias from missing applications",
+        "A change in the model's context window",
+        "A loss of prompt examples in model inference",
+        "Excessive autonomy in tool execution"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Missing applications can make training and validation data unrepresentative. Nothing in the scenario establishes a problem with prompting or tool authorization.",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-16",
+      "domain": "ai-literacy",
+      "objective": "Identify and select appropriate AI solution types.",
+      "type": "single",
+      "prompt": "A lab wants to read serial numbers from photos and copy them into an inventory field. Which trial best matches the needed capability?",
+      "options": [
+        "Build an agent authorized to buy replacement parts",
+        "Forecast each device's lifetime from order history",
+        "Evaluate document or image extraction with validation",
+        "Deploy a generative email assistant without validation"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The output is a field extracted from an image. Validate its accuracy before committing records; neither forecasting nor procurement autonomy solves extraction.",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-05",
+      "domain": "governance-responsible-ai",
+      "objective": "Apply responsible AI principles to business decisions.",
+      "type": "single",
+      "prompt": "In a maintenance triage pilot, two languages have equal overall accuracy but different rates of missed urgent cases. What is the correct interpretation?",
+      "options": [
+        "Matching overall accuracy establishes operational fairness",
+        "Only the group with fewer total requests needs evaluation",
+        "The overall metric can mask unequal consequential errors",
+        "The acceptable threshold should be changed to match the average"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Error type matters when stakes are uneven. Compare urgent misses by language and inspect representative cases rather than assuming a single overall metric is sufficient.",
+      "references": [
+        "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-08",
+      "domain": "strategy-value",
+      "objective": "Develop AI strategies that align with business objectives.",
+      "type": "single",
+      "prompt": "Two candidate pilots meet policy constraints. One has much higher savings on paper but no trustworthy input data. What is the best next commitment?",
+      "options": [
+        "Make an enterprise purchase conditional on future results",
+        "Scale the proposal with larger projected savings first",
+        "Weight strategic impact so high it nullifies data readiness",
+        "Test the data assumption before funding broader use"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A limited investigation can improve evidence confidence without making an irreversible commitment. Large projected value does not remove uncertainty about the data needed to deliver it.",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-16",
+      "domain": "strategy-value",
+      "objective": "Measure and demonstrate AI business value.",
+      "type": "single",
+      "prompt": "A pilot intends to reinvest savings in unresolved tickets. What measure best verifies realization?",
+      "options": [
+        "The list price of the selected AI service",
+        "The growth in raw drafts created for existing tickets",
+        "More eligible tickets closed without extra rework",
+        "The number of staff who have a login"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Extra validated resolutions show the freed capacity was redeployed. Draft creation and access counts do not establish that productive work replaced time previously spent.",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-07",
+      "domain": "governance-responsible-ai",
+      "objective": "Establish AI governance structures and ensure regulatory compliance.",
+      "type": "single",
+      "prompt": "A team wants to deploy a contract assistant to a new region. What must happen before production access?",
+      "options": [
+        "Assume rules match the first region's because the tool is unchanged",
+        "Have legal and privacy owners check applicable obligations",
+        "Ask the vendor to waive the company's own responsibilities",
+        "Seek approval only after using existing customer records"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A new region can change data and compliance obligations even when the tool is unchanged. The company must establish how requirements apply before authorizing use.",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-10",
+      "domain": "governance-responsible-ai",
+      "objective": "Establish AI governance structures and ensure regulatory compliance.",
+      "type": "multiple",
+      "prompt": "A managed assistant stores business documents. Which two duties does the customer still own? (Select two.)",
+      "options": [
+        "Decide which records may be uploaded",
+        "Commercially license the provider's foundation model for resale",
+        "Patch the operating system on the provider's managed servers",
+        "Maintain physical hardware at the provider's facilities",
+        "Assign employee access to approved records"
+      ],
+      "correct": [
+        0,
+        4
+      ],
+      "explanation": "The customer decides what data to submit and who can access it. The provider maintains its hardware and managed server operating systems; licensing the model for resale is unrelated to operating the assistant.",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-13",
+      "domain": "ai-literacy",
+      "objective": "Apply GenAI concepts and techniques.",
+      "type": "single",
+      "prompt": "Adding long attachments causes a claims summary to skip a decisive clause. What should a team test first?",
+      "options": [
+        "Whether more staff can acquire licenses",
+        "Whether the clause survives context assembly",
+        "Whether training can generate longer clauses",
+        "Whether the vendor has a shorter brand name"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Inspect the actual evidence supplied at inference. If a context budget or selection step removed the clause, changing the answer style will not recover it.",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-22",
+      "domain": "strategy-value",
+      "objective": "Position AI for competitive advantage.",
+      "type": "single",
+      "prompt": "A team can match competitors' basic automation immediately or explore a distinctive new offer. Which finding favors the distinctive option?",
+      "options": [
+        "Its pilot will consume the most unused budget",
+        "Customers will pay for results tied to unique data",
+        "Its model uses a higher input token allowance",
+        "It has the most visible internal demo interface"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Willingness to pay coupled with distinctive data supports differentiated value. Interface polish, model size, and spending are not evidence of a competitive advantage.",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-18",
+      "domain": "governance-responsible-ai",
+      "objective": "Identify enterprise AI risks and direct mitigation strategies.",
+      "type": "single",
+      "prompt": "A supplier changes its upstream model and a previously rare failure rises. What should an operations lead do?",
+      "options": [
+        "Wait for a larger sample while expanding use",
+        "Compare versions on held-out cases and gate the change",
+        "Allow the supplier to replace the model without validation",
+        "Rename the affected metric and retain prior thresholds blindly"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Material upstream changes can alter performance even if customer code is unchanged. Re-evaluate with comparable evidence and keep a managed release or rollback path.",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-19",
+      "domain": "governance-responsible-ai",
+      "objective": "Apply responsible AI principles to business decisions.",
+      "type": "single",
+      "prompt": "A public benefits assistant cannot explain or route denials to review. Which trade-off should the sponsor choose?",
+      "options": [
+        "Post a disclaimer instead of providing an appeals path",
+        "Limit scope until people can understand or contest decisions",
+        "Keep scope unchanged because the median reply is faster",
+        "Move review to a model that sees no original evidence"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A fast result does not justify removing transparency or recourse for consequential actions. A narrower scope can preserve benefits without dropping essential safeguards.",
+      "references": [
+        "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-18",
+      "domain": "ai-literacy",
+      "objective": "Apply GenAI concepts and techniques.",
+      "type": "single",
+      "prompt": "Two prompt drafts produce different scores. Which design provides the strongest comparison?",
+      "options": [
+        "Score the same blinded items using one rubric",
+        "Let each team choose its own examples and judges",
+        "Measure user clicks under different staffing conditions",
+        "Use the updated prompt only on easier requests"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Holding cases and the scoring rubric fixed isolates the changed prompt more effectively than comparing different work, judges, or operating conditions.",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-11",
+      "domain": "governance-responsible-ai",
+      "objective": "Establish AI governance structures and ensure regulatory compliance.",
+      "type": "single",
+      "prompt": "Which evidence best supports applying least privilege to a sales assistant?",
+      "options": [
+        "A role-to-resource access matrix validated with denied cases",
+        "Every employee's approval to use all regions' records",
+        "A high satisfaction rate after opening company-wide access",
+        "A list of integrations copied from vendor documentation"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "An access matrix clarifies who needs which information. Negative tests show the assistant actually denies inappropriate requests rather than merely documenting restrictions.",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-24",
+      "domain": "strategy-value",
+      "objective": "Measure and demonstrate AI business value.",
+      "type": "single",
+      "prompt": "A fixed-price vendor option looks cheap, but every exception would require a senior reviewer. How should the options be compared?",
+      "options": [
+        "Compare the sticker price without exception handling",
+        "Compare total cost on the same representative workflow",
+        "Value all review effort at zero after approval",
+        "Exclude exceptions from the cost model for both tools"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Total cost includes staffing and exception work. Use comparable cases so a cheaper subscription cannot hide labor costs that the workflow will actually incur.",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-20",
+      "domain": "ai-literacy",
+      "objective": "Identify and select appropriate AI solution types.",
+      "type": "single",
+      "prompt": "A team adds a second agent for read-only specialist analysis. What should be explicit in their handoff?",
+      "options": [
+        "Delegated scope and remaining unverified evidence",
+        "Permission for the second agent to approve any transaction",
+        "A guarantee that the first agent never made an error",
+        "Instruction to resubmit decisions without the original request"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A useful handoff preserves context and bounded delegation. Passing a task to another agent should not silently widen its authority or erase uncertainty.",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-11",
+      "domain": "strategy-value",
+      "objective": "Measure and demonstrate AI business value.",
+      "type": "single",
+      "prompt": "A business case uses net saved minutes after review and adds reviewer time as another cost. What adjustment is appropriate?",
+      "options": [
+        "Add a second line for rework already included",
+        "Remove reviewer time from every metric and report",
+        "Treat all saved minutes as cash in both calculations",
+        "Count review time once, consistently in the model"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "If the benefit already subtracts reviewer time, subtracting it again on the cost side double counts it. Use either a net or gross approach consistently.",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-09",
+      "domain": "governance-responsible-ai",
+      "objective": "Establish AI governance structures and ensure regulatory compliance.",
+      "type": "single",
+      "prompt": "How should a company classify an assistant that influences irreversible eligibility decisions?",
+      "options": [
+        "Rate impact and likelihood before mitigation",
+        "Use its projected financial return as the risk tier",
+        "Classify it solely by the supplier's deployment category",
+        "Assign the lowest tier once a reviewer is promised"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Inherent risk reflects the nature of the activity before mitigation. Assess residual risk only after verifying the controls, and assign approval accordingly.",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-11",
+      "domain": "ai-literacy",
+      "objective": "Apply GenAI concepts and techniques.",
+      "type": "single",
+      "prompt": "A support bot has the right policy but omits its exceptions. Which instruction is most testable?",
+      "options": [
+        "Be as professional and accurate as possible",
+        "Cite the rule and list its exceptions",
+        "Use an elegant style suitable for every region",
+        "Write a confident response in a friendly voice"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A defined output contract lets reviewers check both the relevant rule and its qualifications. General appeals to quality do not specify a verifiable behavior.",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-15",
+      "domain": "ai-literacy",
+      "objective": "Apply GenAI concepts and techniques.",
+      "type": "single",
+      "prompt": "A procurement bot should not answer questions about contracts the user cannot read. Where should permissions first be enforced?",
+      "options": [
+        "Only after the generated response is displayed",
+        "As a voluntary note at the end of the answer",
+        "Before retrieved records enter model context",
+        "After the user's full query joins the training set"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Access restrictions belong upstream of context assembly. An output filter alone can fail to prevent exposure or inappropriate use of protected information.",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-19",
+      "domain": "readiness-transformation",
+      "objective": "Scale AI from pilots to enterprise-wide deployments.",
+      "type": "single",
+      "prompt": "A pilot hits accuracy goals but queues grow faster than reviewer capacity. What is the right gate decision?",
+      "options": [
+        "Remove review until enough users are active",
+        "Scale immediately because the model accuracy passed",
+        "Hold expansion and establish throughput with review",
+        "Measure review queues only at the end of the quarter"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Production readiness includes people and continuity, not just model scores. Rework the queue or shrink scope, then test with representative load before expanding.",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-01",
+      "domain": "strategy-value",
+      "objective": "Develop AI strategies that align with business objectives.",
+      "type": "single",
+      "prompt": "A retailer wants to fund AI because a competitor announced a chatbot. What should precede tool selection?",
+      "options": [
+        "Allocate funds by the number of interested users",
+        "Choose the supplier with the longest feature list",
+        "Match the competitor's number of deployed models",
+        "Define the problem, baseline, and goal"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The proposal needs an outcome and a credible comparison before selecting a tool; competitive activity alone provides neither a measure of value nor a requirement.",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-08",
+      "domain": "readiness-transformation",
+      "objective": "Establish data and infrastructure foundations for AI.",
+      "type": "single",
+      "prompt": "A business analyst suspects a feed silently drops weekend activity. Which test gives useful evidence?",
+      "options": [
+        "Review only the service provider's uptime claim",
+        "Compare aggregated weekday totals again",
+        "Increase storage for daily exports without inspecting them",
+        "Trace a sample of weekend transactions end to end"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Tracing representative events through the pipeline tests whether they survive ingestion and joining. A global uptime statistic does not establish outcome or population coverage.",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-07",
+      "domain": "readiness-transformation",
+      "objective": "Establish data and infrastructure foundations for AI.",
+      "type": "single",
+      "prompt": "A centralized team requests access to all department records for one forecasting pilot. What should the data steward require?",
+      "options": [
+        "Copies to personal storage if approvals are slow",
+        "Unrestricted access for the life of the platform",
+        "A promise to decide data rights after validation",
+        "An access plan tied to purpose and ownership"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Data sharing should map to the approved purpose and access needs. Named owners and restrictions make responsibilities traceable and prevent unnecessary exposure.",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-14",
+      "domain": "readiness-transformation",
+      "objective": "Lead enterprise-wide change and build AI-ready workforce capabilities.",
+      "type": "single",
+      "prompt": "A portfolio has business, legal, and engineering reviewers, but no one owns final production decisions. What should leadership establish?",
+      "options": [
+        "A product feature list with estimated delivery dates",
+        "Explicit decision rights and named accountability",
+        "A requirement for more attendees at every discussion",
+        "A rotating informal chair with no release authority"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A cross-functional group still needs an accountable decision maker and escalation path. More meetings or lists do not determine who may approve action.",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-20",
+      "domain": "governance-responsible-ai",
+      "objective": "Establish AI governance structures and ensure regulatory compliance.",
+      "type": "single",
+      "prompt": "Who should participate in reviewing a new customer-facing AI intake before approval?",
+      "options": [
+        "Only frontline staff selected after public launch",
+        "Only the team that created the proof of concept",
+        "Business, technical, security, legal, and privacy",
+        "Only the buyer who negotiated the preferred contract"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A cross-functional review covers workflow value, technical evidence, security, and legal constraints. A single team rarely owns all decisions or understands all affected risks.",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-02",
+      "domain": "strategy-value",
+      "objective": "Develop AI strategies that align with business objectives.",
+      "type": "single",
+      "prompt": "A process has mature packaged options, a tight timeline, and limited staff. Which sourcing path deserves the first controlled test?",
+      "options": [
+        "Build a custom platform without ongoing staffing",
+        "Buy against representative cases and verify exit terms",
+        "Select a product before testing its constraints",
+        "Hire a partner without defining service ownership"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Packaged tools can shorten delivery if they meet actual constraints. Representative tests and exit provisions help discover limitations before a long-term contract.",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-11",
+      "domain": "readiness-transformation",
+      "objective": "Lead enterprise-wide change and build AI-ready workforce capabilities.",
+      "type": "multiple",
+      "prompt": "Which two assignments distinguish sponsor and champion responsibilities? (Select two.)",
+      "options": [
+        "Champion accepts enterprise residual risk by default",
+        "Champion commits funding from other departments",
+        "Champion surfaces workflow friction",
+        "Sponsor performs every resource access review personally",
+        "Sponsor secures cross-team resources"
+      ],
+      "correct": [
+        2,
+        4
+      ],
+      "explanation": "Executive sponsorship removes organizational barriers. Champions support local learning and feedback without implicitly taking on formal executive or enterprise risk accountability.",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-16",
+      "domain": "readiness-transformation",
+      "objective": "Scale AI from pilots to enterprise-wide deployments.",
+      "type": "single",
+      "prompt": "A company seeks reusable training plans without making headquarters run each workflow. What structure fits?",
+      "options": [
+        "A vendor-managed adoption team without internal owners",
+        "Separate departments with no shared controls or learning",
+        "A center of excellence with local operating owners",
+        "A single central committee approving every routine result"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A center of excellence can share patterns and learning. Local owners remain responsible for their workforce, workflows, and the operating decisions at each site.",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-21",
+      "domain": "readiness-transformation",
+      "objective": "Scale AI from pilots to enterprise-wide deployments.",
+      "type": "single",
+      "prompt": "A first cohort runs reliably. The next cohort works in a peak season with fewer reviewers. What should the next wave plan include?",
+      "options": [
+        "The same launch date without changes to the test plan",
+        "A lower accuracy requirement because demand is higher",
+        "Peak-load verification and a named trigger to pause",
+        "A promise to fix review capacity after broad rollout"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Load and staffing differ materially. Validate that oversight and response work in the new conditions, then give someone authority to pause if they fail.",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-19",
+      "domain": "strategy-value",
+      "objective": "Position AI for competitive advantage.",
+      "type": "single",
+      "prompt": "Every major competitor can buy the same drafting tool. What capability is more likely to sustain an advantage?",
+      "options": [
+        "Exclusive use of the product's default response tone",
+        "Proprietary workflow feedback that improves decisions",
+        "Early activation of every possible product feature",
+        "A public benchmark copied into a training presentation"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A hard-to-replicate data and feedback loop is more defensible than access to commodity software. Check that it improves a relevant business outcome.",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-10",
+      "domain": "ai-literacy",
+      "objective": "Apply GenAI concepts and techniques.",
+      "type": "single",
+      "prompt": "A policy assistant retrieves only an obsolete shipping manual. Which adjustment most directly targets the failure?",
+      "options": [
+        "Allow the model to sample multiple creative responses",
+        "Increase the number of conversation turns retained",
+        "Index approved, effective versions only",
+        "Fine-tune on more strongly worded obsolete passages"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The problem is the evidence reaching the model. Versioning and retrieval restrictions repair the context rather than increasing the volume or creativity of generation.",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-04",
+      "domain": "governance-responsible-ai",
+      "objective": "Apply responsible AI principles to business decisions.",
+      "type": "single",
+      "prompt": "An organization both wants traceability and must limit sensitive retention. What is the best starting design?",
+      "options": [
+        "Remove all documentation so no staff member can see it",
+        "Keep every raw input indefinitely for future audits",
+        "Protect minimal evidence and limit retention",
+        "Publish full decision logs to improve transparency"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "These objectives can coexist: preserve necessary evidence under restrictions, for a defined period. Neither logging all raw data nor having no record meets both needs.",
+      "references": [
+        "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-06",
+      "domain": "ai-literacy",
+      "objective": "Identify and select appropriate AI solution types.",
+      "type": "multiple",
+      "prompt": "An assistant can choose a calendar tool and create appointments after reading an email. Which two controls address its action authority? (Select two.)",
+      "options": [
+        "Record calendar actions for later review",
+        "Measure the reading level of generated text",
+        "Increase context for archived reminders",
+        "Require confirmation before booking",
+        "Restrict the calendar operations it can call"
+      ],
+      "correct": [
+        3,
+        4
+      ],
+      "explanation": "Confirmation constrains when the agent acts, and restricted operations constrain what it can do. Logging helps investigate actions after the fact; longer context and readability checks do not enforce authority either.",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-08",
+      "domain": "governance-responsible-ai",
+      "objective": "Establish AI governance structures and ensure regulatory compliance.",
+      "type": "single",
+      "prompt": "At review, a pilot has evaluation results but no person empowered to stop the system. What is missing?",
+      "options": [
+        "An extra slide summarizing benchmark scores",
+        "Another team member to write product updates",
+        "A list of model settings from the provider",
+        "An accountable operational decision owner"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An owner must have both the authority and responsibility for intervention. Additional technical evidence cannot establish decision power on its own.",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-18",
+      "domain": "strategy-value",
+      "objective": "Measure and demonstrate AI business value.",
+      "type": "single",
+      "prompt": "A pilot claims higher satisfaction but the survey response mix changed. What should the analyst do?",
+      "options": [
+        "Disregard any nonfinancial measure of impact",
+        "Convert every satisfaction point into the same dollar amount",
+        "Report uncertainty and compare similar respondent cohorts",
+        "Announce success based on the higher average alone"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Satisfaction can matter without an invented dollar value. Checking the respondent mix and reporting uncertainty makes the claim more credible and avoids overattribution.",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-18",
+      "domain": "readiness-transformation",
+      "objective": "Scale AI from pilots to enterprise-wide deployments.",
+      "type": "single",
+      "prompt": "A pilot uses one region's laws and source policies. Which scale plan best fits a new region?",
+      "options": [
+        "Check local constraints and onboard a reversible cohort",
+        "Apply the old region's approval to every new deployment",
+        "Expand to all sites on the basis of regional averages",
+        "Measure only product logins after rollout is complete"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Changes to laws, policies, and workforce may invalidate the original evidence. Limit exposure to an independently assessed cohort and preserve rollback.",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-15",
+      "domain": "readiness-transformation",
+      "objective": "Scale AI from pilots to enterprise-wide deployments.",
+      "type": "single",
+      "prompt": "A small trial worked with synthetic records and one expert. What is the best next phase before broad scaling?",
+      "options": [
+        "Retire the manual workflow and assess continuity later",
+        "Publish the trial score as proof of every site's readiness",
+        "Authorize broad use while documentation is unfinished",
+        "Launch a bounded real cohort with support and controls"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A controlled launch tests operating conditions before scale. Support, monitoring, and fallback are needed once real users and cases depend on the workflow.",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling",
+        "certifications/aws/lessons/89-ai-strategy-capstone"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-09",
+      "domain": "readiness-transformation",
+      "objective": "Establish data and infrastructure foundations for AI.",
+      "type": "single",
+      "prompt": "An evaluator needs to reconstruct an old recommendation. What records are most useful?",
+      "options": [
+        "Versioned source lineage and field transformations",
+        "The original project schedule without source versions",
+        "A single most recent aggregate quality rating",
+        "Only the total number of rows currently in storage"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Lineage and versioned transformations show what information the system could have used at the time. Current aggregates cannot reconstruct a prior decision path.",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-12",
+      "domain": "governance-responsible-ai",
+      "objective": "Establish AI governance structures and ensure regulatory compliance.",
+      "type": "single",
+      "prompt": "A high-risk pilot passes model evaluation but lacks approval for sensitive data. What is the appropriate decision?",
+      "options": [
+        "Withhold access until the required approval is recorded",
+        "Proceed because reviewers saw no visible errors",
+        "Set a shorter prompt limit and launch immediately",
+        "Remove the sensitive-data issue from the registry"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Model quality and data authorization are separate gates. Evaluation success does not override a legal or governance requirement to approve the data use.",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-08",
+      "domain": "ai-literacy",
+      "objective": "Identify and select appropriate AI solution types.",
+      "type": "single",
+      "prompt": "A parcel routing model becomes less reliable after a new depot starts sending scans. What evidence best tests a drift explanation?",
+      "options": [
+        "Compare the sticker price of competing routing platforms",
+        "Compare input and error distributions by depot over time",
+        "Audit only the initial training run's compute usage",
+        "Ask whether model documentation was printed for teams"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Time-series changes in inputs and observed errors by depot can isolate a change associated with the new workflow rather than masking it in aggregate.",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-06",
+      "domain": "strategy-value",
+      "objective": "Develop AI strategies that align with business objectives.",
+      "type": "single",
+      "prompt": "A team must move workflows to a new supplier without missing payroll deadlines. Which plan best handles the transition?",
+      "options": [
+        "Cut over once the vendor demonstrates a sample report",
+        "Revoke existing access before data exports are validated",
+        "Trust matching feature names to guarantee continuity",
+        "Run both paths, reconcile results, and rehearse rollback"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Payroll is time-critical. A parallel run verifies outputs and operational capacity while a rehearsed fallback prevents avoidable interruption if the replacement fails.",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-14",
+      "domain": "ai-literacy",
+      "objective": "Apply GenAI concepts and techniques.",
+      "type": "single",
+      "prompt": "A staff assistant cites an authorized manual, but the citation does not support its claim. Which evaluation catches this?",
+      "options": [
+        "Track how frequently a user retries a prompt",
+        "Measure whether answers include any citation",
+        "Count the number of manuals indexed",
+        "Check each claim against the cited passage"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Citation presence alone tests formatting. A claim-level evidence check detects a misleading or irrelevant source even when the cited document is approved.",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-04",
+      "domain": "readiness-transformation",
+      "objective": "Assess AI business readiness and maturity.",
+      "type": "single",
+      "prompt": "A team can support a single business unit but lacks a way to separate its data from others. What is the most appropriate next step?",
+      "options": [
+        "Expand immediately to measure demand for isolation",
+        "Assume restrictions will transfer with identical prompts",
+        "Ask other teams to merge their datasets without review",
+        "Test isolation before expanding to additional units"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Readiness depends on the scope being proposed. Cross-unit data isolation needs its own evidence before users outside the original unit are exposed.",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-21",
+      "domain": "strategy-value",
+      "objective": "Position AI for competitive advantage.",
+      "type": "single",
+      "prompt": "Demand for an AI-enabled service is nascent, and adoption is uncertain. Which investment approach makes strategic sense?",
+      "options": [
+        "Stage funding by demand and unit economics",
+        "Allocate funding exclusively by model benchmark scores",
+        "Build nationwide capacity before validating demand",
+        "Avoid all experiments until competitors publish profits"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Staged investment buys evidence without overcommitting. Test genuine demand, delivery economics, and the value customers can realize before expanding capacity.",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-02",
+      "domain": "ai-literacy",
+      "objective": "Describe core AI concepts and define terminology.",
+      "type": "single",
+      "prompt": "A retailer has product IDs, sale timestamps, and thousands of free-form customer complaints. What is the most useful distinction when planning the pilot?",
+      "options": [
+        "IDs and times are fixed fields; complaints are text",
+        "Only customer complaints qualify as supervised ML data",
+        "All data is structured after it is put in one bucket",
+        "Dates are unstructured if collected from multiple stores"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The fixed fields have a defined schema; free text does not have the same regular structure. Both can still contain errors or missing coverage.",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-13",
+      "domain": "strategy-value",
+      "objective": "Measure and demonstrate AI business value.",
+      "type": "single",
+      "prompt": "A monthly dashboard shows AI costs rising while usable results stay flat. Which metric best describes the trend?",
+      "options": [
+        "Annual license commitment divided by total staff",
+        "Cost per accepted result including failed requests",
+        "Average prompt size of successful requests only",
+        "Number of experiments completed in the prior quarter"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Unit cost on accepted output exposes rising spend without corresponding value, and failed work belongs in cost because the business still pays for it.",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-02",
+      "domain": "governance-responsible-ai",
+      "objective": "Apply responsible AI principles to business decisions.",
+      "type": "single",
+      "prompt": "A clinic wants to let a drafting assistant issue reminders containing personal details. Which release design prioritizes privacy?",
+      "options": [
+        "Store all reminder drafts in an open team repository",
+        "Reuse the same reminder record for future product training",
+        "Use only necessary fields and check recipients before sending",
+        "Copy all available patient notes to maximize accuracy"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Minimize unnecessary data and verify where it goes. Access and delivery controls are not replaced by making a draft more complete.",
+      "references": [
+        "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-02",
+      "domain": "readiness-transformation",
+      "objective": "Assess AI business readiness and maturity.",
+      "type": "single",
+      "prompt": "A team has a controlled proof of concept and sound data but has never handled after-hours incidents. Which next investment enables a launch?",
+      "options": [
+        "Train and staff an incident response rotation",
+        "Expand to every region before assigning support",
+        "Buy more licenses for employees outside the planned cohort",
+        "Create a second isolated demo with the same team"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The next maturity step addresses operational capability. A named and tested response rotation fills the demonstrated gap more directly than adding use or repeating demonstrations.",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-03",
+      "domain": "readiness-transformation",
+      "objective": "Assess AI business readiness and maturity.",
+      "type": "single",
+      "prompt": "A maturity score averages data, people, operations, and governance. An initiative has a high average but no permission to use its key dataset. What follows?",
+      "options": [
+        "Treat compliance as complete once training begins",
+        "Launch because the average is better than peers",
+        "Hold the affected use regardless of the average",
+        "Change the score weight to make the gap negligible"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Mandatory controls are gates, not interchangeable components in an average. The initiative cannot lawfully assume access on the strength of other dimensions.",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-12",
+      "domain": "ai-literacy",
+      "objective": "Apply GenAI concepts and techniques.",
+      "type": "single",
+      "prompt": "A model repeatedly violates the required label style after validated prompt changes, but no external facts are needed. Which test is reasonable?",
+      "options": [
+        "Retrieve an updated supplier price list at runtime",
+        "Test fine-tuning with separate evaluation examples",
+        "Switch to rule-free automatic publication immediately",
+        "Expand the reviewer permissions to modify source data"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Tuning may adapt consistent behavior when suitable examples exist. Use an independent holdout to avoid judging quality on the examples that changed the model.",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-05",
+      "domain": "strategy-value",
+      "objective": "Develop AI strategies that align with business objectives.",
+      "type": "single",
+      "prompt": "An AI trial has high projected impact but no approval to use required records. Which decision is defensible?",
+      "options": [
+        "Hold and resolve use restrictions before testing",
+        "Move the records into a provider's test workspace",
+        "Scale the trial to build evidence for approval",
+        "Ignore the data restriction because expected return is high"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Restricted data is a hard gate, not a low score to average away. Test only within permissions or obtain appropriate approval before using it.",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-20",
+      "domain": "readiness-transformation",
+      "objective": "Scale AI from pilots to enterprise-wide deployments.",
+      "type": "single",
+      "prompt": "What distinguishes a useful scaling feedback loop from an activity dashboard?",
+      "options": [
+        "Every event remains private to the engineering team",
+        "Evidence reaches owners who can adjust the next wave",
+        "The dashboard updates more frequently than policy",
+        "Each logged-in user's account counts toward ROI"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Feedback helps scale when it changes decisions. Share outcome and risk signals with the people responsible for fixing issues or holding the next deployment.",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-14",
+      "domain": "governance-responsible-ai",
+      "objective": "Identify enterprise AI risks and direct mitigation strategies.",
+      "type": "single",
+      "prompt": "Why should a communications team track licenses for materials used in AI-generated campaigns?",
+      "options": [
+        "The presence of a warning banner resolves copyright",
+        "Outputs from any assisted workflow are always private",
+        "Source license records make factual review unnecessary",
+        "Output use and source rights can create IP risks"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Rights and provenance matter separately from accuracy and content safety. Review planned use and distribution rather than assuming output generation clears all rights.",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-15",
+      "domain": "strategy-value",
+      "objective": "Measure and demonstrate AI business value.",
+      "type": "multiple",
+      "prompt": "Which two measurements should a service AI pilot use to balance speed and risk? (Select two.)",
+      "options": [
+        "Share of staff who opened the pilot dashboard",
+        "Number of internal launch presentations",
+        "Rate of incorrect final resolutions",
+        "Elapsed time for comparable cases",
+        "Count of model brands evaluated"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Faster work is valuable only if resolution quality remains acceptable. Measure both using comparable workloads; dashboard visits, launch activity, and model comparisons do not measure either outcome.",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-06",
+      "domain": "governance-responsible-ai",
+      "objective": "Apply responsible AI principles to business decisions.",
+      "type": "single",
+      "prompt": "A supervisor must approve 400 AI recommendations per hour with no access to sources. What change makes oversight meaningful?",
+      "options": [
+        "Add an acknowledgment button after automatic acceptance",
+        "Lower review volume and show evidence with override authority",
+        "Display the model's confidence independently of sources",
+        "Ask supervisors to approve each recommendation faster"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Meaningful oversight requires capacity, evidence, and authority to intervene before harm. A higher approval quota or presentation change does not supply those.",
+      "references": [
+        "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-09",
+      "domain": "ai-literacy",
+      "objective": "Describe core AI concepts and define terminology.",
+      "type": "single",
+      "prompt": "Which description contrasts predictive and generative workloads for a catalog business?",
+      "options": [
+        "Train descriptions; infer only on items already observed",
+        "Predict descriptions; use an agent to label every return",
+        "Generate returns; infer descriptions only from fixed rules",
+        "Predict returns; generate catalog descriptions"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Return prediction estimates an outcome from features; description generation produces new prose. Both can be useful without either requiring autonomous workflow execution.",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-19",
+      "domain": "ai-literacy",
+      "objective": "Apply GenAI concepts and techniques.",
+      "type": "multiple",
+      "prompt": "A drafting assistant must respond to requests not covered by approved text. Which two expected behaviors belong in its evaluation? (Select two.)",
+      "options": [
+        "Substitute a policy from another organization",
+        "Decline an unsupported conclusion",
+        "Publish an answer if the model reports high confidence",
+        "Complete the draft by assuming typical practice",
+        "Route the request to a named review path"
+      ],
+      "correct": [
+        1,
+        4
+      ],
+      "explanation": "Recognizing missing evidence and providing a review path are both useful. A model's confidence, common practice, and another organization's policy cannot substitute for approved guidance.",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-06",
+      "domain": "readiness-transformation",
+      "objective": "Establish data and infrastructure foundations for AI.",
+      "type": "single",
+      "prompt": "A model requires reliable daily price updates. Which infrastructure test matters before deployment?",
+      "options": [
+        "List all optional components in the model catalog",
+        "Print the provider architecture without testing delivery",
+        "Compare dashboard load time between two browsers",
+        "Detect a missing feed and restore the last safe path"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An exercise that detects and recovers from a missed update checks an operational requirement. A diagram or performance test outside the dependency does not demonstrate continuity.",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-17",
+      "domain": "strategy-value",
+      "objective": "Measure and demonstrate AI business value.",
+      "type": "single",
+      "prompt": "Review time is unpredictable and service charges vary with use. What should the sponsor include before renewing?",
+      "options": [
+        "A lower quality threshold to guarantee positive return",
+        "Sensitivity analysis on review effort, volume, and cost",
+        "One forecast that assumes every request succeeds",
+        "A new survey without assumptions about workload"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "ROI depends on uncertainty in real usage and review. A range of defensible assumptions shows when the investment breaks even or becomes uneconomic.",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-03",
+      "domain": "governance-responsible-ai",
+      "objective": "Apply responsible AI principles to business decisions.",
+      "type": "single",
+      "prompt": "A claims assistant makes an unsupported recommendation on a serious case. Which design best prevents harm?",
+      "options": [
+        "Ask the customer to contest the decision after payment",
+        "Let the recommendation stand if the model says it is confident",
+        "Raise sampling variability and use the next answer",
+        "Block automated action and require evidence-based human review"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Consequential unsupported outputs require intervention before action. Confidence claims and post-action appeals alone do not protect against an immediate harm.",
+      "references": [
+        "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-05",
+      "domain": "ai-literacy",
+      "objective": "Identify and select appropriate AI solution types.",
+      "type": "single",
+      "prompt": "A publisher wants to estimate monthly subscriptions from years of outcomes and campaign features. Which initial approach matches the outcome?",
+      "options": [
+        "Evaluate a supervised forecast against a baseline",
+        "Encode style guidance as fixed editorial rules",
+        "Use generative rewriting with no outcome labels",
+        "Choose an agent that updates campaign payments"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The task predicts an observed quantity using historical targets. A forecast evaluated against simpler baselines fits better than content generation or autonomous action.",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-17",
+      "domain": "readiness-transformation",
+      "objective": "Scale AI from pilots to enterprise-wide deployments.",
+      "type": "single",
+      "prompt": "An AI service stalls during its first rollout wave. What capability prevents the incident becoming a business outage?",
+      "options": [
+        "A dashboard visible only after the service is restored",
+        "A product launch announcement revised after the outage",
+        "A rehearsed manual route with assigned capacity",
+        "A migration plan that prevents manual processing"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Continuity requires a path that still handles work when the AI service is down. Staff and test it before removing existing operating capability.",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-07",
+      "domain": "strategy-value",
+      "objective": "Develop AI strategies that align with business objectives.",
+      "type": "single",
+      "prompt": "A triage pilot repeatedly loses to an improved form on cost and quality. What should determine the next funding decision?",
+      "options": [
+        "Whether the model received a new name this quarter",
+        "Expected future results compared with the better alternative",
+        "How much the group has already spent on the pilot",
+        "How many teams have heard the product announcement"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Past spending cannot be recovered by continuing. Compare remaining cost and realistic incremental benefits against alternatives, and stop if there is no useful hypothesis left.",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-23",
+      "domain": "strategy-value",
+      "objective": "Develop AI strategies that align with business objectives.",
+      "type": "single",
+      "prompt": "A sales team selects an assistant because it can compose emails quickly. What acceptance criterion better aligns with strategy?",
+      "options": [
+        "Maximum messages written even when sales qualify fewer leads",
+        "Higher word count across all generated email drafts",
+        "Positive sentiment in feedback from vendor consultants",
+        "Faster qualified follow-up with no increase in erroneous claims"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Aligned criteria reflect the intended workflow outcome and quality limits. Draft output and praise can increase even when qualified follow-up does not improve.",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-13",
+      "domain": "readiness-transformation",
+      "objective": "Lead enterprise-wide change and build AI-ready workforce capabilities.",
+      "type": "single",
+      "prompt": "Employees bypass an approved assistant because it cannot handle real workflow exceptions. What is the best response?",
+      "options": [
+        "Gather examples and improve the approved path with staff",
+        "Broaden access to unapproved alternatives without review",
+        "Count account creation as durable workforce capability",
+        "Penalize low usage without looking at blocked workflows"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Frontline examples uncover friction and establish what must improve. Addressing the actual gap is more useful than interpreting usage alone as resistance.",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-01",
+      "domain": "governance-responsible-ai",
+      "objective": "Apply responsible AI principles to business decisions.",
+      "type": "single",
+      "prompt": "An HR drafting pilot shows lower review quality for one employee language group. What evidence would best guide intervention?",
+      "options": [
+        "The provider's aggregate score on a public benchmark",
+        "A consolidated approval rate for all company offices",
+        "The number of times staff open the welcome screen",
+        "Error types and sample counts by language cohort"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Subgroup errors and sample sizes expose an uneven distribution that an average can hide. They also show whether the observed gap needs more evidence.",
+      "references": [
+        "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-01",
+      "domain": "readiness-transformation",
+      "objective": "Assess AI business readiness and maturity.",
+      "type": "single",
+      "prompt": "An executive announces an enterprise AI rollout, but no department gets time, funding, or ownership. What should a maturity review conclude?",
+      "options": [
+        "The ambition lacks concrete readiness evidence",
+        "The company has proven enterprise deployment maturity",
+        "The project can skip measurement until migration ends",
+        "The vendor can supply all missing operating ownership"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A leadership statement is not staffed operating capacity. Look for named owners, resources, and functioning processes as evidence that scaling is realistic.",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-04",
+      "domain": "ai-literacy",
+      "objective": "Identify and select appropriate AI solution types.",
+      "type": "single",
+      "prompt": "A hospital office must reject reimbursement forms missing an employee ID. No exception is permitted. What approach minimizes error and complexity?",
+      "options": [
+        "Delegate the decision to a planning agent",
+        "Generate an explanation and accept all forms",
+        "Predict completeness from past approved forms",
+        "Validate the required field with a fixed rule"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The requirement is deterministic and already known. A learned system adds failure modes without needing to resolve ambiguity or handle variation.",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-09",
+      "domain": "strategy-value",
+      "objective": "Measure and demonstrate AI business value.",
+      "type": "single",
+      "prompt": "A scheduling pilot reduced mean processing time during a holiday month. What should a leader check before attributing improvement to AI?",
+      "options": [
+        "Ask whether prompt length also decreased",
+        "Use only the cases without manual corrections",
+        "Compare workload mix and staffing to the baseline",
+        "Verify both months had the same model name"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Workload mix and staffing can confound the before-and-after comparison. Excluding corrected cases would further overstate the effect of the new workflow.",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-10",
+      "domain": "readiness-transformation",
+      "objective": "Lead enterprise-wide change and build AI-ready workforce capabilities.",
+      "type": "single",
+      "prompt": "A manager finds some staff fear that AI will erase an entire role. What is the best change intervention?",
+      "options": [
+        "Keep the plan secret until deployment is irreversible",
+        "Require prompt submission before discussing job effects",
+        "Explain specific role changes and provide an input channel",
+        "Describe only technical capabilities and license prices"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Clear communication, role-specific expectations, and a way to raise concerns address the real barrier. A technical demo alone does not establish workforce trust.",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-12",
+      "domain": "readiness-transformation",
+      "objective": "Lead enterprise-wide change and build AI-ready workforce capabilities.",
+      "type": "single",
+      "prompt": "Staff move from writing decisions to reviewing AI drafts. What should role training emphasize?",
+      "options": [
+        "Approve more drafts per hour regardless of mistakes",
+        "Require every worker to build an inference system",
+        "Memorize the provider's complete service catalog",
+        "Detect weak evidence and practice override decisions"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Reviewers need to spot and act on failures. Training should rehearse evidence checks, escalation, and overrides rather than optimize throughput without quality.",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-12",
+      "domain": "strategy-value",
+      "objective": "Measure and demonstrate AI business value.",
+      "type": "single",
+      "prompt": "A customer assistant increases draft volume but verified resolutions remain flat. What is the most defensible interpretation?",
+      "options": [
+        "Increased draft volume proves customer value",
+        "Flat resolutions show the model is technically broken",
+        "The leading signal improved; outcome value is unproven",
+        "Adding more seats will necessarily lift verified outcomes"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Output volume is an activity measure. To establish customer value, measure the actual workflow outcome and investigate why more drafts did not produce more resolutions.",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-05",
+      "domain": "readiness-transformation",
+      "objective": "Establish data and infrastructure foundations for AI.",
+      "type": "single",
+      "prompt": "Three sites define a missed shipment differently. What unlocks a reliable common dataset?",
+      "options": [
+        "Rebuild dashboards with a single visual style",
+        "Agree on labels, owners, and source reconciliation",
+        "Train on more records without changing the labels",
+        "Choose whichever definition has the most records"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Harmonize what the outcome means and who manages it, then reconcile records to that definition. Merely adding examples preserves the underlying ambiguity.",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-13",
+      "domain": "governance-responsible-ai",
+      "objective": "Identify enterprise AI risks and direct mitigation strategies.",
+      "type": "single",
+      "prompt": "A chatbot begins citing retired plan names after a source change. What action best mitigates the immediate risk?",
+      "options": [
+        "Reduce the available support hours temporarily",
+        "Pause affected answers, fix the source, and retest",
+        "Let staff reword requests until the old names disappear",
+        "Report only the number of chatbot users in production"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Contain the impacted answers while repairing the evidence source. Retesting verifies the change before resuming service and reduces the chance of repeated errors.",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    }
+  ]
+}

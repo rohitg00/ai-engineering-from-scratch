@@ -1,0 +1,78 @@
+{
+  "lesson": "70-agent-deployment-and-state",
+  "title": "Deploy an Agent with Boundaries Around State and Tools",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which component is responsible for hosting a deployed AgentCore agent?",
+      "options": [
+        "AWS Glue Data Quality",
+        "Amazon S3 Glacier",
+        "SageMaker Model Registry",
+        "Bedrock AgentCore Runtime"
+      ],
+      "correct": 3,
+      "explanation": "Runtime is a hosting component for supported agents and tools. It does not automatically supply business authorization or replace durable operation state."
+    },
+    {
+      "stage": "check",
+      "question": "What should determine whether an earlier tool write committed?",
+      "options": [
+        "The authoritative operation receipt",
+        "A successful response from another session",
+        "The size of the retrieved prompt context",
+        "The model's summary"
+      ],
+      "correct": 0,
+      "explanation": "A durable transaction or receipt is evidence of the write. Model summaries can be incomplete or stale and should not authorize repeating an operation."
+    },
+    {
+      "stage": "check",
+      "question": "How should a multi-tenant agent isolate conversation state?",
+      "options": [
+        "Label secrets in prompts",
+        "Scope state by actor and tenant",
+        "Reuse every session ID for all callers",
+        "Append all records to one public history"
+      ],
+      "correct": 1,
+      "explanation": "Isolation requires enforced scope at the storage and application boundaries. Text instructions alone do not stop records from leaking between actors."
+    },
+    {
+      "stage": "check",
+      "question": "What control helps make retrying a supported write safe?",
+      "options": [
+        "A longer model response each time",
+        "Broaden tool credentials",
+        "Reuse the operation key",
+        "A new random key on every retry"
+      ],
+      "correct": 2,
+      "explanation": "With server-side enforcement, a stable key can associate duplicates with one operation. A fresh key makes duplicates appear as independent requests."
+    },
+    {
+      "stage": "post",
+      "question": "How long is the longest wait that meets the lab limit?",
+      "options": [
+        "15 seconds",
+        "5 seconds",
+        "9 seconds",
+        "8 seconds"
+      ],
+      "correct": 3,
+      "explanation": "Subtract seven seconds of initial detection from the fifteen-second end-to-end limit. This is a lab timing model, not a hosted service configuration."
+    },
+    {
+      "stage": "post",
+      "question": "What must still happen before executing a tool suggested by an agent?",
+      "options": [
+        "Validate arguments and authorize the action",
+        "Let retained conversation state grant permission",
+        "Trust the tool name emitted by the model",
+        "Execute using broad shared admin access"
+      ],
+      "correct": 0,
+      "explanation": "Tool arguments and the proposed action are untrusted inputs. Validate them and authorize the operation against current policy and the acting identity."
+    }
+  ]
+}

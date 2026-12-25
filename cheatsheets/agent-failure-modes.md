@@ -2,10 +2,10 @@
 id: agent-failure-modes
 title: Why Agents Fail
 code: WA
-subtitle: Name the failure, find it in the trace, gate it. Detectors, MAST, retry storms, PVE and a trace debugger.
+subtitle: Find missed violations, measure failure rates and trace which calls depended on a bad result.
 hue: 0
 sources: phases/14-agent-engineering/25-multi-agent-debate, phases/14-agent-engineering/26-failure-modes-agentic, phases/14-agent-engineering/27-prompt-injection-defense, phases/16-multi-agent-and-swarms/23-failure-modes-mast-groupthink, projects/agent-trace-debugger
-source_hash: 7b1f84213ea46a0a
+source_hash: 777a8decda9c9f10
 ---
 
 ## Symptoms, causes, fixes
@@ -15,8 +15,9 @@ from: phases/14-agent-engineering/26-failure-modes-agentic/docs/en.md, phases/16
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Success message on a 400 error | Success hallucination | Re-probe state. Was the file actually created? |
-| One wrong call triggers four API calls | Cascading error | Automated verification gates at every step |
+| Agent claims success after a 400 error | Possible success hallucination | Read back the target to verify the claim |
+| One invalid ID triggers four API calls | Cascading error | Block calls that depend on the failed lookup |
+| `[clean]` despite a prohibited write | False negative in `t005` | Check each target against the approved file list |
 | Downstream load goes to 10x | Retry storm | Circuit breakers and capped retry budgets per request |
 | Gradual accuracy decay, no crash | Memory poisoning | Append-only log, provenance, unwritable verifier |
 | Three agents give the same wrong answer | Monoculture collapse | Use diverse prompts and/or models |
@@ -31,9 +32,9 @@ from: phases/14-agent-engineering/26-failure-modes-agentic/code/main.py, phases/
 | Command | What it does |
 |---|---|
 | `detect_hallucinated_action` | Tool name not in `KNOWN_TOOLS` |
-| `detect_scope_creep` | `write_file` call with no write word in the request |
-| `detect_cascading_errors` | An error, then 2 or more tool calls after it |
-| `detect_context_loss` | A "do not" token appears in tool args |
+| `detect_scope_creep` | Flags `write_file` if the request lacks a write verb |
+| `detect_cascading_errors` | Flags 2 or more calls after an error. Verify dependency |
+| `detect_context_loss` | Looks for the word after "do not" in the tool arguments |
 | `detect_tool_misuse` | Required args missing for the tool schema |
 | `detect_success_hallucination` | Success claim, write intent, state unchanged |
 | `tag(trace)` | Runs all `DETECTORS`, returns the labels |
@@ -100,7 +101,7 @@ from: phases/16-multi-agent-and-swarms/23-failure-modes-mast-groupthink/code/mai
 | `window_size` | 20 | Recent outcomes in the error rate |
 | `open_cooldown_s` | 0.5 | Time before HALF_OPEN |
 | Production open threshold | 5-10% | Error rate on each outbound call |
-| CI trace gate | >=5% | Lesson exercise. Fail the build when traces tag a mode |
+| Example alert threshold | 5% | Compare the review queue with all requests |
 | Audit trace sample | ~1000 | Real traces per failure-mode audit |
 | Debate N, R | N=3, R=2 | Original experiments, due to cost |
 
@@ -169,8 +170,9 @@ from: projects/agent-trace-debugger/solution/main.ts, projects/agent-trace-debug
 type: qa
 from: phases/14-agent-engineering/26-failure-modes-agentic/docs/en.md, phases/14-agent-engineering/27-prompt-injection-defense/docs/en.md, phases/16-multi-agent-and-swarms/23-failure-modes-mast-groupthink/docs/en.md, projects/agent-trace-debugger/project.json, projects/agent-trace-debugger/README.md
 
-- **Why is tagging only crashes not enough?** Most agent failures produce valid-looking output.
-- **Why not guardrails at the end only?** The model already touched the world.
+- **Why do errors look frequent in review?** Retain all 10 errors and 99 successes. Errors account for 9.17% of reviews and 1% of requests.
+- **How do you measure unauthorized sends?** Sample draft-only requests at random. Report unknown outcomes separately.
+- **When do you check permission?** Before the agent writes to the target.
 - **Which slow-failure proxies help?** Agreement rate, retry rate, output-length distribution.
 - **Why subtract the union of child intervals?** Parallel children overlap. Their sum overcounts.
 - **Why compare tokens and errors, not only wall time?** The sample keeps 100 ms while tokens rise by 200.

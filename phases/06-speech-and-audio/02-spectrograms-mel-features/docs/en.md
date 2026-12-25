@@ -1,6 +1,6 @@
 # Spectrograms, Mel Scale & Audio Features
 
-> Neural nets do not consume raw waveforms well. They consume spectrograms. They consume mel spectrograms even better. Every ASR, TTS, and audio classifier in 2026 lives or dies by this single preprocessing choice.
+> A mel spectrogram is a picture of sound: time on one axis, frequency on the other, with the frequency bins spaced on the mel scale to match how people hear pitch. Log-mel spectrograms are the most common fixed frontend for speech and audio models, though some models learn from the raw waveform instead, so the frontend has to match the model you feed. In this lesson you build the STFT, the mel filterbank, log-mel features, and MFCCs from scratch.
 
 **Type:** Build
 **Languages:** Python, TypeScript

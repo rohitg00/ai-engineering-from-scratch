@@ -6,21 +6,21 @@
       "stage": "pre",
       "question": "Why does ZeRO shard optimiser state first instead of parameters?",
       "options": [
-        "Optimiser state is the largest memory term and is only touched during the step, not forward or backward",
-        "DeepSpeed mandates it",
-        "Optimiser is more important",
-        "Parameters are easier"
+        "Optimiser state matters more to model quality than parameters",
+        "DeepSpeed mandates it because its engine cannot split parameters until after one step",
+        "Optimiser state is the largest memory term and is touched only during the step",
+        "Parameters are easier to shard"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "For Adam in mixed precision the fp32 master plus two moments is 12P bytes per rank vs 4P for fp16 params + grads. Sharding the biggest term first wins the most memory per unit complexity."
     },
     {
       "stage": "pre",
       "question": "What is the per-step wire pattern of ZeRO stage 1?",
       "options": [
-        "Nothing",
-        "One broadcast",
-        "One allreduce",
+        "Nothing extra; every rank updates its own full copy with no communication",
+        "One broadcast of gradients from rank 0 plus one gather of the updated parameters",
+        "One allreduce on gradients plus one broadcast of the updated parameters",
         "One reduce_scatter on gradients plus one allgather on updated parameters"
       ],
       "correct": 3,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why is the per-step bandwidth the same as DDP?",
       "options": [
-        "It is not the same",
-        "Magic",
-        "ZeRO uses compression",
-        "Allreduce equals reduce_scatter plus allgather in bandwidth; ZeRO splits that into two halves on different data"
+        "Coincidence of the NCCL ring schedule, which happens to send the same byte count here",
+        "It is not the same, because ZeRO moves twice the bytes of DDP while sharding every tensor",
+        "ZeRO uses compression to shrink every message back to the size that DDP would send",
+        "Allreduce equals reduce_scatter plus allgather in bandwidth; ZeRO splits it into two halves"
       ],
       "correct": 3,
       "explanation": "Ring allreduce is implemented as reduce_scatter then allgather. ZeRO does the same two operations but the allgather rotates the updated parameters, not the summed gradient."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What does ZeRO-2 add over ZeRO-1?",
       "options": [
-        "Removes the optimiser",
-        "Also drops the non-shard gradients after reduce_scatter, freeing per-rank gradient memory; bandwidth stays the same",
-        "Nothing",
-        "Switches backend to NCCL"
+        "Removes the optimiser state from each rank and recomputes it from the gradients at every step",
+        "Also drops non-shard gradients after reduce_scatter, freeing gradient memory; bandwidth stays the same",
+        "Nothing extra; the stage number names the order in which shards are written to disk",
+        "Switches backend to NCCL, which ZeRO-1 cannot use because it lacks reduce_scatter"
       ],
       "correct": 1,
       "explanation": "ZeRO-2 zeroes the non-shard gradient portion after reduce_scatter; same bandwidth as ZeRO-1 but lower gradient memory."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why does ZeRO require the optimiser state checkpoint to record which rank owns which shard?",
       "options": [
-        "It does not",
-        "Cosmetic",
-        "Compression",
-        "Without per-rank ownership the saved state is unreadable at restart; resuming on the same world size needs to put the right shard back on the right rank"
+        "It does not, because every rank saves a full copy of the optimiser state and ownership is implied",
+        "Cosmetic; the ownership field is printed in the training log and ignored when the state is loaded",
+        "Compression, since the ownership map lets each shard be delta-encoded against its neighbouring rank",
+        "Without ownership the saved state is unreadable at restart; each shard must go back to the right rank"
       ],
       "correct": 3,
       "explanation": "Lesson 80 builds the sharded checkpoint manifest precisely so a ZeRO run can resume on the same topology."

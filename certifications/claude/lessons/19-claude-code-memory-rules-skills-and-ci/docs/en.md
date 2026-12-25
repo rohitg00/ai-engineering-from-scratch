@@ -386,7 +386,7 @@ python3 outputs/migration-review-skill/scripts/check_scope.py ../secrets.sql
 
 ## Shipped Artifact
 
-The filled [`outputs/configuration-scope-audit.md`](../outputs/configuration-scope-audit.md)
+The filled [`outputs/configuration-scope-audit.md`](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/claude/lessons/19-claude-code-memory-rules-skills-and-ci/outputs/configuration-scope-audit.md)
 records tested glob fixtures, one allow and deny boundary, a bounded subagent,
 plugin distribution, exact hook output, and the fresh CI contract. The
 [`outputs/migration-review-skill/`](../outputs/migration-review-skill/) directory

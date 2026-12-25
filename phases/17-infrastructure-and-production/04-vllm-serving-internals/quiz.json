@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What is the main problem classic static batching has with mixed-length requests?",
       "options": [
-        "It only works with FP4",
-        "It cannot use GPUs at all",
-        "Padding to the longest prompt and longest output wastes memory and stalls the whole batch on the slowest sequence",
-        "It requires NVLink between every GPU"
+        "It requires NVLink between every GPU pair",
+        "It cannot schedule GPU kernels, so every batch runs on CPU while the GPU sits idle",
+        "Padding to the longest sequence wastes memory and the batch stalls on the slowest request",
+        "It works with FP4 weights but rejects BF16 models"
       ],
       "correct": 2,
       "explanation": ""
@@ -18,22 +18,22 @@
       "stage": "check",
       "question": "How does PagedAttention reduce KV cache fragmentation from 60-80% to under 4%?",
       "options": [
-        "By disabling KV cache entirely",
-        "By holding the full prompt in CPU RAM",
-        "By compressing weights to INT4",
-        "By allocating KV cache in fixed-size blocks (default 16 tokens) referenced through a per-sequence block table"
+        "By holding the full prompt KV in CPU RAM and streaming it to the GPU per token",
+        "By storing KV cache in fixed-size blocks mapped through a per-sequence block table",
+        "By discarding KV cache after each token and recomputing attention from the prompt",
+        "By compressing weights to INT4"
       ],
-      "correct": 3,
-      "explanation": ""
+      "correct": 1,
+      "explanation": "vLLM v0.34.0 allocates 64-token blocks by default, or 16-token blocks with the ROCm ROCM_ATTN backend. A sequence takes another block when the tokens it is about to compute, plus any speculative-decoding lookahead tokens, no longer fit in the blocks it holds."
     },
     {
       "stage": "check",
       "question": "What invariant defines continuous batching in vLLM's V1 scheduler?",
       "options": [
-        "Each request gets its own dedicated GPU stream",
-        "The scheduler waits 10 ms windows to fill a batch before running",
-        "The scheduler runs once per request and the batch never changes",
-        "The scheduler runs once per decode iteration, admitting finished sequences out and waiting ones in"
+        "Each request gets its own dedicated CUDA stream and launch queue for its whole lifetime",
+        "The scheduler waits in fixed 10 ms windows to fill a batch before each pass runs",
+        "The scheduler runs once per request at arrival, and the batch composition is then fixed",
+        "The scheduler runs each decode iteration, retiring finished sequences, admitting waiting ones"
       ],
       "correct": 3,
       "explanation": ""
@@ -42,9 +42,9 @@
       "stage": "check",
       "question": "Which latency metric does chunked prefill primarily protect under mixed load?",
       "options": [
-        "Mean throughput",
-        "Cold-start time",
-        "Network RTT",
+        "Mean throughput in tokens/sec",
+        "Cold-start time of new replicas",
+        "Network RTT from the client",
         "P99 inter-token latency (ITL)"
       ],
       "correct": 3,
@@ -56,7 +56,7 @@
       "options": [
         "The matrix marks the combination as compatible",
         "They cannot be combined in any configuration",
-        "Only EAGLE-1 draft heads work with chunked prefill",
+        "EAGLE-1 draft heads work with chunked prefill, other methods do not",
         "Only draft-model speculation works with chunked prefill"
       ],
       "correct": 0,
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "Why does chunked prefill not in isolation increase mean throughput?",
       "options": [
-        "It compresses weights more aggressively",
-        "It only reduces decode-time jitter; the throughput win in practice comes from keeping decode sequences alive during long prefills, not from changing the work done",
-        "It runs on a different GPU than decode",
-        "It uses speculative decoding under the hood"
+        "It compresses weights more aggressively before each prefill chunk runs",
+        "It relies on speculative decoding, which adds draft-model overhead",
+        "It runs prefill chunks on a different GPU than the decode batch does",
+        "It smooths decode jitter but does not change the total work done"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     }
   ]

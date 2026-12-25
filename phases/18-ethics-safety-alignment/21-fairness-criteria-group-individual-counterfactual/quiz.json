@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "What does the Chouldechova / Kleinberg-Mullainathan-Raghavan 2017 impossibility result say?",
       "options": [
-        "Under unequal base rates, demographic parity, equalized odds, and conditional use accuracy equality cannot all hold simultaneously",
-        "Individual fairness implies counterfactual fairness for any DAG",
-        "Counterfactual fairness implies demographic parity",
-        "Group fairness is always achievable by re-weighting"
+        "Under unequal base rates, demographic parity, equalized odds, and conditional use accuracy equality can't all hold",
+        "Individual fairness implies counterfactual fairness for any causal DAG and any similarity metric choice",
+        "Counterfactual fairness implies demographic parity whenever the causal graph is fully specified",
+        "Group fairness is always achievable by re-weighting the training data until rates match"
       ],
       "correct": 0,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Dwork et al. 2012 define individual fairness via:",
       "options": [
-        "A causal DAG with a sensitive-attribute intervention",
-        "Equal accuracy across protected groups",
-        "A Lipschitz condition on the decision map relative to a task-specific similarity metric, so similar individuals get similar decisions",
-        "Demographic parity at the individual level"
+        "A causal DAG with an intervention on the sensitive attribute and a counterfactual world",
+        "Equal accuracy across protected groups, checked on a held-out audit sample for each group",
+        "A Lipschitz condition under a task-specific metric, so similar people are treated similarly",
+        "Demographic parity computed at the individual level, one decision rate per person"
       ],
       "correct": 2,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Counterfactual fairness (Kusner et al. 2017) requires:",
       "options": [
-        "Equal Lipschitz constants for all groups",
-        "Only group-level statistics",
-        "No causal assumptions",
-        "A causal DAG; the decision is unchanged when the individual's sensitive attribute is counterfactually altered"
+        "Equal Lipschitz constants for all groups, enforced on the decision function's gradient",
+        "Only group-level statistics, such as per-group positive rates and error rates",
+        "No causal assumptions, just observed correlations between attributes and outcomes",
+        "A causal DAG; the decision is unchanged under a counterfactual sensitive attribute"
       ],
       "correct": 3,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Why do backtracking counterfactuals (arXiv:2401.13935) matter for legal compliance?",
       "options": [
-        "They replace embedding-based bias metrics",
-        "They eliminate the need for any causal model",
-        "They prove the impossibility theorem is wrong",
-        "Instead of intervening on a protected attribute (which is legally problematic), they ask which combination of actual features would have produced the counterfactual outcome"
+        "They replace embedding-based bias metrics with causal tests that regulators now require",
+        "They eliminate the need for any causal model by estimating effects from raw outcomes",
+        "They prove the impossibility theorem is wrong by showing all fairness criteria coexist",
+        "They avoid intervening on a protected attribute, asking which real features give the outcome"
       ],
       "correct": 3,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What does the ICLR Blogposts 2024 philosophical reconciliation argue?",
       "options": [
-        "With an explicit causal graph, satisfying certain group-fairness measures entails counterfactual fairness, so the apparent opposition between families is partly an artifact of leaving the causal model implicit",
-        "Group and counterfactual fairness are unrelated",
-        "Only individual fairness is justifiable",
-        "The impossibility theorems are resolved by re-weighting"
+        "With an explicit causal graph, some group-fairness measures entail counterfactual fairness",
+        "Group and counterfactual fairness are unrelated, since one is statistical and one causal",
+        "Only individual fairness is justifiable, because group metrics cannot be audited by courts",
+        "The impossibility theorems are resolved by re-weighting the training data per group"
       ],
       "correct": 0,
       "explanation": ""

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What is BIO tagging?",
       "options": [
-        "A tree representation of entities",
-        "A binary entity vs non-entity scheme",
-        "Per-token labels: B-TYPE for entity start, I-TYPE for inside, O for outside",
-        "A tokenization style"
+        "A tree representation that nests entities inside one another",
+        "A binary scheme that marks each token as entity or non-entity",
+        "Per-token labels: B-TYPE begins, I-TYPE continues, O is outside",
+        "A tokenization style that splits words at entity boundaries"
       ],
       "correct": 2,
       "explanation": "BIO turns span extraction into token classification with B/I/O prefixes."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why are rule-based gazetteers brittle in production NER?",
       "options": [
-        "They are slow",
-        "They cannot handle multi-token entities",
-        "They have zero coverage on new entities and cannot disambiguate (e.g. Apple fruit vs company)",
-        "They require GPUs"
+        "They are slow, since each token triggers a scan of the full gazetteer",
+        "They cannot match multi-token entities such as 'New York City' at all",
+        "They miss new entities and cannot tell Apple the fruit from the company",
+        "They require GPUs to hold the gazetteer tables in memory at runtime"
       ],
       "correct": 2,
       "explanation": "Gazetteers can match known strings but cannot disambiguate sense or generalize to unseen names."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What is the key advantage of a CRF over an HMM for NER?",
       "options": [
-        "CRFs avoid the Viterbi algorithm",
-        "CRFs are discriminative and can mix arbitrary features (shape, capitalization, neighbors)",
-        "CRFs are faster",
-        "CRFs never need training data"
+        "CRFs avoid the Viterbi algorithm by decoding each tag independently",
+        "CRFs are discriminative and mix arbitrary features such as word shape",
+        "CRFs are faster because they train in one linear pass over the data",
+        "CRFs never need labeled training data once feature templates are set"
       ],
       "correct": 1,
       "explanation": "CRFs are discriminative and let you condition on rich, overlapping features."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "In a BiLSTM-CRF architecture, what role does the CRF layer play?",
       "options": [
-        "Performs tokenization",
-        "Replaces embeddings",
-        "Pretrains the LSTM",
-        "Enforces valid BIO tag sequences by modeling tag-to-tag transitions on top of LSTM emissions"
+        "Performs subword tokenization of the input text before the LSTM",
+        "Replaces the embedding layer with learned character features",
+        "Pretrains the LSTM weights on unlabeled text as a language model",
+        "Enforces valid BIO sequences by modeling tag-to-tag transitions"
       ],
       "correct": 3,
       "explanation": "The CRF on top of LSTM features models inter-label dependencies and rules out illegal sequences."
@@ -54,7 +54,7 @@
       "stage": "check",
       "question": "Why must NER be evaluated with entity-level F1, not token-level F1?",
       "options": [
-        "Predicted spans must match true spans exactly; token-level F1 overstates accuracy by counting partial matches",
+        "Partial span matches inflate token-level F1",
         "Entity-level F1 is required by HuggingFace",
         "Token-level F1 cannot handle BIO",
         "Entity-level F1 is easier to compute"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What does aggregation_strategy='simple' do in the HuggingFace NER pipeline?",
       "options": [
-        "Returns only the most confident entity",
-        "Merges contiguous B-X and I-X tokens into a single span",
-        "Lowercases the output",
-        "Skips tokenization"
+        "Returns only the most confident entity per input text",
+        "Merges contiguous B-X and I-X tokens into one span",
+        "Lowercases the output text before labels are assigned",
+        "Skips tokenization and labels each whole word directly"
       ],
       "correct": 1,
       "explanation": "It merges contiguous BIO tokens of the same type into span-level entities."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Why does standard BIO fail on nested entities?",
       "options": [
-        "BIO is a flat per-token scheme and cannot express two overlapping spans of different types",
-        "BIO requires a transformer",
-        "BIO cannot represent multi-token entities",
-        "BIO drops the type label"
+        "BIO is flat, so it cannot express overlapping spans of two types",
+        "BIO requires a transformer encoder to produce its tag outputs",
+        "BIO cannot represent multi-token entities longer than two words",
+        "BIO drops the entity type label whenever two spans are adjacent"
       ],
       "correct": 0,
       "explanation": "BIO assigns one label per token; nested spans need multi-pass or span-based models."
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "When does classical NER (CRF or BiLSTM-CRF) still beat an LLM in 2026?",
       "options": [
-        "On open-domain narrative",
-        "On nested entities",
-        "Whenever the input is in English",
-        "Under tight latency budgets, abundant labels, stable ontologies, or non-generative regulatory constraints"
+        "On open-domain narrative text with many unseen entity types",
+        "On nested entities such as a city inside an organization name",
+        "Whenever the input is in English, since LLMs read it better",
+        "Tight latency budgets, plentiful labels, or stable ontologies"
       ],
       "correct": 3,
       "explanation": "Classical NER wins on latency, labeled-data regimes, fixed ontologies, and on-prem constraints."

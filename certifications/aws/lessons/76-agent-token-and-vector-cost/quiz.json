@@ -1,0 +1,78 @@
+{
+  "lesson": "76-agent-token-and-vector-cost",
+  "title": "Control Token, Agent, and Vector Workload Costs",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Traffic is steady, but extra model calls appear in traces. What should be measured first?",
+      "options": [
+        "Turns and tokens per completed task",
+        "Only the weekly number of unique users",
+        "Only the total size of cached prompts",
+        "Only the average vector dimension"
+      ],
+      "correct": 0,
+      "explanation": "Attributing turns and tokens to completed tasks shows whether retries or loops explain a per-task expense increase. User volume alone omits call multiplicity."
+    },
+    {
+      "stage": "check",
+      "question": "An unchanged document is re-embedded on every sync. What saves work safely?",
+      "options": [
+        "Treat every document as the same source",
+        "Cache by source and model version",
+        "Share private vectors with every tenant",
+        "Disable indexing for new documents"
+      ],
+      "correct": 1,
+      "explanation": "Version-aware reuse avoids redundant compute without assuming that changed content or a new embedding model is compatible with old vectors."
+    },
+    {
+      "stage": "check",
+      "question": "A prompt optimization cuts tokens but removes necessary evidence. What should the release do?",
+      "options": [
+        "Promote automatically on lower token count",
+        "Remove evidence checks from evaluation",
+        "Block until outcome quality is acceptable",
+        "Call the result cheaper and equivalent"
+      ],
+      "correct": 2,
+      "explanation": "A cost improvement is not successful if required quality falls. Compare factual grounding and task outcomes on the same workload before release."
+    },
+    {
+      "stage": "check",
+      "question": "Which pattern reduces wasted expense during repeated tool failures?",
+      "options": [
+        "Increase every prompt by the same length",
+        "Change the billing tag on each attempt",
+        "Retry until the tool eventually succeeds",
+        "Cap retries and log failure classes"
+      ],
+      "correct": 3,
+      "explanation": "Bounded retries and failure attribution prevent uncontrolled expense and expose the cause, while preserving a deliberate recovery or escalation path."
+    },
+    {
+      "stage": "post",
+      "question": "How many additional turns fit in the lab's 22-unit budget?",
+      "options": [
+        "6",
+        "4",
+        "7",
+        "8"
+      ],
+      "correct": 0,
+      "explanation": "Subtract four fixed units, then divide the eighteen remaining units by three per turn. The result meets the example limit."
+    },
+    {
+      "stage": "post",
+      "question": "What belongs in the real attribution report besides model tokens?",
+      "options": [
+        "Only the longest possible model prompt",
+        "Embedding, vector storage, and tool costs",
+        "Only the visible answer characters",
+        "Only the number of user-visible pages"
+      ],
+      "correct": 1,
+      "explanation": "A model bill does not represent the whole agent or RAG system. Embeddings, vector indexes, external tools and retries can be significant drivers."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "manifest_id": "finance-grounding-connectors",
+  "registry": "Agent Registry",
+  "require_provenance_fields": ["source_uri", "updated_at", "acl_scope"],
+  "connectors": [
+    {
+      "id": "policy-agent-search",
+      "service": "Agent Search",
+      "registry_entry": "projects/fin-prod/locations/global/agents/policy-search",
+      "query_time_acl": true,
+      "rerank_enabled": true,
+      "freshness_sla_hours": 24,
+      "parameterized_only": true
+    },
+    {
+      "id": "product-agent-retrieval",
+      "service": "Agent Retrieval",
+      "registry_entry": "projects/fin-prod/locations/us-central1/agents/product-retrieval",
+      "query_time_acl": true,
+      "rerank_enabled": true,
+      "freshness_sla_hours": 6,
+      "parameterized_only": true
+    },
+    {
+      "id": "billing-bigquery-mcp",
+      "service": "BigQuery",
+      "registry_entry": "projects/fin-prod/locations/us-central1/mcpServers/billing-ro",
+      "query_time_acl": true,
+      "rerank_enabled": false,
+      "freshness_sla_hours": 1,
+      "parameterized_only": true,
+      "max_bytes_billed_gb": 5
+    }
+  ]
+}

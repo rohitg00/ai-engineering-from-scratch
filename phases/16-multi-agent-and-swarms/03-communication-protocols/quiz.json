@@ -3,36 +3,36 @@
     {
       "stage": "pre",
       "question": "What problem does MCP (Model Context Protocol) solve for AI agents?",
-      "options": ["It encrypts communication between agents", "It compresses large context windows to fit in smaller models", "It gives agents a standard way to discover and use tools exposed by external servers, without hardcoding tool implementations", "It provides a standard format for training data"],
-      "correct": 2,
+      "options": ["It compresses long context windows so they fit inside smaller models' limits", "A standard way for agents to discover and call tools on external servers", "It defines a standard file format for storing and sharing model training data", "It encrypts traffic between agents so messages cannot be read in transit"],
+      "correct": 1,
       "explanation": "MCP standardizes tool access: a server exposes tools with JSON schemas, and any MCP-compatible agent can discover and call them. This decouples tool implementation from agent code."
     },
     {
       "stage": "pre",
       "question": "What is the difference between MCP and A2A?",
-      "options": ["MCP is for Python agents and A2A is for JavaScript agents", "MCP is open source and A2A is proprietary", "MCP connects agents to tools (agent-to-tool), while A2A connects agents to other agents (agent-to-agent) for task delegation", "MCP is synchronous and A2A is asynchronous"],
+      "options": ["MCP is a synchronous protocol while A2A is an asynchronous message queue protocol", "MCP is for Python agents and A2A is for JavaScript agents, matching their SDK languages", "MCP connects agents to tools, while A2A connects agents to other agents for task delegation", "MCP is open source while A2A is a proprietary protocol licensed by one vendor for a fee"],
       "correct": 2,
       "explanation": "MCP is the protocol for tool access (an agent calls a tool). A2A is the protocol for agent collaboration (an agent delegates a task to another agent). They solve different layers of the communication problem."
     },
     {
       "stage": "post",
       "question": "In A2A, what is an 'agent card' and why is it important?",
-      "options": ["A security credential that authenticates an agent's identity", "A configuration file that sets the agent's system prompt", "A visual dashboard showing agent performance metrics", "A JSON document at a well-known URL that describes an agent's capabilities, skills, and endpoint, enabling other agents to discover and delegate tasks to it"],
+      "options": ["A signed security credential that authenticates an agent's identity on each request", "A configuration file that sets the agent's system prompt and default model choice", "A visual dashboard that shows each agent's latency, cost, and success rate over time", "A JSON file at a well-known URL listing an agent's skills and endpoint for discovery"],
       "correct": 3,
       "explanation": "The agent card (hosted at /.well-known/agent-card.json) is how agents advertise themselves. It lists skills, supported input/output formats, and the task endpoint. Other agents read this card to decide whether and how to delegate work."
     },
     {
       "stage": "post",
       "question": "Why do multi-agent systems need structured communication protocols instead of just passing strings between agents?",
-      "options": ["String parsing is computationally expensive for LLMs", "Structured protocols provide type safety, discoverability, error handling, and interoperability between agents built by different teams with different frameworks", "Strings are too large to send over HTTP", "Structured protocols are required by all cloud providers"],
+      "options": ["Parsing strings costs the LLM extra compute, which makes every agent call slower", "They add type safety, discoverability, and error handling across teams and frameworks", "Plain strings are too large to send over HTTP, so payloads must use a binary format", "Structured protocols are required by all cloud providers before agents can be deployed"],
       "correct": 1,
       "explanation": "Without structured contracts, agents from different teams misinterpret each other's output, error handling is ad-hoc, and there is no way to discover what another agent can do. Protocols provide the shared language that makes multi-agent systems reliable."
     },
     {
       "stage": "post",
       "question": "How does ACP (Agent Communication Protocol) differ from A2A in its design goals?",
-      "options": ["ACP uses WebSockets while A2A uses HTTP", "ACP is faster than A2A for real-time applications", "ACP only works within a single organization while A2A works across organizations", "ACP focuses on enterprise auditability with full message history and compliance tracking, while A2A focuses on lightweight task delegation"],
-      "correct": 3,
+      "options": ["ACP uses persistent WebSocket connections while A2A uses plain HTTP request-response calls", "ACP only works inside a single organization, while A2A is built to work across organizations", "ACP stresses auditability and message history, while A2A stresses lightweight task delegation", "ACP is faster than A2A for real-time applications because it skips schema validation on messages"],
+      "correct": 2,
       "explanation": "ACP was designed for enterprise environments where every agent interaction must be auditable, traceable, and compliant. A2A is simpler and focuses on getting tasks done. ACP adds the governance layer that regulated industries require."
     }
   ]

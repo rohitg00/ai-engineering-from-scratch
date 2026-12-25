@@ -6,7 +6,7 @@
   var TRANSLATIONS_BASE = LOCAL_PREVIEW
     ? '../i18n/'
     : 'https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/translations/i18n/';
-  var ATTRS = ['aria-label', 'title', 'placeholder'];
+  var ATTRS = ['aria-label', 'aria-valuetext', 'title', 'placeholder'];
   var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, CODE: 1, PRE: 1, KBD: 1, SAMP: 1, TEXTAREA: 1, NOSCRIPT: 1, svg: 1, SVG: 1, MATH: 1 };
   // Native language names, codes, and diagram/quiz content keep their own
   // text; everything else in the picker, TOC, and lesson navigation is chrome
@@ -73,13 +73,17 @@
 
   function lookup(dict, key, persian) {
     if (Object.prototype.hasOwnProperty.call(dict, key)) return dict[key];
-    var numbers = [];
-    var template = key.replace(NUMBER, function (number) {
-      numbers.push(persian ? persianDigits(number) : number);
-      return '{n}';
+    var numbers = key.match(NUMBER);
+    if (!numbers) return null;
+    if (persian) numbers = numbers.map(persianDigits);
+    var index = 0;
+    var template = key.replace(NUMBER, function () {
+      return numbers.length === 1 ? '{n}' : '{n' + (++index) + '}';
     });
-    if (!numbers.length || !Object.prototype.hasOwnProperty.call(dict, template)) return null;
-    return String(dict[template]).replace(/\{n\}/g, function () { return numbers.shift() || ''; });
+    if (!Object.prototype.hasOwnProperty.call(dict, template)) return null;
+    return String(dict[template]).replace(/\{n(\d*)\}/g, function (_, n) {
+      return numbers[(n || 1) - 1];
+    });
   }
 
   function translateText(text, dict) {

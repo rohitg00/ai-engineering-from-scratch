@@ -1,0 +1,78 @@
+{
+  "lesson": "69-knowledge-base-indexing-and-refresh",
+  "title": "Configure and Refresh a Bedrock Knowledge Base",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What must follow upload of a changed knowledge-base source object?",
+      "options": [
+        "Increase generation token limits",
+        "Clear only a browser's response cache",
+        "Run and verify a data-source sync",
+        "Deploy the generator model again"
+      ],
+      "correct": 2,
+      "explanation": "The indexing pipeline has its own ingestion lifecycle. Confirm the expected source revision was included and is actually retrievable."
+    },
+    {
+      "stage": "check",
+      "question": "Which test isolates the candidates without generating an answer?",
+      "options": [
+        "Start a fine-tuning job",
+        "Check only the model's health probe",
+        "Send an ungrounded chat request",
+        "Call the retrieval operation alone"
+      ],
+      "correct": 3,
+      "explanation": "Retrieval alone exposes candidate documents, metadata and ordering before the generator adds another source of failure."
+    },
+    {
+      "stage": "check",
+      "question": "What should a freshness canary check?",
+      "options": [
+        "Expected passage and source revision",
+        "Only the newest upload timestamp",
+        "The size of the deployed model",
+        "Whether the service resolves in DNS"
+      ],
+      "correct": 0,
+      "explanation": "Checking a known updated passage by revision proves more than endpoint reachability or object arrival. It tests the relevant index path."
+    },
+    {
+      "stage": "check",
+      "question": "Why do territorial filters still need authorization?",
+      "options": [
+        "The embedding model grants territory access",
+        "A relevance predicate does not secure access",
+        "Filters cannot use any document metadata",
+        "Storage always rejects older object versions"
+      ],
+      "correct": 1,
+      "explanation": "A query filter narrows results but does not enforce all ways a caller might reach underlying data. Apply authorization at the appropriate service boundary."
+    },
+    {
+      "stage": "post",
+      "question": "How many changed batches meet the 20-minute example threshold?",
+      "options": [
+        "6",
+        "20",
+        "14",
+        "15"
+      ],
+      "correct": 2,
+      "explanation": "The fixture has six fixed minutes of preparation. Subtract six from twenty to get at most fourteen one-minute batches."
+    },
+    {
+      "stage": "post",
+      "question": "The affected revision is required but ingestion failed. What should the application do?",
+      "options": [
+        "Silently answer from obsolete policy",
+        "Remove dates from citations and proceed",
+        "Raise top k without repairing the source",
+        "Abstain or route to approved review"
+      ],
+      "correct": 3,
+      "explanation": "When current evidence is mandatory, an older source is not an acceptable fallback. Give the caller a truthful failure or an approved review path."
+    }
+  ]
+}

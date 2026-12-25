@@ -1,0 +1,78 @@
+{
+  "lesson": "21-safeguarded-agent-workflows",
+  "title": "Bound Agent Loops with Stops, Limits, and Human Review",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does the ReAct pattern alternate between?",
+      "options": [
+        "Encrypting and decrypting",
+        "Reasoning and acting",
+        "Training and testing",
+        "Reading and caching"
+      ],
+      "correct": 1,
+      "explanation": "ReAct interleaves reasoning steps with tool actions and observations."
+    },
+    {
+      "stage": "check",
+      "question": "Which Step Functions feature pauses a workflow until a reviewer responds?",
+      "options": [
+        "Express workflows with retries",
+        "A Pass state",
+        "The .waitForTaskToken pattern",
+        "A Map state"
+      ],
+      "correct": 2,
+      "explanation": "The task token pattern waits until SendTaskSuccess or SendTaskFailure is called."
+    },
+    {
+      "stage": "check",
+      "question": "What caps an agent role's permissions even if a broad policy is attached later?",
+      "options": [
+        "A CloudWatch alarm",
+        "An S3 bucket lifecycle rule",
+        "A resource tag",
+        "A permissions boundary"
+      ],
+      "correct": 3,
+      "explanation": "A permissions boundary sets the maximum permissions an identity-based policy can grant."
+    },
+    {
+      "stage": "check",
+      "question": "An agent calls the same tool with the same arguments twice in a row. What should happen?",
+      "options": [
+        "Stop the loop as stuck",
+        "Double the timeout",
+        "Call it a third time",
+        "Raise the token budget"
+      ],
+      "correct": 0,
+      "explanation": "Repeated identical calls signal a stuck loop; a repetition stop ends it with a clear outcome."
+    },
+    {
+      "stage": "post",
+      "question": "Why make a refund tool idempotent?",
+      "options": [
+        "To lower the iteration cap for each run",
+        "So retries do not refund twice",
+        "To skip approval",
+        "To speed up reasoning"
+      ],
+      "correct": 1,
+      "explanation": "An idempotency key ensures a retried call has the same effect as the first."
+    },
+    {
+      "stage": "post",
+      "question": "A tool receives an invalid claim number. What should it return?",
+      "options": [
+        "An unhandled exception",
+        "A fabricated claim record marked as success",
+        "A structured error the model can read",
+        "An empty success"
+      ],
+      "correct": 2,
+      "explanation": "Structured error results let the model recover instead of crashing the loop."
+    }
+  ]
+}

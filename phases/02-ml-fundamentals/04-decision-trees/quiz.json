@@ -4,12 +4,12 @@
     "stage": "pre",
     "question": "What does Gini impurity measure at a decision tree node?",
     "options": [
-      "The total number of samples at the node",
-      "The probability of misclassifying a randomly chosen sample given the class distribution at that node",
-      "The correlation between features",
-      "The depth of the node in the tree"
+      "The number of splits between the node and the root, scaled by size",
+      "The mean pairwise correlation between the features tested at the node",
+      "The chance of misclassifying a random sample given the node's class mix",
+      "The count of samples that reach the node divided by the dataset size"
     ],
-    "correct": 1,
+    "correct": 2,
     "explanation": "Gini impurity = 1 - sum(p_k^2). It measures how often a randomly chosen sample would be misclassified if labeled according to the class distribution at that node. Pure node = 0."
   },
   {
@@ -17,10 +17,10 @@
     "stage": "pre",
     "question": "What is the main advantage of tree-based models over neural networks for tabular data?",
     "options": [
-      "Trees train faster on GPU hardware",
-      "Trees handle mixed feature types, require less preprocessing, and are more interpretable",
-      "Trees can process images and text natively",
-      "Trees always have lower bias than neural networks"
+      "Trees train faster because splits are computed as GPU matrix multiplications",
+      "Trees handle mixed types with little preprocessing and are interpretable",
+      "Trees can process raw image pixels and text tokens without feature extraction",
+      "Trees always have lower bias than neural networks, so they underfit less"
     ],
     "correct": 1,
     "explanation": "Trees natively handle numeric and categorical features without encoding, require minimal preprocessing, and produce interpretable rules. Neural networks excel at spatial/sequential data, not flat tables."
@@ -30,10 +30,10 @@
     "stage": "post",
     "question": "Why does a random forest use both bootstrap sampling AND random feature subsets at each split?",
     "options": [
-      "To reduce the depth of individual trees",
-      "To ensure each tree sees every data point at least once",
-      "To speed up training by reducing the dataset size",
-      "To create diverse, decorrelated trees so that averaging reduces variance without increasing bias"
+      "To reduce the depth of each tree so individual trees cannot overfit",
+      "To guarantee each tree sees every data point at least once in training",
+      "To speed up training by shrinking each tree's data and feature set",
+      "To decorrelate the trees so averaging cuts variance without adding bias"
     ],
     "correct": 3,
     "explanation": "Both sources of randomness make the trees diverse. Without feature randomization, all trees would split on the same dominant feature. Diversity is what makes averaging effective at reducing variance."

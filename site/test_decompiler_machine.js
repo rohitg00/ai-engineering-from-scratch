@@ -3,6 +3,7 @@ const { execFileSync, spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
+const { lessonCleanPath } = require('../lib/hub-routes');
 
 const root = path.resolve(__dirname, '..');
 const dir = path.join(root, 'scripts', 'decompiler-machine');
@@ -199,8 +200,10 @@ test('the page copy avoids the banned words and outside product names', async ()
 test('every lesson the inspector links to exists', async () => {
   const { INFO } = await import(path.join(dir, 'content.mjs'));
   for (const [part, info] of Object.entries(INFO)) {
-    const target = decodeURIComponent(info.lesson.href.split('path=')[1]);
+    const target = info.lesson.path;
     assert.ok(fs.existsSync(path.join(root, target, 'docs', 'en.md')), `${part}: ${target}`);
+    assert.match(info.lesson.href, /^\/learn\/[a-z0-9-]+\/[a-z0-9-]+$/, part);
+    assert.equal(info.lesson.href, lessonCleanPath(target), part);
   }
 });
 

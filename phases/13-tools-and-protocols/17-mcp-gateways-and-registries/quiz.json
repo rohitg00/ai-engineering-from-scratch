@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What must a current MCP gateway preserve between ordinary client requests?",
       "options": [
-        "One Mcp-Session-Id per backend",
-        "The last HTTP connection",
-        "A standalone GET event stream",
-        "No protocol session; each request carries the information needed to validate and route it"
+        "One Mcp-Session-Id per backend, mapped to the client's own session by the gateway",
+        "The last HTTP connection to each client, reused for all of that client's requests",
+        "A standalone GET event stream per client that carries request context between calls",
+        "No protocol session; each request carries what is needed to validate and route it"
       ],
       "correct": 3,
       "explanation": "MCP 2026-07-28 ordinary requests are self-contained and can reach any healthy gateway instance."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "How should a gateway forward a tool call to a current backend?",
       "options": [
-        "Open a GET stream first",
-        "Copy the outer bearer token and session id",
-        "Reuse the outer JSON-RPC id as durable state",
-        "Create a fresh self-contained request with gateway client metadata and mediated capabilities"
+        "Open a standalone GET stream first, then forward the original request body over it",
+        "Copy the outer bearer token and session id into the backend request unchanged",
+        "Reuse the outer JSON-RPC id as durable state for the backend's later task lookups",
+        "Create a fresh self-contained request with gateway metadata and mediated capabilities"
       ],
       "correct": 3,
       "explanation": "The gateway is the backend's client and creates a new independently valid request."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "How should a gateway use an official Registry server.json record during admission?",
       "options": [
-        "Validate its publication shape, then join it to separate verified publisher, provenance, policy, and approval state",
-        "Treat publication as a completed security review",
-        "Copy verification claims from arbitrary record fields",
-        "Trust any record whose name looks familiar"
+        "Validate its shape, then join separate publisher, provenance, policy, and approval state",
+        "Treat publication in the Registry as a completed security review and skip approval checks",
+        "Copy verification claims from arbitrary record fields into the gateway's approval state",
+        "Trust any record whose name looks familiar to the team and mark it approved for routing"
       ],
       "correct": 0,
       "explanation": "server.json carries publication metadata. Verified provenance and the gateway's approval decision remain external admission evidence."
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "How are long-lived list-change notifications opened in modern Streamable HTTP?",
       "options": [
-        "Through a POST subscriptions/listen request whose response is SSE",
+        "Through POST subscriptions/listen, answered by SSE",
         "Through resources/subscribe",
-        "Through a standalone GET with Last-Event-ID",
+        "Through a standalone GET using Last-Event-ID to resume",
         "Through notifications/initialized"
       ],
       "correct": 0,
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which Tasks extension routing rule is current?",
       "options": [
-        "Use tasks/result for final output",
-        "Use tasks/list to recover all tasks in a session",
-        "Route tasks/get, tasks/update, and tasks/cancel using taskId as Mcp-Name",
-        "Store the task in Mcp-Session-Id"
+        "Use tasks/result for final output and tasks/status for polling the job",
+        "Use tasks/list to recover all tasks in a session after reconnecting",
+        "Route tasks/get, tasks/update, tasks/cancel with taskId as Mcp-Name",
+        "Store the task in Mcp-Session-Id and route each call by that header"
       ],
       "correct": 2,
       "explanation": "The official extension uses get, update, and cancel; task ids provide the routing handle without protocol sessions."

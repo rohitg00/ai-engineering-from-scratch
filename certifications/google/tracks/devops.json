@@ -1,0 +1,203 @@
+{
+  "id": "google-devops",
+  "slug": "devops",
+  "examCode": "DEVOPS",
+  "credential": "Google Cloud Professional Cloud DevOps Engineer",
+  "shortName": "Professional Cloud DevOps Engineer",
+  "level": "Professional",
+  "accent": "blue",
+  "summary": "Govern and secure AI delivery environments, roll out model-serving and RAG workloads, and balance inference reliability, quality, and cost.",
+  "audience": "Platform engineers, site reliability engineers, and developers who deliver and operate production workloads on Google Cloud.",
+  "recommendedExperience": [
+    "Google recommends 3+ years of industry experience, including 1+ years designing and managing production systems using Google Cloud",
+    "There are no formal prerequisites"
+  ],
+  "exam": {
+    "items": 50,
+    "questionCount": "50–60",
+    "timeLimitMinutes": 120,
+    "feeUsd": 200,
+    "validityMonths": 24,
+    "format": "Multiple-choice (50–60 questions); $200 plus applicable tax",
+    "delivery": "Online-proctored or onsite-proctored at a testing center",
+    "guideVersion": "November 23, 2026 English standard exam guide (112326 PDF)",
+    "effective": "November 23, 2026",
+    "officialGuideUrl": "https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf"
+  },
+  "domains": [
+    {
+      "id": "governance",
+      "name": "Establishing and bootstrapping foundational infrastructure and organizational governance",
+      "weight": 18,
+      "objectives": [
+        "Design organization resource hierarchies, networking, IAM and data residency",
+        "Manage infrastructure with declarative tools and automation",
+        "Design CI/CD architecture across cloud, hybrid and multicloud",
+        "Operate isolated staging, production and agent environments",
+        "Bootstrap development environments and govern AI-assisted tooling"
+      ]
+    },
+    {
+      "id": "delivery",
+      "name": "Building, implementing, and maintaining CI/CD pipelines, including continuous testing, for application, infrastructure, and ML workloads",
+      "weight": 30,
+      "objectives": [
+        "Build triggered and approved pipelines for application, infrastructure and ML artifacts",
+        "Audit deployments and choose progressive rollout strategies and success metrics",
+        "Manage pipeline configuration, secrets, keys and short-lived credentials",
+        "Secure software supply chains with scans, provenance, attestations and environment IAM"
+      ]
+    },
+    {
+      "id": "reliability",
+      "name": "Applying site reliability engineering practices",
+      "weight": 18,
+      "objectives": [
+        "Define SLIs, SLOs, SLAs and error-budget policy",
+        "Manage service lifecycle, capacity, quotas and autoscaling",
+        "Mitigate incidents with traffic control, capacity or rollback"
+      ]
+    },
+    {
+      "id": "observability",
+      "name": "Implementing observability practices and troubleshooting issues",
+      "weight": 22,
+      "objectives": [
+        "Instrument and collect service and agent telemetry",
+        "Analyze, correlate, redact, route and retain logs and traces",
+        "Manage dashboards, metrics, actionable alerts and notification routing",
+        "Troubleshoot infrastructure, delivery, application and telemetry issues"
+      ]
+    },
+    {
+      "id": "optimization",
+      "name": "Optimizing performance and cost",
+      "weight": 12,
+      "objectives": [
+        "Collect workload utilization, performance and recommendation evidence",
+        "Optimize cost with FinOps, pricing and workload-specific changes"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/google/lessons/100-govern-devops-environments",
+      "domains": [
+        "governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/101-build-and-secure-delivery",
+      "domains": [
+        "delivery"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/102-release-apps-infrastructure-and-models",
+      "domains": [
+        "delivery"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/103-manage-service-reliability",
+      "domains": [
+        "reliability"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/104-observe-and-troubleshoot-workloads",
+      "domains": [
+        "observability"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/105-optimize-performance-and-cost",
+      "domains": [
+        "optimization"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/119-devops-release-capstone",
+      "domains": [
+        "governance",
+        "delivery",
+        "reliability",
+        "observability",
+        "optimization"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [
+    {
+      "path": "certifications/google/lessons/43-networking-and-infrastructure-as-code",
+      "label": "Networking and infrastructure as code",
+      "reason": "Review routes and infrastructure plans before approving production changes"
+    },
+    {
+      "path": "certifications/google/lessons/45-iam-and-workload-identity",
+      "label": "IAM and workload identity",
+      "reason": "Revisit scoped access and keyless workload identities"
+    },
+    {
+      "path": "certifications/google/lessons/31-cloud-run-deployment",
+      "label": "Cloud Run deployment",
+      "reason": "Explore traffic splitting and runtime scaling for agents and MCP tools"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "google-devops-diagnostic",
+      "path": "certifications/google/assessments/devops/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Professional Cloud DevOps Engineer Diagnostic",
+      "timeLimitMinutes": 25
+    },
+    {
+      "id": "google-devops-mock-01",
+      "path": "certifications/google/assessments/devops/mock-01.json",
+      "kind": "mock",
+      "title": "Professional Cloud DevOps Engineer Full Mock",
+      "timeLimitMinutes": 120
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "devops-14-day",
+      "label": "14-day focused plan",
+      "durationDays": 14,
+      "hoursPerWeek": 8,
+      "milestones": [
+        "Days 1–2: diagnostic and environment governance (100)",
+        "Days 3–6: secure delivery and workload rollout (101–102)",
+        "Days 7–10: reliability, observability and cost (103–105)",
+        "Days 11–14: release rehearsal, timed mock and review (119)"
+      ]
+    },
+    {
+      "id": "devops-28-day",
+      "label": "28-day steady plan",
+      "durationDays": 28,
+      "hoursPerWeek": 4,
+      "milestones": [
+        "Week 1: diagnostic, environment boundaries and infrastructure review (100)",
+        "Week 2: secure pipelines and progressive deployment (101–102)",
+        "Week 3: reliability, troubleshooting and unit economics (103–105)",
+        "Week 4: capstone, timed mock and evidence-based review (119)"
+      ]
+    }
+  ]
+}

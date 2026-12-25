@@ -1,0 +1,59 @@
+name: Cheat sheet or manual request
+description: Ask for a new cheat sheet topic or a 101 manual on one tool or protocol.
+title: "[reference] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A **cheat sheet** is one poster for one topic, and every fact in it comes from a lesson or manual in this repository. A **101 manual** explains one subject at one pinned version, built from recorded runs and ranked sources.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request
+      options:
+        - New cheat sheet topic
+        - Change to an existing cheat sheet
+        - New 101 manual
+        - Change to an existing manual
+    validations:
+      required: true
+  - type: input
+    id: subject
+    attributes:
+      label: Subject
+      description: For a manual, include the exact version.
+      placeholder: "vLLM 0.11 or Prompt caching"
+    validations:
+      required: true
+  - type: textarea
+    id: audience
+    attributes:
+      label: Who uses it and for what task
+      description: What a reader looks up or runs with it open.
+    validations:
+      required: true
+  - type: textarea
+    id: coverage
+    attributes:
+      label: Lessons, manuals or projects it draws on
+      description: Repository paths. A cheat sheet can only state facts that these files hold.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official sources
+      description: Specification, source repository, release notes or official documentation, each with the date you checked it.
+      placeholder: "https://docs.vllm.ai/ (checked YYYY-MM-DD)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the open issues, `cheatsheets/topics.yaml` and `manuals/` for this subject.
+          required: true
+        - label: I read [cheatsheets/AUTHORING.md](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/cheatsheets/AUTHORING.md) for cheat sheets or the [write-manual skill](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/write-manual/SKILL.md) for manuals.
+          required: true

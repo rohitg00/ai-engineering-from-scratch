@@ -5,7 +5,7 @@ code: OG
 subtitle: Emit gen_ai.* spans, sample traces, export metrics, pick a platform and debug a trace. Stdlib code from the lessons.
 hue: 25
 sources: phases/13-tools-and-protocols/20-opentelemetry-genai, phases/14-agent-engineering/23-otel-genai-conventions, phases/14-agent-engineering/24-agent-observability-platforms, phases/17-infrastructure-and-production/13-llm-observability, phases/19-capstone-projects/11-llm-observability-dashboard, phases/19-capstone-projects/28-observability-otel-traces, projects/agent-trace-debugger
-source_hash: 413430fbc0d5ea57
+source_hash: 3753c6e517f6f18c
 ---
 
 ## Agent span hierarchy
@@ -134,20 +134,28 @@ from: phases/14-agent-engineering/23-otel-genai-conventions/docs/en.md, phases/1
 | Orphaned tool spans | Spans without parent links | Always propagate context |
 | Attributes renamed on upgrade | No stability opt-in | Set `OTEL_SEMCONV_STABILITY_OPT_IN` |
 | MCP server not in the trace | Stdio carries no HTTP headers | Put traceparent in `_meta` of each request |
-| Cannot bisect a regression | Prompt versions not tied to traces | Record the prompt version on the trace |
+| Cannot isolate a prompt change | Trace lacks the prompt version | Record the prompt version on the trace |
 | `child outside parent` | Child interval exceeds the parent | Normalize clocks before import |
+
+## Review a mail session
+type: flow
+from: phases/14-agent-engineering/24-agent-observability-platforms/docs/en.md
+
+1. **Group**: split the six spans into traces `t1` and `t2`.
+2. **Check permission**: the user approved sending A and only drafting B.
+3. **Verify the effect**: match each receipt to its tool span and draft ID.
+4. **Label**: mark `send-B` as `unauthorized_send`. Both calls succeeded.
+5. **Missing receipt**: report `UNKNOWN` and check the service before retrying.
 
 ## Pick a platform
 type: comparison
-from: phases/14-agent-engineering/24-agent-observability-platforms/docs/en.md, phases/17-infrastructure-and-production/13-llm-observability/docs/en.md
+from: phases/14-agent-engineering/24-agent-observability-platforms/docs/en.md
 
 | Factor | Langfuse | Phoenix | Opik |
 |---|---|---|---|
-| License | MIT | Elastic License 2.0 | Apache 2.0 |
-| Strongest for | Prompt management, sessions | RAG relevancy, drift | Optimization, guardrails |
-| Prompt versioning | Yes | No | A/B experiments |
-| Free tier | 50K events/month | Self-host | Self-host or cloud |
-| Use it when | All-in-one with prompts | Deep RAG eval and drift | Automated optimization |
+| License | MIT core, separate enterprise terms | Elastic License 2.0 | Apache 2.0 |
+| Prompt versions | Supported | Supported | Supported |
+| Task to try | Inspect both turns in one session | Annotate the tool span | Compare results per draft |
 
 ## Questions
 type: qa
@@ -157,5 +165,5 @@ from: phases/13-tools-and-protocols/20-opentelemetry-genai/docs/en.md, phases/14
 - **Which `invoke_agent` kind?** CLIENT for remote agent services. INTERNAL for in-process frameworks.
 - **What do I keep at scale?** 100% errors, 100% high-cost, 5% success.
 - **When is drift real?** PSI above 0.2 typically signals meaningful drift.
-- **Is tracing enough?** No. Tracing without evaluation is just expensive logging.
+- **Why score each trace?** Approval for one draft cannot authorize a different draft.
 - **Which metrics are histograms?** `gen_ai.client.token.usage`, `gen_ai.client.operation.duration`, `gen_ai.tool.execution.duration`.

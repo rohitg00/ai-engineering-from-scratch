@@ -1,0 +1,371 @@
+{
+  "id": "aws-scs-c03-diagnostic",
+  "version": 1,
+  "track": "aws-scs-c03",
+  "kind": "diagnostic",
+  "title": "Security Specialty Diagnostic",
+  "timeLimitMinutes": 45,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "scs-c03-diag-001",
+      "domain": "detection",
+      "objective": "Design and implement monitoring and alerting solutions for an AWS account or organization",
+      "type": "single",
+      "prompt": "An approved scanner generates many low-severity GuardDuty port probe findings on inference EC2 instances. How can responders reduce noise without hiding probes from other sources?",
+      "options": [
+        "Create a suppression rule that matches the port probe finding type only",
+        "Lower the EventBridge rule threshold so that only high severity findings are routed",
+        "Create a suppression rule that matches the finding type and the scanner's IP",
+        "Disable GuardDuty in the account that hosts the scanner instance"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "In a port probe finding the probed instance is the resource and the scanner appears as the remote IP address, so a rule scoped to the type and that IP archives only the scanner's probes while probes from other sources still reach responders.",
+      "references": [
+        "certifications/aws/lessons/242-threat-detection-and-findings"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-002",
+      "domain": "detection",
+      "objective": "Design and implement logging solutions",
+      "type": "single",
+      "prompt": "Investigators need proof of who deleted policy corpus objects from S3. The organization trail records management events only. What must change for future deletions?",
+      "options": [
+        "Select S3 data events for the corpus bucket",
+        "Create an S3 lifecycle rule that keeps noncurrent versions",
+        "Turn on VPC Flow Logs for the corpus clients' subnet",
+        "Enable CloudTrail Insights events on the organization trail"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "S3 object deletions are data events. Add a data event selector for the policy corpus bucket to record future deletes and the calling principal; selecting events now cannot recover past events.",
+      "references": [
+        "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-003",
+      "domain": "detection",
+      "objective": "Troubleshoot security monitoring, logging, and alerting solutions",
+      "type": "single",
+      "prompt": "CloudTrail stopped delivering the assistant platform's audit logs after switching the trail to a customer managed KMS key. The log bucket policy is unchanged. What is the most likely cause?",
+      "options": [
+        "The trail no longer records events from other Regions",
+        "The bucket lifecycle rule expired the newest log objects",
+        "Log file integrity validation was turned off by the change",
+        "The key policy does not allow CloudTrail to use the key"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "When a trail encrypts with a customer managed key, the key policy must allow the CloudTrail service to use it, or delivery fails.",
+      "references": [
+        "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-004",
+      "domain": "incident-response",
+      "objective": "Design and test an incident response plan",
+      "type": "single",
+      "prompt": "During a rehearsal for a compromised model build, nobody on call can deactivate the affected IAM user's access key. What should change before the next rehearsal?",
+      "options": [
+        "Provision a responder role with that permission and test assuming it",
+        "Add the on-call engineers as IAM users with administrator access",
+        "Remove the key deactivation step from the incident runbook",
+        "Ask the identity team to share its passwords with the on-call group"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Responders need pre-approved, tested access for each runbook step; broad standing admin access or shared passwords create new risks. Lesson 243 (Incident Response Readiness) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/243-incident-response-readiness"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-005",
+      "domain": "incident-response",
+      "objective": "Respond to security events",
+      "type": "single",
+      "prompt": "An EC2 instance is talking to a known malicious host. Which action should a responder take first?",
+      "options": [
+        "Delete the instance role and its policies",
+        "Terminate the instance and launch a replacement",
+        "Rebuild the instance from the hardened image",
+        "Tag the instance and snapshot its EBS volumes"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Preserving evidence comes before actions that change or destroy state, so tagging and snapshots happen before containment and recovery. Lesson 244 (Forensics, Containment, and Recovery) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/244-forensics-containment-and-recovery"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-006",
+      "domain": "incident-response",
+      "objective": "Respond to security events",
+      "type": "single",
+      "prompt": "A responder replaced an instance's security groups with an empty isolation group, but an existing attacker connection continued. Why?",
+      "options": [
+        "Isolation groups only take effect after the instance reboots",
+        "Tracked connections are not interrupted by security group rule changes",
+        "Empty security groups allow all traffic until a rule is added",
+        "Security groups apply only to traffic that enters through a NAT gateway"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Security groups track connections, and changing rules does not immediately interrupt tracked flows; a network ACL deny breaks them. Lesson 244 (Forensics, Containment, and Recovery) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/244-forensics-containment-and-recovery"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-007",
+      "domain": "infrastructure-security",
+      "objective": "Design, implement, and troubleshoot security controls for network edge services",
+      "type": "single",
+      "prompt": "The draft API web ACL allows a partner IP set at priority 20 and blocks over-limit sources at priority 10. The partner exceeds the rate limit. What happens?",
+      "options": [
+        "The partner allow rule wins because allows override blocks",
+        "Both rules apply and WAF counts the request",
+        "The rate-based rule blocks the partner's requests",
+        "The web ACL default action decides the request"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "WAF evaluates rules from the lowest priority number, and the first terminating match decides, so the rate rule blocks first.",
+      "references": [
+        "certifications/aws/lessons/245-edge-protection-and-waf"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-008",
+      "domain": "infrastructure-security",
+      "objective": "Design, implement, and troubleshoot security controls for compute workloads",
+      "type": "single",
+      "prompt": "An SSRF bug let an attacker read role credentials from the instance metadata service. Which control most directly prevents this pattern?",
+      "options": [
+        "Rotate the role every 90 days",
+        "Require IMDSv2 on the instances",
+        "Enable Amazon Inspector for EC2",
+        "Attach AWS Shield Advanced"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "IMDSv2 requires a session token obtained with a PUT request, which blocks many SSRF techniques that can only send simple GET requests.",
+      "references": [
+        "certifications/aws/lessons/246-compute-hardening-and-vulnerability-management"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-009",
+      "domain": "infrastructure-security",
+      "objective": "Design and troubleshoot network security controls",
+      "type": "single",
+      "prompt": "A private model endpoint allows inbound HTTPS in its security group and network ACL, but clients time out. The outbound network ACL allows only port 443. What fixes it?",
+      "options": [
+        "Replace the network ACL with the VPC default security group",
+        "Add an outbound 443 rule to the instance security group",
+        "Allow the client ephemeral port range in the outbound network ACL",
+        "Move the instances to a subnet without a route table"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Network ACLs are stateless, so responses to clients need an outbound entry for the ephemeral ports the clients use. Lesson 248 (Network Security Controls) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/248-network-security-controls"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-010",
+      "domain": "identity-and-access-management",
+      "objective": "Design, implement, and troubleshoot authentication strategies",
+      "type": "single",
+      "prompt": "A SaaS monitoring vendor assumes a role in an inference account. The role trusts the vendor's account without a condition. What should be added to prevent confused deputy access?",
+      "options": [
+        "An SCP that denies sts:AssumeRole for all principals",
+        "An aws:MultiFactorAuthPresent condition on the trust policy",
+        "A permissions boundary on the vendor's own IAM role",
+        "An sts:ExternalId condition with the value the vendor assigns you"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A unique external ID makes the vendor prove it is acting for your tenant, which stops another customer from directing it to your role.",
+      "references": [
+        "certifications/aws/lessons/249-authentication-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-011",
+      "domain": "identity-and-access-management",
+      "objective": "Design, implement, and troubleshoot authorization strategies",
+      "type": "single",
+      "prompt": "An embedding job's role allows s3:PutObject, but writing its manifest fails. Its permissions boundary allows only s3:GetObject. Why?",
+      "options": [
+        "The boundary caps the role's effective permissions",
+        "The role must also have an SCP that grants s3:PutObject",
+        "Identity policies cannot grant any S3 write actions",
+        "The bucket needs versioning before uploads succeed"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Effective permissions are the intersection of the identity policy and the boundary, so an action outside the boundary is denied.",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-012",
+      "domain": "identity-and-access-management",
+      "objective": "Design, implement, and troubleshoot authorization strategies",
+      "type": "single",
+      "prompt": "Which tool reports S3 buckets and KMS keys whose policies grant access to principals outside your organization?",
+      "options": [
+        "Amazon Inspector",
+        "IAM Access Analyzer",
+        "AWS Trusted Advisor",
+        "Network Access Analyzer"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "IAM Access Analyzer evaluates resource policies against a zone of trust such as the organization and reports external access. Lesson 250 (Authorization and Policy Evaluation) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-013",
+      "domain": "data-protection",
+      "objective": "Design and implement controls for data in transit",
+      "type": "single",
+      "prompt": "Approved RAG documents must be accessible only through a specific S3 VPC endpoint and only over TLS. Which bucket policy statements meet both requirements?",
+      "options": [
+        "Allow when aws:SecureTransport is true and allow the VPC endpoint as a principal type",
+        "Allow when aws:PrincipalOrgID matches and deny when the Region differs",
+        "Deny when aws:SecureTransport is false and deny when aws:SourceVpce does not match",
+        "Deny when s3:x-amz-acl is public-read and allow the VPC CIDR range"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Explicit denies on insecure transport and on requests from other endpoints refuse every path except the required one. Lesson 251 (Data in Transit and Private Access) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/251-data-in-transit-and-private-access"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-014",
+      "domain": "data-protection",
+      "objective": "Design and implement controls for data at rest",
+      "type": "single",
+      "prompt": "An administrator has kms:* in an IAM policy but cannot decrypt with a customer managed key. What is the likely cause?",
+      "options": [
+        "The key policy does not let IAM policies grant access",
+        "The key was created in a different Availability Zone",
+        "The administrator has no permissions boundary",
+        "The key has automatic rotation turned on"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "IAM policies can grant access to a KMS key only if the key policy allows the account's IAM policies to do so.",
+      "references": [
+        "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-015",
+      "domain": "data-protection",
+      "objective": "Design and implement controls for data at rest",
+      "type": "single",
+      "prompt": "Model approval records must be protected from deletion for seven years, including by administrators. Which configuration fits?",
+      "options": [
+        "A bucket policy that denies s3:DeleteObject to all IAM users",
+        "S3 Versioning with a lifecycle rule that expires versions in seven years",
+        "S3 Object Lock in compliance mode with a seven-year retention period",
+        "S3 Object Lock in governance mode with a seven-year retention period"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Compliance mode prevents any user, including the root user, from deleting or shortening retention until it expires; governance mode allows bypass.",
+      "references": [
+        "certifications/aws/lessons/253-secrets-integrity-and-retention"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-016",
+      "domain": "data-protection",
+      "objective": "Design and implement controls to protect confidential data, credentials, secrets, and cryptographic key materials",
+      "type": "single",
+      "prompt": "The RAG API reads its vector database password from an environment variable visible in the console. What is a better design?",
+      "options": [
+        "Move the password into the CloudFormation template parameters as a default value",
+        "Store the password in Secrets Manager and fetch it at run time",
+        "Write the password to a file in the instance's home folder",
+        "Encode the password with Base64 in the environment variable"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Secrets Manager keeps the secret encrypted with KMS, controls access through policies, and supports rotation, avoiding plaintext in configuration. Lesson 253 (Secrets, Integrity, and Retention) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/253-secrets-integrity-and-retention"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-017",
+      "domain": "security-foundations-and-governance",
+      "objective": "Develop a strategy to centrally deploy and manage AWS accounts",
+      "type": "single",
+      "prompt": "A security team wants to stop member accounts from leaving the organization. Where should the deny be attached, and which accounts will it not affect?",
+      "options": [
+        "Attach an SCP to the OUs; it does not affect the management account",
+        "Attach a tag policy to each account; it does not affect sandbox OUs",
+        "Attach a declarative policy; it does not affect the log archive account",
+        "Attach an RCP to the root; it does not affect delegated administrators"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "SCPs limit principals in member accounts, including delegated administrators, but they never apply to the management account. Lesson 254 (Multi-Account Governance) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/254-multi-account-governance"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-018",
+      "domain": "security-foundations-and-governance",
+      "objective": "Evaluate the compliance of AWS resources",
+      "type": "single",
+      "prompt": "An auditor needs historical evidence that every production training-data bucket remains encrypted, not just a screenshot of today's state. What should the team provide?",
+      "options": [
+        "A screenshot of the S3 console taken on the audit date",
+        "A CloudFormation Guard rule file in the repository",
+        "An AWS Artifact report about AWS's own data centers",
+        "Continuous AWS Config evaluations collected into Audit Manager"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Config records configuration and evaluates rules continuously, and Audit Manager organizes that evidence by control over time. Lesson 255 (Secure Deployment and Compliance Evidence) practices this decision with synthetic fixtures.",
+      "references": [
+        "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
+      ]
+    }
+  ]
+}

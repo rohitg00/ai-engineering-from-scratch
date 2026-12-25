@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "What belongs in the first discovery catalog sent to a model before implementation?",
       "options": [
-        "Every script, asset, and reference in full",
+        "Every script, asset, and reference in full, for each skill",
         "A compact identity record such as name and description",
-        "The output from running every bundled script",
-        "Only the modification timestamp"
+        "The output from running every bundled script during indexing",
+        "Only the modification timestamp and file size of each skill"
       ],
       "correct": 1,
       "explanation": "Level-one discovery should carry enough metadata to route a task without loading full instructions. Bodies and referenced resources are disclosed later, which protects the context budget and avoids premature execution."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Which sequence correctly implements progressive disclosure under this contract?",
       "options": [
-        "Load all bodies, discard most, then build a catalog",
-        "Read references first, then infer which skill owns them",
-        "Run scripts, load assets, then discover names",
-        "Catalog metadata, load the selected SKILL.md body, then read a needed reference"
+        "Load all bodies, discard most of them, then build a catalog from the rest",
+        "Read references first, then infer which skill owns them and load its body",
+        "Run every script, load all assets, then discover names from the output",
+        "Catalog metadata, load the chosen SKILL.md, then read needed references"
       ],
       "correct": 3,
       "explanation": "Discovery, activation, and resource loading are separate stages. Each stage spends more context only after the previous stage establishes relevance, so unrelated skill bodies and references remain outside the prompt."
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "Why should an equal-precedence duplicate be reported as ambiguous?",
       "options": [
-        "Because choosing by incidental directory order makes routing nondeterministic and hard to audit",
-        "Because every collision means both skills are invalid YAML",
-        "Because duplicate names automatically receive network access",
-        "Because the user scope must always win"
+        "Because duplicate names automatically receive network access in the sandbox",
+        "Because picking by directory order makes routing nondeterministic and hard to audit",
+        "Because every collision means both skills are invalid YAML and must be deleted",
+        "Because the user scope must always win over any other scope in the catalog"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "If two candidates have the same name and policy rank, lexical or iteration order is not meaningful authority. Failing clearly forces the host or user to resolve identity instead of producing environment-dependent behavior."
     },
     {
       "stage": "post",
       "question": "A SKILL.md references `references/archive/schema.md` in a bundle that permits only one-level references. What should validation do?",
       "options": [
-        "Copy the file to a global cache automatically",
-        "Execute it to discover whether it is useful",
-        "Reject it as a deeper reference chain than the package contract allows",
-        "Follow it because every relative path is safe"
+        "Copy the file to a global cache automatically for later loading",
+        "Execute it first to discover whether the file is useful",
+        "Reject it as a deeper chain than the package contract allows",
+        "Follow it because every relative path inside the bundle is safe"
       ],
       "correct": 2,
       "explanation": "A one-level contract allows direct files or paths such as `references/schema.md`, not recursively nested chains. The bound keeps packages inspectable and blocks traversal-like complexity before content is loaded."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What is the most defensible response when a catalog exceeds its declared context budget?",
       "options": [
-        "Apply deterministic limits, report omitted entries, and allow narrower discovery",
-        "Ignore the budget whenever a skill has a long description",
-        "Remove skill names while keeping full instruction bodies",
-        "Randomly sample entries on every run"
+        "Apply deterministic limits, report omitted entries, and allow narrowing",
+        "Ignore the budget whenever a skill has a long description or many files",
+        "Remove skill names from the catalog while keeping full instruction bodies",
+        "Randomly sample entries on every run and hide which ones were dropped"
       ],
       "correct": 0,
       "explanation": "Deterministic truncation or omission makes catalog behavior reproducible and measurable. Reporting omissions preserves observability, while narrower scope or search can retrieve candidates that did not fit the first catalog."

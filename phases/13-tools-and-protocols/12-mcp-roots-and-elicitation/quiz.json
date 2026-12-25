@@ -7,9 +7,9 @@
       "question": "What security guarantee did MCP Roots provide?",
       "options": [
         "Informational workspace guidance, not authorization or sandboxing",
-        "Operating-system isolation for every server process",
-        "Proof that the caller owns every file below the root",
-        "Automatic prevention of symbolic-link escapes"
+        "Operating-system isolation for each server process it launches",
+        "Proof that the caller owns every file below the declared root",
+        "Automatic blocking of symbolic-link escapes outside the root"
       ],
       "correct": 0,
       "explanation": "Roots were informational and are deprecated in 2026-07-28. Servers still need authorization, containment, and sandboxing."
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "What is the clearest modern replacement when workspace scope changes per tool call?",
       "options": [
-        "A hidden value stored under a transport session",
-        "A roots/list request sent after mutation",
-        "The self-reported clientInfo name",
-        "An explicit workspace URI argument that the server authorizes"
+        "A hidden workspace value stored under a transport session ID",
+        "A roots/list request sent after each mutating tool call",
+        "The self-reported clientInfo name mapped to a workspace",
+        "An explicit workspace URI argument the server authorizes"
       ],
       "correct": 3,
       "explanation": "An explicit handle is visible and replayable, but the server must still authorize it for the authenticated principal."
@@ -55,9 +55,9 @@
       "question": "A user declines a deletion elicitation. What is the safe result?",
       "options": [
         "Delete because the model already selected the note",
-        "Treat the missing content as implicit consent",
-        "Return a complete non-error refusal outcome and preserve the note",
-        "Repeat the same dialog until the user accepts"
+        "Treat the missing content as implicit consent to delete",
+        "Return a complete non-error refusal and keep the note",
+        "Repeat the same dialog until the user agrees to delete"
       ],
       "correct": 2,
       "explanation": "Decline is explicit refusal. It must not be converted into consent, error-loop prompting, or mutation."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which design safely binds a destructive confirmation to what the user saw?",
       "options": [
-        "Base64-encode the chosen note id without a signature",
-        "Sign the principal, original argument digest, candidate ids, phase, and expiry, then re-check the live target",
-        "Use clientInfo as the authoritative user identity",
-        "Trust any note id returned with action accept"
+        "Base64-encode the chosen note id and the argument digest, without any signature check",
+        "Sign principal, argument digest, candidate ids, phase, and expiry, then re-check the target",
+        "Use clientInfo as the authoritative user identity and cache the confirmation per client",
+        "Trust any note id returned with action accept, since the user already saw the dialog"
       ],
       "correct": 1,
       "explanation": "Integrity-protected state prevents tampering. A shared atomic one-time nonce claim prevents replay, while final live checks address races before mutation."

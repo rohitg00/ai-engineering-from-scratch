@@ -19,8 +19,8 @@
       "question": "Why does the lesson run WhitelistGate before BudgetGate in the chain?",
       "options": [
         "BudgetGate cannot run until at least one tool has been called.",
-        "Whitelist denials are cheaper, so short-circuiting them avoids the expensive ledger sum.",
-        "Whitelist must always be the last gate by convention.",
+        "Whitelist denials are cheap, so they skip the costly ledger sum.",
+        "Whitelist must always be the last gate by convention in agents.",
         "Order does not matter because GateChain randomises evaluation order."
       ],
       "correct": 1,

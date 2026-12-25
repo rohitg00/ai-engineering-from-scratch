@@ -1,21 +1,21 @@
 [
   {
     "question": "What problem does momentum solve in gradient descent?",
-    "options": ["It prevents overfitting", "It eliminates the need for a learning rate", "It reduces memory usage", "It dampens oscillation by accumulating past gradients, accelerating movement in consistent directions"],
+    "options": ["It prevents overfitting by adding a penalty on the size of the weights at each update", "It eliminates the need for a learning rate by sizing each step from the gradient norm", "It reduces memory usage by keeping just the latest gradient and discarding older ones", "It damps oscillation by accumulating past gradients, speeding up consistent directions"],
     "correct": 3,
     "explanation": "In narrow valleys, gradients oscillate across the valley while making slow progress along it. Momentum accumulates past gradients: consistent directions amplify while oscillating directions cancel, giving smoother, faster convergence.",
     "stage": "pre"
   },
   {
     "question": "What is the key difference between Adam and AdamW?",
-    "options": ["AdamW uses a higher learning rate", "AdamW only works with transformers", "AdamW applies weight decay directly to weights instead of through the gradient, giving proper regularization", "AdamW doesn't use momentum"],
+    "options": ["AdamW uses a higher learning rate", "AdamW only works with transformers", "AdamW decays weights directly instead of through the gradient, giving proper regularization", "AdamW doesn't use momentum, since it replaces the first-moment estimate with weight decay"],
     "correct": 2,
     "explanation": "In Adam + L2, the adaptive learning rate scales the regularization term differently per parameter. AdamW decouples weight decay from the gradient update, applying uniform shrinkage regardless of gradient statistics.",
     "stage": "pre"
   },
   {
     "question": "Why does Adam use bias correction in early training steps?",
-    "options": ["To prevent overfitting", "The moment estimates are initialized to zero, so early values are biased toward zero; correction compensates for this cold start", "To clip large gradients", "To speed up convergence"],
+    "options": ["To prevent overfitting by shrinking the moment estimates during the first epochs of training", "Moment estimates start at zero, so early values are biased low; correction offsets the cold start", "To clip large gradients so that the first few steps cannot exceed a fixed norm bound", "To speed up convergence by raising the step size once the loss has plateaued on a flat region"],
     "correct": 1,
     "explanation": "At step 1 with beta1=0.9, m_1 = 0.1 * gradient (10x too small). Dividing by (1 - 0.9^1) = 0.1 corrects this to the actual gradient. The correction becomes negligible after ~50 steps.",
     "stage": "post"

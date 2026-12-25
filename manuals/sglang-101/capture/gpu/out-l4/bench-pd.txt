@@ -1,0 +1,9 @@
+c8-s1: Successful requests: 32 
+c8-s1: Total generated tokens: 4096 
+c8-s1: Total generated tokens (retokenized): 4096 
+c32-s1: Successful requests: 128 
+c32-s1: Total generated tokens: 16384 
+c32-s1: Total generated tokens (retokenized): 16384 
+c64-s1: Successful requests: 256 
+c64-s1: Total generated tokens: 32768 
+c64-s1: Total generated tokens (retokenized): 32766 

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Which ingest schema do Langfuse, Phoenix, and OpenLLMetry converge on?",
       "options": [
-        "Prometheus exposition format",
-        "OpenTelemetry GenAI semantic conventions over OTLP HTTP",
-        "Proprietary JSON per vendor",
-        "Plain CSV log files"
+        "Prometheus exposition format over a /metrics scrape endpoint",
+        "OpenTelemetry GenAI semantic conventions over OTLP",
+        "Proprietary JSON schemas defined separately by each vendor",
+        "Plain CSV log files shipped to object storage hourly"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why separate ClickHouse and Postgres in the storage tier?",
       "options": [
-        "They are interchangeable and one is chosen at random",
+        "They are interchangeable, so the OTel Collector picks one at random per batch",
         "Postgres is faster for span ingest",
-        "ClickHouse handles columnar analytics over spans while Postgres holds users, sessions, and app metadata",
-        "ClickHouse cannot store strings"
+        "ClickHouse serves columnar span analytics; Postgres holds users and app metadata",
+        "ClickHouse cannot store strings, so user and session text lives in Postgres"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,9 +30,9 @@
       "stage": "check",
       "question": "What does the tail-sampling processor in the OpenTelemetry Collector do?",
       "options": [
-        "Decides whether to keep a trace after it completes, using rules like keep errors plus sample successes",
-        "Replays old traces into Postgres",
-        "Streams every byte unconditionally",
+        "Keeps or drops a whole trace after it completes, based on rules",
+        "Replays old traces into Postgres to rebuild the dashboards",
+        "Streams every byte unconditionally to the ClickHouse exporter",
         "Truncates spans below 100ms"
       ],
       "correct": 0,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "How does the dashboard detect drift across weeks?",
       "options": [
-        "Counts unique trace IDs",
-        "Computes PSI or KL divergence on pooled prompt embeddings and watches eval-score trends",
-        "Manual eyeballing of the dashboard",
-        "Reads the latest deploy timestamp"
+        "Counts unique trace IDs per week and flags large swings in span volume",
+        "Computes PSI or KL divergence on prompt embeddings and tracks eval scores",
+        "Manual eyeballing of the dashboard by the on-call engineer each week",
+        "Reads the latest deploy timestamp and compares it to the last release"
       ],
       "correct": 1,
       "explanation": ""
@@ -56,8 +56,8 @@
       "options": [
         "Under 1 hour",
         "Within 24 hours",
-        "Under 5 minutes from bug deployed to Slack alert",
-        "Within the next on-call shift"
+        "Under 5 minutes from deploy to Slack alert",
+        "Within the next on-call shift after the deploy"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which SDK families must produce canonical GenAI spans to meet the trace-coverage rubric?",
       "options": [
-        "OpenAI and Anthropic only",
-        "Any one SDK is enough",
-        "Only vLLM",
-        "At least six: OpenAI, Anthropic, Google GenAI, LangChain, LlamaIndex, and vLLM"
+        "OpenAI and Anthropic, as the two hosted providers",
+        "Any one SDK is enough, since the spans share one schema",
+        "Only vLLM, since the self-hosted server emits all spans",
+        "At least six, from OpenAI and Anthropic to LangChain and vLLM"
       ],
       "correct": 3,
       "explanation": ""
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "How are evaluation results linked back to the original LLM call?",
       "options": [
-        "As a separate Postgres table with no trace ID",
-        "As a CSV emailed nightly",
-        "As Slack messages only",
-        "As eval spans written as children of the parent trace in ClickHouse"
+        "As a separate Postgres table keyed by a hash of the output",
+        "As a CSV emailed nightly to the evaluation owners list",
+        "As Slack messages only, posted by the eval worker per run",
+        "As eval spans that are children of the parent trace"
       ],
       "correct": 3,
       "explanation": ""

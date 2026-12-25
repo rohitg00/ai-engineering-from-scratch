@@ -13,10 +13,14 @@ exams.
 |---|---|---|---|
 | [Claude Certifications](claude/README.md) | All four Claude credentials published in the July 2026 exam guides | [Claude onboarding](claude/GETTING_STARTED.md) | [Claude tracks](https://aiengineeringfromscratch.com/certifications.html) |
 | [MCPA Certification](mcpa/README.md) | Model Context Protocol Associate, aligned to the MCP 2026-07-28 specification | [MCPA onboarding](mcpa/GETTING_STARTED.md) | [MCPA track](https://aiengineeringfromscratch.com/certification?id=mcpa-f) |
+| [Google Cloud Certifications](google/README.md) | Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect, Professional Data Engineer, Professional Machine Learning Engineer, Professional Cloud DevOps Engineer, and Professional Agentic Architect | [Google onboarding](google/GETTING_STARTED.md) | [Google program](https://aiengineeringfromscratch.com/certifications.html#certProgram-google-certifications) |
+| [AWS Certifications](aws/README.md) | Shared AWS foundations and eleven exam routes covering AI, machine learning, architecture, development, operations, data engineering, and security | [AWS onboarding](aws/GETTING_STARTED.md) | [AWS program](https://aiengineeringfromscratch.com/certifications.html#certProgram-aws-certifications) |
 
 Each onboarding guide works with Claude Code, Codex, ChatGPT, Cursor, or
-another agent: the tutor skill picks a route, teaches one lesson at a time,
-runs the labs, and saves your progress in the repository.
+another agent. For published tracks, the tutor skill picks a route, teaches
+one lesson at a time, runs the labs, and saves your progress in the repository.
+For planned tracks, the tutor helps you choose an exam and find official study
+materials.
 
 ## Rules
 
@@ -26,4 +30,3 @@ runs the labs, and saves your progress in the repository.
 - No exam dumps, confidential questions, pass guarantees, or answer-pattern tricks.
 - Practice results are raw curriculum scores, not official scaled scores.
 - Hands-on artifacts matter more than passive reading.
-

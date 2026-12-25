@@ -3,7 +3,7 @@
 // Source: phases/14-agent-engineering/02-rewoo-plan-and-execute/docs/en.md
 // Run: npx tsx phases/14-agent-engineering/02-rewoo-plan-and-execute/code/main.ts
 
-export {};
+export { Plan, PlanStep, ToolRegistry, ScriptedSolver, runWorkers, fakeSearch, roundedMillion };
 
 type Args = Record<string, unknown>;
 
@@ -46,7 +46,13 @@ class Plan {
   constructor(public steps: PlanStep[]) {}
 }
 
-type Tool = (args: Args) => string;
+type Tool = (args: Args) => unknown;
+
+type Result = string | { status: "error" | "blocked"; reason: string };
+
+function describe(result: Result): string {
+  return typeof result === "string" ? result : `${result.status}: ${result.reason}`;
+}
 
 class ToolRegistry {
   private tools = new Map<string, Tool>();
@@ -55,19 +61,27 @@ class ToolRegistry {
     this.tools.set(name, fn);
   }
 
-  dispatch(name: string, args: Args): string {
+  dispatch(name: string, args: Args): Result {
     const fn = this.tools.get(name);
-    if (fn === undefined) return `error: unknown tool ${pyStr(name)}`;
+    if (fn === undefined) return { status: "error", reason: `unknown tool ${pyStr(name)}` };
     try {
-      return fn(args);
+      const result = fn(args);
+      if (typeof result !== "string") return { status: "error", reason: "expected a string result" };
+      if (result.startsWith("error:")) return { status: "error", reason: result.slice(6).trim() };
+      return result;
     } catch (e) {
-      const err = e as Error;
-      return `error: ${err.name}: ${err.message}`;
+      return { status: "error", reason: String(e) };
     }
   }
 }
 
 const REFERENCE_RE = /#E(\d+)/g;
+
+function dependencies(step: PlanStep): string[] {
+  return Object.values(step.args).flatMap(arg =>
+    typeof arg === "string" ? Array.from(arg.matchAll(REFERENCE_RE), m => `E${m[1]}`) : []
+  );
+}
 
 function resolveReferences(value: unknown, evidence: Record<string, string>): unknown {
   if (typeof value !== "string") return value;
@@ -77,13 +91,22 @@ function resolveReferences(value: unknown, evidence: Record<string, string>): un
 function topological(plan: Plan): PlanStep[] {
   const resolved: PlanStep[] = [];
   const known = new Set<string>();
+  if (new Set(plan.steps.map(step => step.id)).size !== plan.steps.length) {
+    throw new Error("duplicate step ID");
+  }
+  for (const step of plan.steps) {
+    for (const arg of Object.values(step.args)) {
+      if (arg !== null && !["string", "number", "boolean"].includes(typeof arg)) {
+        throw new Error(`expected scalar arguments for ${step.id}`);
+      }
+    }
+  }
   let pending = [...plan.steps];
   while (pending.length > 0) {
     let progress = false;
     const rest: PlanStep[] = [];
     for (const step of pending) {
-      const refs = [...pyRepr(step.args).matchAll(REFERENCE_RE)].map((m) => m[1]);
-      if (refs.every((r) => known.has(`E${r}`))) {
+      if (dependencies(step).every(ref => known.has(ref))) {
         resolved.push(step);
         known.add(step.id);
         progress = true;
@@ -97,14 +120,22 @@ function topological(plan: Plan): PlanStep[] {
   return resolved;
 }
 
-function runWorkers(plan: Plan, tools: ToolRegistry): Record<string, string> {
+function runWorkers(plan: Plan, tools: ToolRegistry): Record<string, Result> {
+  const results: Record<string, Result> = {};
   const evidence: Record<string, string> = {};
   for (const step of topological(plan)) {
+    const missing = dependencies(step).filter(ref => !(ref in evidence));
+    if (missing.length) {
+      results[step.id] = { status: "blocked", reason: missing.join(", ") };
+      continue;
+    }
     const boundArgs: Args = {};
     for (const [k, v] of Object.entries(step.args)) boundArgs[k] = resolveReferences(v, evidence);
-    evidence[step.id] = tools.dispatch(step.tool, boundArgs);
+    const result = tools.dispatch(step.tool, boundArgs);
+    results[step.id] = result;
+    if (typeof result === "string") evidence[step.id] = result;
   }
-  return evidence;
+  return results;
 }
 
 class ScriptedPlanner {
@@ -118,10 +149,11 @@ class ScriptedPlanner {
 class ScriptedSolver {
   constructor(public template: string) {}
 
-  solve(_question: string, _plan: Plan, evidence: Record<string, string>): string {
+  solve(_question: string, _plan: Plan, evidence: Record<string, Result>): string {
     return this.template.replace(/\{(\w+)\}/g, (_m, k: string) => {
       if (!(k in evidence)) throw new Error(`KeyError: ${pyStr(k)}`);
-      return evidence[k];
+      const result = evidence[k];
+      return typeof result === "string" ? result : "unavailable";
     });
   }
 }
@@ -131,20 +163,20 @@ function fakeSearch(args: Args): string {
   if (query.toLowerCase().includes("capital of france")) return "Paris";
   if (query.toLowerCase().includes("population of paris")) return "11.2 million metro";
   if (query.toLowerCase().includes("capital of germany")) return "Berlin";
-  return `no result for ${pyStr(query)}`;
+  return `error: no result for ${pyStr(query)}`;
 }
 
 function roundedMillion(args: Args): string {
   const text = String(args.text);
-  const m = /([0-9]+\.?[0-9]*)/.exec(text);
-  if (!m) return "unknown";
+  const m = /^([0-9]+(?:\.[0-9]+)?) million(?: metro)?$/.exec(text);
+  if (!m) return "error: expected a population in millions";
   return `${pyRound(parseFloat(m[1]))} million`;
 }
 
 interface ReWOORun {
   question: string;
   plan: Plan;
-  evidence: Record<string, string>;
+  evidence: Record<string, Result>;
   answer: string;
   plannerChars: number;
   workerChars: number;
@@ -155,10 +187,9 @@ function runRewoo(question: string, planner: ScriptedPlanner, tools: ToolRegistr
   const plan = planner.planFor(question);
   const plannerChars = question.length + plan.steps.reduce((a, s) => a + s.tool.length + pyRepr(s.args).length, 0);
   const evidence = runWorkers(plan, tools);
-  const values = Object.values(evidence);
   let workerChars = 0;
-  for (let i = 0; i < Math.min(plan.steps.length, values.length); i++) {
-    workerChars += pyRepr(plan.steps[i].args).length + values[i].length;
+  for (const step of plan.steps) {
+    workerChars += pyRepr(step.args).length + describe(evidence[step.id]).length;
   }
   const answer = solver.solve(question, plan, evidence);
   const solverChars = question.length + workerChars + answer.length;
@@ -172,7 +203,7 @@ function runReactMock(question: string, tools: ToolRegistry, trajectory: Array<[
   for (const [name, args] of trajectory) {
     total += promptChars + historyChars + name.length + pyRepr(args).length;
     const obs = tools.dispatch(name, args);
-    historyChars += name.length + pyRepr(args).length + obs.length + 40;
+    historyChars += name.length + pyRepr(args).length + describe(obs).length + 40;
   }
   total += promptChars + historyChars;
   return total;
@@ -193,13 +224,13 @@ function main(): void {
     new PlanStep("E3", "round_million", { text: "#E2" }),
   ]);
   const planner = new ScriptedPlanner(plan);
-  const solver = new ScriptedSolver("The capital of France is {E1}; rounded population is {E3}.");
-  const run = runRewoo("What is the population of the capital of France, rounded?", planner, tools, solver);
+  const solver = new ScriptedSolver("The capital of France is {E1}. Its rounded metro population is {E3}.");
+  const run = runRewoo("What is the metro population of the capital of France, rounded?", planner, tools, solver);
 
   console.log("\nPLAN");
   for (const step of run.plan.steps) console.log(`  ${step.id}: ${step.tool}(${pyRepr(step.args)})`);
   console.log("\nEVIDENCE");
-  for (const [k, v] of Object.entries(run.evidence)) console.log(`  ${k} -> ${v}`);
+  for (const [k, v] of Object.entries(run.evidence)) console.log(`  ${k} -> ${describe(v)}`);
   console.log(`\nFINAL: ${run.answer}`);
 
   const reactChars = runReactMock(run.question, tools, [
@@ -212,7 +243,14 @@ function main(): void {
   console.log(`  react total  : ${reactChars}`);
   console.log(`  rewoo total  : ${rewooChars}`);
   console.log(`  ratio        : ${(reactChars / Math.max(rewooChars, 1)).toFixed(2)}x`);
-  console.log("\npaper claim: ~5x fewer tokens on HotpotQA. toy approximates the shape.");
+  console.log("\nFAILED LOOKUP");
+  tools.register("search", args =>
+    args.query === "population of Paris" ? "error: 503 unavailable" : fakeSearch(args)
+  );
+  const extended = new Plan([...plan.steps, new PlanStep("E4", "search", { query: "capital of Germany" })]);
+  const results = runWorkers(extended, tools);
+  for (const [k, v] of Object.entries(results)) console.log(`  ${k} -> ${describe(v)}`);
+  console.log(`\nFINAL: ${solver.solve(run.question, extended, results)}`);
 }
 
-main();
+if (require.main === module) main();

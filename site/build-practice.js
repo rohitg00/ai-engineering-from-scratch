@@ -5,9 +5,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const markdown = require('./lesson-markdown');
 const code = require('./lib/code');
-const { phaseSlug } = require('../lib/hub-routes');
-const { SITE_HEADER } = require('./build-hubs');
+const { phaseSlug, lessonCleanPath } = require('../lib/hub-routes');
+const { SITE_HEADER, breadcrumbJsonLd, fitTitle, longDate } = require('./build-hubs');
 const { versionHtml } = require('./version-assets');
+const { htmlToMarkdown } = require('../lib/html-markdown');
 
 const ORIGIN = 'https://aiengineeringfromscratch.com';
 const REPO = 'https://github.com/rohitg00/ai-engineering-from-scratch';
@@ -15,6 +16,7 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const SOURCE_DIR = 'practice';
 const OUTPUT_DIR = 'practice';
 const BASE = '/practice';
+const PAGE_DATA = 'pages.json';
 const TRACKS = `${BASE}/tracks`;
 const CARD = 'page/practice';
 const DIFFICULTIES = ['easy', 'medium', 'hard'];
@@ -39,7 +41,7 @@ const FONT_LINK = 'https://fonts.googleapis.com/css2?family=VT323&family=Source+
 const THEME_SCRIPT = "(function(){var r=document.documentElement,s='';try{s=localStorage.getItem('theme')||'';}catch(_){}r.setAttribute('data-theme',s||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));function i(){var e=document.getElementById('themeIcon');if(e)e.textContent=r.getAttribute('data-theme')==='light'?'N':'D';}document.addEventListener('DOMContentLoaded',function(){i();var b=document.getElementById('themeToggle');if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(_){}i();});});})();";
 const HEAD_ASSETS = '<link rel="stylesheet" href="/style.css">\n<link rel="stylesheet" href="/practice.css">\n<link rel="stylesheet" href="/code.css">';
 const BODY_ASSETS = '<script src="/header.js" defer></script>\n<script src="/code-copy.js" defer></script>\n<script src="/lesson-markdown.js" defer></script>\n<script src="/practice-store.js" defer></script>\n<script src="/practice.js" defer></script>';
-const FOOTER_LINKS = [['/practice', 'Practice'], ['/catalog', 'Catalog'], ['/roadmap', 'Roadmap'], ['/cheatsheets', 'Cheat Sheets'], ['/glossary', 'Glossary'], ['/about', 'About']];
+const FOOTER_LINKS = [['/practice', 'Practice'], ['/compare', 'Compare'], ['/how-to', 'How-To Guides'], ['/catalog', 'Catalog'], ['/roadmap', 'Roadmap'], ['/cheatsheets', 'Cheat Sheets'], ['/glossary', 'Glossary'], ['/about', 'About']];
 
 function escapeHtml(value) {
   return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -169,6 +171,30 @@ function loadPractice(root = REPO_ROOT) {
   return { problems: ready, tracks, errors };
 }
 
+function loadPageData(root) {
+  const file = path.join(root, SOURCE_DIR, PAGE_DATA);
+  return fs.existsSync(file) ? JSON.parse(read(file)) : {};
+}
+
+function problemTitle(problem) {
+  const { title } = problem.meta;
+  return problem.page.title || fitTitle([`${title}: Python Practice Problem`, `${title}: Python Practice`, `${title}: Practice`, title]);
+}
+
+function problemDescription(problem) {
+  const { summary, difficulty } = problem.meta;
+  return problem.page.description || fitTitle([`${summary} A ${difficulty} practice problem from the lesson ${problem.lessonTitle}.`, `${summary} A ${difficulty} Python practice problem.`, summary, `${summary.slice(0, summary.lastIndexOf(' ', 158))}…`], 160);
+}
+
+function answerHtml(page) {
+  if (!page.formulas) return '';
+  const rows = (page.symbols || []).map(([symbol, meaning]) => `<tr><td><code>${escapeHtml(symbol)}</code></td><td>${escapeHtml(meaning)}</td></tr>`).join('');
+  return `<h2 id="answer">${escapeHtml(page.heading)}</h2>`
+    + page.formulas.map(item => `<p>${escapeHtml(item.label)}:</p><div class="pr-formula">${code.render(item.formula, 'text', { label: 'formula' })}</div>`).join('')
+    + (page.words ? `<p>${escapeHtml(page.words)}</p>` : '')
+    + (rows ? `<div class="table-wrap pr-symbols"><table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>${rows}</tbody></table></div>` : '');
+}
+
 function difficultyBadge(difficulty) {
   return `<span class="pr-diff pr-diff-${difficulty}">${DIFFICULTY_LABELS[difficulty]}</span>`;
 }
@@ -182,7 +208,7 @@ function citationHtml(paper) {
 }
 
 function lessonHref(lesson) {
-  return `/lesson?path=${encodeURIComponent(lesson)}`;
+  return lessonCleanPath(lesson) || `/lesson?path=${encodeURIComponent(lesson)}`;
 }
 
 function footer() {
@@ -190,10 +216,11 @@ function footer() {
   return `<footer class="pr-site-foot"><nav class="footer-links" aria-label="Site">${links}</nav><p>Every problem runs in your browser. Your code and progress stay on this device.</p></footer>`;
 }
 
-function shell({ title, description, href, main, bodyClass, jsonLd, robots }, assets) {
+function shell({ title, description, href, main, bodyClass, jsonLd, robots, trail }, assets) {
   const canonical = ORIGIN + href;
   const image = `${ORIGIN}/og/${CARD}.png`;
-  const ld = jsonLd ? `\n<script type="application/ld+json">${jsonForHtml(jsonLd)}</script>` : '';
+  const blocks = [jsonLd, trail && { '@context': 'https://schema.org', ...breadcrumbJsonLd(trail) }].filter(Boolean);
+  const ld = blocks.map(block => `\n<script type="application/ld+json">${jsonForHtml(block)}</script>`).join('');
   const robotsTag = robots ? `\n<meta name="robots" content="${robots}">` : '';
   return `<!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -234,11 +261,26 @@ ${assets.body}
 `;
 }
 
+const HOW_IT_WORKS = '<ul><li><strong>Run</strong> checks your code against the examples in the statement.</li><li><strong>Submit</strong> runs every check: the examples, properties that any correct answer has, hidden edge cases and a comparison with the reference solution.</li><li>A train task draws your loss curve while it runs, then measures your model on held-out data. A lab compares your answers with the numbers of a reference run.</li><li>A failed check shows the expected value, your value and what the check means.</li><li>Hints open one at a time. The solution and the notes open after you pass.</li><li>Python runs in your browser with Pyodide. The first run downloads about 15 MB, then the browser keeps it. Your code and progress stay in this browser. No account is necessary.</li><li>To work offline, clone the repository and run <code>python3 scripts/practice/run.py &lt;id&gt; my_answer.py</code>.</li></ul>';
+
 function rowHtml(problem) {
   const { meta, phase } = problem;
   const search = [meta.title, meta.summary, meta.tags.join(' '), problem.lessonTitle, phase.name].join(' ').toLowerCase();
-  const tags = meta.tags.map(tag => `<span class="pr-tag">${escapeHtml(tag)}</span>`).join('');
-  return `<li class="pr-row" data-id="${meta.id}" data-kind="${meta.kind}" data-difficulty="${meta.difficulty}" data-phase="${phase.number}" data-tags="${escapeHtml(meta.tags.join(' '))}" data-tracks="${escapeHtml(meta.collections.join(' '))}" data-search="${escapeHtml(search)}"><span class="pr-status" data-status-for="${meta.id}" aria-label="Not started"></span><div class="pr-row-main"><a class="pr-row-title" href="${problem.href}">${escapeHtml(meta.title)}</a><p class="pr-row-sum">${escapeHtml(meta.summary)}</p><p class="pr-row-tags">${tags}</p></div><div class="pr-row-side">${kindBadge(meta.kind)}${difficultyBadge(meta.difficulty)}<span class="pr-row-phase">Phase ${String(phase.number).padStart(2, '0')}</span><span class="pr-row-min">${meta.minutes} min</span></div></li>`;
+  const tags = meta.tags.map(tag => `<span class="pr-tag">${escapeHtml(tag)}</span>`).join(' ');
+  return `<li class="pr-row" data-id="${meta.id}" data-kind="${meta.kind}" data-difficulty="${meta.difficulty}" data-phase="${phase.number}" data-tags="${escapeHtml(meta.tags.join(' '))}" data-tracks="${escapeHtml(meta.collections.join(' '))}" data-search="${escapeHtml(search)}"><span class="pr-status" data-status-for="${meta.id}" aria-label="Not started"></span><div class="pr-row-main"><a class="pr-row-title" href="${problem.href}">${escapeHtml(meta.title)}</a><p class="pr-row-sum">${escapeHtml(meta.summary)}</p><p class="pr-row-tags">${tags}</p></div><div class="pr-row-side">${rowSide(problem)}</div></li>`;
+}
+
+function rowSide(problem) {
+  const { meta, phase } = problem;
+  return `${kindBadge(meta.kind)} ${difficultyBadge(meta.difficulty)} <span class="pr-row-phase">Phase ${String(phase.number).padStart(2, '0')}</span> <span class="pr-row-min">${meta.minutes} min</span>`;
+}
+
+function trackSide(problem) {
+  return `${kindBadge(problem.meta.kind)} ${difficultyBadge(problem.meta.difficulty)} <span class="pr-row-min">${problem.meta.minutes} min</span>`;
+}
+
+function plain(html) {
+  return htmlToMarkdown(html, { container: null }).body;
 }
 
 function optionList(values, all) {
@@ -251,17 +293,34 @@ function indexMain(built) {
   const tags = Array.from(new Set(problems.flatMap(problem => problem.meta.tags))).sort();
   const counts = DIFFICULTIES.map(level => [level, problems.filter(problem => problem.meta.difficulty === level).length]);
   const ids = problems.map(problem => problem.id);
-  const head = `<header class="pr-index-head"><p class="pr-kicker">AI Engineering from Scratch</p><h1>Practice</h1><p class="pr-lede">Practice AI engineering by doing it. Implement the code that the lessons build, implement methods from research papers, train tiny models to a target, and run experiments that you answer with numbers. Each task runs Python with numpy in your browser. The checks tell you what is wrong and why, and each task links to the lesson that teaches it.</p><ul class="pr-kinds">${KINDS.map(kind => `<li><a href="${BASE}?kind=${kind}">${kindBadge(kind)}<span class="pr-kinds-n">${problems.filter(problem => problem.meta.kind === kind).length} tasks</span></a><p>${escapeHtml(KIND_SUMMARIES[kind])}</p></li>`).join('')}</ul><dl class="pr-stats" data-practice-stats data-ids="${escapeHtml(ids.join(' '))}"><div><dt>Solved</dt><dd data-stat="solved">0 / ${problems.length}</dd></div><div><dt>Attempted</dt><dd data-stat="attempted">0</dd></div><div><dt>Streak</dt><dd data-stat="streak">0 days</dd></div>${counts.map(([level, count]) => `<div><dt>${DIFFICULTY_LABELS[level]}</dt><dd data-stat="${level}">0 / ${count}</dd></div>`).join('')}</dl><p class="pr-actions"><a class="pr-btn pr-btn-primary" href="${problems[0] ? problems[0].href : BASE}" data-continue hidden>Continue</a><button class="pr-btn" type="button" data-random>Random unsolved</button></p></header>`;
-  const filters = `<form class="pr-filters" role="search" data-filters onsubmit="return false"><label class="pr-field pr-field-q"><span>Search</span><input type="search" name="q" autocomplete="off" spellcheck="false" placeholder="attention, adam, bm25"></label><fieldset class="pr-field pr-chips"><legend>Kind</legend><label><input type="radio" name="kind" value="" checked><span>All</span></label>${KINDS.map(kind => `<label><input type="radio" name="kind" value="${kind}"><span>${KIND_LABELS[kind]}</span></label>`).join('')}</fieldset><fieldset class="pr-field pr-chips"><legend>Difficulty</legend><label><input type="radio" name="difficulty" value="" checked><span>All</span></label>${DIFFICULTIES.map(level => `<label><input type="radio" name="difficulty" value="${level}"><span>${DIFFICULTY_LABELS[level]}</span></label>`).join('')}</fieldset><label class="pr-field"><span>Status</span><select name="status">${optionList([['unsolved', 'Not solved'], ['attempted', 'Attempted'], ['solved', 'Solved']], 'Any status')}</select></label><label class="pr-field"><span>Phase</span><select name="phase">${optionList(phases.map(phase => [String(phase.number), `Phase ${String(phase.number).padStart(2, '0')}: ${phase.name}`]), 'All phases')}</select></label><label class="pr-field"><span>Track</span><select name="track">${optionList(tracks.map(track => [track.id, track.title]), 'All tracks')}</select></label><label class="pr-field"><span>Tag</span><select name="tag">${optionList(tags.map(tag => [tag, tag]), 'All tags')}</select></label><button class="pr-btn pr-btn-quiet" type="reset">Clear</button></form>`;
+  const head = `<header class="pr-index-head">
+    <div>
+      <p class="pr-kicker">Python lab</p>
+      <h1>Practice</h1>
+      <p class="pr-lede">Write a function, train a model or reproduce a paper. Run Python in your browser and get feedback on each test.</p>
+      <div class="pr-actions">
+        <a class="pr-btn pr-btn-primary" href="${problems[0] ? problems[0].href : BASE}" data-continue>Start first problem</a>
+        <button class="pr-btn" type="button" data-random>Random unsolved</button>
+        <a href="${BASE}#tracks">Browse tracks</a>
+      </div>
+    </div>
+    <dl class="pr-stats" data-practice-stats data-ids="${escapeHtml(ids.join(' '))}">
+      <div><dt>Solved</dt><dd data-stat="solved">0 / ${problems.length}</dd></div>
+      <div><dt>Attempted</dt><dd data-stat="attempted">0</dd></div>
+      <div><dt>Streak</dt><dd data-stat="streak">0 days</dd></div>
+      ${counts.map(([level, count]) => `<div class="pr-stat-level"><dt>${DIFFICULTY_LABELS[level]}</dt><dd><progress aria-label="${DIFFICULTY_LABELS[level]} solved" value="0" max="${count || 1}"></progress><span data-stat="${level}">0 / ${count}</span></dd></div>`).join('')}
+    </dl>
+  </header>`;
+  const filters = `<form class="pr-filters" role="search" data-filters onsubmit="return false" data-markdown-ignore><label class="pr-field pr-field-q"><span>Search</span><input type="search" name="q" autocomplete="off" spellcheck="false" placeholder="attention, adam, bm25"></label><fieldset class="pr-field pr-chips"><legend>Kind</legend><label><input type="radio" name="kind" value="" checked><span>All</span></label>${KINDS.map(kind => `<label><input type="radio" name="kind" value="${kind}"><span>${KIND_LABELS[kind]}</span></label>`).join('')}</fieldset><fieldset class="pr-field pr-chips"><legend>Difficulty</legend><label><input type="radio" name="difficulty" value="" checked><span>All</span></label>${DIFFICULTIES.map(level => `<label><input type="radio" name="difficulty" value="${level}"><span>${DIFFICULTY_LABELS[level]}</span></label>`).join('')}</fieldset><details class="pr-more"><summary>More filters<span data-filter-total></span></summary><div class="pr-extra"><label class="pr-field"><span>Status</span><select name="status">${optionList([['unsolved', 'Not solved'], ['attempted', 'Attempted'], ['solved', 'Solved']], 'Any status')}</select></label><label class="pr-field"><span>Phase</span><select name="phase">${optionList(phases.map(phase => [String(phase.number), `Phase ${String(phase.number).padStart(2, '0')}: ${phase.name}`]), 'All phases')}</select></label><label class="pr-field"><span>Track</span><select name="track">${optionList(tracks.map(track => [track.id, track.title]), 'All tracks')}</select></label><label class="pr-field"><span>Tag</span><select name="tag">${optionList(tags.map(tag => [tag, tag]), 'All tags')}</select></label></div></details><button class="pr-btn pr-btn-quiet" type="reset">Clear</button></form>`;
   const list = `<section class="pr-section" aria-labelledby="problems"><div class="pr-section-head"><h2 id="problems">Problems</h2><p class="pr-count" aria-live="polite" data-count>${problems.length} problems</p></div><ol class="pr-list" data-list>${problems.map(rowHtml).join('')}</ol><p class="pr-empty" data-empty hidden>No problem matches these filters.</p></section>`;
-  const trackCards = tracks.map(track => `<li class="pr-track" data-track="${track.id}" data-ids="${escapeHtml(track.problems.map(problem => problem.id).join(' '))}"><a href="${track.href}"><span class="pr-track-name">${escapeHtml(track.title)}</span><span class="pr-track-sum">${escapeHtml(track.summary)}</span><span class="pr-track-meta"><span data-track-progress>0 / ${track.problems.length} solved</span><span class="pr-meter" aria-hidden="true"><span data-track-meter></span></span></span></a></li>`).join('');
+  const trackCards = tracks.map(track => `<li class="pr-track" data-track="${track.id}" data-ids="${escapeHtml(track.problems.map(problem => problem.id).join(' '))}"><a href="${track.href}"><span class="pr-track-name">${escapeHtml(track.title)}</span> <span class="pr-track-sum">${escapeHtml(track.summary)}</span> <span class="pr-track-meta" data-markdown-ignore><span data-track-progress>0 / ${track.problems.length} solved</span><span class="pr-meter" aria-hidden="true"><span data-track-meter></span></span></span></a></li>`).join('');
   const trackSection = `<section class="pr-section" aria-labelledby="tracks"><div class="pr-section-head"><h2 id="tracks">Tracks</h2><p class="pr-count">${tracks.length} tracks</p></div><ol class="pr-tracks">${trackCards}</ol></section>`;
-  const how = `<section class="pr-section pr-how" aria-labelledby="how"><h2 id="how">How it works</h2><ul><li><strong>Run</strong> checks your code against the examples in the statement.</li><li><strong>Submit</strong> runs every check: the examples, properties that any correct answer has, hidden edge cases and a comparison with the reference solution.</li><li>A train task draws your loss curve while it runs, then measures your model on held-out data. A lab compares your answers with the numbers of a reference run.</li><li>A failed check shows the expected value, your value and what the check means.</li><li>Hints open one at a time. The solution and the notes open after you pass.</li><li>Python runs in your browser with Pyodide. The first run downloads about 15 MB, then the browser keeps it. Your code and progress stay in this browser. No account is necessary.</li><li>To work offline, clone the repository and run <code>python3 scripts/practice/run.py &lt;id&gt; my_answer.py</code>.</li></ul></section>`;
+  const how = `<section class="pr-section pr-how" aria-labelledby="how"><h2 id="how">How it works</h2><ul class="pr-kinds">${KINDS.map(kind => `<li><a href="${BASE}?kind=${kind}">${kindBadge(kind)}<span class="pr-kinds-n">${problems.filter(problem => problem.meta.kind === kind).length} tasks</span></a><p>${escapeHtml(KIND_SUMMARIES[kind])}</p></li>`).join('')}</ul>${HOW_IT_WORKS}</section>`;
   return `<main id="main" class="pr-page pr-index" data-practice-index>${head}${filters}${list}${trackSection}${how}</main>`;
 }
 
 function trackMain(track, built) {
-  const items = track.problems.map((problem, index) => `<li class="pr-track-step" data-id="${problem.id}"><span class="pr-step-n">${String(index + 1).padStart(2, '0')}</span><span class="pr-status" data-status-for="${problem.id}" aria-label="Not started"></span><div class="pr-row-main"><a class="pr-row-title" href="${problem.href}">${escapeHtml(problem.meta.title)}</a><p class="pr-row-sum">${escapeHtml(problem.meta.summary)}</p><p class="pr-row-lesson">From <a href="${lessonHref(problem.meta.lesson)}">${escapeHtml(problem.lessonTitle)}</a></p></div><div class="pr-row-side">${kindBadge(problem.meta.kind)}${difficultyBadge(problem.meta.difficulty)}<span class="pr-row-min">${problem.meta.minutes} min</span></div></li>`).join('');
+  const items = track.problems.map((problem, index) => `<li class="pr-track-step" data-id="${problem.id}"><span class="pr-step-n">${String(index + 1).padStart(2, '0')}</span><span class="pr-status" data-status-for="${problem.id}" aria-label="Not started"></span><div class="pr-row-main"><a class="pr-row-title" href="${problem.href}">${escapeHtml(problem.meta.title)}</a><p class="pr-row-sum">${escapeHtml(problem.meta.summary)}</p><p class="pr-row-lesson">From <a href="${lessonHref(problem.meta.lesson)}">${escapeHtml(problem.lessonTitle)}</a></p></div><div class="pr-row-side">${trackSide(problem)}</div></li>`).join('');
   const minutes = track.problems.reduce((sum, problem) => sum + problem.meta.minutes, 0);
   const others = built.tracks.filter(item => item.id !== track.id).map(item => `<a href="${item.href}">${escapeHtml(item.title)}</a>`).join('');
   return `<main id="main" class="pr-page pr-track-page" data-practice-track="${track.id}"><nav class="pr-crumbs" aria-label="Breadcrumb"><ol><li><a href="${BASE}">Practice</a></li><li>Tracks</li><li aria-current="page">${escapeHtml(track.title)}</li></ol></nav><header class="pr-index-head"><p class="pr-kicker">Practice track</p><h1>${escapeHtml(track.title)}</h1><p class="pr-lede">${escapeHtml(track.summary)} ${track.problems.length} problems, about ${minutes} minutes. Do them in order: each problem uses ideas from the problems before it.</p><p class="pr-track-meta pr-track-meta-wide" data-track="${track.id}" data-ids="${escapeHtml(track.problems.map(problem => problem.id).join(' '))}"><span data-track-progress>0 / ${track.problems.length} solved</span><span class="pr-meter" aria-hidden="true"><span data-track-meter></span></span></p></header><ol class="pr-list pr-steps">${items}</ol><nav class="pr-other" aria-label="Other tracks"><span>Other tracks</span>${others}</nav></main>`;
@@ -279,15 +338,16 @@ function problemMain(problem, built, assets) {
   const links = [`<a href="${lessonHref(meta.lesson)}">Lesson: ${escapeHtml(problem.lessonTitle)}</a>`];
   if (meta.cheatsheet) links.push(`<a href="/cheatsheets/${meta.cheatsheet}">Cheat sheet</a>`);
   for (const track of tracks) links.push(`<a href="${track.href}">Track: ${escapeHtml(track.title)}</a>`);
-  const head = `<header class="pr-prob-head">${crumbs}<h1>${escapeHtml(meta.title)}</h1><p class="pr-prob-meta">${kindBadge(meta.kind)}${difficultyBadge(meta.difficulty)}<span>${meta.minutes} min</span><span>${checks} checks</span>${meta.kind === 'train' ? `<span>Budget ${meta.budget.steps} steps</span><span>Target: ${escapeHtml(meta.target.metric)} ${escapeHtml(String(meta.target.value))}</span>` : ''}<span class="pr-status pr-status-wide" data-status-for="${meta.id}" aria-label="Not started"></span></p><p class="pr-prob-tags">${tags}</p><p class="pr-prob-links">${links.join('')}</p></header>`;
-  const statement = `<section class="pr-statement" aria-labelledby="statement"><h2 id="statement" class="pr-visually-hidden">Problem</h2>${problem.statementHtml}${meta.kind === 'research' ? citationHtml(meta.paper) : ''}</section>`;
+  const updated = problem.updated ? `<span>Last updated <time datetime="${problem.updated}">${longDate(problem.updated)}</time></span>` : '';
+  const head = `<header class="pr-prob-head">${crumbs}<h1>${escapeHtml(meta.title)}</h1><p class="pr-lede">${escapeHtml(problem.page.answer || meta.summary)}</p><p class="pr-prob-meta">${kindBadge(meta.kind)}${difficultyBadge(meta.difficulty)}<span>${meta.minutes} min</span><span>${checks} checks</span>${updated}${meta.kind === 'train' ? `<span>Budget ${meta.budget.steps} steps</span><span>Target: ${escapeHtml(meta.target.metric)} ${escapeHtml(String(meta.target.value))}</span>` : ''}<span class="pr-status pr-status-wide" data-status-for="${meta.id}" aria-label="Not started"></span></p><p class="pr-prob-tags">${tags}</p><p class="pr-prob-links">${links.join('')}</p></header>`;
+  const statement = `<section class="pr-statement" aria-labelledby="statement"><h2 id="statement" class="pr-visually-hidden">Problem</h2>${answerHtml(problem.page)}${problem.statementHtml}${meta.kind === 'research' ? citationHtml(meta.paper) : ''}</section>`;
   const hints = `<section class="pr-panel pr-hints" aria-labelledby="hints"><div class="pr-panel-head"><h2 id="hints">Hints</h2><span class="pr-panel-count" data-hint-count>${problem.hintsHtml.length} hints</span></div><ol class="pr-hint-list" data-hints></ol><button class="pr-btn" type="button" data-hint-next>Show hint 1 of ${problem.hintsHtml.length}</button></section>`;
-  const solution = `<section class="pr-panel pr-solution" aria-labelledby="solution"><div class="pr-panel-head"><h2 id="solution">Solution and notes</h2><span class="pr-lock" data-lock>Locked</span></div><p class="pr-locked-note" data-locked-note>Pass every check with Submit to open the reference solution and the notes.</p><div data-solution hidden></div></section>`;
+  const solution = `<section class="pr-panel pr-solution" aria-labelledby="solution"><div class="pr-panel-head"><h2 id="solution">Solution and notes</h2><span class="pr-lock" data-lock>Locked</span></div><p class="pr-locked-note" data-locked-note data-markdown-ignore>Pass every check with Submit to open the reference solution and the notes.</p><div data-solution hidden></div></section>`;
   const support = problem.files['support.py'] ? `<details class="pr-panel pr-support"><summary>Provided code: support.py</summary><p>Your code and the checks import this module with <code>from support import ...</code>. You do not change it.</p>${code.render(problem.files['support.py'], 'python', { label: 'support.py' })}</details>` : '';
   const local = `<details class="pr-panel pr-local"><summary>Run it on your computer</summary><p>Clone the repository, install numpy and run the same checks in a terminal:</p>${code.render(`python3 scripts/practice/run.py ${meta.id} my_answer.py\npython3 scripts/practice/run.py ${meta.id} my_answer.py --examples`, 'bash')}<p>Start <code>my_answer.py</code> from <a href="${REPO}/blob/main/practice/${meta.id}/starter.py">starter.py</a>.</p></details>`;
   const pager = `<nav class="pr-pager" aria-label="Problem navigation">${previous ? `<a href="${previous.href}" rel="prev">← ${escapeHtml(previous.meta.title)}</a>` : '<span></span>'}<a href="${BASE}">All problems</a>${next ? `<a href="${next.href}" rel="next">${escapeHtml(next.meta.title)} →</a>` : '<span></span>'}</nav>`;
-  const shortcuts = '<details class="pr-keys"><summary>Keyboard shortcuts</summary><dl><dt><kbd>Ctrl</kbd> <kbd>Enter</kbd></dt><dd>Run the examples</dd><dt><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Enter</kbd></dt><dd>Submit</dd><dt><kbd>Tab</kbd> / <kbd>Shift</kbd> <kbd>Tab</kbd></dt><dd>Indent or outdent the lines</dd><dt><kbd>Esc</kbd> then <kbd>Tab</kbd></dt><dd>Move the focus out of the editor</dd><dt><kbd>Alt</kbd> <kbd>H</kbd></dt><dd>Show the next hint</dd></dl><p>On a Mac, use <kbd>Cmd</kbd> in place of <kbd>Ctrl</kbd>.</p></details>';
-  const editor = `<section class="pr-work" aria-labelledby="editor-title"><div class="pr-toolbar"><h2 id="editor-title" class="pr-toolbar-title">Your code</h2><span class="pr-runtime" data-runtime aria-live="polite">Python loads on the first run</span><div class="pr-toolbar-actions"><button class="pr-btn" type="button" data-reset title="Replace your code with the starter">Reset</button><button class="pr-btn" type="button" data-run title="Run the examples (Ctrl Enter)">Run</button><button class="pr-btn pr-btn-primary" type="button" data-submit title="Run every check (Ctrl Shift Enter)">Submit</button></div></div><div class="pr-editor" data-editor><pre class="pr-editor-view" aria-hidden="true"><code data-editor-view></code></pre><textarea class="pr-editor-input" data-editor-input spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Python code editor" aria-describedby="editor-help">${escapeHtml(problem.files['starter.py'])}</textarea></div><p class="pr-editor-help" id="editor-help">Your code is saved in this browser as you type. <span class="pr-mobile-note">On a phone you can read and edit the code, but the checks are easier to use on a desktop.</span></p>${shortcuts}${meta.kind === 'train' ? `<figure class="pr-curve" data-curve hidden><figcaption><span>Loss during training</span><span data-curve-label></span></figcaption><svg viewBox="0 0 400 120" preserveAspectRatio="none" role="img" aria-label="Loss curve"><polyline data-curve-line points="" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"></polyline></svg></figure>` : ''}<div class="pr-results" data-results aria-live="polite"><p class="pr-results-empty">Select Run to check the examples, or Submit to run every check.</p></div></section>`;
+  const shortcuts = '<details class="pr-keys" data-markdown-ignore><summary>Keyboard shortcuts</summary><dl><dt><kbd>Ctrl</kbd> <kbd>Enter</kbd></dt><dd>Run the examples</dd><dt><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Enter</kbd></dt><dd>Submit</dd><dt><kbd>Tab</kbd> / <kbd>Shift</kbd> <kbd>Tab</kbd></dt><dd>Indent or outdent the lines</dd><dt><kbd>Esc</kbd> then <kbd>Tab</kbd></dt><dd>Move the focus out of the editor</dd><dt><kbd>Alt</kbd> <kbd>H</kbd></dt><dd>Show the next hint</dd></dl><p>On a Mac, use <kbd>Cmd</kbd> in place of <kbd>Ctrl</kbd>.</p></details>';
+  const editor = `<section class="pr-work" aria-labelledby="editor-title"><div class="pr-toolbar"><h2 id="editor-title" class="pr-toolbar-title">Your code</h2><span class="pr-runtime" data-runtime aria-live="polite" data-markdown-ignore>Python loads on the first run</span><div class="pr-toolbar-actions"><button class="pr-btn" type="button" data-reset title="Replace your code with the starter">Reset</button><button class="pr-btn" type="button" data-run title="Run the examples (Ctrl Enter)">Run</button><button class="pr-btn pr-btn-primary" type="button" data-submit title="Run every check (Ctrl Shift Enter)">Submit</button></div></div><div class="pr-editor" data-editor><pre class="pr-editor-view" aria-hidden="true"><code data-editor-view></code></pre><textarea class="pr-editor-input" data-editor-input spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Python code editor" aria-describedby="editor-help">${escapeHtml(problem.files['starter.py'])}</textarea></div><p class="pr-editor-help" id="editor-help" data-markdown-ignore>Your code is saved in this browser as you type. <span class="pr-mobile-note">On a phone you can read and edit the code, but the checks are easier to use on a desktop.</span></p>${shortcuts}${meta.kind === 'train' ? `<figure class="pr-curve" data-curve hidden data-markdown-ignore><figcaption><span>Loss during training</span><span data-curve-label></span></figcaption><svg viewBox="0 0 400 120" preserveAspectRatio="none" role="img" aria-label="Loss curve"><polyline data-curve-line points="" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"></polyline></svg></figure>` : ''}<div class="pr-results" data-results aria-live="polite"><p class="pr-results-empty" data-markdown-ignore>Select Run to check the examples, or Submit to run every check.</p></div></section>`;
   const page = `<div class="pr-layout"><div class="pr-left">${statement}${support}${hints}${solution}${local}</div><div class="pr-right">${editor}</div></div>`;
   const data = `${BASE}/data/${meta.id}.json?v=${problem.version}`;
   return `<main id="main" class="pr-page pr-problem" data-practice-problem="${meta.id}" data-version="${problem.version}" data-data="${data}" data-harness="${built.harnessHref}" data-worker="${assets.worker}" data-pyodide="${PYODIDE_BASE}" data-limit="${meta.time_limit_s}" data-kind="${meta.kind}"${meta.kind === 'train' ? ` data-budget="${meta.budget.steps}"` : ''} data-hints-total="${problem.hintsHtml.length}">${head}${page}${pager}</main>`;
@@ -309,6 +369,7 @@ function problemJsonLd(problem) {
     keywords: problem.meta.tags.join(', '),
     inLanguage: 'en',
     isAccessibleForFree: true,
+    ...(problem.updated ? { dateModified: problem.updated } : {}),
     isBasedOn: { '@type': 'LearningResource', name: problem.lessonTitle, url: `${ORIGIN}${lessonHref(problem.meta.lesson)}` },
     isPartOf: { '@type': 'Course', name: 'AI Engineering from Scratch', url: ORIGIN },
     ...(problem.meta.kind === 'research' ? { citation: { '@type': 'ScholarlyArticle', name: problem.meta.paper.title, author: problem.meta.paper.authors, datePublished: String(problem.meta.paper.year), url: problem.meta.paper.url } } : {}),
@@ -323,10 +384,20 @@ function problemMarkdown(problem) {
   const { meta } = problem;
   const facts = [`Kind: ${KIND_LABELS[meta.kind]}`, `Difficulty: ${DIFFICULTY_LABELS[meta.difficulty]}`, `Time: about ${meta.minutes} minutes`];
   if (meta.kind === 'train') facts.push(`Budget: ${meta.budget.steps} steps`, `Target: ${meta.target.metric} ${meta.target.value}`);
-  const lines = [`# ${meta.title}`, '', `Canonical page: ${ORIGIN}${problem.href}`, '', `${meta.summary}`, '', facts.join(' · '), '', `Taught in the lesson [${problem.lessonTitle}](${ORIGIN}${lessonHref(meta.lesson)}).`, '', problem.files['problem.md'].trim()];
+  const lines = [`# ${meta.title}`, '', `Canonical page: ${ORIGIN}${problem.href}`, '', `${meta.summary}`, '', facts.join(' · '), '', `Taught in the lesson [${problem.lessonTitle}](${ORIGIN}${lessonHref(meta.lesson)}).`];
+  if (problem.updated) lines.push('', `Last updated: ${problem.updated}`);
+  if (problem.page.formulas) {
+    lines.push('', `## ${problem.page.heading}`, '', problem.page.answer);
+    for (const item of problem.page.formulas) lines.push('', `${item.label}:`, '', '```text', item.formula, '```');
+    if (problem.page.words) lines.push('', problem.page.words);
+    if (problem.page.symbols) lines.push('', ...problem.page.symbols.map(([symbol, meaning]) => `- \`${symbol}\`: ${meaning}`));
+  }
+  lines.push('', problem.files['problem.md'].trim());
   if (meta.kind === 'research') lines.push('', `Source paper: ${meta.paper.title}, ${meta.paper.authors}, ${meta.paper.year}, arXiv ${arxivId(meta.paper.url)}.`);
   lines.push('', '## Starter', '', '```python', problem.files['starter.py'].trim(), '```');
-  lines.push('', '## Check your answer', '', `Open ${ORIGIN}${problem.href} to run the checks in the browser, or run them in a clone of the repository:`, '', '```bash', `python3 scripts/practice/run.py ${meta.id} my_answer.py`, '```', '', `The checks run in four layers: the examples, properties that any correct answer has, hidden edge cases, and a comparison with reference outputs.`);
+  if (problem.files['support.py']) lines.push('', '## Provided code: support.py', '', 'Your code and the checks import this module with `from support import ...`. You do not change it.', '', '```python', problem.files['support.py'].trim(), '```');
+  lines.push('', '## Check your answer', '', `Open ${ORIGIN}${problem.href} to run the checks in the browser. The checks run in four layers: the examples, properties that any correct answer has, hidden edge cases, and a comparison with reference outputs.`);
+  lines.push('', '## Run it on your computer', '', 'Clone the repository, install numpy and run the same checks in a terminal:', '', '```bash', `python3 scripts/practice/run.py ${meta.id} my_answer.py`, `python3 scripts/practice/run.py ${meta.id} my_answer.py --examples`, '```', '', `Start \`my_answer.py\` from starter.py. The file is \`practice/${meta.id}/starter.py\` in the repository.`);
   lines.push('', `[All practice tasks](${ORIGIN}${BASE}) | [Curriculum index](${ORIGIN}/llms.txt)`, '');
   return lines.join('\n');
 }
@@ -337,17 +408,18 @@ function indexMarkdown(built) {
     const list = built.problems.filter(problem => problem.meta.kind === kind);
     if (!list.length) continue;
     lines.push('', `## ${KIND_LABELS[kind]} (${list.length})`, '', KIND_SUMMARIES[kind], '');
-    for (const problem of list) lines.push(`- [${problem.meta.title}](${ORIGIN}${problem.href}) (${problem.meta.difficulty}): ${problem.meta.summary}`);
+    for (const problem of list) lines.push(`- [${problem.meta.title}](${ORIGIN}${problem.href}): ${problem.meta.summary}\n  ${problem.meta.tags.join(' ')}\n  ${plain(rowSide(problem))}`);
   }
   lines.push('', '## Tracks', '');
-  for (const track of built.tracks) lines.push(`- [${track.title}](${ORIGIN}${track.href}): ${track.summary} ${track.problems.length} tasks.`);
+  for (const track of built.tracks) lines.push(`- [${track.title}](${ORIGIN}${track.href})\n  ${track.summary}\n  ${track.problems.length} tasks.`);
+  lines.push('', '## How it works', '', plain(HOW_IT_WORKS));
   lines.push('', `[Curriculum index](${ORIGIN}/llms.txt)`, '');
   return lines.join('\n');
 }
 
 function trackMarkdown(track) {
   const lines = [`# ${track.title}`, '', `Canonical page: ${ORIGIN}${track.href}`, '', track.summary, ''];
-  track.problems.forEach((problem, index) => lines.push(`${index + 1}. [${problem.meta.title}](${ORIGIN}${problem.href}) (${KIND_LABELS[problem.meta.kind]}, ${problem.meta.difficulty}): ${problem.meta.summary}`));
+  track.problems.forEach((problem, index) => lines.push(`${index + 1}. [${problem.meta.title}](${ORIGIN}${problem.href}): ${problem.meta.summary}\n   From [${problem.lessonTitle}](${ORIGIN}${lessonHref(problem.meta.lesson)})\n   ${plain(trackSide(problem))}`));
   lines.push('', `[All practice tasks](${ORIGIN}${BASE})`, '');
   return lines.join('\n');
 }
@@ -381,9 +453,17 @@ function practiceMap(built) {
   return { lessons };
 }
 
-function buildPractice({ root = REPO_ROOT, siteDir = __dirname } = {}) {
+function buildPractice({ root = REPO_ROOT, siteDir = __dirname, dates = () => '' } = {}) {
   const built = loadPractice(root);
   if (built.errors.length) throw new Error(`Practice problems have errors. Run python3 scripts/practice/validate.py for the full report.\n${built.errors.join('\n')}`);
+  const pageData = loadPageData(root);
+  const unknown = Object.keys(pageData).filter(id => !built.problems.some(problem => problem.id === id));
+  if (unknown.length) throw new Error(`${SOURCE_DIR}/${PAGE_DATA} names problems that do not exist: ${unknown.join(', ')}`);
+  for (const problem of built.problems) {
+    problem.page = pageData[problem.id] || {};
+    problem.sources = [`${SOURCE_DIR}/${problem.id}`].concat(pageData[problem.id] ? [`${SOURCE_DIR}/${PAGE_DATA}`] : []);
+    problem.updated = dates(...problem.sources);
+  }
   const harness = read(path.join(root, SOURCE_DIR, '_harness', 'practice_check.py'));
   built.harness = harness;
   built.harnessHref = `${BASE}/practice_check.py?v=${sha(harness)}`;
@@ -395,10 +475,10 @@ function buildPractice({ root = REPO_ROOT, siteDir = __dirname } = {}) {
     html: shell({ title: 'Practice problems - AI Engineering from Scratch', description: `${built.problems.length} practice problems from the course lessons. Write losses, optimizers, attention, sampling and retrieval code, and check it in your browser.`, href: BASE, main: indexMain(built), bodyClass: 'pr-body', jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Practice problems', itemListElement: built.problems.map((problem, index) => ({ '@type': 'ListItem', position: index + 1, url: ORIGIN + problem.href, name: problem.meta.title })) } }, assets),
   }];
   for (const track of built.tracks) {
-    pages.push({ file: `tracks/${track.id}.html`, href: track.href, html: shell({ title: `${track.title} practice track - AI Engineering from Scratch`, description: `${track.summary} ${track.problems.length} practice problems that run in your browser.`, href: track.href, main: trackMain(track, built), bodyClass: 'pr-body' }, assets) });
+    pages.push({ file: `tracks/${track.id}.html`, href: track.href, html: shell({ title: fitTitle([`${track.title} Practice Track: ${track.problems.length} Python Problems`, `${track.title} Practice Track`]), description: `${track.summary} ${track.problems.length} practice problems that run in your browser.`, href: track.href, main: trackMain(track, built), bodyClass: 'pr-body' }, assets) });
   }
   for (const problem of built.problems) {
-    pages.push({ file: `${problem.id}.html`, href: problem.href, html: shell({ title: `${problem.meta.title} - Practice - AI Engineering from Scratch`, description: `${problem.meta.summary} A ${problem.meta.difficulty} practice problem from the lesson ${problem.lessonTitle}.`, href: problem.href, main: problemMain(problem, built, assets), bodyClass: 'pr-body pr-body-problem', jsonLd: problemJsonLd(problem) }, assets) });
+    pages.push({ file: `${problem.id}.html`, href: problem.href, updated: problem.updated, html: shell({ title: problemTitle(problem), description: problemDescription(problem), href: problem.href, main: problemMain(problem, built, assets), bodyClass: 'pr-body pr-body-problem', jsonLd: problemJsonLd(problem), trail: [{ name: 'Practice', href: BASE }, { name: `Phase ${String(problem.phase.number).padStart(2, '0')}`, href: `/phase/${problem.phase.slug}` }, { name: problem.meta.title, href: problem.href }] }, assets) });
   }
   const files = new Map(pages.map(page => [page.file, page.html]));
   files.set('practice_check.py', harness);
@@ -413,8 +493,8 @@ function buildPractice({ root = REPO_ROOT, siteDir = __dirname } = {}) {
   return built;
 }
 
-function writePractice({ root = REPO_ROOT, siteDir = __dirname } = {}) {
-  const built = buildPractice({ root, siteDir });
+function writePractice({ root = REPO_ROOT, siteDir = __dirname, dates } = {}) {
+  const built = buildPractice({ root, siteDir, dates });
   const outDir = path.join(siteDir, OUTPUT_DIR);
   const markdownDir = path.join(siteDir, 'agent-pages', OUTPUT_DIR);
   const targets = new Map(Array.from(built.files, ([file, body]) => [path.join(outDir, file), body]).concat(Array.from(built.markdown, ([file, body]) => [path.join(markdownDir, file), body])));

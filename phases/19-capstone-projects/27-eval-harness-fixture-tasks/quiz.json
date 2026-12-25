@@ -31,7 +31,7 @@
       "question": "Why does the lesson include both pass@1 and pass@k in the report?",
       "options": [
         "pass@1 is the version supported by the verifier registry; pass@k is reserved for future verifiers.",
-        "pass@k can hide a model that is right only one in many samples, so pass@1 anchors the result to first-attempt quality.",
+        "pass@k can hide a rarely correct model, so pass@1 anchors first-attempt quality.",
         "pass@1 is the value users see in the dashboard; pass@k is for internal debugging.",
         "pass@k and pass@1 are mathematically identical for k > 1."
       ],
@@ -42,12 +42,12 @@
       "stage": "check",
       "question": "The harness calls _prepare_scratch before every sample. Why is that important for pass@k > 1?",
       "options": [
-        "It ensures each sample starts from the buggy setup, not the previous sample's output.",
-        "It avoids race conditions on shared temp directories.",
-        "It is only relevant for shell verifiers.",
-        "It is purely a performance optimisation."
+        "It is only relevant for shell verifiers that write files to disk.",
+        "It avoids race conditions on shared temp directories across workers.",
+        "It is purely a performance optimisation that warms the file cache.",
+        "It makes each sample start from the buggy setup, not the last output."
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Without a fresh scratch, sample N+1 starts from sample N's output. The harness would measure 'second-attempt cleanup' rather than first-attempt success."
     },
     {
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "A reviewer asks: 'is this regression in the model or in the harness?' Which artifact answers that question?",
       "options": [
-        "The per-task, per-sample SampleResult plus the verifier detail message.",
-        "The fixture JSON files.",
-        "The agent's chain-of-thought transcript.",
-        "The verifier registry source code."
+        "The per-task, per-sample SampleResult and verifier detail message",
+        "The fixture JSON files that define each bug and its unit tests",
+        "The agent's chain-of-thought transcript for the failed sample",
+        "The verifier registry source code and its recent git history"
       ],
       "correct": 0,
       "explanation": "Per-sample latency, verifier detail, and pass/fail let you triage: same fixtures, different verdicts, so the model changed; same verdicts but different latency, so something else moved."

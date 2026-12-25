@@ -4,7 +4,7 @@ const path = require('path');
 const { figure } = require('../../../_shared/figkit.js');
 const { chart, legend, load } = require('../../../_shared/chart.js');
 
-const runs = load(path.join(__dirname, '../../capture/gpu/summary/l4.json')).load;
+const runs = load(path.join(__dirname, '../../capture/gpu/summary/v0.5.22/l4.json')).load;
 const series = [
   { key: 'sglang-h2h', metric: 'median_ttft_ms', name: 'SGLang median TTFT', hue: 'blue' },
   { key: 'vllm', metric: 'median_ttft_ms', name: 'vLLM median TTFT', hue: 'amber' },

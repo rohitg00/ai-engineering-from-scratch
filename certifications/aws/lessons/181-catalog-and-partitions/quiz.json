@@ -1,0 +1,78 @@
+{
+  "lesson": "181-catalog-and-partitions",
+  "title": "Data Catalogs and Partition Pruning",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does the Glue Data Catalog store?",
+      "options": [
+        "The active ingestion lease state",
+        "A copy of all raw lake bytes",
+        "Every payload row in the table",
+        "Table schema and partition metadata"
+      ],
+      "correct": 3,
+      "explanation": "Table metadata points to the underlying data."
+    },
+    {
+      "stage": "check",
+      "question": "Which partition key fits daily inference-evaluation queries?",
+      "options": [
+        "A date used in common filters",
+        "An arbitrary row sequence number",
+        "A random identifier per event",
+        "A unique event description string"
+      ],
+      "correct": 0,
+      "explanation": "The date predicate can exclude irrelevant time partitions."
+    },
+    {
+      "stage": "check",
+      "question": "What is a crawler's main contribution?",
+      "options": [
+        "Run dashboard SQL on a schedule",
+        "Discover schema and partition locations",
+        "Grant access to every lake table",
+        "Rewrite every record as Parquet"
+      ],
+      "correct": 1,
+      "explanation": "A crawler can infer table and partition metadata."
+    },
+    {
+      "stage": "check",
+      "question": "What can make a zero-row query misleading?",
+      "options": [
+        "The partition name has a short label",
+        "The table metadata already has a registered owner",
+        "The expected partition is not registered",
+        "The result data uses decimal numbers"
+      ],
+      "correct": 2,
+      "explanation": "A query cannot see data ignored by its metadata boundary."
+    },
+    {
+      "stage": "post",
+      "question": "What influences scanned data apart from partitions?",
+      "options": [
+        "The results table's display label",
+        "The owner's current console theme",
+        "The current service display name",
+        "Which Parquet columns are read"
+      ],
+      "correct": 3,
+      "explanation": "Columnar files allow engines to read selected columns."
+    },
+    {
+      "stage": "post",
+      "question": "What does the simulator estimate?",
+      "options": [
+        "Bytes in the candidate partitions",
+        "The final billed cost of a query run",
+        "Actual resource usage per reader",
+        "A replica's eventual recovery time"
+      ],
+      "correct": 0,
+      "explanation": "It sums fixture bytes and cannot model actual query billing."
+    }
+  ]
+}

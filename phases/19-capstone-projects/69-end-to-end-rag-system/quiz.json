@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why is the integration test the only honest grade of a six-component RAG pipeline?",
       "options": [
-        "The components run on different machines",
-        "The chunker is the only component that matters",
-        "Production servers cannot run individual stage tests",
-        "Each stage's isolated metric does not predict the system's metric because each stage interacts with the next; the only valid grade is the whole pipeline run end to end against the same qrels"
+        "The components run on different machines, so a single process cannot call all six of them in order during tests",
+        "The chunker is the only component that matters, because every later stage inherits its mistakes and cannot fix them",
+        "Production servers cannot run individual stage tests, since each stage needs the live index and the full corpus",
+        "Isolated stage metrics do not predict the system metric because stages interact, so grade the whole pipeline end to end"
       ],
       "correct": 3,
       "explanation": "Isolated wins do not compose; the pipeline is graded on the joint output."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What is the role of refuse-on-low-confidence in the answer generator?",
       "options": [
-        "It logs every refusal to disk",
-        "It returns 'I do not know' when the reranker top-1 score sits below a corpus-specific threshold, preventing hallucinated answers when the retrieved context does not address the query",
-        "It blocks queries longer than 100 tokens",
-        "It triggers a re-retrieval with a different chunker"
+        "It logs every refusal to disk so that the answer generator can replay it on the next similar query",
+        "It returns 'I do not know' when the reranker top-1 score is below a threshold, preventing ungrounded answers",
+        "It blocks queries longer than 100 tokens before retrieval, since long queries confuse the reranker",
+        "It triggers a re-retrieval with a different chunker when the reranker top-1 score falls below the threshold"
       ],
       "correct": 1,
       "explanation": "A consistently low rank-1 score is the model telling you nothing in the corpus answers this query; refuse rather than hallucinate."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why are the rerank training triples kept disjoint from the eval queries?",
       "options": [
-        "To prevent train-test leakage; if the eval queries overlap the rerank training set the eval looks magical and the regression test does not catch real drift",
-        "Because RRF cannot fuse overlapping lists",
-        "Because the cross-encoder requires distinct vocabularies",
-        "To save GPU memory"
+        "To prevent train-test leakage; if eval queries overlap the rerank training set the eval looks magical",
+        "Because RRF cannot fuse overlapping lists, so any duplicate between train and eval raises an error",
+        "Because the cross-encoder requires distinct vocabularies for its training triples and eval queries",
+        "To save GPU memory by keeping the eval queries out of the training batches the reranker sees"
       ],
       "correct": 0,
       "explanation": "Strict separation is the basic hygiene; otherwise the rerank metric does not predict production behavior."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is the purpose of the self-terminating demo's exit code?",
       "options": [
-        "It is required by Python",
-        "The reranker uses it as a training signal",
-        "Cosmetic",
-        "It encodes pass/fail against the metric thresholds; a CI smoke test can plug the demo into the pipeline and gate the merge on a non-zero exit"
+        "It is required by Python, which refuses to finish a script unless it sets an explicit exit code",
+        "The reranker uses it as a training signal for its next round, with zero meaning pass and one fail",
+        "Cosmetic; it changes the colour of the summary line that the demo prints at the end of a terminal run",
+        "It encodes pass/fail against the metric thresholds; a CI smoke test can gate the merge on a non-zero exit"
       ],
       "correct": 3,
       "explanation": "Exit code 0 means thresholds met; non-zero means regression. That is the contract a CI gate consumes."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which failure mode is invisible to the mock generator and must be tested with a real LLM before shipping?",
       "options": [
-        "Latency",
-        "Hallucination: the mock generator only emits text from retrieved chunks and cannot invent content; a real LLM can ignore the chunks and generate ungrounded answers",
-        "Tokenization",
-        "Vector index size"
+        "Latency of the retrieval and rerank stages, which the mock generator inflates with fake delays",
+        "Hallucination: the mock generator only emits text from retrieved chunks and cannot invent content",
+        "Tokenization mismatches between the mock generator and the chunker that run at query time",
+        "Vector index size growth as the corpus grows, which the mock generator cannot measure"
       ],
       "correct": 1,
       "explanation": "The mock cannot test the generator's safety against hallucinated content; only a real model swap-in can."

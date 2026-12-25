@@ -1,0 +1,78 @@
+{
+  "lesson": "09-shared-responsibility",
+  "title": "Shared Responsibility",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Who operates the AWS physical infrastructure?",
+      "options": [
+        "The billing contact",
+        "The workload operator",
+        "The AWS infrastructure team",
+        "The application user"
+      ],
+      "correct": 2,
+      "explanation": "AWS is responsible for the underlying cloud infrastructure."
+    },
+    {
+      "stage": "check",
+      "question": "Who patches the guest operating system on EC2?",
+      "options": [
+        "The managed runtime",
+        "The facilities team",
+        "The identity provider",
+        "The EC2 instance owner"
+      ],
+      "correct": 3,
+      "explanation": "EC2 customers manage the guest operating system."
+    },
+    {
+      "stage": "check",
+      "question": "On Lambda, what still belongs to the customer?",
+      "options": [
+        "Application dependencies",
+        "Physical power",
+        "Underlying host networking",
+        "Data center door access"
+      ],
+      "correct": 0,
+      "explanation": "Managed compute does not transfer ownership of application libraries."
+    },
+    {
+      "stage": "check",
+      "question": "Who decides whether a synthetic workload may process production data?",
+      "options": [
+        "The guest OS",
+        "The customer data owner",
+        "The provider facilities owner",
+        "The tool's default settings"
+      ],
+      "correct": 1,
+      "explanation": "Data classification and workload authorization remain customer decisions."
+    },
+    {
+      "stage": "post",
+      "question": "A role has broad access. Whose control needs review?",
+      "options": [
+        "The compute system firmware",
+        "AWS physical infrastructure",
+        "Customer role configuration",
+        "The building access controls"
+      ],
+      "correct": 2,
+      "explanation": "AWS runs the IAM service, but customers choose their workload permissions."
+    },
+    {
+      "stage": "post",
+      "question": "What should you do when the fixture has no owner for a control?",
+      "options": [
+        "Assign the provider by default",
+        "Choose any owner",
+        "Remove the control from review",
+        "Review its scope and evidence"
+      ],
+      "correct": 3,
+      "explanation": "Unknowns require an explicit review of the service boundary and actual control."
+    }
+  ]
+}

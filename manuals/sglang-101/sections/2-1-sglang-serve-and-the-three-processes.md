@@ -6,6 +6,8 @@ You start a server, send one request, and it works. Then you put real traffic on
 
 When you finish this section, you can start SGLang with `sglang serve` and name the three processes it starts. You can also read the startup log for the numbers that decide everything later.
 
+**Measured on SGLang 0.5.22.** The logs and numbers in this section come from our Mac runs on SGLang 0.5.22. The note on the error prefix comes from our L4 run on SGLang 1.0.0. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+
 ## The cost: one Python thread cannot do everything
 
 A language model server does two kinds of work. GPU work is the forward pass: one prefill or decode step every few milliseconds. CPU work is everything around it: parsing HTTP, applying the chat template, tokenizing, turning token ids back into text, and checking stop strings.
@@ -22,7 +24,7 @@ LinkedIn measured this on H100 GPUs with small ranking models. Batch tokenizatio
 
 **DetokenizerManager:** a third process that turns output token ids into text, one small piece at a time, and sends the text back to the TokenizerManager.
 
-The processes talk over ZMQ sockets. The TokenizerManager sends a `TokenizedGenerateReqInput` to the scheduler. The scheduler sends a `BatchTokenIDOutput` to the detokenizer. The detokenizer sends a `BatchStrOutput` back. At v0.5.22 the messages are pickled by default, because `SGLANG_USE_PICKLE_IPC` is true {{code}}.
+The processes talk over ZMQ sockets. The TokenizerManager sends a `TokenizedGenerateReqInput` to the scheduler. The scheduler sends a `BatchTokenIDOutput` to the detokenizer. The detokenizer sends a `BatchStrOutput` back. At 1.0.0 the messages are pickled by default, because `SGLANG_USE_PICKLE_IPC` is true {{code}}.
 
 ```figure
 id: fig-2-1
@@ -36,7 +38,7 @@ With tensor parallelism, only rank 0 of the scheduler opens the ZMQ sockets. It 
 
 ## The command we ran
 
-We started the server on an Apple silicon Mac with the MLX backend and a 4-bit Qwen3 0.6B model. `sglang serve` is the recommended command at v0.5.22. The older `python -m sglang.launch_server` still works and prints a warning that names `sglang serve` as the recommended entrypoint {{code}}.
+We started the server on an Apple silicon Mac with the MLX backend and a 4-bit Qwen3 0.6B model. `sglang serve` is the recommended command at 1.0.0. The older `python -m sglang.launch_server` still works and prints a warning that names `sglang serve` as the recommended entrypoint {{code}}. On our L4 at 1.0.0, a bad flag under `python -m sglang.launch_server` also printed `sglang serve: error:`, so read that prefix as the error of either command.
 
 ```listing
 title: the server command for every default capture
@@ -48,9 +50,15 @@ SGLANG_USE_MLX=1 sglang serve --model-path mlx-community/Qwen3-0.6B-4bit --disab
 
 Three flags are not defaults, and all three are deliberate. `--enable-cache-report` puts the cached token count into every OpenAI-style response, so [section 2.5](#s-streaming-stop-strings-and-the-openai-api) can show it. `--enable-metrics` turns on the `/metrics` endpoint that [section 5.2](#s-the-metrics-endpoint) reads. `--mem-fraction-static 0.4` limits the KV pool, and [section 3.2](#s-mem-fraction-static-and-startup-sizing) explains the crash we had without it.
 
-The log objects to one flag. The Apple silicon page of the SGLang docs tells you to pass `--disable-cuda-graph`. The second line of our log says the flag "is deprecated and will be removed in a future release", and names `--cuda-graph-backend-{decode,prefill}=disabled` as the replacement.
+The log objects to one flag. At 0.5.22 the Apple silicon page of the SGLang docs passed `--disable-cuda-graph`. The second line of our log says the flag "is deprecated and will be removed in a future release", and names `--cuda-graph-backend-{decode,prefill}=disabled` as the replacement.
 
-The docs and the code disagree here, and the code wins. The flag still works at v0.5.22. Plan to replace it before the next release removes it.
+SGLang 1.0.0 removed the flag. A launch that passes it stops at startup, and the error names `--disable-decode-cuda-graph --disable-prefill-cuda-graph` {{code}}. The 1.0.0 Apple page passes those two flags, so on 1.0 start the server like this:
+
+```bash
+SGLANG_USE_MLX=1 sglang serve --model-path mlx-community/Qwen3-0.6B-4bit \
+  --disable-decode-cuda-graph --disable-prefill-cuda-graph \
+  --host 127.0.0.1 --port 30000 --enable-cache-report --enable-metrics --mem-fraction-static 0.4
+```
 
 ## Read the startup log before anything else
 
@@ -93,7 +101,7 @@ lang: text
 [2026-10-16 13:58:08] The server is fired up and ready to roll!
 ```
 
-That `/freeze_gc` call has a history. LinkedIn saw garbage collection pauses of 100 to 300 ms every few seconds and fixed them with a warm-up and `gc.freeze()` {{field LinkedIn 2026-02}}. At v0.5.22 the server does the same thing for you after its warm-up, for the scheduler and the detokenizer too {{code}}.
+That `/freeze_gc` call has a history. LinkedIn saw garbage collection pauses of 100 to 300 ms every few seconds and fixed them with a warm-up and `gc.freeze()` {{field LinkedIn 2026-02}}. At 1.0.0 the server does the same thing for you after its warm-up, for the scheduler and the detokenizer too {{code}}.
 
 ## The processes in the shutdown log
 
@@ -123,4 +131,4 @@ Do not run every experiment on the defaults that the startup log reports. Write 
 - Read exit codes in shutdown lines before you call a stop a crash.
 ```
 
-Sources: python/sglang/srt/entrypoints/engine.py (Engine docstring and process launch), python/sglang/srt/managers/io_struct.py, python/sglang/srt/environ.py (SGLANG_USE_PICKLE_IPC), python/sglang/srt/managers/scheduler_components/request_receiver.py, python/sglang/launch_server.py, python/sglang/srt/entrypoints/http_server.py (warm-up and /freeze_gc), python/sglang/srt/arg_groups/fields/serving.py at v0.5.22; docs/docs/hardware-platforms/apple_metal.mdx at v0.5.22; capture/out/server-default.command.txt and capture/out/server-default.log; LinkedIn Engineering, "Scaling LLM-based ranking systems with SGLang at LinkedIn", 2026-02-20, https://www.linkedin.com/blog/engineering/ai/scaling-llm-based-ranking-systems-with-sglang-at-linkedin.
+Sources: capture/gpu/out-l4/smoke-1.0/removed-flags.txt, python/sglang/srt/entrypoints/engine.py (Engine docstring and process launch), python/sglang/srt/managers/io_struct.py, python/sglang/srt/environ.py (SGLANG_USE_PICKLE_IPC), python/sglang/srt/managers/scheduler_components/request_receiver.py, python/sglang/launch_server.py, python/sglang/srt/entrypoints/http_server.py (warm-up and /freeze_gc), python/sglang/srt/arg_groups/fields/serving.py at v1.0.0; docs/docs/hardware-platforms/apple_metal.mdx at v1.0.0; capture/out/server-default.command.txt and capture/out/server-default.log; LinkedIn Engineering, "Scaling LLM-based ranking systems with SGLang at LinkedIn", 2026-02-20, https://www.linkedin.com/blog/engineering/ai/scaling-llm-based-ranking-systems-with-sglang-at-linkedin; capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

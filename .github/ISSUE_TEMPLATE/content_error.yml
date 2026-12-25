@@ -1,0 +1,75 @@
+name: Lesson or content error
+description: A wrong fact, an outdated claim, a typo or a broken link in a lesson, manual, cheat sheet or other page.
+title: "[content] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Name the exact place, quote the text, and link the official source that shows the right answer. When a specification or official documentation disagrees with the course, the official source wins.
+        Code that fails to run is a [bug report](https://github.com/rohitg00/ai-engineering-from-scratch/issues/new?template=bug_report.yml).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of content?
+      options:
+        - Lesson (phases/)
+        - Lesson quiz
+        - Certification lesson or assessment
+        - 101 manual
+        - Cheat sheet
+        - Glossary term
+        - Comparison or guide page
+        - Interview question or scenario
+        - Practice problem
+        - Project
+        - Tutor skill (skills/)
+        - Other page on the site
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Path or page URL
+      placeholder: "phases/05-nlp-foundations-to-advanced/03-word-embeddings-word2vec/docs/en.md or https://aiengineeringfromscratch.com/..."
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What it says now
+      description: Quote the sentence, code line or quiz option.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: What it should say
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: A specification, paper, official documentation page or source file. Not a blog post or another course.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Date you checked the source
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the open and closed issues and this is not a duplicate.
+          required: true
+        - label: I read [AGENTS.md](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/AGENTS.md), which says how the course cites sources.
+          required: true
+        - label: I can open a pull request with the fix.
+          required: false

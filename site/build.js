@@ -11,16 +11,23 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { buildData: buildProjectData } = require('./build-projects.js');
+const { buildData: buildProjectData, projectPath } = require('./build-projects.js');
 const { normalizeWhitespace, wordCount, truncateWords, seoTitleFor, descriptionFromParts, lessonDocumentSeo } = require('../lib/lesson-document');
 const { TRANSLATION_LANGUAGES, TRANSLATION_SOURCE, NATIVE_NAMES, isIndexedLanguage } = require('../lib/lesson-translations');
 const { socialCards } = require('../lib/og-cards');
-const { phaseHubPath, phaseLabel, glossaryLookupKey } = require('../lib/hub-routes');
+const { phaseHubPath, phaseLabel, glossaryLookupKey, lessonCleanPath } = require('../lib/hub-routes');
 const { writeHubs } = require('./build-hubs.js');
+const { lessonDates, pathDates, headingDates } = require('./build-dates.js');
+const { courseFacts, syncFacts } = require('./course-facts.js');
+const { syncHomeProof } = require('./home-proof.js');
+const { writeLandscape } = require('./build-landscape.js');
 const { writeCheatsheets, loadTopics, coverage } = require('./build-cheatsheets.js');
 const { writePractice } = require('./build-practice.js');
+const { writePlayground } = require('./build-playground.js');
 const { writeLessonCode } = require('./build-lessons.js');
 const { writeInterviews } = require('./build-interviews.js');
+const { writeCompare } = require('./build-compare.js');
+const { writeCredits, syncMenuTotal } = require('./build-credits.js');
 const { lessonNumber } = require('./catalog.js');
 
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -788,8 +795,12 @@ function annotateLessonMeta(phases) {
   return { summarized, withKeywords, lessonMinutes };
 }
 
+function lessonLocation(lessonPathValue) {
+  return lessonCleanPath(lessonPathValue) || `/lesson?path=${encodeURIComponent(lessonPathValue)}`;
+}
+
 function canonicalLessonUrl(lessonPathValue) {
-  return `${SITE_ORIGIN}/lesson?path=${encodeURIComponent(lessonPathValue)}`;
+  return `${SITE_ORIGIN}${lessonLocation(lessonPathValue)}`;
 }
 
 function lessonHref(lessonPathValue) {
@@ -929,6 +940,17 @@ function buildSeoManifests(phases, certifications, learningPaths = []) {
     certificationEntryByPath.set(entry.path, entry);
   }
   const certificationRouteAssigned = new Set();
+  for (const program of programsById.values()) {
+    const route = (Array.isArray(program.sharedLessons) ? program.sharedLessons : [])
+      .map(lessonPath => certificationEntryByPath.get(lessonPath))
+      .filter(entry => entry && entry.context.programId === program.id);
+    for (let index = 0; index < route.length; index++) {
+      const entry = route[index];
+      entry.previous = lessonLink(route[index - 1]);
+      entry.next = lessonLink(route[index + 1]);
+      certificationRouteAssigned.add(entry.path);
+    }
+  }
   for (const track of certifications.tracks || []) {
     const route = (track.lessons || [])
       .map(ref => certificationEntryByPath.get(ref && ref.path))
@@ -992,6 +1014,30 @@ function buildSeoManifests(phases, certifications, learningPaths = []) {
       canonicalUrl: canonicalCertificationUrl(track.id),
       sourceUrl: githubSourceUrl(track.sourcePath, 'blob'),
       lessons: trackLessons,
+      domains: (track.domains || []).map(domain => ({
+        id: domain.id,
+        name: normalizeWhitespace(domain.name || domain.title || domain.id),
+        weight: domain.weight == null ? null : domain.weight,
+        objectives: (domain.objectives || []).map(normalizeWhitespace),
+      })),
+      assessments: (track.assessments || []).map(meta => {
+        const assessment = (certifications.assessmentsById || {})[meta.id] || meta;
+        return {
+          id: meta.id,
+          kind: meta.kind || assessment.kind || 'practice',
+          title: normalizeWhitespace(meta.title || assessment.title || 'Practice assessment'),
+          summary: normalizeWhitespace(assessment.summary || assessment.description || ''),
+          questionCount: meta.questionCount || 0,
+          timeLimitMinutes: meta.timeLimitMinutes || 0,
+        };
+      }),
+      studyPlans: (Array.isArray(track.studyPlans) ? track.studyPlans : []).map(plan => ({
+        id: plan.id,
+        label: normalizeWhitespace(plan.label || plan.title || plan.name || plan.id || 'Study plan'),
+        durationDays: plan.durationDays || 0,
+        hoursPerWeek: plan.hoursPerWeek || 0,
+        milestones: (plan.milestones || plan.steps || []).filter(step => typeof step === 'string').map(normalizeWhitespace),
+      })),
     };
   }
   const certificationManifest = { version: SEO_MANIFEST_VERSION, tracks };
@@ -1085,11 +1131,12 @@ function renderCatalogDiscovery(phases, lessonManifest) {
   return rows.join('\n');
 }
 
-function renderCertificationTrackDiscovery(track, certificationManifest) {
+function renderCertificationTrackDiscovery(track, certificationManifest, hasSharedRoute) {
   const seo = certificationManifest.tracks[track.id];
   if (!seo) return '';
+  const trackQuery = hasSharedRoute ? '&track=' + encodeURIComponent(track.id) : '';
   const links = seo.lessons.map(lesson =>
-    `                <li><a href="${htmlEscape(lessonHref(lesson.path))}">${htmlEscape(lesson.title)}</a></li>`
+    `                <li><a href="${htmlEscape(lessonHref(lesson.path) + trackQuery)}">${htmlEscape(lesson.title)}</a></li>`
   ).join('\n');
   return `            <article class="cert-track-card" data-generated-discovery="certification">\n` +
     `              <h3><a href="${htmlEscape(certificationHref(track.id))}">${htmlEscape(seo.title)}</a></h3>\n` +
@@ -1102,27 +1149,46 @@ function renderCertificationProgramLinks(program) {
   const label = program.shortName || program.name;
   const links = [];
   if (program.learnerGuidePath) {
-    links.push(`<a class="cert-action secondary" href="${htmlEscape(GITHUB_BLOB_BASE + program.learnerGuidePath)}" target="_blank" rel="noopener" aria-label="${htmlEscape(`Learn ${label} with an AI tutor on GitHub, opens in a new tab`)}">Learn with an AI tutor on GitHub</a>`);
+    const action = program.status === 'planned' ? 'Read the onboarding guide' : 'Study with a GitHub tutor';
+    const accessLabel = `${action} for ${label} (opens in a new tab)`;
+    links.push(`<a class="cert-action secondary" href="${htmlEscape(GITHUB_BLOB_BASE + program.learnerGuidePath)}" target="_blank" rel="noopener" aria-label="${htmlEscape(accessLabel)}">${action}</a>`);
   }
   if (program.tutorSkillPath) {
-    links.push(`<a class="cert-action secondary" href="${htmlEscape(GITHUB_BLOB_BASE + program.tutorSkillPath)}" target="_blank" rel="noopener" aria-label="${htmlEscape(`Read the ${label} tutor skill on GitHub, opens in a new tab`)}">Read the tutor skill</a>`);
+    links.push(`<a class="cert-action secondary" href="${htmlEscape(GITHUB_BLOB_BASE + program.tutorSkillPath)}" target="_blank" rel="noopener" aria-label="${htmlEscape(`Read the tutor skill for ${label} on GitHub (opens in a new tab)`)}">Read the tutor skill</a>`);
   }
   return links.length ? `          <div class="cert-track-hero-actions cert-program-actions">${links.join('')}</div>\n` : '';
 }
 
 function renderCertificationDiscovery(certifications, certificationManifest) {
   return (certifications.programs || []).map(program => {
+    const sharedLessons = Array.isArray(program.sharedLessons) ? program.sharedLessons : [];
     const cards = (certifications.tracks || [])
       .filter(track => track.programId === program.id)
-      .map(track => renderCertificationTrackDiscovery(track, certificationManifest))
+      .map(track => renderCertificationTrackDiscovery(track, certificationManifest, sharedLessons.length > 0))
       .filter(Boolean)
       .join('\n');
-    if (!cards) return '';
+    if (!cards && program.status !== 'planned') return '';
     const headingId = `certProgram-${program.id}`;
+    const sourceLinks = (program.status === 'planned' || Array.isArray(program.sharedLessons)) && Array.isArray(program.officialLinks)
+      ? program.officialLinks.filter(link => link && link.url).map(link =>
+        `<a href="${htmlEscape(link.url)}" target="_blank" rel="noopener">${htmlEscape(link.label || 'Official source')} ↗</a>`
+      ).join('')
+      : '';
+    const sources = program.accessNotice && sourceLinks
+      ? `          <aside class="cert-access-notice" aria-label="${htmlEscape((program.shortName || program.name || 'Certification') + ' official exam access')}"><div><strong>${htmlEscape(program.accessNoticeTitle || 'Official exam access')}</strong><p>${htmlEscape(program.accessNotice)}</p></div><div class="cert-source-links" aria-label="Official certification sources">${sourceLinks}</div></aside>\n`
+      : '';
+    const foundationPaths = program.sharedLessons || (program.status === 'planned' ? program.plannedLessons : null);
+    const foundations = Array.isArray(foundationPaths)
+      ? foundationPaths.map(lessonPath => (certifications.lessonsByPath || {})[lessonPath])
+        .filter(lesson => lesson && lesson.programId === program.id)
+        .map(lesson => `<li><a href="${htmlEscape(lessonHref(lesson.path))}">${htmlEscape(lesson.name)}</a></li>`).join('')
+      : '';
     return `        <section class="cert-container cert-section cert-program-section" data-generated-discovery="certification-program" aria-labelledby="${htmlEscape(headingId)}">\n` +
       `          <div class="cert-section-heading"><div><div class="cert-eyebrow">${htmlEscape(program.provider || 'Certification program')}</div><h2 id="${htmlEscape(headingId)}">${htmlEscape(program.name || program.id)}</h2></div><p>${htmlEscape(program.summary || '')}</p></div>\n` +
+      sources +
       renderCertificationProgramLinks(program) +
-      `          <div class="cert-track-grid">\n${cards}\n          </div>\n` +
+      (foundations ? `          <h3>Shared foundations</h3><ol>${foundations}</ol>\n` : '') +
+      (cards ? `          <div class="cert-track-grid">\n${cards}\n          </div>\n` : '') +
       `        </section>`;
   }).filter(Boolean).join('\n');
 }
@@ -1328,6 +1394,13 @@ function readTranslationCoverage(file = TRANSLATION_COVERAGE_PATH) {
   }
 }
 
+function annotateDates(lessonManifest, dates = lessonDates()) {
+  for (const entry of Object.values(lessonManifest.lessons)) {
+    if (dates.has(entry.path)) entry.dateModified = dates.get(entry.path);
+  }
+  return lessonManifest;
+}
+
 function annotateTranslations(lessonManifest, coverage = readTranslationCoverage()) {
   const available = TRANSLATION_LANGUAGES.map(lang => [lang, new Set(Array.isArray(coverage[lang]) ? coverage[lang] : [])]);
   for (const entry of Object.values(lessonManifest.lessons)) {
@@ -1340,6 +1413,7 @@ function annotateTranslations(lessonManifest, coverage = readTranslationCoverage
 function writeSeoArtifacts(phases, certifications, learningPaths) {
   const manifests = buildSeoManifests(phases, certifications, learningPaths);
   annotateTranslations(manifests.lessonManifest);
+  annotateDates(manifests.lessonManifest);
   fs.writeFileSync(LESSON_SEO_OUTPUT_PATH, JSON.stringify(manifests.lessonManifest, null, 2) + '\n', 'utf8');
   fs.writeFileSync(CERTIFICATION_SEO_OUTPUT_PATH, JSON.stringify(manifests.certificationManifest, null, 2) + '\n', 'utf8');
   replaceGeneratedDiscovery(
@@ -1670,11 +1744,21 @@ function parseCertificationProgram(programDir) {
   return { program, tracks, lessonsByPath, assessmentsById };
 }
 
+function certificationCatalog({ programs, tracks, lessonsByPath }) {
+  const lessons = Object.entries(lessonsByPath).map(([path, lesson]) => {
+    const { programId, name, summary, keywords, type, languages } = lesson;
+    return [path, { path, programId, name, summary, keywords, type, languages }];
+  });
+  return { programs, tracks, lessonsByPath: Object.fromEntries(lessons) };
+}
+
 function writeCertificationData(certifications) {
   const output = `// Auto-generated by build.js from certifications/ — do not edit manually.\n` +
     `// Last built: ${new Date().toISOString()}\n\n` +
     `const CERTIFICATIONS = ${JSON.stringify(certifications, null, 2)};\n`;
   fs.writeFileSync(CERTIFICATION_OUTPUT_PATH, output, 'utf8');
+  const catalog = certificationCatalog(certifications);
+  fs.writeFileSync(path.join(__dirname, 'certification-catalog.js'), `const CERTIFICATIONS = ${JSON.stringify(catalog)};\n`);
   console.log(`   wrote certification-data.js (${certifications.tracks.length} tracks)`);
 }
 
@@ -2198,6 +2282,7 @@ function build() {
   writeBuildMeta();
   writeLangs();
   writeFigureManifest();
+  syncMenuTotal();
 
   const readme = fs.readFileSync(README_PATH, 'utf8');
   const roadmap = fs.readFileSync(ROADMAP_PATH, 'utf8');
@@ -2229,10 +2314,15 @@ function build() {
   console.log('🔎 Generating lesson and certification SEO manifests...');
   const seoManifests = writeSeoArtifacts(phases, certifications, learningPaths);
 
+  console.log('Writing comparison and how-to pages...');
+  const comparisons = writeCompare({ siteDir: __dirname, terms: glossaryTerms });
+  console.log(`   wrote ${comparisons.pages.filter(page => page.type === 'comparison').length} comparisons and ${comparisons.pages.filter(page => page.type === 'guide').length} how-to guides`);
+
   console.log('Writing glossary term pages and phase hubs...');
   const cheatsheetTopics = loadTopics();
   const cheatsheetCoverage = coverage(cheatsheetTopics);
   const hubs = writeHubs({
+    comparisons: comparisons.map.terms,
     cheatsheets: cheatsheetCoverage.phases,
     phases,
     prerequisites: roadmapPrereqs,
@@ -2240,18 +2330,23 @@ function build() {
     categories: GLOSSARY_CATEGORY_ORDER,
     lessonManifest: seoManifests.lessonManifest,
     minutes: lessonMinutes,
+    dates: pathDates(),
+    termDates: headingDates('glossary/terms.md', glossarySlug),
   });
   for (const hub of hubs.phaseModels) phases.find(phase => phase.id === hub.id).hub = hub.href;
 
   console.log('Writing cheat sheets...');
   const cheatsheets = writeCheatsheets({ siteDir: __dirname });
   hubs.cheatsheetPages = cheatsheets.pages;
+  hubs.cheatsheetTopics = cheatsheets.topics;
   console.log(`   wrote ${cheatsheets.topics.length} cheat sheet posters`);
   console.log('Writing practice problems...');
-  const practice = writePractice({ siteDir: __dirname });
+  const practice = writePractice({ siteDir: __dirname, dates: pathDates() });
   hubs.practicePages = practice.pages;
   hubs.practice = practice;
   console.log(`   wrote ${practice.problems.length} practice problems in ${practice.tracks.length} tracks`);
+  console.log('Writing the playground map and bundle...');
+  hubs.playground = writePlayground({ siteDir: __dirname, practice: practice.map.lessons, optional: true, log: line => console.log(`   ${line}`) });
   console.log('Writing pre-rendered lesson code...');
   const lessonCode = writeLessonCode({ siteDir: __dirname });
   console.log(lessonCode.skipped ? '   skipped: Shiki is not installed' : `   wrote ${lessonCode.blocks} code blocks for ${lessonCode.files.size} lessons`);
@@ -2259,6 +2354,10 @@ function build() {
   const interviews = writeInterviews({ siteDir: __dirname });
   hubs.interviewPages = interviews.pages;
   hubs.interviews = interviews;
+  hubs.comparePages = comparisons.pages;
+  hubs.credits = writeCredits({ siteDir: __dirname }).page;
+  console.log(`   wrote the free credits page with ${hubs.credits.count} programs`);
+  fs.writeFileSync(path.join(__dirname, 'lesson-terms.json'), JSON.stringify({ lessons: hubs.lessonTerms, interviews: interviews.map.lessons, comparisons: comparisons.map.lessons }) + '\n', 'utf8');
   console.log(`   wrote ${interviews.questions.length} interview questions and ${interviews.scenarios.length} scenarios`);
   const glossaryPage = path.join(__dirname, 'glossary.html');
   replaceGeneratedDiscovery(glossaryPage, GLOSSARY_JSONLD_START, GLOSSARY_JSONLD_END, hubs.glossaryJsonLd);
@@ -2306,12 +2405,25 @@ const ARTIFACTS = ${JSON.stringify(artifacts, null, 2)};
   console.log(`\n✅ Generated ${OUTPUT_PATH}`);
 
   syncCounts(totalLessons, phases.length, artifacts.length);
+  const facts = courseFacts({
+    lessons: totalLessons,
+    phases: phases.length,
+    updated: Object.values(seoManifests.lessonManifest.lessons).map(entry => entry.dateModified || '').sort().pop() || '',
+  });
+  syncCourseFacts({
+    ...facts,
+    'glossary-terms': String(glossaryTerms.length),
+    'glossary-categories': String(new Set(glossaryTerms.map(term => term.category)).size),
+  });
   writeSponsorsPage();
+  writeLandscape();
   syncCertificationStats(certifications);
+  syncHomeProof();
   syncReadme(totalLessons);
   const projects = buildProjectData().projects;
-  writeSitemap(seoManifests.lessonManifest, glossaryTerms.length, certifications, projects, hubs);
-  writeLlms(phases, glossaryTerms.length, artifacts.length, certifications, seoManifests.lessonManifest, hubs);
+  hubs.projects = projects;
+  writeSitemap(seoManifests.lessonManifest, glossaryTerms.length, certifications, projects, hubs, pathDates());
+  writeLlms(phases, glossaryTerms.length, artifacts.length, certifications, seoManifests.lessonManifest, hubs, facts);
   const manuals = readyManualIds().map(id => readJson(path.join(REPO_ROOT, 'manuals', id, 'manual.json')));
   writeSocialCards({
     lessons: totalLessons,
@@ -2347,20 +2459,70 @@ function readyManualIds() {
 }
 
 // ─── sitemap.xml from the same SEO manifest the lesson route renders ─────
-function writeHubSitemaps(hubs, siteDir = __dirname) {
+function hubPageSources(kind, page, hubs) {
+  const file = String(page.file || '');
+  const id = file.replace(/\.html$/, '');
+  if (kind === 'phase') {
+    const model = (hubs.phaseModels || []).find(phase => phase.href === page.href);
+    return model && model.lessons.length ? [model.lessons[0].path.split('/').slice(0, 2).join('/')] : [];
+  }
+  if (kind === 'glossary') return ['glossary/terms.md'];
+  if (kind === 'cheatsheets') return id === 'index' ? ['cheatsheets'] : [`cheatsheets/${id}.md`, `cheatsheets/evidence/${id}.md`];
+  if (kind === 'practice') {
+    if (id === 'index') return ['practice'];
+    if (!id.startsWith('tracks/')) return [`practice/${id}`];
+    const track = ((hubs.practice && hubs.practice.tracks) || []).find(item => `tracks/${item.id}` === id);
+    return Array.from(new Set(['practice/collections.json'].concat(track ? track.problems.flatMap(problem => problem.sources) : [])));
+  }
+  if (kind === 'interviews') {
+    if (id === 'index') return ['interviews'];
+    const source = item => (item.kind === 'scenario' ? path.posix.dirname(item.file) : item.file);
+    const items = (hubs.interviews && hubs.interviews.items) || [];
+    return id.includes('/') ? items.filter(item => `${item.card}/${item.id}` === id).map(source) : items.filter(item => item.card === id).map(source);
+  }
+  return [];
+}
+
+function writeHubSitemaps(hubs, siteDir = __dirname, latest = () => '') {
+  const entries = (kind, pages, priority) => (pages || []).map(page => ({ loc: page.href, priority, freq: 'monthly', lastmod: page.updated || latest(hubPageSources(kind, page, hubs)) }));
   return [
-    ['sitemap-phases.xml', hubs.phasePages.map(page => ({ loc: page.href, priority: '0.8', freq: 'monthly' }))],
-    ['sitemap-glossary.xml', hubs.termPages.map(page => ({ loc: page.href, priority: '0.5', freq: 'monthly' }))],
-    ['sitemap-cheatsheets.xml', (hubs.cheatsheetPages || []).map(page => ({ loc: page.href, priority: '0.5', freq: 'monthly' }))],
-    ['sitemap-practice.xml', (hubs.practicePages || []).map(page => ({ loc: page.href, priority: '0.6', freq: 'monthly' }))],
-    ['sitemap-interviews.xml', (hubs.interviewPages || []).map(page => ({ loc: page.href, priority: '0.6', freq: 'monthly' }))],
+    ['sitemap-phases.xml', entries('phase', hubs.phasePages, '0.8')],
+    ['sitemap-glossary.xml', entries('glossary', hubs.termPages, '0.5')],
+    ['sitemap-cheatsheets.xml', entries('cheatsheets', hubs.cheatsheetPages, '0.5')],
+    ['sitemap-practice.xml', entries('practice', hubs.practicePages, '0.6')],
+    ['sitemap-interviews.xml', entries('interviews', hubs.interviewPages, '0.6')],
+    ['sitemap-compare.xml', (hubs.comparePages || []).map(page => ({ loc: page.href, priority: '0.7', freq: 'monthly', lastmod: page.lastmod }))],
+    ['sitemap-credits.xml', hubs.credits ? [{ loc: hubs.credits.href, priority: '0.6', freq: 'weekly', lastmod: hubs.credits.lastmod }] : []],
   ].filter(([, urls]) => urls.length).map(([name, urls]) => {
     fs.writeFileSync(path.join(siteDir, name), urlsetXml(urls), 'utf8');
     return name;
   });
 }
 
-function writeSitemap(lessonManifest, glossaryCount, certifications, projects, hubs) {
+const STATIC_PAGE_SOURCES = {
+  '/': ['site/index.html', 'README.md'],
+  '/catalog.html': ['site/catalog.html', 'README.md'],
+  '/roadmap': ['site/roadmap.html', 'ROADMAP.md'],
+  '/learning-paths.html': ['site/learning-paths.html', 'learning-paths'],
+  '/blogs': ['site/blogs.html'],
+  '/about.html': ['site/about.html'],
+  '/skills.html': ['site/skills.html', 'skills'],
+  '/inside-an-ai-agent.html': ['site/inside-an-ai-agent.html'],
+  '/inside-a-decompiler.html': ['site/inside-a-decompiler.html'],
+  '/inside-an-llm-serving-gpu.html': ['site/inside-an-llm-serving-gpu.html'],
+  '/how-to-learn.html': ['site/how-to-learn.html'],
+  '/whats-new.html': ['site/whats-new.html', 'CHANGELOG.md'],
+  '/developer.html': ['site/developer.html', 'site/developer.md'],
+  '/contact.html': ['site/contact.html'],
+  '/privacy.html': ['site/privacy.html'],
+  '/sponsors.html': ['site/sponsors.html', 'SPONSORS.md'],
+  '/landscape.html': ['site/landscape.html', 'landscape'],
+  '/glossary.html': ['site/glossary.html', 'glossary/terms.md'],
+  '/certifications.html': ['site/certifications.html', 'certifications'],
+  '/manuals.html': ['manuals'],
+};
+
+function writeSitemap(lessonManifest, glossaryCount, certifications, projects, hubs, latest = () => '') {
   const urls = [
     { loc: '/', priority: '1.0', freq: 'weekly' },
     { loc: '/catalog.html', priority: '0.8', freq: 'weekly' },
@@ -2373,47 +2535,59 @@ function writeSitemap(lessonManifest, glossaryCount, certifications, projects, h
     { loc: '/inside-a-decompiler.html', priority: '0.7', freq: 'monthly' },
     { loc: '/inside-an-llm-serving-gpu.html', priority: '0.7', freq: 'monthly' },
     { loc: '/how-to-learn.html', priority: '0.8', freq: 'monthly' },
+    { loc: '/whats-new.html', priority: '0.6', freq: 'weekly' },
     { loc: '/developer.html', priority: '0.6', freq: 'monthly' },
     { loc: '/contact.html', priority: '0.3', freq: 'yearly' },
     { loc: '/privacy.html', priority: '0.3', freq: 'yearly' },
     { loc: '/sponsors.html', priority: '0.5', freq: 'monthly' },
+    { loc: '/landscape.html', priority: '0.7', freq: 'weekly' },
   ];
   if (glossaryCount > 0) urls.push({ loc: '/glossary.html', priority: '0.6', freq: 'monthly' });
   if (certifications && certifications.programs && certifications.programs.length) {
     urls.push({ loc: '/certifications.html', priority: '0.9', freq: 'weekly' });
     for (const track of certifications.tracks) {
-      urls.push({ loc: '/certification?id=' + encodeURIComponent(track.id), priority: '0.8', freq: 'monthly' });
+      urls.push({ loc: '/certification?id=' + encodeURIComponent(track.id), priority: '0.8', freq: 'monthly', lastmod: latest(track.sourcePath) });
     }
     for (const lesson of Object.values(certifications.lessonsByPath)) {
-      urls.push({ loc: '/lesson?path=' + encodeURIComponent(lesson.path), priority: '0.7', freq: 'monthly' });
+      urls.push({ loc: '/lesson?path=' + encodeURIComponent(lesson.path), priority: '0.7', freq: 'monthly', lastmod: (lessonManifest.lessons[lesson.path] || {}).dateModified });
     }
   }
   for (const lesson of Object.values(lessonManifest.lessons || {})) {
     if (lesson.context && lesson.context.kind === 'course') {
-      urls.push({ loc: '/lesson?path=' + encodeURIComponent(lesson.path), priority: '0.6', freq: 'monthly' });
+      urls.push({ loc: lessonLocation(lesson.path), priority: '0.6', freq: 'monthly', lastmod: lesson.dateModified });
     }
   }
   const manualIds = readyManualIds();
   if (manualIds.length) {
     urls.push({ loc: '/manuals.html', priority: '0.7', freq: 'monthly' });
-    for (const id of manualIds) urls.push({ loc: `/manual-${id}.html`, priority: '0.7', freq: 'monthly' });
+    for (const id of manualIds) urls.push({ loc: `/manual-${id}.html`, priority: '0.7', freq: 'monthly', lastmod: latest(`manuals/${id}`) });
   }
+  if (projects.length) urls.push({ loc: '/projects', priority: '0.8', freq: 'weekly', lastmod: latest('site/projects.html', 'projects') });
   for (const project of projects) {
-    urls.push({ loc: '/project?id=' + encodeURIComponent(project.id), priority: '0.6', freq: 'monthly' });
+    urls.push({ loc: projectPath(project.id), priority: '0.6', freq: 'monthly', lastmod: latest(project.path) });
+  }
+  for (const url of urls) {
+    if (!url.lastmod && STATIC_PAGE_SOURCES[url.loc]) url.lastmod = latest(STATIC_PAGE_SOURCES[url.loc]);
   }
   fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), urlsetXml(urls), 'utf8');
-  console.log(`   wrote sitemap.xml (${urls.length} URLs)`);
-  const hubSitemaps = writeHubSitemaps(hubs);
+  console.log(`   wrote sitemap.xml (${urls.length} URLs, ${urls.filter(url => url.lastmod).length} with lastmod)`);
+  const hubSitemaps = writeHubSitemaps(hubs, __dirname, latest);
   writeLanguageSitemaps(lessonManifest, __dirname, hubSitemaps);
 }
 
 function urlsetXml(urls) {
   const body = urls.map(u =>
     `  <url>\n    <loc>${SITE_ORIGIN}${u.loc.replace(/&/g, '&amp;')}</loc>\n` +
+    (u.lastmod ? `    <lastmod>${u.lastmod}</lastmod>\n` : '') +
     `    <changefreq>${u.freq}</changefreq>\n` +
     `    <priority>${u.priority}</priority>\n  </url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+}
+
+function sitemapLastmod(file) {
+  if (!fs.existsSync(file)) return '';
+  return (fs.readFileSync(file, 'utf8').match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).map(tag => tag.slice(9, 19)).sort().pop() || '';
 }
 
 function translatedLessons(lessonManifest) {
@@ -2427,7 +2601,7 @@ function translatedLessons(lessonManifest) {
 function writeLanguageSitemaps(lessonManifest, siteDir = __dirname, hubSitemaps = []) {
   const files = [];
   for (const [lang, entries] of translatedLessons(lessonManifest)) {
-    const urls = entries.map(entry => ({ loc: `/lesson?path=${encodeURIComponent(entry.path)}&lang=${lang}`, priority: '0.5', freq: 'monthly' }));
+    const urls = entries.map(entry => ({ loc: `${lessonLocation(entry.path)}${lessonCleanPath(entry.path) ? '?' : '&'}lang=${lang}`, priority: '0.5', freq: 'monthly', lastmod: entry.dateModified }));
     const name = `sitemap-lessons-${lang}.xml`;
     fs.writeFileSync(path.join(siteDir, name), urlsetXml(urls), 'utf8');
     files.push(name);
@@ -2435,8 +2609,10 @@ function writeLanguageSitemaps(lessonManifest, siteDir = __dirname, hubSitemaps 
   for (const name of fs.readdirSync(siteDir)) {
     if (/^sitemap-lessons-[A-Za-z-]+\.xml$/.test(name) && !files.includes(name)) fs.unlinkSync(path.join(siteDir, name));
   }
-  const sitemaps = ['sitemap.xml'].concat(hubSitemaps, files)
-    .map(name => `  <sitemap>\n    <loc>${SITE_ORIGIN}/${name}</loc>\n  </sitemap>`).join('\n');
+  const sitemaps = ['sitemap.xml'].concat(hubSitemaps, files).map(name => {
+    const lastmod = sitemapLastmod(path.join(siteDir, name));
+    return `  <sitemap>\n    <loc>${SITE_ORIGIN}/${name}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}  </sitemap>`;
+  }).join('\n');
   fs.writeFileSync(path.join(siteDir, 'sitemap-index.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemaps}\n</sitemapindex>\n`, 'utf8');
   console.log(`   wrote sitemap-index.xml (${files.length} translated lesson sitemaps)`);
@@ -2449,63 +2625,95 @@ function translationLlms(lessonManifest) {
   if (!translated.length) return '';
   let out = `## Lesson translations\n`;
   out += `Course lessons are also published in ${translated.length} languages: ${translated.map(([lang, entries]) => `${lang} (${NATIVE_NAMES[lang]}, ${entries.length} lessons)`).join(', ')}. Certification lessons, projects, and site pages are English only.\n\n`;
-  out += `- Reader page: ${SITE_ORIGIN}/lesson?path=<lesson path>&lang=<code>, with its own canonical URL and hreflang alternates\n`;
+  out += `- Reader page: ${SITE_ORIGIN}/learn/<phase>/<lesson>?lang=<code>, with its own canonical URL and hreflang alternates\n`;
   out += `- Markdown: request the reader page with Accept: text/markdown, or GET ${SITE_ORIGIN}/api/v1/resource?path=<lesson path>&lang=<code>\n`;
   out += `- Raw source: ${TRANSLATION_SOURCE}/<code>/<lesson path>/docs/<code>.md\n`;
-  out += `- [Translated lesson sitemaps](${SITE_ORIGIN}/sitemap-index.xml)\n\n`;
+  out += `- Translated lesson sitemaps: \`${SITE_ORIGIN}/sitemap-index.xml\`\n\n`;
   return out;
 }
 
 function hubLlms(hubs) {
   let out = `## Phase overviews\n`;
-  out += `Each phase has an overview page with its lessons, prerequisites, glossary terms, and a short FAQ. Request any overview or term page with Accept: text/markdown to get Markdown.\n\n`;
+  out += `Each phase has an overview page with its lessons, prerequisites, glossary terms, and a short FAQ. \n\n`;
   for (const phase of hubs.phaseModels) out += `- [${phase.headline}](${SITE_ORIGIN}${phase.href}): ${phase.label}\n`;
   out += `\n## Glossary term pages\n`;
-  out += `${hubs.termPages.length} glossary terms have their own page at ${SITE_ORIGIN}/glossary/<term slug>. [Glossary term sitemap](${SITE_ORIGIN}/sitemap-glossary.xml)\n\n`;
+  out += `${hubs.termPages.length} glossary terms have their own page with the definition, why it matters, common confusion and the lessons that teach it. Sitemap: \`${SITE_ORIGIN}/sitemap-glossary.xml\`\n\n`;
+  for (const model of (hubs.termModels || []).filter(model => model.page)) out += `- [${model.term.term}](${SITE_ORIGIN}${model.href}): ${model.blurb}\n`;
+  out += `\n`;
+  if (hubs.cheatsheetTopics && hubs.cheatsheetTopics.length) {
+    out += `## Cheat sheets\n`;
+    out += `${hubs.cheatsheetTopics.length} one-page posters with the tasks, commands, annotated code, diagrams, defaults and fixes for one topic. Every fact comes from a lesson, a manual or a project of the course. [Cheat sheet index](${SITE_ORIGIN}/cheatsheets)\n\n`;
+    for (const topic of hubs.cheatsheetTopics) out += `- [${topic.title}](${SITE_ORIGIN}${topic.href}): ${topic.subtitle}\n`;
+    out += `\n`;
+  }
   if (hubs.practice && hubs.practice.problems.length) {
     const labels = { implement: 'Implement', research: 'Research', train: 'Train', lab: 'Lab' };
     out += `## Practice tasks\n`;
-    out += `${hubs.practice.problems.length} practice tasks ask the learner to implement code from a lesson, implement a method from a research paper, train a tiny model to a target, or run an experiment and answer with numbers. Python with numpy runs the checks in the browser. Each page holds the statement only, and each task page returns Markdown with Accept: text/markdown. [Practice index in Markdown](${SITE_ORIGIN}/agent-pages/practice/index.md) \`python3 scripts/practice/run.py <id> <file>\` runs the checks offline. [Practice sitemap](${SITE_ORIGIN}/sitemap-practice.xml)\n\n`;
+    out += `${hubs.practice.problems.length} practice tasks ask the learner to implement code from a lesson, implement a method from a research paper, train a tiny model to a target, or run an experiment and answer with numbers. Python with numpy runs the checks in the browser. Each page holds the statement only. [Practice index](${SITE_ORIGIN}/practice) \`python3 scripts/practice/run.py <id> <file>\` runs the checks offline. Sitemap: \`${SITE_ORIGIN}/sitemap-practice.xml\`\n\n`;
     for (const kind of Object.keys(labels)) {
       const list = hubs.practice.problems.filter(problem => problem.meta.kind === kind);
       if (!list.length) continue;
       out += `### ${labels[kind]}\n\n`;
-      for (const problem of list) out += `- [${problem.meta.title}](${SITE_ORIGIN}${problem.href}) (${problem.meta.difficulty}): ${problem.meta.summary} From [${problem.lessonTitle}](${SITE_ORIGIN}/lesson?path=${encodeURIComponent(problem.meta.lesson)})\n`;
+      for (const problem of list) out += `- [${problem.meta.title}](${SITE_ORIGIN}${problem.href}) (${problem.meta.difficulty}): ${problem.meta.summary} From [${problem.lessonTitle}](${canonicalLessonUrl(problem.meta.lesson)})\n`;
+      out += `\n`;
+    }
+    if (hubs.practice.tracks.length) {
+      out += `### Tracks\n\n`;
+      for (const track of hubs.practice.tracks) out += `- [${track.title}](${SITE_ORIGIN}${track.href}): ${track.summary} ${track.problems.length} tasks in order.\n`;
       out += `\n`;
     }
   }
   if (hubs.interviews && hubs.interviews.items.length) {
     const built = hubs.interviews;
     out += `## Interview questions and scenarios\n`;
-    out += `${built.questions.length} interview questions and ${built.scenarios.length} incident scenarios in ${built.cards.length} cards. Each question page holds the prompt, then the short answer, the full answer, the follow-ups and the common wrong answers in folded sections. Each scenario page shows its evidence listings in order. Every number in an answer comes from a lesson, a manual section or a capture file in the repository. Each item page returns Markdown with Accept: text/markdown. [Interviews index in Markdown](${SITE_ORIGIN}/agent-pages/interviews/index.md) [Interviews JSON](${SITE_ORIGIN}/api/interviews.json) [Interviews sitemap](${SITE_ORIGIN}/sitemap-interviews.xml)\n\n`;
+    out += `${built.questions.length} interview questions and ${built.scenarios.length} incident scenarios in ${built.cards.length} cards. Each question page holds the prompt, then the short answer, the full answer, the follow-ups and the common wrong answers in folded sections. Each scenario page shows its evidence listings in order. Every number in an answer comes from a lesson, a manual section or a capture file in the repository. [Interviews index](${SITE_ORIGIN}/interviews) [Interviews JSON](${SITE_ORIGIN}/api/interviews.json) Sitemap: \`${SITE_ORIGIN}/sitemap-interviews.xml\`\n\n`;
     for (const card of built.cards) {
       const items = built.byCard.get(card.id);
       if (!items.length) continue;
-      out += `### ${card.title}\n\n`;
+      out += `### [${card.title}](${SITE_ORIGIN}/interviews/${card.id})\n\n`;
       for (const item of items) out += `- [${item.data.title}](${SITE_ORIGIN}/interviews/${item.card}/${item.id}) (level ${item.data.level}, ${item.kind === 'scenario' ? 'scenario' : item.data.kind})\n`;
       out += `\n`;
     }
   }
+  const entryPages = (hubs.comparePages || []).filter(page => page.entry);
+  const sections = [
+    ['comparison', 'Comparisons', 'comparisons of AI tools, techniques and courses. Each page opens with the short answer and has a comparison table, an FAQ and the lessons that teach the topic', 'compare'],
+    ['guide', 'How-to guides', 'step-by-step guides. Each page opens with the short answer, and every step names the lessons that teach it', 'how-to'],
+  ];
+  for (const [type, heading, summary, base] of sections) {
+    const pages = entryPages.filter(page => page.type === type);
+    if (!pages.length) continue;
+    out += `## ${heading}\n`;
+    out += `${pages.length} ${summary}. [${heading} index](${SITE_ORIGIN}/${base}) Sitemap: \`${SITE_ORIGIN}/sitemap-compare.xml\`\n\n`;
+    for (const page of pages) out += `- [${page.entry.data.title}](${SITE_ORIGIN}${page.href}): ${page.entry.data.description} Updated ${page.lastmod}.\n`;
+    out += `\n`;
+  }
   return out;
 }
 
-function writeLlms(phases, glossaryCount, artifactCount, certifications, lessonManifest, hubs) {
+function writeLlms(phases, glossaryCount, artifactCount, certifications, lessonManifest, hubs, facts = courseFacts({ lessons: 0, phases: phases.length })) {
   const rawOrigin = 'https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/' + resolveRef();
   let total = 0;
   phases.forEach(p => { total += p.lessons.filter(l => lessonPath(l.url)).length; });
   let out = `# AI Engineering from Scratch\n\n`;
-  out += `> A free, open-source curriculum that builds every core AI algorithm by hand — ${total} lessons across ${phases.length} phases, from linear algebra to autonomous agents. Python, TypeScript, Rust, Julia, Go.\n\n`;
+  out += `> A free, open-source curriculum that builds every core AI algorithm by hand — ${total} lessons across ${phases.length} phases, from linear algebra to autonomous agents. ${facts.languages}.\n\n`;
   out += `Canonical site: ${SITE_ORIGIN}\n`;
   out += `Source: https://github.com/rohitg00/ai-engineering-from-scratch\n`;
-  out += `Glossary terms: ${glossaryCount} · Reusable outputs (prompts/skills/agents): ${artifactCount}\n\n`;
+  out += `License: ${facts.license} (https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/LICENSE) · Price: free, no account\n`;
+  out += `Programming languages: ${facts.languages}${facts.updatedIso ? ` · Lessons last updated: ${facts.updatedIso}` : ''}\n`;
+  out += `Glossary terms: ${glossaryCount} · Reusable outputs (prompts/skills/agents): ${artifactCount}\n`;
+  out += `Markdown: every page of this site linked in this file returns Markdown when requested with Accept: text/markdown, and at the same URL with .md appended to the path, before any query string (for example ${SITE_ORIGIN}/glossary/attention.md). HTML is the default.\n\n`;
   out += `## Developer resources\n`;
   out += `- [Developer documentation](${SITE_ORIGIN}/developer.html) — machine-readable site contracts and integration notes\n`;
   out += `- [OpenAPI description](${SITE_ORIGIN}/openapi.json) — read-only public resource inventory\n`;
-  out += `- [Sitemap](${SITE_ORIGIN}/sitemap.xml) — canonical URL inventory\n`;
+  out += `- Sitemap: \`${SITE_ORIGIN}/sitemap.xml\` — canonical URL inventory\n`;
   out += `- [Contact](${SITE_ORIGIN}/contact.html) — maintainer and project contact route\n`;
   out += `- [Privacy](${SITE_ORIGIN}/privacy.html) — data and analytics policy\n\n`;
   out += translationLlms(lessonManifest);
   out += `Lesson routes include crawler-readable titles, summaries, navigation, and canonical URLs. Each raw markdown link below is the complete source text. Lesson directories may also include code/ (runnable implementation) and quiz.json.\n\n`;
+  if (hubs.playground && !hubs.playground.skipped) {
+    out += `${hubs.playground.browser} of the ${hubs.playground.lessons} lessons with code run their Python in the browser with Pyodide: the lesson page has a Run in browser button that opens the code in an editor and runs it. [Runnable lesson map](${SITE_ORIGIN}/playground-map.json) lists each lesson's code files and whether it runs in the browser.\n\n`;
+  }
   for (const phase of phases) {
     out += `## Phase ${phase.id}: ${phase.name}\n`;
     if (phase.desc) out += `${phase.desc}\n`;
@@ -2514,18 +2722,31 @@ function writeLlms(phases, glossaryCount, artifactCount, certifications, lessonM
       const p = lessonPath(l.url);
       if (!p) continue;
       const note = l.summary ? ` — ${l.summary}` : '';
-      out += `- [${l.name}](${SITE_ORIGIN}/lesson?path=${encodeURIComponent(p)}) · [raw](${rawOrigin}/${p}/docs/en.md)${note}\n`;
+      out += `- [${l.name}](${canonicalLessonUrl(p)}) · [raw](${rawOrigin}/${p}/docs/en.md)${note}\n`;
     }
     out += `\n`;
   }
   out += hubLlms(hubs);
+  if (hubs.projects && hubs.projects.length) {
+    out += `## Projects\n`;
+    out += `${hubs.projects.length} staged projects. Each one ends with a working tool, and each stage has a grader that runs on your computer. [Project catalog](${SITE_ORIGIN}/projects)\n\n`;
+    for (const project of hubs.projects) out += `- [${project.title}](${SITE_ORIGIN}${projectPath(project.id)}): ${project.summary}\n`;
+    out += `\n`;
+  }
   out += `## Optional\n`;
+  out += `- [AI Engineering from Scratch home page](${SITE_ORIGIN}/) — what the course covers and where to start\n`;
+  out += `- [How to work through a lesson](${SITE_ORIGIN}/how-to-learn) — the parts of a lesson and the order to use them\n`;
+  out += `- [What's new](${SITE_ORIGIN}/whats-new) — recent releases of the course\n`;
+  out += `- [Skills](${SITE_ORIGIN}/skills) — agent skills that teach the course from a local clone\n`;
+  out += `- [Inside an AI agent](${SITE_ORIGIN}/inside-an-ai-agent), [Inside a decompiler](${SITE_ORIGIN}/inside-a-decompiler), [Inside an LLM serving GPU](${SITE_ORIGIN}/inside-an-llm-serving-gpu) — interactive explainers\n`;
   out += `- [Catalog](${SITE_ORIGIN}/catalog.html) — full searchable lesson index\n`;
   out += `- [Blogs & Guides](${SITE_ORIGIN}/blogs) - articles and practical guides on AI engineering, developer tools, and building software\n`;
   out += `- [Roadmap](${SITE_ORIGIN}/roadmap) — prerequisite ordering across phases\n`;
   out += `- [AI Engineering Learning Paths](${SITE_ORIGIN}/learning-paths.html) — four core domain paths and six career routes connected to practical lessons\n`;
   if (glossaryCount > 0) out += `- [Glossary](${SITE_ORIGIN}/glossary.html) — plain-language definitions of ${glossaryCount} terms\n`;
   out += `- [Sponsor the project](${SITE_ORIGIN}/sponsors.html) — sponsorship tiers, rules, and current sponsors from SPONSORS.md\n`;
+  out += `- [AI Engineering Landscape](${SITE_ORIGIN}/landscape.html) - open and closed source AI engineering tools by category, with the data in landscape/entries\n`;
+  if (hubs.credits) out += `- [Free credits for builders](${SITE_ORIGIN}${hubs.credits.href}) - ${hubs.credits.count} free credit and perk programs for startups, open-source maintainers and researchers, each checked against the provider's page, with the data in credits/programs.json\n`;
   if (certifications && certifications.programs && certifications.programs.length) {
     out += `\n## Certification preparation\n`;
     out += `Independent, open-source practice material. Practice scores are not official exam scores and completion does not guarantee certification.\n\n`;
@@ -2592,6 +2813,18 @@ function syncReadme(lessons) {
 }
 
 // ─── Keep marketing counts in sync (single source of truth = this build) ──
+function syncCourseFacts(facts, siteDir = __dirname) {
+  for (const name of ['index.html', 'about.html', 'catalog.html', 'glossary.html']) {
+    const file = path.join(siteDir, name);
+    if (!fs.existsSync(file)) continue;
+    const before = fs.readFileSync(file, 'utf8');
+    const after = syncFacts(before, facts);
+    if (after === before) continue;
+    fs.writeFileSync(file, after, 'utf8');
+    console.log(`   synced course facts in ${name}`);
+  }
+}
+
 function syncCounts(lessons, phaseCount, outputs) {
   const counts = { lessons, phases: phaseCount, outputs };
   const targets = ['index.html', 'catalog.html', 'lesson.html', 'roadmap.html', 'learning-paths.html', 'about.html', 'cmdpalette.js']
@@ -2600,7 +2833,7 @@ function syncCounts(lessons, phaseCount, outputs) {
   for (const p of targets) {
     if (!fs.existsSync(p)) continue;
     const before = fs.readFileSync(p, 'utf8');
-    const after = before.replace(/\b\d+(?=\s+(?:(?:AI engineering|free, open-source)\s+)?(lessons|phases|outputs)\b)/g, (_, word) => counts[word]);
+    const after = before.replace(/\b\d+(?=\s+(?:(?:AI engineering|free, open-source|free)\s+)?(lessons|phases|outputs)\b)/gi, (_, word) => counts[word.toLowerCase()]);
     if (after !== before) {
       fs.writeFileSync(p, after, 'utf8');
       console.log(`   synced counts in ${path.basename(p)}`);
@@ -2623,10 +2856,13 @@ module.exports = {
   discoverUsedFigureIds,
   buildSeoManifests,
   annotateTranslations,
+  annotateDates,
+  urlsetXml,
   translationLlms,
   writeLanguageSitemaps,
   canonicalCertificationUrl,
   canonicalLessonUrl,
+  certificationCatalog,
   certificationStats,
   githubSourceUrl,
   sourceRepository,

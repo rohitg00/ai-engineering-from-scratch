@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why do prefill and decode want different optimal GPU configurations?",
       "options": [
-        "Prefill must run on AMD and decode on NVIDIA",
-        "They use different model weights",
-        "Prefill is compute-bound on matmul throughput; decode is memory-bound on HBM bandwidth, so colocating them wastes one resource",
-        "Decode requires more network bandwidth"
+        "Prefill must run on AMD GPUs and decode on NVIDIA GPUs because of driver kernel limits",
+        "They use different model weights, since prefill needs a larger quantized checkpoint",
+        "Prefill is compute-bound and decode is memory-bound, so colocating them wastes one resource",
+        "Decode requires more network bandwidth, so it must sit on a faster fabric than prefill"
       ],
       "correct": 2,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "What transport does NVIDIA Dynamo use to move KV cache between the prefill and decode pools?",
       "options": [
-        "gRPC bidi only",
+        "gRPC bidirectional streaming over one TCP connection",
         "NIXL (RDMA/InfiniBand when available, TCP fallback)",
-        "Plain HTTP",
-        "Shared filesystem on NFS"
+        "Plain HTTP with chunked transfer encoding between pools",
+        "Shared filesystem on NFS with a write-through block cache"
       ],
       "correct": 1,
       "explanation": ""
@@ -31,9 +31,9 @@
       "question": "When does disaggregation NOT pay off according to the lesson?",
       "options": [
         "RAG with 8K+ prefixes",
-        "MoE workloads on Blackwell",
-        "Multi-tenant serving with shared system prompts",
-        "Prompts under 512 tokens and outputs under 200 tokens, where the KV transfer tax dominates the gain"
+        "MoE workloads on Blackwell with experts spread across several nodes",
+        "Multi-tenant serving with shared system prompts and long chat histories",
+        "Prompts under 512 tokens and outputs under 200, where KV transfer cost dominates"
       ],
       "correct": 3,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is the core architectural difference between Dynamo and llm-d?",
       "options": [
-        "Dynamo is open source; llm-d is closed",
-        "Dynamo runs on CPU; llm-d on GPU",
-        "Dynamo is a stack-above orchestrator over vLLM/SGLang/TRT-LLM; llm-d is Kubernetes-native with prefill/decode/router as independent Services",
-        "Dynamo requires AMD; llm-d requires NVIDIA"
+        "Dynamo is open source, while llm-d is a closed commercial product sold under a per-GPU license",
+        "Dynamo runs inference on CPU hosts, while llm-d is the variant that runs on GPU nodes in a cluster",
+        "Dynamo orchestrates vLLM/SGLang/TRT-LLM from above; llm-d runs prefill, decode, router as K8s Services",
+        "Dynamo requires AMD GPUs and ROCm drivers, while llm-d requires NVIDIA GPUs and CUDA drivers"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "How does disaggregation interact with cache-aware routing from Phase 17 · 11?",
       "options": [
-        "Disaggregation disables KV cache reuse entirely",
-        "The cache-aware router can land a request on the decode pool already holding its prefix; on miss it flows prefill -> decode, so the two compound",
-        "They are mutually exclusive",
-        "Cache-aware routing is only for colocated serving"
+        "Cache-aware routing is for colocated serving, since split pools expose no prefix state",
+        "Disaggregation disables KV cache reuse entirely, because KV moves between pools by value copy",
+        "They are mutually exclusive, because the router assumes one colocated pool for both phases",
+        "A hit lands on the decode pool holding the prefix; a miss flows prefill to decode, so they compound"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     }
   ]

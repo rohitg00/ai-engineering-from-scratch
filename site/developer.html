@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261015a">
+  <link rel="stylesheet" href="style.css?v=20261208a">
   <style>
     .trust-page { max-width: 780px; margin: 0 auto; padding: 100px 0 80px; }
     .trust-page h1, .trust-page h2 { font-family: var(--font-display); color: var(--blueprint); text-transform: uppercase; }
@@ -74,21 +74,25 @@
     <h1>API and MCP documentation</h1>
     <p>Search AI Engineering from Scratch lessons and projects, then read their original Markdown from your own tools. The public API and hosted MCP server are read-only. No API key or login is required.</p>
     <p><a href="developer.md">Read the complete integration guide in Markdown</a>, including request examples, errors, authentication, transport behavior, versioning, and release instructions.</p>
+    <h2>Search</h2>
+    <p><a href="/.well-known/search?q=how+does+attention+work"><code>/.well-known/search?q=</code></a> searches the full text of lessons, projects, glossary terms, cheat sheets, practice tasks, manuals, and interview questions. Send keywords or a question. It returns ranked passages as Markdown, each with the URL of its source page, and does not generate an answer. Send <code>Accept: application/json</code> for typed results. <code>limit</code> is 1 to 20. The HTTP <code>QUERY</code> method works too, with the question in the body.</p>
+    <p>Every HTML page names this endpoint in <code>agent:instructions</code>, <code>agent:endpoint</code>, <code>agent:method</code>, and <code>agent:documentation</code> meta tags. <a href="llms.txt">llms.txt</a> is a short index of the site, and <a href="llms-full.txt">llms-full.txt</a> lists every lesson, glossary term, cheat sheet, project, practice task, interview question, and manual section. <a href="/skill.md">skill.md</a> is an Agent Skills file that tells an agent how to search and read this site.</p>
     <h2>Public REST API</h2>
     <ul>
+      <li><a href="/api/v1"><code>/api/v1</code></a>: a JSON index of the REST endpoints with links to the OpenAPI document, docs, and MCP server.</li>
       <li><a href="/api/v1/catalog?q=attention&amp;limit=3"><code>/api/v1/catalog</code></a>: search with <code>q</code>, filter by <code>kind</code>, and page with <code>limit</code> and <code>offset</code>.</li>
       <li><a href="/api/v1/resource?path=phases%2F00-setup-and-tooling%2F01-dev-environment"><code>/api/v1/resource</code></a>: supply a returned <code>path</code> to retrieve the original Markdown and source links. Add <code>lang</code> with a code from the lesson <code>translations</code> to read a translated lesson.</li>
-      <li><a href="/api/v1/markdown?path=/about"><code>/api/v1/markdown</code></a>: request a navigation page as HTML or Markdown.</li>
+      <li><a href="/api/v1/markdown?path=/about"><code>/api/v1/markdown</code></a>: request a navigation page as HTML, Markdown, or JSON.</li>
       <li><a href="openapi.json">OpenAPI 3.1 specification</a>: operation IDs, typed inputs, response schemas, and errors for tool integration.</li>
     </ul>
     <h2>Authentication, errors, and quotas</h2>
     <p>No credentials are needed for public content. There are no write endpoints, accounts, or webhooks. The service does not store learner progress or execute lesson code. Do not send private learner data.</p>
-    <p>REST reads support GET and HEAD. Errors use RFC 9457 problem details with a stable <code>code</code>, explanatory <code>detail</code>, and recovery <code>hint</code>. Missing resources return a real 404.</p>
-    <p>Catalog, resource, and MCP handlers each enforce 120 requests per minute per client on each running function instance. A client is one IPv4 address or one IPv6 /64 prefix, and clients sharing one share a quota. <code>RateLimit-Policy</code> and <code>RateLimit</code> describe this local window; application 429 responses include <code>Retry-After</code>. Cold starts and scaled instances have separate counters. See the full guide for quota scope and platform error handling.</p>
+    <p>REST reads support GET and HEAD. Errors use RFC 9457 problem details with a stable <code>code</code>, explanatory <code>detail</code>, and recovery <code>hint</code>. Missing resources return a real 404. Unknown pages, lessons, and certification tracks answer in HTML for browsers, Markdown for <code>Accept: text/markdown</code>, and problem details for <code>Accept: application/json</code>.</p>
+    <p>Search, catalog, resource, API index, and MCP handlers each enforce 120 requests per minute per client on each running function instance. A client is one IPv4 address or one IPv6 /64 prefix, and clients sharing one share a quota. Every response from these handlers, successful or not, carries <code>RateLimit-Policy</code> and <code>RateLimit</code> for this local window; application 429 responses include <code>Retry-After</code>. Cold starts and scaled instances have separate counters. See the full guide for quota scope and platform error handling.</p>
     <h2>Versioning and Markdown</h2>
     <p>REST v1 uses <code>/api/v1/</code> and <code>X-API-Version: 1</code>. Breaking changes require a new major path. Any retirement will be announced at least 90 days ahead with a migration guide and Deprecation and Sunset headers. No v1 operation is currently deprecated.</p>
-    <p>The homepage and public navigation pages, including their .html URLs, return Markdown when <code>Accept</code> names <code>text/markdown</code>. HTML remains the browser default. Both are static CDN files, and responses send <code>Vary: Accept, Accept-Encoding</code>. Use <code>/api/v1/markdown?path=/docs</code> for full quality-value negotiation. Lesson pages also return their Markdown when <code>Accept</code> prefers <code>text/markdown</code>; certification readers keep their HTML behavior.</p>
-    <p>Course lessons are also published in zh, hi, es, ar, fr, pt, pt-BR, tr, vi, and fa at <code>/lesson?path=&lt;lesson path&gt;&amp;lang=&lt;code&gt;</code>. Each translated page has its own canonical URL and hreflang alternates, and <code>/sitemap-index.xml</code> lists one sitemap per language. The resource API and the MCP <code>read_resource</code> tool accept the same optional <code>lang</code>.</p>
+    <p>Every page that llms.txt and llms-full.txt link returns Markdown when <code>Accept</code> names <code>text/markdown</code>, and at the same URL with <code>.md</code> appended to the path, for example <code>/glossary/attention.md</code>. HTML remains the browser default, and responses on page URLs send <code>Vary: Accept, Accept-Encoding</code>. A <code>.md</code> URL sends <code>X-Robots-Tag: noindex</code>. The homepage and <code>/api/v1/markdown?path=/docs</code> negotiate full quality values, so <code>text/html, text/markdown;q=0.5</code> gets HTML. Lesson pages return a JSON lesson document when <code>Accept</code> prefers <code>application/json</code>. Blog and guide articles are HTML only.</p>
+    <p>Course lessons are also published in zh, hi, es, ar, fr, pt, pt-BR, tr, vi, and fa at <code>/learn/&lt;phase&gt;/&lt;lesson&gt;?lang=&lt;code&gt;</code>. Each translated page has its own canonical URL and hreflang alternates, and <code>/sitemap-index.xml</code> lists one sitemap per language. The resource API and the MCP <code>read_resource</code> tool accept the same optional <code>lang</code>.</p>
     <h2>Hosted MCP server</h2>
     <p>Connect a Streamable HTTP client to <code>https://aiengineeringfromscratch.com/mcp</code>. The server negotiates MCP 2025-11-25 or 2025-03-26 and exposes <code>search_curriculum</code> and <code>read_resource</code>, with input and output schemas.</p>
     <p>This stateless server returns JSON and accepts notifications without a response body. It does not open GET event streams or create sessions. The <a href="server.json">MCP Registry-format manifest</a> also resolves at <code>/.well-known/mcp.json</code>; publishing in a registry is a separate release step.</p>
@@ -125,7 +129,7 @@
   </script>
   <script src="data.js?v=20260821c"></script>
   <script src="progress.js?v=20260822a"></script>
-  <script src="header.js?v=20261103a" defer></script>
+  <script src="header.js?v=20261207a" defer></script>
   <script src="cmdpalette.js?v=20261103a" defer></script>
 </body>
 </html>

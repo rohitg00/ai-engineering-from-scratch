@@ -1,0 +1,9 @@
+{
+  "name": "TinyFish",
+  "url": "https://www.tinyfish.ai/",
+  "category": "search",
+  "description": "Web search, page fetch and browser agent APIs for AI agents, with a hosted MCP server.",
+  "open_source": false,
+  "x": "Tiny_Fish",
+  "logo_url": "https://www.tinyfish.ai/favicon-for-app/apple-icon.png"
+}

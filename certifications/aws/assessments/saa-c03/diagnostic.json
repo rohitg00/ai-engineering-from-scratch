@@ -1,0 +1,359 @@
+{
+  "id": "aws-saa-c03-diagnostic",
+  "version": 2,
+  "answerOrder": "balanced-shuffle",
+  "track": "aws-saa-c03",
+  "kind": "diagnostic",
+  "title": "Solutions Architect Associate Diagnostic",
+  "timeLimitMinutes": 35,
+  "questions": [
+    {
+      "id": "saa-c03-diagnostic-001",
+      "domain": "secure",
+      "objective": "Design secure workloads and applications",
+      "type": "single",
+      "prompt": "A service proposal meets latency goals but violates a mandatory one-Region residency rule. What should the reviewer do?",
+      "options": [
+        "Accept it because latency is measurable",
+        "Mark it infeasible before preference scoring",
+        "Replace the residency rule with tags alone",
+        "Rank the design by its lowest price"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A required residency boundary is a feasibility gate. Neither a fast measurement nor a lower cost substitutes for proof that stored data stays within the approved Region.",
+      "references": [
+        "certifications/aws/lessons/100-architecture-decisions",
+        "certifications/aws/lessons/00-exam-guides-and-versions"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-005",
+      "domain": "resilient",
+      "objective": "Design scalable and loosely coupled architectures",
+      "type": "single",
+      "prompt": "A notifications worker retries a job after its first attempt committed successfully. What prevents a duplicate delivery side effect?",
+      "options": [
+        "Deduplicate using the committed business ID",
+        "Decrease the normal processing timeout",
+        "Requeue the job with an unrelated payload",
+        "Assign a new business ID on each retry"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The original business ID permits detection of the prior commit. A fresh key, unrelated payload, or different timeout does not establish whether a repeated attempt should do work.",
+      "references": [
+        "certifications/aws/lessons/105-queues-events-and-workflows"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-009",
+      "domain": "high-performing",
+      "objective": "Determine high-performing and/or scalable storage solutions",
+      "type": "single",
+      "prompt": "An EC2 database needs persistent storage with a block device interface. Which service is the natural starting point?",
+      "options": [
+        "Amazon SQS",
+        "Amazon EBS",
+        "Amazon EFS",
+        "Amazon S3"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "EBS is persistent block storage for EC2. S3 serves objects, EFS serves a file interface, and SQS retains messages rather than database block data.",
+      "references": [
+        "certifications/aws/lessons/109-storage-access-patterns"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-013",
+      "domain": "cost-optimized",
+      "objective": "Design cost-optimized storage solutions",
+      "type": "single",
+      "prompt": "Access to archived model checkpoints is rare but must begin immediately during rollback. What should be evaluated before selecting the lowest storage price?",
+      "options": [
+        "The bucket name and Region label",
+        "The dashboard's log color scheme",
+        "An unrelated role's trust policy",
+        "Restore timing and full access cost"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The class must first meet the immediate access requirement. Then compare expected retrieval, requests, transitions and retention charges rather than storage price alone.",
+      "references": [
+        "certifications/aws/lessons/115-storage-lifecycle-economics"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-002",
+      "domain": "secure",
+      "objective": "Design secure access to AWS resources",
+      "type": "single",
+      "prompt": "An operations team wants temporary workforce access without configuring a separate static key for each member account. What approach fits?",
+      "options": [
+        "An administrator token in a repository",
+        "One fixed root password per engineer",
+        "Federation with scoped role sessions",
+        "One shared IAM user in all accounts"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Federation supplies centrally governed identities and temporary role sessions. Shared keys and root credentials hinder least privilege, revocation, accountability, and routine access review.",
+      "references": [
+        "certifications/aws/lessons/101-federation-and-roles",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-006",
+      "domain": "resilient",
+      "objective": "Design highly available and/or fault-tolerant architectures",
+      "type": "single",
+      "prompt": "An inference service needs at least three API replicas after any single zone loss. It has three in one zone and two in another. What is the minimum change in this two-zone model?",
+      "options": [
+        "Remove one replica in the smaller zone",
+        "Move all replicas to the larger zone",
+        "Add a replica to the larger zone",
+        "Add a replica to the smaller zone"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Either side may be lost. The smaller zone must be able to meet the full remaining requirement by itself; adding capacity to the larger side does not help when that side is unavailable.",
+      "references": [
+        "certifications/aws/lessons/106-multi-az-availability"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-010",
+      "domain": "high-performing",
+      "objective": "Design high-performing and elastic compute solutions",
+      "type": "single",
+      "prompt": "A Lambda metadata lookup handles sporadic RAG requests, but initial requests after idle are slow. What directly prewarms environments?",
+      "options": [
+        "A second S3 bucket policy",
+        "A revised IAM trust policy",
+        "Reserved concurrency alone",
+        "Provisioned concurrency"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Provisioned concurrency prepares execution environments ahead of requests. Reserved concurrency sets aside and caps concurrency but is not itself a control for pre-initialization of environments.",
+      "references": [
+        "certifications/aws/lessons/110-elastic-compute"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-014",
+      "domain": "cost-optimized",
+      "objective": "Design cost-optimized compute solutions",
+      "type": "single",
+      "prompt": "A training worker checkpoints and can safely resume. Which option offers a potential discount in exchange for interruption exposure?",
+      "options": [
+        "EC2 Spot Instances",
+        "An RDS automated backup",
+        "A private VPC gateway endpoint",
+        "An AWS Budgets notification"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Spot uses spare capacity that AWS can reclaim. The fleet can take advantage of that model when durable checkpoints make stop and resume operationally acceptable.",
+      "references": [
+        "certifications/aws/lessons/116-compute-purchasing"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-003",
+      "domain": "secure",
+      "objective": "Design secure workloads and applications",
+      "type": "single",
+      "prompt": "An inference worker in a private subnet needs internet patch downloads but must not accept unsolicited inbound internet connections. Which gateway path fits?",
+      "options": [
+        "Packets through a public DNS hosted zone",
+        "Ingress through an internet-facing ALB",
+        "Egress through a public NAT gateway",
+        "Traffic via an S3 lifecycle transition"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The NAT gateway supports initiated outbound IPv4 connections from private resources. An ingress load balancer and DNS or storage configuration do not give those instances this outbound path.",
+      "references": [
+        "certifications/aws/lessons/102-private-network-paths",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-007",
+      "domain": "resilient",
+      "objective": "Design highly available and/or fault-tolerant architectures",
+      "type": "single",
+      "prompt": "An inference recovery drill observes a four-minute gap in model routing updates and a 24-minute restore. The limits are five minutes RPO and 20 minutes RTO. What is the result?",
+      "options": [
+        "RTO passes and RPO fails",
+        "RPO passes and RTO fails",
+        "Both recovery objectives fail",
+        "Both recovery objectives pass"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The data gap is within the allowed five minutes, satisfying RPO. The restoration takes longer than twenty minutes, missing RTO despite the small loss window.",
+      "references": [
+        "certifications/aws/lessons/107-backup-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-011",
+      "domain": "high-performing",
+      "objective": "Determine high-performing and/or scalable network architectures",
+      "type": "single",
+      "prompt": "A global web portal serves the same cacheable images worldwide. Which service should store responses near viewers?",
+      "options": [
+        "AWS Transit Gateway",
+        "AWS Direct Connect",
+        "Amazon CloudFront",
+        "Amazon CloudWatch"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "CloudFront caches eligible HTTP responses at edge locations. A network routing hub, monitoring service, or private circuit is not an HTTP cache for these images.",
+      "references": [
+        "certifications/aws/lessons/113-regional-and-global-networking",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-015",
+      "domain": "cost-optimized",
+      "objective": "Design cost-optimized network architectures",
+      "type": "single",
+      "prompt": "A private training worker transfers S3 datasets through NAT in the same Region. What should the engineer check first?",
+      "options": [
+        "An extra public load balancer listener",
+        "A longer archive restoration interval",
+        "An S3 gateway endpoint route",
+        "A cross-Region DNS failover policy"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A gateway endpoint provides a private route to supported same-Region S3 service addresses and can avoid NAT processing. Confirm route associations and IAM or bucket policy still permit the access.",
+      "references": [
+        "certifications/aws/lessons/118-network-cost-models"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-004",
+      "domain": "secure",
+      "objective": "Determine appropriate data security controls",
+      "type": "single",
+      "prompt": "An auditor receives encryption evidence for a RAG source corpus but finds public reads still possible. What does the evidence show?",
+      "options": [
+        "Encryption alone does not prevent public access",
+        "The transport path must be private too",
+        "Every permitted caller also owns the keys",
+        "The objects cannot be publicly requested"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Encryption evidence establishes a data-protection property at rest, not a correct authorization policy. Inspect the resource policy and public access controls separately before closing the finding.",
+      "references": [
+        "certifications/aws/lessons/103-data-and-key-controls",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-008",
+      "domain": "resilient",
+      "objective": "Design scalable and loosely coupled architectures",
+      "type": "single",
+      "prompt": "A predictable weekly evaluation spike arrives at 09:00, and inference targets take six minutes to warm. What best prepares the service?",
+      "options": [
+        "Add scheduled capacity before 09:00",
+        "Reduce replica count before the burst",
+        "Wait until targets reject live traffic",
+        "Disable all target health checks at 09:00"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Planned capacity can finish warming before the predictable demand arrives. Disabling health checks or reacting only after errors does not make healthy targets available in time.",
+      "references": [
+        "certifications/aws/lessons/108-scaling-and-load-distribution"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-012",
+      "domain": "high-performing",
+      "objective": "Determine high-performing data ingestion and transformation solutions",
+      "type": "single",
+      "prompt": "A stream consumer must reread yesterday's inference telemetry to rebuild latency aggregates. What settings matter first?",
+      "options": [
+        "DNS TTL and target zone preference",
+        "Alert email language and subject",
+        "Archive storage class minimum duration",
+        "Replay support and sufficient retention"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Replay requires retained data and an interface that supports rereading from an earlier position. Notification, DNS, and archive minimum-duration settings do not establish consumer replay.",
+      "references": [
+        "certifications/aws/lessons/114-ingestion-and-transformation"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-016",
+      "domain": "cost-optimized",
+      "objective": "Design cost-optimized compute solutions",
+      "type": "single",
+      "prompt": "A lab budget alert is configured, but usage could accumulate before the email arrives. What should the owner add?",
+      "options": [
+        "A recipient who responds monthly only",
+        "An independent request and expiry limit",
+        "A larger budget without workload changes",
+        "Unlimited retries until a request succeeds"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Budget notices are not instant spend enforcement. A local ceiling on admitted work, expiry and scheduled cleanup reduce how much the workload can consume while the billing system catches up.",
+      "references": [
+        "certifications/aws/lessons/119-observability-and-budget-guardrails",
+        "certifications/aws/lessons/04-cost-guardrails"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-017",
+      "domain": "secure",
+      "objective": "Design secure workloads and applications",
+      "type": "multiple",
+      "prompt": "After an optional AWS trial of an MCP retrieval tool for RAG, which two records verify intended-caller access, rejection of unsigned requests, and cleanup? Select two.",
+      "options": [
+        "A follow-up inventory proves owned resources absent",
+        "A message confirms only that deletion was requested",
+        "A function URL appears in a browser address bar",
+        "An intended caller succeeds while an unsigned caller fails"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "The invocation checks show that the intended caller can invoke the tool and that unsigned requests are rejected. They do not rule out access by other authenticated callers. A scoped inventory confirms cleanup; a deletion request alone does not.",
+      "references": [
+        "certifications/aws/lessons/121-mcp-service-capstone",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    }
+  ]
+}

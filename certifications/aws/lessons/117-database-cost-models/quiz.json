@@ -1,0 +1,79 @@
+{
+  "lesson": "117-database-cost-models",
+  "answerOrder": "balanced-shuffle",
+  "title": "Database Cost Models",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which DynamoDB mode avoids choosing a throughput target for a spiky inference metadata store?",
+      "options": [
+        "A read replica mode",
+        "Provisioned capacity with scaling",
+        "An archival export mode",
+        "On-demand capacity mode"
+      ],
+      "correct": 3,
+      "explanation": "On-demand serves request-based workloads without requiring the team to specify provisioned capacity targets."
+    },
+    {
+      "stage": "check",
+      "question": "What should size a database cost model besides compute and storage?",
+      "options": [
+        "I/O, backups, and replica charges",
+        "Only the default instance tags",
+        "Only the count of IAM roles",
+        "Only its short service name"
+      ],
+      "correct": 0,
+      "explanation": "Several metered and fixed components drive the bill and can change substantially across usage patterns."
+    },
+    {
+      "stage": "check",
+      "question": "Before removing a replica to save money, what should the team check?",
+      "options": [
+        "S3 object ownership preferences",
+        "Whether all disk labels are unique",
+        "Read capacity and failover",
+        "The application logo and hostname"
+      ],
+      "correct": 2,
+      "explanation": "A lower price is not an improvement if removal violates performance or resilience objectives."
+    },
+    {
+      "stage": "check",
+      "question": "When is provisioned capacity easiest to model?",
+      "options": [
+        "With only a storage growth estimate",
+        "With predictable measured demand",
+        "With no measurements at all",
+        "When each invocation uses a random Region"
+      ],
+      "correct": 1,
+      "explanation": "Provisioning can be sized around observed throughput with appropriate scaling and headroom."
+    },
+    {
+      "stage": "post",
+      "question": "Does one product action always equal one DynamoDB billing unit?",
+      "options": [
+        "Yes, if storage remains below one GB",
+        "Yes, regardless of read consistency",
+        "No, item size and API matter",
+        "No, but only because of item TTL"
+      ],
+      "correct": 2,
+      "explanation": "Billing units depend on operation, size, and relevant consistency or transaction semantics."
+    },
+    {
+      "stage": "post",
+      "question": "Which engine behavior should be confirmed before assuming a serverless database pauses?",
+      "options": [
+        "Default storage object checksum",
+        "IAM session expiration minute",
+        "Availability of a DNS record",
+        "Supported engine configuration"
+      ],
+      "correct": 3,
+      "explanation": "Aurora Serverless v2 pause and minimum capacity behavior depend on engine support and settings."
+    }
+  ]
+}

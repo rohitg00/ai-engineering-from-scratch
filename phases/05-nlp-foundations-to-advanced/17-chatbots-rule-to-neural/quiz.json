@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does a slot-filling state machine do in a rule-based chatbot?",
       "options": [
-        "Picks the most fluent reply",
-        "Embeds the user message",
-        "Tracks which required parameters (date, destination, amount) are still missing and asks for them in sequence",
-        "Detects sarcasm"
+        "Picks the most fluent reply from a ranked list of generated candidates",
+        "Embeds the user message and returns the closest stored answer text",
+        "Tracks which required slots are still missing and asks for them in turn",
+        "Detects sarcasm in the user message, then softens the wording of the reply"
       ],
       "correct": 2,
       "explanation": "Slot filling iteratively collects the structured parameters a task handler needs."
@@ -19,9 +19,9 @@
       "question": "Why is retrieval-based chat resistant to hallucination?",
       "options": [
         "It uses BM25",
-        "It uses embeddings",
-        "It rejects all queries",
-        "It returns a canned response from a curated set rather than generating new text"
+        "It uses embeddings that verify each reply against a fact database",
+        "It rejects all queries outside its training data distribution",
+        "It returns canned replies from a curated set instead of generating"
       ],
       "correct": 3,
       "explanation": "Retrieval surfaces pre-written answers; no generation means no fabricated content."
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "What defines an LLM agent loop versus a single-shot LLM call?",
       "options": [
-        "A controller that interleaves LLM calls with tool invocations until the model returns a final answer or the step budget is hit",
-        "Use of softmax",
-        "Use of greedy decoding",
-        "Bigger context window"
+        "A bigger context window that holds the entire tool output history",
+        "Use of greedy decoding instead of sampling for each tool-call argument",
+        "Use of a softmax over a larger action vocabulary at every step",
+        "A controller alternating LLM calls with tool calls until a final answer"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Agents add a plan-act-observe loop with tool calls and a termination condition."
     },
     {
       "stage": "check",
       "question": "Why is hybrid routing (rules + retrieval + LLM agent) the 2026 production default?",
       "options": [
-        "It avoids embeddings",
-        "No single architecture handles every request well; rules cover destructive actions, retrieval covers FAQ, agents handle ambiguous open-ended queries",
-        "It is cheaper to maintain",
-        "It removes the need for evaluation"
+        "It avoids embeddings entirely, which are costly to refresh at production scale",
+        "No one design fits all requests, so rules, retrieval, and agents split the work",
+        "It is cheaper to maintain, since a single agent prompt replaces every other rule",
+        "It removes the need for evaluation because each router stage is deterministic"
       ],
       "correct": 1,
       "explanation": "Hybrid systems use deterministic rules for risky actions and reserve LLM agents for open-ended queries."
@@ -54,21 +54,21 @@
       "stage": "check",
       "question": "What is prompt injection?",
       "options": [
-        "A type of tokenizer attack",
-        "User-supplied (direct) or document-supplied (indirect) text that tries to override the system prompt or hijack the agent's behavior",
-        "A SQL injection variant only",
-        "Injecting tokens into embeddings"
+        "A type of tokenizer attack that corrupts token IDs in the vocabulary file",
+        "Injecting extra tokens into embeddings to shift similarity scores",
+        "A SQL injection variant only, aimed at queries to the vector database",
+        "Direct or document-borne text that tries to override the system prompt"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Prompt injection rewrites the agent's behavior via untrusted text in user input or tool outputs."
     },
     {
       "stage": "post",
       "question": "Which OWASP Top 10 (LLM Apps 2025) risk is ranked LLM01?",
       "options": [
-        "SQL injection",
-        "Broken access control",
-        "Insecure deserialization",
+        "SQL injection in the database query layer",
+        "Broken access control on admin endpoints",
+        "Insecure deserialization of model files",
         "Prompt injection (direct and indirect)"
       ],
       "correct": 3,
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "What mitigation pattern reduces indirect prompt injection by separating planning from execution?",
       "options": [
-        "Plan-Verify-Execute: the agent plans first, verifies each action against the plan, then executes — preventing tool outputs from injecting new unplanned actions",
-        "Shorter context",
-        "Lower temperature",
-        "Bigger model"
+        "Plan-Verify-Execute: plan first, verify each action against the plan",
+        "Shorter context windows so injected text is truncated before use",
+        "Lower temperature so the agent ignores instructions it did not plan",
+        "Bigger model that resists instructions hidden inside tool output"
       ],
       "correct": 0,
       "explanation": "PVE checks each step against the agreed plan, so injected instructions from tool outputs are rejected."
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "Why must destructive actions (payments, deletions) route through a structured flow even in an LLM-agent system?",
       "options": [
-        "Tools cannot be called",
-        "Beam search is unsafe",
-        "Confident fabrication, prompt injection, and scope creep mean the LLM cannot be the sole authority for irreversible side effects",
-        "LLMs are slow"
+        "Tools cannot be called directly by an LLM unless a flow wraps each call",
+        "Beam search is unsafe because it ranks payment actions by raw probability",
+        "Fabrication and injection mean an LLM cannot alone authorize irreversible acts",
+        "LLMs are too slow, so payment calls would time out before generation ends"
       ],
       "correct": 2,
       "explanation": "Hallucination and injection make irreversible actions through pure LLM agents unsafe; require deterministic confirmation flows."

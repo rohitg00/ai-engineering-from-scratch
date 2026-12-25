@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Ghidra decompiled percent_change from a correct object file as a function that returns 16 bytes and takes three parameters. The source has two int parameters and returns int. What does this show?",
       "options": [
-        "Pseudocode is a derived claim whose type and calling-convention guesses can be wrong while every instruction is right",
+        "Pseudocode is a derived claim whose type guesses can be wrong while every instruction is right",
         "Ghidra cannot read ELF relocatable objects",
-        "The object file is corrupt",
-        "clang miscompiled the function"
+        "The object file is corrupt, which damaged the parameter registers in the listing",
+        "clang miscompiled the function, so the instructions do not match the source signature"
       ],
       "correct": 0,
       "explanation": "The instructions are correct and the decompiler read them correctly. Its guesses about the return value and the third parameter came from idiv writing both rax and rdx with no caller to say otherwise."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why does SSA construction place a phi function for the sum at the header of the loop in total?",
       "options": [
-        "Every loop header gets a phi for every register",
-        "The header reads memory",
-        "The flags register changes inside the loop",
-        "Two definitions of the sum reach the header: the initial zero and the update inside the body"
+        "Every loop header gets a phi for every register, whether or not its value changes",
+        "The header reads memory, and each memory read needs a phi to order the loads",
+        "The flags register changes inside the loop, and a phi must merge the old flags",
+        "Two definitions of the sum reach the header: the initial zero and the loop update"
       ],
       "correct": 3,
       "explanation": "A phi is placed on the dominance frontier of each definition. The header is the join where the setup block and the loop back edge meet, so the two reaching definitions need one merged name."
@@ -56,8 +56,8 @@
       "options": [
         "score * 10",
         "score % 10",
-        "a hash of the score",
-        "score / 10 with C truncation toward zero"
+        "a hash of the score and its sign bit",
+        "score / 10, truncated toward zero"
       ],
       "correct": 3,
       "explanation": "0x66666667 is the ceiling of 2^34 / 10. The multiply and shift give floor(score / 10) for non-negative scores. The added sign bit moves negative quotients toward zero, which is what C division does."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Our lifter printed int total(int *param_1, int param_2) while Ghidra printed int total(long param_1, uint param_2). Which statement about the two signatures is correct?",
       "options": [
-        "The lifter is wrong because the source says const int *",
-        "Both are consistent with the instructions. The lifter inferred a pointer from the 4-byte scaled load and Ghidra kept the register width",
-        "Ghidra is wrong because param_1 is used as a pointer",
-        "The two signatures prove the object was compiled twice"
+        "The lifter is wrong because the source declares const int *, so the type must match it",
+        "Both fit the instructions; the lifter inferred a pointer from the 4-byte scaled load",
+        "Ghidra is wrong because param_1 is used as a pointer, and long cannot hold an address",
+        "The two signatures prove the object was compiled twice with different flags"
       ],
       "correct": 1,
       "explanation": "Machine code has no types. The lifter turned the load from rdi + rdx * 4 into an int element access, and Ghidra kept a 64-bit integer. Neither can recover the const qualifier."

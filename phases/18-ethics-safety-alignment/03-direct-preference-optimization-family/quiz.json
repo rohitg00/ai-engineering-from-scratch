@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why can DPO skip training an explicit reward model?",
       "options": [
-        "Preference data does not require a scalar reward",
-        "DPO trains its own reward model implicitly in a second optimization loop",
-        "The closed-form RLHF optimum lets you express reward as a log-ratio of policies, which substitutes into the Bradley-Terry loss",
-        "Bradley-Terry preferences happen to be invariant to the reward function"
+        "Preference labels carry no scalar reward information, so the loss needs none",
+        "DPO trains its own reward model implicitly in a second inner optimization loop",
+        "The RLHF optimum expresses reward as a policy log-ratio, replacing it in the loss",
+        "Bradley-Terry preference probabilities turn out to be independent of the reward"
       ],
       "correct": 2,
       "explanation": ""
@@ -18,9 +18,9 @@
       "stage": "check",
       "question": "What failure mode does IPO (Azar et al., 2024) primarily address in DPO?",
       "options": [
-        "Requirement of paired data",
-        "Reliance on a reference policy",
-        "Length bias of the chosen response",
+        "Reliance on a frozen reference policy that doubles training memory",
+        "Length bias, where chosen responses are longer than rejected ones",
+        "Dependence on paired chosen/rejected data for every training example",
         "Unbounded implicit reward gap from tiny preference probabilities"
       ],
       "correct": 3,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "When would you reach for KTO over DPO?",
       "options": [
-        "When you have unpaired single labels (desirable / undesirable) and want to use loss-aversion utilities",
-        "When you have only paired data with strong margins",
-        "When you must guarantee zero implicit-reward drift",
-        "When you want to remove the KL penalty entirely"
+        "When you have unpaired desirable/undesirable labels and want loss-aversion utility",
+        "When you have paired chosen/rejected data with strong margins in each",
+        "When you must guarantee zero implicit-reward drift on every training pair",
+        "When you want to remove the KL penalty entirely and drop the reference model"
       ],
       "correct": 0,
       "explanation": ""
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "Which property is unique to SimPO compared to DPO?",
       "options": [
-        "It removes the reference policy and normalizes log-likelihood by sequence length",
-        "It uses an odds-ratio loss with NLL",
-        "It drops the Bradley-Terry log-sigmoid for an identity mapping",
-        "It keeps the reference policy and adds a margin"
+        "It keeps the reference policy and adds a fixed target margin to the loss",
+        "It uses an odds-ratio loss combined with an NLL term on the chosen reply",
+        "It drops the Bradley-Terry log-sigmoid for an identity map of the margin",
+        "It drops the reference policy and length-normalizes the log-likelihood reward"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "What is the 'Degraded Chosen Response' problem in DPO that BPO targets?",
       "options": [
-        "The chosen response is sampled with low probability at inference",
-        "The chosen response becomes longer than the rejected",
-        "DPO can drive the chosen response's absolute log-prob down as long as the rejected log-prob falls faster",
-        "The chosen response is missing from the reference policy's support"
+        "The chosen response is sampled with very low probability at inference time",
+        "The chosen response becomes longer than the rejected one during training",
+        "DPO can push the chosen log-prob down as long as the rejected one falls faster",
+        "The chosen response is entirely missing from the reference policy's support"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Rafailov et al. (NeurIPS 2024) on scaling laws for direct alignment algorithms show:",
       "options": [
-        "DPO over-optimizes but IPO and SimPO do not",
-        "DAAs eliminate Goodhart by design",
-        "Over-optimization disappears when paired data exceeds 100k examples",
-        "DAAs exhibit the same Gao et al. peak-and-collapse over-optimization shape on gold reward"
+        "DPO over-optimizes at larger KL budgets, but IPO and SimPO do not at all",
+        "DAAs eliminate Goodhart effects by design because no reward model is trained",
+        "Over-optimization disappears once the paired data exceeds 100k examples",
+        "DAAs show the same peak-and-collapse over-optimization on gold reward as RLHF"
       ],
       "correct": 3,
       "explanation": ""

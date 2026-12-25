@@ -2,9 +2,11 @@
 
 > Tensor parallelism makes a model fit, data parallelism adds capacity, and attention data parallelism removes the KV copies that tensor parallelism makes for MLA models.
 
-You have eight GPUs and one large model. The first command most people type is `--tp-size 8`, and the model loads. Then a teammate asks why the server holds so few tokens of KV cache for a DeepSeek model on 640 GB of memory. The answer is in how SGLang splits one model across GPUs, and in a flag whose meaning changed in v0.5.22.
+You have eight GPUs and one large model. The first command most people type is `--tp-size 8`, and the model loads. Then a teammate asks why the server holds so few tokens of KV cache for a DeepSeek model on 640 GB of memory. The answer is in how SGLang splits one model across GPUs, and in a flag whose meaning changed in the 0.5 releases.
 
 When you finish this section, you can choose `--tp-size`, `--dp-size`, and `--attn-dp-size` for a model and a GPU count. You can also say which GPUs share which work, and read an old recipe that uses `--enable-dp-attention`.
+
+**Measured on SGLang 0.5.22 and 1.0.0.** The shared-card runs and their incidents come from SGLang 0.5.22. The tensor-parallel start on free cards and the equal-pool runs at the end come from SGLang 1.0.0. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
 
 ## One world, many ways to split it
 
@@ -21,7 +23,7 @@ id: fig-6-1
 kind: layers
 title: one TP group of eight GPUs, split three ways
 claim: With --tp-size 8, --attn-dp-size 4, and --ep-size 8, the same eight GPUs form one TP group, four attention groups, and one expert group.
-caption: Read each row as one layer type. Each square is one GPU. Attention groups are contiguous rank ranges, and an expert group equal to the TP group reuses it. From the group construction code at v0.5.22.
+caption: Read each row as one layer type. Each square is one GPU. Attention groups are contiguous rank ranges, and an expert group equal to the TP group reuses it. From the group construction code at v1.0.0.
 ```
 
 The default of every one of these flags is 1 {{code}}. So a plain `sglang serve` uses one GPU, one scheduler, and one copy of the model.
@@ -35,22 +37,22 @@ id: fig-6-1b
 kind: tree
 title: two data parallel copies behind one controller
 claim: Round robin sends alternate requests to two worlds that share no KV cache, so a repeated prefix can miss in the other world.
-caption: Read top to bottom. The controller is the default round_robin method. Each world is a TP group of four GPUs with its own cache. From the data parallel controller and serving hook code at v0.5.22.
+caption: Read top to bottom. The controller is the default round_robin method. Each world is a TP group of four GPUs with its own cache. From the data parallel controller and serving hook code at v1.0.0.
 ```
 
 **Attention data parallelism:** inside one TP group, the attention layers run data parallel while the feed-forward or expert layers stay split across all GPUs. Each attention group has its own scheduler, its own requests, and its own KV cache. `--attn-dp-size 4` with `--tp-size 8` gives four attention groups of two GPUs each.
 
 Before v0.5.22, one flag carried both meanings. `--dp-size` counted model copies, unless `--enable-dp-attention` was also set, when it counted attention groups. Pull request [#41818](https://github.com/sgl-project/sglang/pull/41818) gave the reason for the change in one sentence: "`--dp-size` means two different things... Every reader has to look at both flags to know which meaning it has." It was merged on 2026-09-30.
 
-The code at v0.5.22 does three things with the old spelling {{code}}:
+SGLang 1.0.0 removed the old spelling {{code}}:
 
-| You pass | SGLang does |
+| You pass | SGLang 1.0.0 does |
 |---|---|
-| `--dp-size 8 --enable-dp-attention` | rewrites it to `--attn-dp-size 8 --dp-size 1` and prints a deprecation warning |
-| `--attn-dp-size 8` | the new spelling, the same layout |
+| `--dp-size 8 --enable-dp-attention` | stops at startup, and the error says to use `--attn-dp-size 8` instead |
+| `--attn-dp-size 8` | the current spelling, one replica with eight attention groups |
 | `--dp-size 2 --attn-dp-size 4` | raises an error: replicas combined with attention data parallelism are not supported |
 
-The warning names the new flag, and a comment in the code says to remove the old flag after 2026-12-31 {{code}}. Many DeepSeek recipes on the web still use the old spelling. They work today and stop working in a later release.
+At 0.5.22 the old spelling still worked. SGLang rewrote it to `--attn-dp-size 8 --dp-size 1` and printed a deprecation warning. Many DeepSeek recipes on the web still use it, and on 1.0 they stop at startup. Replace `--dp-size N --enable-dp-attention` with `--attn-dp-size N` before you run one.
 
 ## Why attention gets its own data parallel mode
 
@@ -99,7 +101,7 @@ For attention data parallelism, watch `sglang:dp_attention_token_imbalance_ratio
 
 ## What happened on two L4s
 
-We had two NVIDIA L4 cards in one machine, and the second card also ran two small pods for another team. Each pod held 1,746 MiB. We started `Qwen/Qwen3-8B` with `--tp-size 2`, and the server stopped two seconds after NCCL started.
+On SGLang 0.5.22 we had two NVIDIA L4 cards in one machine, and the second card also ran two small pods for another team. Each pod held 1,746 MiB. We started `Qwen/Qwen3-8B` with `--tp-size 2`, and the server stopped two seconds after NCCL started.
 
 ```listing
 title: tensor parallelism refuses an unevenly loaded pair
@@ -110,9 +112,25 @@ note: The scheduler exception from the server log, with the other lines cut.
 RuntimeError: The memory capacity is unbalanced. Some GPUs may be occupied by other processes. pre_model_load_memory=18.28375244140625, local_gpu_memory=21.70391845703125, local_gpu_memory * 0.9=19.533526611328124
 ```
 
-Before it loads weights, each rank measures its free memory, and the group keeps the smallest value. If that value is less than 90 percent of the local free memory, the server stops {{code}}. The second card had 18.28 GB free against the 19.53 GB that the check required. No flag turns the check off at v0.5.22.
+Before it loads weights, each rank measures its free memory, and the group keeps the smallest value. If that value is less than 90 percent of the local free memory, the server stops {{code}}. The second card had 18.28 GB free against the 19.53 GB that the check required. No flag turns the check off. At 0.5.22 and 1.0.0, the environment variable `SGLANG_ENABLE_TP_MEMORY_INBALANCE_CHECK=0` turns the stop into a warning {{code}}.
 
 The check is right to stop. Each rank of a TP group holds the same share of weights and the same pool. The smallest card sets the size for all of them. On a shared machine, give a TP group whole GPUs. `--dp-size 2` does not have this check, because each copy sizes its own pool, so it started on the same pair.
+
+On SGLang 1.0.0, with both cards free, the memory check passed. The two ranks then started NCCL and made no more progress. After 30 minutes the sweep stopped waiting, and a second start with `NCCL_DEBUG=INFO` stopped at the same point.
+
+```listing
+title: tensor parallelism on two free L4s, SGLang 1.0.0
+source: capture/gpu/incidents/l4-tp2-nccl-init-hang-1.0.txt
+lang: text
+note: The last lines of the server log, then the error of the sweep.
+---
+[2026-12-06 17:48:37 TP1 PID3157931] Init parallel begin.
+[2026-12-06 17:48:37 TP0 PID3157866] Init parallel begin.
+[2026-12-06 17:48:38 TP0 PID3157866] sglang is using nccl==2.30.7
+RuntimeError: server did not become healthy, see /data/sglang/kit-1.0/capture/gpu/runs/l4/load/tp2/server.log
+```
+
+So this pair gave no tensor-parallel result on either version. Run a two-rank NCCL test on a new pair of cards before you start a TP group on it.
 
 ## Data parallelism on the same pair lost
 
@@ -143,7 +161,7 @@ id: fig-6-1c
 kind: chart
 title: Two copies of the model served less than one
 claim: One L4 reached 270 tokens per second, and the shared pair with --dp-size 2 peaked at 64 and fell to 42 as its clock fell.
-caption: Output throughput against max concurrency, three seeds per point. Plum is one L4 and rose is --dp-size 2 on two L4s with the shared second card. From capture/gpu/summary/l4.json.
+caption: Output throughput against max concurrency, three seeds per point. Plum is one L4 and rose is --dp-size 2 on two L4s with the shared second card. From capture/gpu/summary/v0.5.22/l4.json.
 ```
 
 **We measured** the cost at the tail too. At concurrency 64, the median p99 TTFT of three seeds was 33.4 seconds on one L4 and 391 seconds with two copies. The one-card run was on 2026-10-16 and the pair on 2026-10-17. At 32 and 64 users the pair ran at 765 and 675 MHz, under our clock floor. One card ran at 1,320 and 1,080 MHz, so part of that loss is the clock.
@@ -168,7 +186,29 @@ note: The two pools at startup. The second card was still shared, so its copy ha
 
 At 64 users the pair gave 114.7 tok/s routed by tokens, against 41.7 with round robin and 250.9 on one L4. At 8 users it gave 92.1 against 64.2 and 112.6. The median TTFT at 64 users fell from 4,763 to 3,977 ms. The median clock at 64 users was 1,020 MHz, against 675 MHz in the round-robin run. So part of the gain can be the card.
 
-The other setting is two separate servers behind the gateway in [section 6.4](#s-sgl-model-gateway), each with a weight. We did not measure it. We did not measure a pair with equal pools either. On our unequal pair, `--dp-size 2` lost at every load. We expect data parallelism to add capacity only when every copy has about the same pool. Check the `#tokens` line of each `DP` rank before you trust the sum.
+The other setting is two separate servers behind the router in [section 6.4](#s-sgl-model-gateway), whose load-aware policies can send fewer requests to the smaller pool. On our unequal pair, `--dp-size 2` lost at every load. Check the `#tokens` line of each `DP` rank before you trust the sum.
+
+## The same pair with equal pools
+
+On 2026-12-06 we ran the same sweeps again on SGLang 1.0.0. This time the other team's pods were gone, and both cards were free.
+
+```listing
+title: two copies, two equal pools
+source: capture/gpu/out-l4/server-dp2-equal-pools.log
+lang: text
+note: Startup lines, then one decode line from each copy at 64 users.
+---
+[2026-12-06 10:29:01 DP0 PID3005403] Load weight end. elapsed=3.61 s, type=Qwen3ForCausalLM, avail mem=6.59 GB, mem usage=15.28 GB.
+[2026-12-06 10:29:01 DP1 PID3005468] Load weight end. elapsed=3.80 s, type=Qwen3ForCausalLM, avail mem=6.59 GB, mem usage=15.28 GB.
+[2026-12-06 10:29:03 DP1 PID3005468] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 24094, K size: 1.65 GB, V size: 1.65 GB
+[2026-12-06 10:29:03 DP0 PID3005403] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 24094, K size: 1.65 GB, V size: 1.65 GB
+[2026-12-06 12:16:05 DP1 PID3005468] Decode batch, #running-req: 32, #token: 18387, token usage: 0.76, cuda graph: True, gen throughput (token/s): 395.37, #queue-req: 0
+[2026-12-06 12:16:07 DP0 PID3005403] Decode batch, #running-req: 32, #token: 18914, token usage: 0.79, cuda graph: True, gen throughput (token/s): 393.43, #queue-req: 0
+```
+
+**We measured** twice the throughput of one card on SGLang 1.0.0. At 64 users the pair gave 541.9 tok/s with round robin and 521.3 routed by tokens, against 255.4 on one L4. At 32 users it gave 366.7 against 271.2. Each copy ran 32 of the 64 requests. The median p99 TTFT at 64 users fell from 32.0 seconds on one card to 4.8 seconds on the pair. The pair ran at 1,335 MHz at 64 users, and one card at 1,163 MHz.
+
+The open-loop sweep agreed. The pair served 1.84 requests per second inside our latency target at 2 offered, and one L4 served at most 0.96. With equal pools, the two routing methods stayed within 4 percent of each other at every load. So the 0.5.22 loss above came from the shared card, not from data parallelism.
 
 ```takeaways
 - Set --tp-size to the smallest number of GPUs that fits the model and its KV cache.
@@ -180,4 +220,4 @@ The other setting is two separate servers behind the gateway in [section 6.4](#s
 - Send requests to node 0 and keep each TP group inside one machine.
 ```
 
-Sources: python/sglang/srt/distributed/parallel_state.py (initialize_model_parallel), python/sglang/srt/distributed/bootstrap.py (_check_tp_memory_balance), capture/gpu/incidents/l4-tp-unbalanced-memory.txt, capture/gpu/out-l4/server-dp2.log, capture/gpu/summary/l4.json, python/sglang/srt/arg_groups/fields/parallel.py, python/sglang/srt/arg_groups/parallel_hook.py (handle_deprecated_dp_attention, handle_data_parallelism), python/sglang/srt/server_args.py, python/sglang/srt/entrypoints/engine.py, and python/sglang/srt/managers/data_parallel_controller.py, all at v0.5.22. capture/out/metrics.txt. Pull request #41818, issue #19953. LMSYS, "SGLang v0.4", 2024-12-04. Luca Lowndes, "SGLang optimisations", 2025-11-07. Ant Group on the LMSYS blog, 2025-09-26; capture/gpu/out-l4/server-dp2-tokens.log, capture/gpu/summary/l4.json (load.dp2-tokens).
+Sources: capture/gpu/incidents/l4-tp2-nccl-init-hang-1.0.txt (SGLang 1.0.0), capture/gpu/out-l4/server-dp2-equal-pools.log and capture/gpu/summary/l4.json (SGLang 1.0.0), python/sglang/srt/distributed/parallel_state.py (initialize_model_parallel), python/sglang/srt/distributed/bootstrap.py (_check_tp_memory_balance), capture/gpu/incidents/l4-tp-unbalanced-memory.txt, capture/gpu/out-l4/server-dp2.log, capture/gpu/summary/l4.json, python/sglang/srt/arg_groups/fields/parallel.py, python/sglang/srt/arg_groups/parallel_hook.py (handle_deprecated_dp_attention, handle_data_parallelism), python/sglang/srt/server_args.py, python/sglang/srt/entrypoints/engine.py, and python/sglang/srt/managers/data_parallel_controller.py, all at v1.0.0. capture/out/metrics.txt. Pull request #41818, issue #19953. LMSYS, "SGLang v0.4", 2024-12-04. Luca Lowndes, "SGLang optimisations", 2025-11-07. Ant Group on the LMSYS blog, 2025-09-26; capture/gpu/out-l4/server-dp2-tokens.log, capture/gpu/summary/l4.json (load.dp2-tokens); capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

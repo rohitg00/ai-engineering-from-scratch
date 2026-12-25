@@ -7,9 +7,9 @@
       "question": "What distinguishes a JSON-RPC notification from a request on the wire?",
       "options": [
         "Notifications omit the id field; servers must not respond to them",
-        "Different jsonrpc version field",
-        "Notifications use a different method namespace",
-        "Notifications are wrapped in an array"
+        "Notifications are wrapped in an array while requests are bare",
+        "Notifications use a different method namespace than requests do",
+        "Notifications carry a different jsonrpc version field value"
       ],
       "correct": 0,
       "explanation": "Absence of id is the only marker. Servers do not respond, because there is no id to correlate against."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why is newline-delimited JSON sufficient for stdio framing?",
       "options": [
-        "Because UTF-8 has no newline byte",
-        "Because the spec mandates it",
-        "Because pipes guarantee newline atomicity",
-        "Because JSON does not allow literal newlines inside strings without escaping, so each object can be one line"
+        "Because UTF-8 has no newline byte, so framing needs no escaping",
+        "Because the JSON-RPC spec mandates it for stdio and HTTP alike",
+        "Because pipes guarantee newline atomicity for large buffered writes",
+        "Because JSON strings escape newlines, so each object fits one line"
       ],
       "correct": 3,
       "explanation": "json.dumps emits a single line per object; literal newlines inside strings are escaped. That makes \\n a safe record separator."
@@ -42,7 +42,7 @@
       "stage": "check",
       "question": "If a handler raises a plain ValueError, what does the transport return?",
       "options": [
-        "It does not return; the connection drops",
+        "It does not return; the connection drops and the client retries",
         "Invalid params (-32602)",
         "Method not found (-32601)",
         "Internal error (-32603) with the exception class name in data"
@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "A line with broken JSON arrives in the middle of a session. What happens to subsequent lines?",
       "options": [
-        "They are buffered until the broken line is retried",
-        "The transport writes a -32700 response and continues reading the next line as fresh",
-        "The transport closes the stream",
-        "They are all rejected with -32600"
+        "They are buffered until the broken line is retried by the client",
+        "The transport closes the stream and the client must reconnect",
+        "It writes a -32700 response and keeps reading the next lines",
+        "They are all rejected with -32600 until the session resets"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "The framing layer must not poison the stream. One parse error means one error response and the loop continues."
     },
     {
       "stage": "post",
       "question": "Why does the transport not consult the tool registry directly?",
       "options": [
-        "To keep the transport layer JSON-RPC-shaped only; the handler stitches transport to registry",
-        "Because the registry is async",
-        "Because the registry holds secrets",
-        "Because the transport runs in a different process"
+        "To keep transport JSON-RPC-shaped; the handler links it to the registry",
+        "Because the registry is async and the transport reads blocking stdio",
+        "Because the registry holds secrets that transport logs could leak",
+        "Because the transport runs in a different process from the registry"
       ],
       "correct": 0,
       "explanation": "The transport speaks the wire. The dispatcher (next lesson) is where transport meets registry meets timeout."

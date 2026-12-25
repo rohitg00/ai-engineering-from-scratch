@@ -13,7 +13,7 @@ manuals: [sglang-101#s-eviction-policies-and-hicache, sglang-101#s-operating-sgl
 practice: []
 cheatsheet: []
 related: [scenarios/request-id-at-prompt-start]
-updated: 2026-11-03
+updated: 2026-12-05
 system:
   version: SGLang 0.5.22
   model: Qwen/Qwen3-0.6B
@@ -63,7 +63,7 @@ Two problems sat on top of each other. The pool was smaller than the working set
 
 Grow the pool first. At 16,384 tokens the same trace reached a hit rate of 0.685 with the default policy, and the late turns kept 56 to 160 ms to the first token. If a cap such as `--max-total-tokens` sets the pool, raise the cap. If memory sets it, on a shared card that means a larger `--mem-fraction-static` or an FP8 KV cache, not a new policy. Then read `max_total_num_tokens` in the startup log to confirm the new size. Then measure the policy again. On this trace a different policy paid only at the pool size that was too small.
 
-For the crash, ship `--disable-cuda-graph` as the workaround while the pool is small. On our L4 with an 8B model, graphs saved about 1 percent of each decode step, so measure the cost on your model. A larger pool stopped the thrash, but we did not count crashes at the larger pools, so treat it as untested for the fault. Keep `CUDA_LAUNCH_BLOCKING=1` for debugging only.
+For the crash, turn CUDA graphs off with `--cuda-graph-backend-decode disabled --cuda-graph-backend-prefill disabled` while the pool is small. The evidence ran `--disable-cuda-graph` on SGLang 0.5.22, which accepts both spellings, and SGLang 1.0 refuses the old flag at startup. On our L4 with an 8B model, graphs saved about 1 percent of each decode step, so measure the cost on your model. A larger pool stopped the thrash, but we did not count crashes at the larger pools, so treat it as untested for the fault. Keep `CUDA_LAUNCH_BLOCKING=1` for debugging only.
 
 ## Wrong turns
 
