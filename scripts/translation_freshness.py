@@ -30,6 +30,7 @@ REF = "origin/translations"
 NAME = re.compile(r"^[0-9]{2}-[a-z0-9][a-z0-9-]*$")
 KINDS = ("stale", "missing", "orphaned")
 LESSON_FILE = re.compile(r"^i18n/([^/]+)/(phases/[0-9]{2}-[a-z0-9-]+/[0-9]{2}-[a-z0-9-]+)/docs/([^/]+)\.md$")
+QUIZ_FILE = re.compile(r"^i18n/([^/]+)/(phases/[0-9]{2}-[a-z0-9-]+/[0-9]{2}-[a-z0-9-]+)/quiz\.json$")
 
 
 def source_hash(text: str) -> str:
@@ -53,6 +54,9 @@ def lesson_sources(root: Path, phase: str) -> dict[str, str]:
         doc = lesson / "docs" / "en.md"
         if lesson.is_dir() and NAME.match(lesson.name) and doc.is_file():
             sources[f"phases/{phase}/{lesson.name}/docs/en.md"] = source_hash(doc.read_text(encoding="utf-8"))
+            quiz = lesson / "quiz.json"
+            if quiz.is_file():
+                sources[f"phases/{phase}/{lesson.name}/quiz.json"] = source_hash(quiz.read_text(encoding="utf-8"))
     return sources
 
 
@@ -108,11 +112,16 @@ def published_lessons(files: set[str], lang: str) -> set[str]:
         match = LESSON_FILE.match(name)
         if match and match.group(1) == lang and match.group(3) == lang:
             found.add(f"{match.group(2)}/docs/en.md")
+            continue
+        match = QUIZ_FILE.match(name)
+        if match and match.group(1) == lang:
+            found.add(f"{match.group(2)}/quiz.json")
     return found
 
 
 def lesson_name(key: str) -> str:
-    return key[len("phases/") : -len("/docs/en.md")]
+    suffix = "/docs/en.md" if key.endswith("/docs/en.md") else "/quiz.json"
+    return key[len("phases/") : -len(suffix)]
 
 
 def report(root: Path, ref: str, registry: list[dict]) -> tuple[list[str], list[str]]:

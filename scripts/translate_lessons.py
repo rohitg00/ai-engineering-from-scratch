@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Translate lesson markdown into other languages, preserving all technical spans.
+"""Translate lesson markdown and quizzes, preserving all technical spans.
 
-The English lessons are canonical. This produces machine translations of the
-prose only: fenced code, inline code, math, figure/mermaid blocks, links,
-image refs, and the metadata header are preserved byte-for-byte. Output is
+The English lessons are canonical. Lesson prose is translated while fenced
+code, inline code, math, figure/mermaid blocks, links, image refs, and the
+metadata header are preserved byte-for-byte. Quiz questions, options, and
+explanations are translated without changing stages or answer positions. Output is
 written to a separate tree (default: i18n/<lang>/...) that a CI job commits to
 a translations branch, never to main. Runs are hash-cached, so a lesson is
 re-translated only when its English source changes.
@@ -252,14 +253,18 @@ def lesson_docs():
 
 
 def targets():
-    # Lessons only. The per-language README is hand-authored and built by
-    # scripts/build_readme_i18n.py into i18n/<lang>/README.md; translating it
-    # here would overwrite that file with a machine translation, so the README
-    # is deliberately not a target of this script.
-    yield from lesson_docs()
+    # The per-language README is maintained separately. Lesson quizzes travel
+    # with their documents so the reader never falls back to English options.
+    for doc in lesson_docs():
+        yield doc
+        quiz = doc.parent.parent / "quiz.json"
+        if quiz.is_file():
+            yield quiz
 
 
 def out_path(doc, lang):
+    if doc.name == "quiz.json":
+        return OUT_ROOT / lang / doc.relative_to(ROOT)
     rel = doc.relative_to(ROOT).parent / f"{lang}.md"
     return OUT_ROOT / lang / rel
 
@@ -277,6 +282,56 @@ def translate_doc(src, lang, provider):
     if raw.count("⁣") != protected.count("⁣"):
         return None  # placeholder mismatch -> caller keeps English
     return restore(raw, store)
+
+
+QUIZ_SYSTEM = """You are a professional technical translator for a machine-learning engineering quiz.
+Translate the given question, answer option, or explanation from English into {lang}.
+Preserve every placeholder token of the form ⁣PROTECT<number>⁣ EXACTLY and unchanged.
+Keep product names, commands, code, and model identifiers unchanged. Use precise, plain language.
+Output only the translation."""
+
+
+def translate_quiz(src, translate_fn):
+    def translate_value(value):
+        if not isinstance(value, str) or not value.strip():
+            return value
+        protected, store = protect(value, NLLB_INLINE)
+        raw = translate_fn(protected)
+        if raw is None or sorted(SENT_RE.findall(raw)) != sorted(SENT_RE.findall(protected)):
+            return None
+        return restore(raw, store).strip()
+
+    quiz = json.loads(src)
+    for item in quiz.get("questions", []):
+        for field in ("question", "explanation"):
+            if field in item:
+                item[field] = translate_value(item[field])
+                if item[field] is None:
+                    return None
+        for index, option in enumerate(item.get("options", [])):
+            item["options"][index] = translate_value(option)
+            if item["options"][index] is None:
+                return None
+    return json.dumps(quiz, indent=2, ensure_ascii=False) + "\n"
+
+
+def quiz_translator(lang, provider):
+    if provider == "echo":
+        return lambda text: text
+    if provider == "nllb":
+        tgt = NLLB_CODES.get(lang)
+        if not tgt:
+            raise SystemExit(f"no NLLB (FLORES-200) code for language {lang!r} in languages.json")
+        pipe = _nllb_pipe(tgt)
+        return lambda text: _nllb_sentence(pipe, text)
+    system = QUIZ_SYSTEM.format(lang=LANG_NAMES.get(lang, lang))
+    if provider == "anthropic":
+        return lambda text: _anthropic(system, text)
+    if provider == "openai":
+        return lambda text: _openai(system, text)
+    if provider == "deepl":
+        return lambda text: _deepl(text, lang)
+    raise SystemExit(f"unknown provider: {provider}")
 
 
 def main():
@@ -320,6 +375,13 @@ def main():
         if cache.get(rel) == h and dst.is_file() and not replacing:
             skipped += 1
             continue
+        if doc.name == "quiz.json" and rel not in cache and dst.is_file() and not replacing:
+            kept += 1
+            print(f"kept {dst.relative_to(ROOT)}: adopted existing quiz translation", file=sys.stderr)
+            if not args.dry_run:
+                cache[rel] = h
+                save_cache()
+            continue
         if maintained and dst.is_file():
             print(f"kept {dst.relative_to(ROOT)}: maintained by contributors; English changed, sync it by hand", file=sys.stderr)
             kept += 1
@@ -330,7 +392,8 @@ def main():
             translated += 1
             continue
 
-        out = translate_doc(src, args.lang, args.provider)
+        out = (translate_quiz(src, quiz_translator(args.lang, args.provider))
+               if doc.name == "quiz.json" else translate_doc(src, args.lang, args.provider))
         dst.parent.mkdir(parents=True, exist_ok=True)
         if out is None:
             # provider dropped a placeholder; keep English but DON'T cache it,

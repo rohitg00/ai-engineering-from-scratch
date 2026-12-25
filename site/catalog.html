@@ -34,7 +34,7 @@
     }
 
     .catalog-header {
-      text-align: left;
+      text-align: start;
       margin-bottom: 32px;
     }
 
@@ -146,7 +146,7 @@
       font-family: var(--font-heading);
       font-weight: 700;
       font-size: 0.9rem;
-      text-align: left;
+      text-align: start;
       padding: 14px 16px;
       border-bottom: 2px solid var(--border);
       color: var(--text-muted);
@@ -168,7 +168,7 @@
 
     .catalog-table th .sort-arrow {
       font-size: 0.7rem;
-      margin-left: 4px;
+      margin-inline-start: 4px;
     }
 
     .catalog-table td {
@@ -203,7 +203,7 @@
     }
 
     .catalog-group-count {
-      margin-left: 10px;
+      margin-inline-start: 10px;
       color: var(--ink-mute);
     }
 
@@ -220,7 +220,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      margin-right: 6px;
+      margin-inline-end: 6px;
     }
 
     .catalog-status-dot.complete {
@@ -425,7 +425,7 @@
 
       .catalog-group-inner {
         position: sticky;
-        left: 10px;
+        inset-inline-start: 10px;
         display: block;
         max-width: calc(100cqw - 20px);
       }
@@ -1233,7 +1233,7 @@
 
         for (var i = 0; i < PHASES.length; i++) {
           var p = PHASES[i];
-          addOption(phaseSelect, String(p.id), String(p.id).padStart(2, '0') + ' - ' + p.name);
+          addOption(phaseSelect, String(p.id), 'Phase ' + String(p.id).padStart(2, '0') + ': ' + p.name);
 
           for (var j = 0; j < p.lessons.length; j++) {
             var l = p.lessons[j];
@@ -1392,7 +1392,10 @@
           });
 
           var visibleRows = rows.slice(0, visibleLimit);
-          var countText = 'Showing ' + formatCount(visibleRows.length) + ' of ' + countLabel(rows.length, 'matching lesson', 'matching lessons') + '. ' + formatCount(allRows.length) + ' total.';
+          var COUNT_TEMPLATE = 'Showing {n1} of {n2} matching lessons. {n3} total.';
+          var COUNT_ONE_TEMPLATE = 'Showing {n1} of {n2} matching lesson. {n3} total.';
+          var countParts = [formatCount(visibleRows.length), formatCount(rows.length), formatCount(allRows.length)];
+          var countText = (rows.length === 1 ? COUNT_ONE_TEMPLATE : COUNT_TEMPLATE).replace(/\{n(\d)\}/g, function (_, n) { return countParts[Number(n) - 1] || '0'; });
           if (countEl.textContent !== countText) countEl.textContent = countText;
           tableWrap.setAttribute('aria-busy', 'false');
 
@@ -1415,7 +1418,7 @@
             var r = visibleRows[i];
             if (sortCol === 'number' && r.phase !== previousPhase) {
               var groupLabel = 'Phase ' + String(r.phase).padStart(2, '0') + ': ' + escapeHtml(r.phaseName);
-              var groupCount = countLabel(phaseCounts[r.phase], 'lesson', 'lessons');
+              var groupCount = '<span class="catalog-group-lessons">' + countLabel(phaseCounts[r.phase], 'lesson', 'lessons') + '</span>';
               if (progress) groupCount += ' · <span class="catalog-group-done">' + formatCount(phaseDone[r.phase] || 0) + ' done</span>';
               html += '<tr class="catalog-group-row"><th colspan="6" scope="rowgroup"><span class="catalog-group-inner">' + (r.phaseHub ? '<a href="' + escapeHtml(r.phaseHub) + '">' + groupLabel + '</a>' : groupLabel) + '<span class="catalog-group-count">' + groupCount + '</span></span></th></tr>';
               previousPhase = r.phase;
@@ -1444,9 +1447,14 @@
           bodyEl.innerHTML = html;
 
           var remaining = rows.length - visibleRows.length;
+          var REMAIN_TEMPLATE = '{n} matching lessons remain.';
+          var REMAIN_ONE_TEMPLATE = '{n} matching lesson remains.';
+          var SHOW_NEXT_TEMPLATE = 'Show next {n}';
           progressiveActions.hidden = remaining <= 0;
-          progressiveNote.textContent = remaining > 0 ? countLabel(remaining, 'matching lesson remains.', 'matching lessons remain.') : '';
-          showMoreButton.textContent = 'Show next ' + formatCount(Math.min(PAGE_SIZE, remaining));
+          progressiveNote.textContent = remaining > 0
+            ? (remaining === 1 ? REMAIN_ONE_TEMPLATE : REMAIN_TEMPLATE).replace('{n}', formatCount(remaining))
+            : '';
+          showMoreButton.textContent = SHOW_NEXT_TEMPLATE.replace('{n}', formatCount(Math.min(PAGE_SIZE, remaining)));
           showMoreButton.hidden = remaining <= 0;
           showAllButton.hidden = remaining <= 0;
         }

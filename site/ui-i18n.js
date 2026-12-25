@@ -1,12 +1,19 @@
 (function (root) {
   'use strict';
 
-  var TRANSLATIONS_BASE = 'https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/translations/i18n/';
+  // Local previews read the checked-out i18n/<lang>/ui.json beside the repo.
+  var LOCAL_PREVIEW = /^(localhost|127\.0\.0\.1|::1|\[::1\])$/.test(root.location ? root.location.hostname : '');
+  var TRANSLATIONS_BASE = LOCAL_PREVIEW
+    ? '../i18n/'
+    : 'https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/translations/i18n/';
   var ATTRS = ['aria-label', 'aria-valuetext', 'title', 'placeholder'];
   var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, CODE: 1, PRE: 1, KBD: 1, SAMP: 1, TEXTAREA: 1, NOSCRIPT: 1, svg: 1, SVG: 1, MATH: 1 };
-  var SKIP_SELECTOR = '.lang-picker, .mermaid-render, .mermaid-modal-body, .quiz-question-text, .quiz-option-text, .quiz-explanation, .nav-title, .sidebar-lesson-link, .toc-nav, [data-i18n-skip]';
+  // Native language names, codes, and diagram/quiz content keep their own
+  // text; everything else in the picker, TOC, and lesson navigation is chrome
+  // that the dictionary should translate (or mark as an English island).
+  var SKIP_SELECTOR = '.lang-glyph, .lang-native, .lang-current, .lang-code, .mermaid-render, .mermaid-modal-body, .quiz-question-text, .quiz-option-text, .quiz-explanation, [data-i18n-skip]';
   var ARTICLE_SELECTOR = '.lesson-article';
-  var ARTICLE_ALLOW_SELECTOR = '.lesson-action-panel, .lesson-action-path, .ai-panels, .quiz-section, .lesson-nav-bottom, .continue-callout, .cert-notice';
+  var ARTICLE_ALLOW_SELECTOR = '.lesson-action-panel, .lesson-action-path, .ai-panels, .quiz-section, .lesson-nav-bottom, .continue-callout, .cert-notice, .newsletter-section, .mermaid-toolbar, .cb-head, .wt-figbar';
   var RTL = { ar: 1, he: 1, fa: 1, ur: 1 };
   var NUMBER = /\d+(?:[.,]\d+)*/g;
   var LATIN = /[A-Za-z]/;
@@ -44,7 +51,8 @@
       return;
     }
     pending[lang] = [done];
-    root.fetch(TRANSLATIONS_BASE + encodeURIComponent(lang) + '/ui.json')
+    root.fetch(TRANSLATIONS_BASE + encodeURIComponent(lang) + '/ui.json',
+      LOCAL_PREVIEW ? { cache: 'no-store' } : undefined)
       .then(function (response) {
         if (!response.ok) throw new Error('missing');
         return response.json();
@@ -57,10 +65,17 @@
       });
   }
 
-  function lookup(dict, key) {
+  function persianDigits(value) {
+    return String(value).replace(/[0-9]/g, function (digit) {
+      return String.fromCharCode(0x06F0 + Number(digit));
+    });
+  }
+
+  function lookup(dict, key, persian) {
     if (Object.prototype.hasOwnProperty.call(dict, key)) return dict[key];
     var numbers = key.match(NUMBER);
     if (!numbers) return null;
+    if (persian) numbers = numbers.map(persianDigits);
     var index = 0;
     var template = key.replace(NUMBER, function () {
       return numbers.length === 1 ? '{n}' : '{n' + (++index) + '}';
@@ -79,7 +94,7 @@
     var trail = core.match(/\s*$/)[0];
     core = core.slice(0, core.length - trail.length);
     if (!core) return source;
-    var value = lookup(dict, core.replace(/\s+/g, ' '));
+    var value = lookup(dict, core.replace(/\s+/g, ' '), dictionaries.fa === dict);
     return value === null ? source : lead + value + trail;
   }
 
@@ -271,7 +286,20 @@
     try { return root.localStorage.getItem('lang') || 'en'; } catch (_) { return 'en'; }
   }
 
+  // A ?lang= choice made on any page is remembered for the pages reached
+  // from it, so the Persian edition stays Persian across navigation.
+  function rememberQueryLanguage() {
+    var fromQuery = '';
+    try { fromQuery = new URLSearchParams(root.location.search).get('lang') || ''; } catch (_) { return; }
+    if (!fromQuery) return;
+    try {
+      if (fromQuery === 'en') root.localStorage.removeItem('lang');
+      else root.localStorage.setItem('lang', fromQuery);
+    } catch (_) {}
+  }
+
   function start() {
+    rememberQueryLanguage();
     if (root.AIFS_UI_STRINGS && typeof root.AIFS_UI_STRINGS === 'object') {
       for (var lang in root.AIFS_UI_STRINGS) {
         if (Object.prototype.hasOwnProperty.call(root.AIFS_UI_STRINGS, lang)) preload(lang, root.AIFS_UI_STRINGS[lang]);
@@ -289,10 +317,12 @@
 
   var api = {
     translateText: translateText,
+    persianDigits: persianDigits,
     dictionaryFor: dictionaryFor,
     loadDictionary: loadDictionary,
     preload: preload,
     currentLang: currentLang,
+    rememberQueryLanguage: rememberQueryLanguage,
     setLanguage: setLanguage,
     TRANSLATIONS_BASE: TRANSLATIONS_BASE,
     ATTRS: ATTRS,

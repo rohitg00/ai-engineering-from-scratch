@@ -423,3 +423,25 @@
   .iv-card, .iv-ev, .iv-btn, .iv-answer > summary::before { transition: none; animation: none; }
   .iv-card:not(.iv-card-empty):hover, .iv-card:not(.iv-card-empty):focus-within { transform: none; }
 }
+
+/* Persian edition: untranslated English prompt and answer prose stays left-to-right. */
+html[lang="fa"] .iv-prompt-body:not(.iv-translated),
+html[lang="fa"] .iv-answer-body:not(.iv-translated) {
+  direction: ltr;
+  text-align: left;
+}
+html[lang="fa"] .iv-prompt-body:not(.iv-translated) ul,
+html[lang="fa"] .iv-prompt-body:not(.iv-translated) ol,
+html[lang="fa"] .iv-answer-body:not(.iv-translated) ul,
+html[lang="fa"] .iv-answer-body:not(.iv-translated) ol {
+  padding-left: 1.3em;
+  padding-right: 0;
+}
+html[lang="fa"] .iv-ev-note:not(.iv-translated) {
+  direction: ltr;
+  text-align: left;
+}
+html[lang="fa"] .iv-translated th,
+html[lang="fa"] .iv-translated td {
+  text-align: start;
+}

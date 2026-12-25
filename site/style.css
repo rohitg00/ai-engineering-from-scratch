@@ -1,3 +1,66 @@
+/* Arad — the free, open-source typeface for the Persian (fa) edition.
+   Source: https://github.com/MDarvishi5124/Arad (SIL Open Font License 1.1);
+   the license ships next to the fonts in site/fonts/OFL.txt. Static webfont
+   cuts are bundled locally, so no non-free Peyda files are needed. Arad has
+   eight weights; 900 reuses ExtraBold so heavy UI text keeps the same family. */
+@font-face{font-family:'Arad';src:url('fonts/Arad-Thin.woff2') format('woff2');font-weight:100;font-style:normal;font-display:swap}
+@font-face{font-family:'Arad';src:url('fonts/Arad-ExtraLight.woff2') format('woff2');font-weight:200;font-style:normal;font-display:swap}
+@font-face{font-family:'Arad';src:url('fonts/Arad-Light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Arad';src:url('fonts/Arad-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Arad';src:url('fonts/Arad-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Arad';src:url('fonts/Arad-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Arad';src:url('fonts/Arad-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Arad';src:url('fonts/Arad-ExtraBold.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'Arad';src:url('fonts/Arad-ExtraBold.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+
+/* Persian text keeps Arad in every stack: body and display lead with Arad,
+   while mono surfaces lead with JetBrains Mono and fall back to Arad for
+   Persian glyphs, so Latin commands stay monospaced. */
+html:lang(fa) {
+  --font-display: 'Arad', 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+  --font-body: 'Arad', 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Arad', ui-monospace, 'Consolas', monospace;
+}
+html:lang(fa) body,
+html:lang(fa) p {
+  line-height: 1.9;
+  text-align: start;
+}
+html:lang(fa) h1,
+html:lang(fa) h2,
+html:lang(fa) h3,
+html:lang(fa) h4 {
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html:lang(fa) *:not(code):not(pre):not(kbd):not(samp) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+html:lang(fa) code,
+html:lang(fa) pre,
+html:lang(fa) kbd,
+html:lang(fa) samp {
+  --font-body: 'JetBrains Mono', 'Arad', ui-monospace, 'Consolas', monospace;
+  --font-mono: 'JetBrains Mono', 'Arad', ui-monospace, 'Consolas', monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html:lang(fa) pre {
+  text-align: left;
+}
+html:lang(fa) .dropcap > p:first-of-type::first-letter,
+html:lang(fa) p.dropcap::first-letter,
+html:lang(fa) .preface-body p:first-of-type::first-letter {
+  float: none;
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+}
+
 :root {
   --font-display: 'VT323', ui-monospace, 'JetBrains Mono', monospace;
   --font-body: 'Source Serif 4', 'Source Serif Pro', 'Iowan Old Style', Georgia, serif;
@@ -244,10 +307,11 @@ code, pre, kbd, samp {
 .dropcap > p:first-of-type::first-letter,
 p.dropcap::first-letter {
   font-family: var(--font-display);
-  float: left;
+  float: inline-start;
   font-size: 4.2rem;
   line-height: 0.85;
-  padding: 0.08em 0.12em 0 0;
+  padding-block: 0.08em 0;
+  padding-inline: 0 0.12em;
   color: var(--blueprint);
 }
 
@@ -555,7 +619,7 @@ p.dropcap::first-letter {
 .section-title {
   font-family: var(--font-display);
   font-size: clamp(min(1.8rem, 9vw), 4vw, 2.6rem);
-  text-align: left;
+  text-align: start;
   text-transform: uppercase;
   color: var(--blueprint);
   margin-bottom: 8px;
@@ -617,7 +681,7 @@ p.dropcap::first-letter {
   position: absolute;
   z-index: 2;
   top: 20px;
-  right: 22px;
+  inset-inline-end: 22px;
   min-width: 78px;
   min-height: 36px;
   display: inline-flex;
@@ -964,7 +1028,7 @@ p.dropcap::first-letter {
 .modal-lesson-toggle {
   min-width: 104px;
   min-height: 36px;
-  margin-right: 12px;
+  margin-inline-end: 12px;
   padding: 7px 10px;
   border: 1px solid var(--rule-soft);
   background: var(--modal-bg);
@@ -1564,7 +1628,7 @@ body.js-anim .toc-row.in-view {
 
   .modal-lesson-toggle {
     min-width: 96px;
-    margin-right: 8px;
+    margin-inline-end: 8px;
   }
 
   .footer-inner {
@@ -1624,14 +1688,13 @@ body.js-anim .toc-row.in-view {
     max-width: 100%;
     max-height: calc(100vh - 56px);
     height: calc(100vh - 56px);
-    border-left: none;
-    border-right: none;
+    border-inline: none;
     box-shadow: none;
   }
 
   .modal-close {
     top: 16px;
-    right: 16px;
+    inset-inline-end: 16px;
     min-width: 44px;
     min-height: 36px;
   }
@@ -1641,7 +1704,8 @@ body.js-anim .toc-row.in-view {
   }
 
   .modal-header {
-    padding: 20px 70px 16px 18px;
+    padding-block: 20px 16px;
+    padding-inline: 18px 70px;
   }
 
   .modal-title {
@@ -1686,13 +1750,13 @@ body.js-anim .toc-row.in-view {
   .modal-lesson-cta {
     min-width: 54px;
     justify-content: flex-end;
-    text-align: right;
+    text-align: end;
   }
 
   .modal-lesson-toggle {
     min-width: 38px;
     min-height: 38px;
-    margin-right: 4px;
+    margin-inline-end: 4px;
     padding: 0;
     justify-content: center;
   }
@@ -3108,4 +3172,31 @@ body .roadmap-jump-select { font-size: .8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .manual .m-index-shortcuts a, .course-routes a { transition: none; }
+}
+/* ── right-to-left (fa, ar, he, ur) ─────────────────────────────────── */
+/* Directional arrow glyphs follow reading order; mirror them rather than
+   shipping duplicate assets. Brand marks, clocks, and media icons never flip. */
+html[dir="rtl"] .flip-rtl {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+html[dir="rtl"] .site-banner-link [aria-hidden="true"],
+html[dir="rtl"] .newsletter-signup button [aria-hidden="true"] {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* English and Latin data islands inside an RTL page keep their own bidi
+   isolation, so punctuation and number ranges read in the right order. */
+html[dir="rtl"] [dir="ltr"] {
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .modal-progress-bar-fill {
+  transform-origin: right center;
+}
+
+html[dir="rtl"] .header-nav a,
+html[dir="rtl"] .header-priority-nav a {
+  transform-origin: left center;
 }

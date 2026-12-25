@@ -294,6 +294,7 @@ class TranslateWorkflowContractTest(unittest.TestCase):
     def test_trigger_and_manual_scope_remain_phase_only(self) -> None:
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn('- "phases/**/docs/en.md"', workflow)
+        self.assertIn('- "phases/**/quiz.json"', workflow)
         self.assertIn('- "languages.json"', workflow)
         self.assertIn('- ".github/workflows/translate.yml"', workflow)
         self.assertIn('- "scripts/translate_matrix.py"', workflow)
@@ -838,6 +839,49 @@ class TranslateLessonsTest(unittest.TestCase):
 
     def cache(self, lang: str) -> dict[str, str]:
         return json.loads((self.root / f"i18n/{lang}/.cache/01-alpha.json").read_text(encoding="utf-8"))
+
+    def test_quiz_translation_changes_only_reader_facing_text(self) -> None:
+        source = {
+            "lesson": "01-first",
+            "title": "First lesson",
+            "questions": [{
+                "stage": "pre",
+                "question": "Why isolate dependencies?",
+                "options": ["Faster code", "Independent package versions"],
+                "correct": 1,
+                "explanation": "Projects can require different versions.",
+            }],
+        }
+        translations = {
+            "Why isolate dependencies?": "چرا وابستگی‌ها را جدا کنیم؟",
+            "Faster code": "اجرای سریع‌تر کد",
+            "Independent package versions": "نسخه‌های مستقل بسته‌ها",
+            "Projects can require different versions.": "هر پروژه ممکن است به نسخهٔ متفاوتی نیاز داشته باشد.",
+        }
+        translated = json.loads(translate_lessons.translate_quiz(
+            json.dumps(source), lambda text: translations.get(text, text)
+        ))
+        self.assertEqual(translated["lesson"], source["lesson"])
+        self.assertEqual(translated["title"], source["title"])
+        self.assertEqual(translated["questions"][0]["stage"], "pre")
+        self.assertEqual(translated["questions"][0]["correct"], 1)
+        self.assertEqual(translated["questions"][0]["question"], "چرا وابستگی‌ها را جدا کنیم؟")
+        self.assertEqual(translated["questions"][0]["options"], ["اجرای سریع‌تر کد", "نسخه‌های مستقل بسته‌ها"])
+        self.assertEqual(translated["questions"][0]["explanation"], "هر پروژه ممکن است به نسخهٔ متفاوتی نیاز داشته باشد.")
+
+    def test_quizzes_are_generated_and_existing_translations_are_adopted(self) -> None:
+        quiz = '{"questions":[{"stage":"pre","question":"Question?","options":["A","B"],"correct":0,"explanation":"Because."}]}\n'
+        source = self.write("phases/01-alpha/01-first/quiz.json", quiz)
+        existing = self.write("i18n/fr/phases/01-alpha/01-first/quiz.json", '{"questions":[{"question":"ترجمهٔ دستی"}]}\n')
+        self.translate("fr")
+        self.assertEqual(existing.read_text(encoding="utf-8"), '{"questions":[{"question":"ترجمهٔ دستی"}]}\n')
+        self.assertEqual(self.cache("fr")["phases/01-alpha/01-first/quiz.json"], translate_lessons.source_hash(quiz))
+        generated = self.root / "i18n/fr/phases/01-alpha/02-second/quiz.json"
+        self.assertFalse(generated.exists())
+        self.write("phases/01-alpha/02-second/quiz.json", quiz)
+        self.translate("fr")
+        self.assertEqual(json.loads(generated.read_text(encoding="utf-8"))["questions"][0]["correct"], 0)
+        self.assertEqual(source.read_text(encoding="utf-8"), quiz)
 
     def test_contributor_translations_survive_an_english_change(self) -> None:
         reviewed = self.write("i18n/zh-TW/phases/01-alpha/01-first/docs/zh-TW.md", "# reviewed\n")
