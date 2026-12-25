@@ -1,0 +1,8 @@
+{
+  "name": "Noveum",
+  "url": "https://noveum.ai",
+  "category": "evaluation",
+  "description": "Traces, scores and tests production chat and voice agents, with an open-source Python tracing SDK and test calls over phone or LiveKit.",
+  "open_source": false,
+  "logo_url": "https://noveum.ai/apple-icon.png"
+}
