@@ -115,6 +115,7 @@ book/_build/
 # (see scripts/build_readme_i18n.py), so it is excluded from the ignore.
 i18n/*/phases/
 i18n/*/practice/
+i18n/*/interviews/
 i18n/*/.cache/
 i18n/*/.translate-cache.json
 i18n/*/ui.json
