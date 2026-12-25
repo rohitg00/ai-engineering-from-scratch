@@ -304,7 +304,7 @@ function detailHtml(program) {
 
 function rowHtml(program) {
   const access = program.state.closed ? 'closed' : program.access;
-  return `<tbody class="cr-item" id="program-${program.slug}" data-name="${escapeHtml(program.name.toLowerCase())}" data-category="${program.category}" data-category-name="${escapeHtml(categoryName(program.category))}" data-access="${access}" data-value="${program.max_usd || 0}" data-checked="${program.checked_on}"${program.state.closed ? ' data-closed' : ''}>`
+  return `<tbody class="cr-item" id="program-${program.slug}" data-name="${escapeHtml(program.name.toLowerCase())}" data-category="${program.category}" data-category-name="${escapeHtml(categoryName(program.category))}" data-audience="${program.audience.join(' ')}" data-access="${access}" data-value="${program.max_usd || 0}" data-checked="${program.checked_on}"${program.state.closed ? ' data-closed' : ''}>`
     + `<tr class="cr-row"><th scope="row" class="cr-co"><div class="cr-co-in">${logoHtml(program)}<span class="cr-names"><span class="cr-provider">${escapeHtml(program.provider)}</span> <span class="cr-program">${escapeHtml(program.name)}</span></span>`
     + `<button type="button" class="cr-toggle" aria-expanded="false" aria-controls="detail-${program.slug}" hidden><span class="sr-only cr-sr">Details for ${escapeHtml(program.name)}</span></button></div></th>`
     + `<td class="cr-offer">${escapeHtml(program.summary)}</td>`
@@ -315,7 +315,7 @@ function rowHtml(program) {
 }
 
 function chipsHtml(view) {
-  const count = id => view.programs.filter(program => program.category === id).length;
+  const count = id => view.programs.filter(program => program.category === id || (id === 'oss' && program.audience.includes('open-source'))).length;
   const chip = (id, label, total, pressed) => `<button type="button" class="cr-chip" data-category="${id}" aria-pressed="${pressed}">${escapeHtml(label)} <span class="cr-chip-count">${total}</span></button>`;
   return `<div class="cr-chips" role="group" aria-label="Category">${chip('', 'All', view.programs.length, true)}`
     + CATEGORIES.filter(category => count(category.id)).map(category => chip(category.id, category.short, count(category.id), false)).join('') + `</div>`;

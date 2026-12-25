@@ -34,6 +34,7 @@
         index: index,
         name: node.getAttribute('data-name'),
         category: node.getAttribute('data-category'),
+        audiences: (node.getAttribute('data-audience') || '').split(' '),
         access: node.getAttribute('data-access'),
         value: Number(node.getAttribute('data-value')) || 0,
         checked: node.getAttribute('data-checked'),
@@ -56,7 +57,7 @@
       var onlyDirect = direct.getAttribute('aria-pressed') === 'true';
       var shown = 0;
       items.forEach(function (item) {
-        var match = (!category || item.category === category) &&
+        var match = (!category || item.category === category || (category === 'oss' && item.audiences.indexOf('open-source') !== -1)) &&
           (!onlyDirect || item.access === 'direct') &&
           words.every(function (word) { return item.search.indexOf(word) !== -1; });
         item.node.hidden = !match;

@@ -307,7 +307,7 @@ test('the controls offer search, an investor toggle, category chips with counts 
   assert.match(html, /<button type="button" class="cr-chip cr-direct" id="creditsDirect" aria-pressed="false">No investor needed<\/button>/);
   assert.ok(html.includes(`<button type="button" class="cr-chip" data-category="" aria-pressed="true">All <span class="cr-chip-count">${data().programs.length}</span></button>`));
   for (const category of credits.CATEGORIES) {
-    const total = data().programs.filter(entry => entry.category === category.id).length;
+    const total = data().programs.filter(entry => entry.category === category.id || (category.id === 'oss' && entry.audience.includes('open-source'))).length;
     if (total) assert.ok(html.includes(`data-category="${category.id}" aria-pressed="false">${category.short} <span class="cr-chip-count">${total}</span>`), category.id);
   }
   assert.doesNotMatch(html, /<select id="creditsCategory"|<select id="creditsAudience"/);
@@ -359,14 +359,16 @@ test('the directory lists claimable programs in six fixed categories', () => {
   assert.match(problemsFor(program({ category: 'investment' })).join('\n'), /category must be one of: ai-tools, cloud, other-perks, ambassador, partner, oss/);
 });
 
-test('claimable program chips count their own listings and hide empty categories', () => {
+test('claimable program chips count matching listings and hide empty categories', () => {
   const page = buildFixture([
     program({ category: 'ambassador', audience: ['ambassadors'] }),
     program({ slug: 'oss', url: 'https://oss.example/', category: 'oss', audience: ['open-source'] }),
+    program({ slug: 'oss-tool', url: 'https://oss-tool.example/', category: 'ai-tools', audience: ['open-source'] }),
   ]);
   const html = page.files.get(credits.HTML_FILE);
   assert.match(html, /data-category="ambassador" aria-pressed="false">Ambassador <span class="cr-chip-count">1<\/span>/);
-  assert.match(html, /data-category="oss" aria-pressed="false">OSS <span class="cr-chip-count">1<\/span>/);
+  assert.match(html, /data-category="oss" aria-pressed="false">OSS <span class="cr-chip-count">2<\/span>/);
+  assert.match(html, /id="program-oss-tool"[^>]+data-audience="open-source"/);
   assert.doesNotMatch(html, /data-category="partner"/);
 });
 
