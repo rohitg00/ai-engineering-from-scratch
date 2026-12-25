@@ -40,5 +40,8 @@ test('the Persian environment quiz preserves its schema and answer positions', (
   assert.match(persian.questions[0].question, /محیط مجازی/);
   assert.match(persian.questions[0].options[1], /وابستگی‌ها/);
   assert.match(persian.questions[1].question, /CUDA/);
-  assert.match(persian.questions[1].options[0], /محاسبات موازی/);
+  const parallel = english.questions[1].options.findIndex((option) => /parallel matrix math/.test(option));
+  assert.ok(parallel >= 0);
+  assert.match(persian.questions[1].options[parallel], /موازی/);
+  assert.equal(persian.questions[1].correct, parallel);
 });
