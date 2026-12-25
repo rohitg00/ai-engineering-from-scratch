@@ -1338,17 +1338,31 @@ a.pr-tag:hover {
 }
 
 /* Persian edition: English problem statements stay left-to-right. */
-html[lang="fa"] .pr-statement p,
-html[lang="fa"] .pr-statement li,
-html[lang="fa"] .pr-statement th,
-html[lang="fa"] .pr-statement td,
-html[lang="fa"] .pr-statement table,
-html[lang="fa"] .pr-statement .table-wrap {
+html[lang="fa"] .pr-statement-body:not(.pr-translated) p,
+html[lang="fa"] .pr-statement-page:not(.pr-translated) p,
+html[lang="fa"] .pr-statement-body:not(.pr-translated) li,
+html[lang="fa"] .pr-statement-page:not(.pr-translated) li,
+html[lang="fa"] .pr-statement-body:not(.pr-translated) th,
+html[lang="fa"] .pr-statement-page:not(.pr-translated) th,
+html[lang="fa"] .pr-statement-body:not(.pr-translated) td,
+html[lang="fa"] .pr-statement-page:not(.pr-translated) td,
+html[lang="fa"] .pr-statement-body:not(.pr-translated) table,
+html[lang="fa"] .pr-statement-page:not(.pr-translated) table,
+html[lang="fa"] .pr-statement-body:not(.pr-translated) .table-wrap,
+html[lang="fa"] .pr-statement-page:not(.pr-translated) .table-wrap {
   direction: ltr;
   text-align: left;
 }
-html[lang="fa"] .pr-statement ul,
-html[lang="fa"] .pr-statement ol {
+html[lang="fa"] .pr-statement-body:not(.pr-translated) ul,
+html[lang="fa"] .pr-statement-body:not(.pr-translated) ol,
+html[lang="fa"] .pr-statement-page:not(.pr-translated) ul,
+html[lang="fa"] .pr-statement-page:not(.pr-translated) ol {
   padding-left: 1.4em;
   padding-right: 0;
+}
+html[lang="fa"] .pr-statement-body.pr-translated th,
+html[lang="fa"] .pr-statement-body.pr-translated td,
+html[lang="fa"] .pr-statement-page.pr-translated th,
+html[lang="fa"] .pr-statement-page.pr-translated td {
+  text-align: start;
 }

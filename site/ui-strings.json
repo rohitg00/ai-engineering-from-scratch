@@ -3745,7 +3745,11 @@
     "The Full Transformer",
     "Vision-Language Models",
     "Practice task:",
-    "Cheat sheet:"
+    "Cheat sheet:",
+    "Symbol",
+    "Meaning",
+    "formula",
+    "Pass every check with Submit to open the reference solution and the notes."
   ],
   "overrides": {
     "zh": {
@@ -8951,7 +8955,11 @@
       "The Full Transformer": "ترنسفورمر کامل",
       "Vision-Language Models": "مدل‌های بینایی-زبان",
       "Practice task:": "تمرین:",
-      "Cheat sheet:": "برگهٔ مرجع:"
+      "Cheat sheet:": "برگهٔ مرجع:",
+      "Symbol": "نماد",
+      "Meaning": "معنی",
+      "formula": "فرمول",
+      "Pass every check with Submit to open the reference solution and the notes.": "برای باز شدن راه‌حل مرجع و یادداشت‌ها، همهٔ بررسی‌ها را با ارسال پاسخ قبول کنید."
     },
     "pt-BR": {
       "Skip to content": "Pular para o conteúdo",
