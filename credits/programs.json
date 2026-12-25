@@ -7114,7 +7114,8 @@
       "max_usd": null,
       "access": "direct",
       "eligibility": [
-        "Build an integration that solves a customer need and meets HubSpot's quality and eligibility requirements"
+        "Build an integration that solves a customer need and meets HubSpot's quality and eligibility requirements",
+        "Have at least three active installs from real customers already using the integration before submitting it for approval"
       ],
       "apply": "Build and submit the integration for HubSpot's Ecosystem Quality approval. Approval marks the start of the partnership.",
       "deadline": null,
