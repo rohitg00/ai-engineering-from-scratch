@@ -39,7 +39,8 @@ def captions(rows):
             raise ValueError("finite cue times and nonempty text required")
         if row["start"] < last or row["end"] <= row["start"]:
             raise ValueError("overlapping or invalid cue")
-        text = html.escape(row["text"]).replace("\n", " ")
+        text = row["text"].replace("\r\n", " ").replace("\r", " ").replace("\n", " ")
+        text = html.escape(text)
         lines.extend(
             [str(i), f"{stamp(row['start'])} --> {stamp(row['end'])}", text, ""]
         )
