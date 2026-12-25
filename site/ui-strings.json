@@ -2742,7 +2742,11 @@
     "Link to your logo is required",
     "The button turns on when the form has no problems.",
     "Ready. GitHub opens in a new tab.",
-    "Add"
+    "Add",
+    "Reference",
+    "Yours",
+    "Paths",
+    "Progress"
   ],
   "overrides": {
     "zh": {
@@ -6767,7 +6771,7 @@
       "GitHub releases": "انتشارهای GitHub",
       "All releases": "همه انتشارها",
       "Prefer us on Google": "نمایش ما در اولویت نتایج Google",
-      "Landscape": "نمای کلی",
+      "Landscape": "نقشهٔ ابزارها",
       "Free Credits": "اعتبار رایگان",
       "$4.8M": "$4.8M",
       "What's New": "تازه‌ها",
@@ -6945,7 +6949,11 @@
       "The button turns on when the form has no problems.": "با برطرف شدن تمام خطاهای فرم، دکمه فعال می‌شود.",
       "Ready. GitHub opens in a new tab.": "آماده است. GitHub در زبانه جدید باز می‌شود.",
       "Add": "افزودن",
-      "The entire curriculum is on GitHub. Clone it, fork it, learn at your own pace. No paywall, no account required. Every lesson has runnable code in": "تمام برنامهٔ آموزشی در GitHub است. آن را کلون یا فورک کنید و با سرعت دلخواه‌تان یاد بگیرید. بدون پرداخت و ثبت‌نام. هر درس کد قابل‌اجرا دارد به"
+      "The entire curriculum is on GitHub. Clone it, fork it, learn at your own pace. No paywall, no account required. Every lesson has runnable code in": "تمام برنامهٔ آموزشی در GitHub است. آن را کلون یا فورک کنید و با سرعت دلخواه‌تان یاد بگیرید. بدون پرداخت و ثبت‌نام. هر درس کد قابل‌اجرا دارد به",
+      "Reference": "مرجع",
+      "Yours": "مال شما",
+      "Paths": "مسیرها",
+      "Progress": "پیشرفت"
     },
     "pt-BR": {
       "Skip to content": "Pular para o conteúdo",
