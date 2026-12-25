@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "ai/qwen3:4b از طریق local model runner، با temperature برابر 0",
+    "hardware": "یک Mac، بدون GPU"
+  },
+  "evidence": {
+    "a-delegation-that-needed-no-approval.txt": {
+      "note": "فراخوانی transfer_task با --exec و بدون تأیید اجرا شد.",
+      "label": "همان هماهنگ‌کننده در اجرای قبلی، با transfer_task"
+    },
+    "five-more-rounds.txt": {
+      "note": "آرگومان‌های هر فراخوانی را با فراخوانی قبل از آن مقایسه کنید.",
+      "label": "پنج فراخوانی بعدی و پنج پاسخشان"
+    },
+    "one-round-in-the-event-stream.txt": {
+      "note": "safety_label در metadata، دو رویداد hook و isError در result را بخوانید.",
+      "label": "یک دور در جریان رویدادها، از فراخوانی ابزار تا پیام بعدی"
+    },
+    "the-first-call-and-its-answer.txt": {
+      "note": "فراخوانی درخواست تأیید داد و پاسخ tool می‌گوید کاربر آن را رد کرد.",
+      "label": "پیام کاربر، نخستین فراخوانی ایجنت پس‌زمینه و پاسخی که برگشت"
+    },
+    "the-safety-modes.txt": {
+      "note": "ردیف مربوط به اجرایی را پیدا کنید که هیچ modeای انتخاب نکرد، بعد یادداشت زیر جدول در راهنما را بخوانید.",
+      "label": "هر حالت ایمنی با فراخوانی‌ای که هیچ الگویی آن را تطبیق نمی‌دهد چه می‌کند"
+    },
+    "the-team-file.txt": {
+      "note": "agent اصلی محدودیت iteration، یک sub-agent، یک مقصد handoff و مجموعه‌ابزار background_agents را دارد.",
+      "label": "ایجنت هماهنگ‌کنندهٔ فایل تیم"
+    },
+    "the-termination.txt": {
+      "note": "runtime اجرا را تمام کرد، نه مدل.",
+      "label": "آخرین خط اجرای job"
+    }
+  }
+}

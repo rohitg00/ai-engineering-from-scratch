@@ -1,0 +1,78 @@
+{
+  "lesson": "28-self-hosted-serving-selection",
+  "title": "Self-Hosted Serving Selection — Matching Engine to Hardware and Scale",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "درس کدام موتور را گزینه پیش‌فرض تک‌فرمانی برای لپ‌تاپ توسعه انتخاب می‌کند؟",
+      "options": [
+        "llama.cpp",
+        "vLLM",
+        "TGI",
+        "Ollama"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "کدام رویداد در سال 2025 باعث می‌شود TGI دیگر گزینه پیش‌فرض پروژه‌های جدید نباشد؟",
+      "options": [
+        "TGI در 11 دسامبر 2025 وارد وضعیت نگه‌داری شد؛ بنابراین از آن پس فقط اصلاح باگ‌ها انجام می‌شود",
+        "TGI در نسخه 2025 خود پشتیبانی CUDA را حذف کرد و اکنون روی شتاب‌دهنده‌های ROCm متمرکز است",
+        "TGI پس از آنکه Hugging Face سرور را در سال 2025 به مجوز پولی منتقل کرد، قیمت‌های خود را افزایش داد",
+        "TGI در سال 2025 توسط Anthropic خریداری شد و در پشته inference آن ادغام شد"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "کدام محدودیت سخت‌افزاری استفاده از llama.cpp را الزامی و vLLM / TRT-LLM را ناممکن می‌کند؟",
+      "options": [
+        "فقط CPU (بدون شتاب‌دهنده)",
+        "AMD MI300X",
+        "GPUهای NVIDIA Hopper با حافظه HBM3",
+        "Apple M4"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "درس به‌لطف RadixAttention کدام موتور را برای بارهای کاری عاملیِ چندنوبتی و سنگین از نظر prefix پیشنهاد می‌کند؟",
+      "options": [
+        "SGLang",
+        "Ollama",
+        "TGI",
+        "llama.cpp"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "درس برای رفتن از توسعه به محیط عملیاتی با همان وزن‌های GGUF یا HF چه مسیری را پیشنهاد می‌کند؟",
+      "options": [
+        "استفاده از TGI در محیط‌های dev، staging و prod با یک container image مشترک",
+        "استفاده از Ollama در dev و prod و افزایش مقیاس آن پشت یک load balancer مشترک",
+        "استفاده از Ollama در dev، از llama.cpp در staging و از vLLM یا SGLang در prod",
+        "استفاده انحصاری از TRT-LLM در dev، staging و prod، با یک‌بار build برای هر نوع GPU"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "چرا استفاده از Ollama در محیط عملیاتی اشتراکی توصیه نمی‌شود؟",
+      "options": [
+        "قادر به بارگذاری فایل‌های GGUF نیست؛ مدل‌ها ابتدا باید به safetensors تبدیل شوند",
+        "فقط روی Windows اجرا می‌شود، زیرا runtime آن به DirectML وابسته است",
+        "متن‌باز نیست؛ بنابراین تیم‌ها نمی‌توانند مسیر serving را ممیزی کنند یا برای استفاده در production اصلاحاتی روی آن اعمال کنند",
+        "سربار ناشی از serialization در HTTP با Go، سادگی بیشتر کنترل هم‌زمانی و عقب‌ماندگی پشتیبانی OpenTelemetry"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

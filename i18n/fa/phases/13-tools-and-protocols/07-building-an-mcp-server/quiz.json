@@ -1,0 +1,78 @@
+{
+  "lesson": "07-building-an-mcp-server",
+  "title": "Building an MCP Server: Stateless Python and TypeScript",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "یک سرور مدرن MCP قابلیت‌های کلاینت را از کجا می‌خواند؟",
+      "options": [
+        "از Mcp-Session-Id",
+        "از نخستین فراخوانی initialize",
+        "از هر درخواست جاری",
+        "از محیط فرایند"
+      ],
+      "correct": 2,
+      "explanation": "در MCP 2026-07-28، قابلیت‌های کلاینت در params._meta هر درخواست ارسال می‌شوند."
+    },
+    {
+      "stage": "check",
+      "question": "یک سرور مدرن باید کدام متد را پیاده‌سازی کند؟",
+      "options": [
+        "initialize",
+        "server/discover",
+        "resources/subscribe",
+        "shutdown"
+      ],
+      "correct": 1,
+      "explanation": "server/discover در سرورهای مدرن اجباری است، هرچند کلاینت‌ها ممکن است ابتدا متد دیگری را فراخوانی کنند."
+    },
+    {
+      "stage": "check",
+      "question": "کدام فیلدهای نتیجهٔ موفق در tools/list الزامی‌اند؟",
+      "options": [
+        "protocolVersion، serverInfo و tools",
+        "resultType، ttlMs، cacheScope و tools",
+        "initialized، sessionId و tools",
+        "sessionId، capabilities و tools"
+      ],
+      "correct": 1,
+      "explanation": "نتایج فهرست‌گیری مدرن دارای نوع مشخص‌اند و قابلیت cache شدن دارند."
+    },
+    {
+      "stage": "check",
+      "question": "چرا سرور باید ابزارها را به‌شکلی قطعی مرتب کند؟",
+      "options": [
+        "برای پایدار ماندن cache و زمینهٔ مدل",
+        "برای ایجاد نشست جهت فراخوانی‌های بعدی",
+        "برای مذاکره دربارهٔ نسخهٔ پروتکل",
+        "برای جایگزینی بررسی مجوزدهی"
+      ],
+      "correct": 0,
+      "explanation": "ترتیب پایدار باعث می‌شود رجیستری‌های معادل، پاسخ‌های معادل تولید کنند."
+    },
+    {
+      "stage": "post",
+      "question": "یک فراخوانی معتبر ابزار اجرا می‌شود، اما عملیات دامنه‌ای شکست می‌خورد. کدام ساختار مناسب است؟",
+      "options": [
+        "notifications/initialized",
+        "درخواست HTTP DELETE برای پایان‌دادن به نشست",
+        "یک نتیجهٔ کامل با isError برابر true",
+        "یک درخواست جدید از سرور به کلاینت"
+      ],
+      "correct": 2,
+      "explanation": "خطاهای سطح ابزار از طریق content و isError برای مدل قابل مشاهده می‌مانند."
+    },
+    {
+      "stage": "post",
+      "question": "چه چیزی باید به طول عمر انتقال یک سرور stdio پایان دهد؟",
+      "options": [
+        "EOF روی stdin",
+        "یک درخواست GET",
+        "یک RPC اجباری shutdown",
+        "انقضای Mcp-Session-Id"
+      ],
+      "correct": 0,
+      "explanation": "EOF علامت قابل‌حمل پایان کار stdio است. این کار نشست پروتکل مدرن را نمی‌بندد."
+    }
+  ]
+}

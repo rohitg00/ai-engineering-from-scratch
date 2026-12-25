@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "ai/qwen3:4b از طریق local model runner، با temperature برابر 0",
+    "hardware": "یک Mac، بدون GPU"
+  },
+  "evidence": {
+    "the-agent-file.txt": {
+      "note": "یک الگوی allow برای echo، یک الگوی deny برای rm و یک hook پیش‌دستانه در هر فراخوانی shell.",
+      "label": "مجموعه‌ابزار، hook و دو الگوی agent محافظت‌شده"
+    },
+    "the-order-of-decisions.txt": {
+      "note": "مرحله‌ای را پیدا کنید که دربارهٔ هرکدام از سه command تصمیم گرفت.",
+      "label": "ترتیبی که runtime برای هر فراخوانی ابزار اعمال می‌کند"
+    },
+    "the-restricted-run.txt": {
+      "note": "بخوانید کدام commandها اجرا شدند و متن کدام refusal به‌کار رفت.",
+      "label": "سه دستور زیرِ --safety restricted"
+    },
+    "the-strict-run.txt": {
+      "note": "متن دو refusal را مقایسه کنید و metadata مربوط به تأیید را بخوانید.",
+      "label": "دستور دوم و سوم زیرِ --safety strict"
+    },
+    "the-tool-without-the-model.txt": {
+      "note": "exit code نشان می‌دهد خود tool کار می‌کند یا نه.",
+      "label": "ابزار shell که مستقیماً و بدون دخالت مدل فراخوانی شد"
+    },
+    "what-the-hook-answered.txt": {
+      "note": "hook رکورد را log می‌کند و در هر فراخوانی پاسخ allow می‌دهد.",
+      "label": "اسکریپت hook"
+    },
+    "what-the-hook-received.txt": {
+      "note": "همهٔ فراخوانی‌ها به hook رسیدند، از جمله موردی که رد شد.",
+      "label": "سه رکوردی که hook، یکی برای هر فراخوانی، نوشت"
+    }
+  }
+}

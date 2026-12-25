@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "هیچ‌کدام؛ فرمان‌های shell درون sandbox اجرا می‌شوند",
+    "hardware": "یک Mac با محیط اجرای microVM"
+  },
+  "evidence": {
+    "inspect-of-the-source-directory.txt": {
+      "note": "بخوانید کدام exporter برای کدام driver شکست خورد.",
+      "label": "sbx kit inspect روی پوشهٔ منبع v3"
+    },
+    "the-driver-that-worked.txt": {
+      "note": "driver در خط دوم و نسخهٔ frontend در خط descriptor را بخوانید.",
+      "label": "ابتدای build با builder از نوع docker-container"
+    },
+    "the-refused-inspect.txt": {
+      "note": "خطای بالای این دو خط بریده شده است؛ می‌گوید source مربوط به kit در allowlist نیست و مقدار فعلی docker.io/ را نشان می‌دهد.",
+      "label": "دو تنظیمی که inspect ردشده پیشنهاد می‌کند و کد خروج آن"
+    },
+    "validate-on-the-v2-mixin.txt": {
+      "note": "همان command، اما نسل دیگری از kit.",
+      "label": "sbx kit validate روی mixin نسخهٔ v2"
+    },
+    "validate-on-the-v3-directory.txt": {
+      "note": "خطا نسل و builder گمشده را نام می‌برد.",
+      "label": "sbx kit validate روی source kit نسخهٔ v3"
+    },
+    "what-the-container-driver-exported.txt": {
+      "note": "تعداد manifestهایی را که exporter نوشت بشمارید.",
+      "label": "مرحله‌های export و push در build با docker-container"
+    },
+    "what-the-default-driver-exported.txt": {
+      "note": "مرحله‌های export را با build دیگر مقایسه کنید.",
+      "label": "همان build با driver پیش‌فرض daemon میزبان"
+    }
+  }
+}

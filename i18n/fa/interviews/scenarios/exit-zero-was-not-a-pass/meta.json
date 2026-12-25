@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "بدون مدل؛ fixtureها باینری‌های ledger هستند که با -O1 و -O2 ساخته شده‌اند",
+    "hardware": "یک Mac با aarch64"
+  },
+  "evidence": {
+    "compare-status-and-summary.txt": {
+      "note": "اول status را بخوانید، بعد تعداد unresolved را در برابر چهار شمارندهٔ records_ بسنجید.",
+      "label": "ابتدای نتیجهٔ compare"
+    },
+    "import-of-the-current-bundle.txt": {
+      "note": "شمارش‌های یک bundle معتبر.",
+      "label": "شمارش‌های import مربوط به bundleای که این نسخه نوشته"
+    },
+    "old-bundle-refused.txt": {
+      "note": "code، path موجود در message و flag مربوط به retryable را بخوانید.",
+      "label": "import کردن bundleای که نسخهٔ قدیمی نوشته بود"
+    },
+    "one-unresolved-record.txt": {
+      "note": "یک طرف رکورد را دارد و طرف دیگر هیچ‌چیز؛ limitation توضیح می‌دهد چرا این حذف محسوب نمی‌شود.",
+      "label": "اولین مورد از ده تغییر"
+    },
+    "the-closing-limitation.txt": {
+      "note": "یک جمله که دربارهٔ کل مقایسه صدق می‌کند.",
+      "label": "محدودیت در انتهای نتیجه"
+    },
+    "the-three-commands.txt": {
+      "note": "دو import و یک compare. فقط import مربوط به bundle قدیمی با exit code 1 تمام می‌شود.",
+      "label": "فرمان‌های import و compare به‌همراه کدهای خروجی‌شان"
+    },
+    "two-exports-one-content.txt": {
+      "note": "digestها و تعداد byteها متفاوت‌اند، اما محتوای JSON یکسان است.",
+      "label": "خروجی MCP و خروجی CLI از همان رکوردها"
+    }
+  }
+}

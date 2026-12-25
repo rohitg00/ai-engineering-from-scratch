@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "ai/qwen3:4b از طریق local model runner، هم به‌عنوان subject و هم به‌عنوان judge",
+    "hardware": "یک Mac، بدون GPU"
+  },
+  "evidence": {
+    "five-base-urls.txt": {
+      "note": "host و container یک base URL مشترک ندارند.",
+      "label": "نشانی پایهٔ model runner برای هر فراخواننده"
+    },
+    "the-container-variable.txt": {
+      "note": "هر دو eval اجرا شدند. بخوانید failure باقی‌مانده دربارهٔ چیست.",
+      "label": "تلاش سوم، با فرستادن gateway به کانتینرها"
+    },
+    "the-expected-tool-calls.txt": {
+      "note": "یک فراخوانی به list_directory و هیچ چیز دیگر.",
+      "label": "فراخوانی‌های ابزار مورد انتظار در eval فهرست فایل‌ها"
+    },
+    "the-extra-call.txt": {
+      "note": "eval انتظار داشت بعد از list_directory هیچ فراخوانی‌ای انجام نشود.",
+      "label": "دومین فراخوانی ابزاری که agent در eval فهرست فایل‌ها انجام داد"
+    },
+    "the-first-run-summary.txt": {
+      "note": "همهٔ totalها برابر 0 هستند و sessions مقدار null دارد.",
+      "label": "بخش خلاصهٔ اجرای اول"
+    },
+    "the-first-run.txt": {
+      "note": "پیش از خواندن summary، خط زیر هر eval ناموفق را بخوانید.",
+      "label": "اجرای eval که pull request را مسدود کرد"
+    },
+    "the-gateway-flag.txt": {
+      "note": "failure پیش از اجرای هر eval رخ می‌دهد و judge را نام می‌برد.",
+      "label": "تلاش دوم، با فعال‌کردن models gateway در فرمان"
+    }
+  }
+}

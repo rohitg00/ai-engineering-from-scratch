@@ -1,0 +1,78 @@
+{
+  "lesson": "phase-19/28-observability-otel-traces",
+  "title": "Observability: OTel GenAI Spans and Prometheus Metrics",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "پیش از خواندن درس: نوشتن spanهای harness با قالب ویژگی‌های OTel GenAI چه مزیت عملی‌ای دارد؟",
+      "options": [
+        "هر backend سازگار با OTel می‌تواند بدون parser سفارشی آن‌ها را بخواند.",
+        "OTel یک استاندارد مخصوص Python است، پس harness type hint می‌گیرد.",
+        "HIPAA آن را الزامی کرده است.",
+        "spanهای OTel روی دیسک بهتر فشرده می‌شوند."
+      ],
+      "correct": 0,
+      "explanation": "این قراردادها با اکوسیستم گسترده‌تر سازگاری ایجاد می‌کنند. Honeycomb، Grafana Tempo، Jaeger و Datadog همگی ویژگی‌های gen_ai.* را به‌صورت پیش‌فرض parse می‌کنند."
+    },
+    {
+      "stage": "check",
+      "question": "داخل زمینه SpanBuilder.span() یک exception رخ می‌دهد. builder این درس چه چیزی ثبت می‌کند؟",
+      "options": [
+        "وضعیت UNSET می‌ماند و exception بی‌صدا نادیده گرفته می‌شود.",
+        "برای جلوگیری از آلوده‌شدن trace به خطاها، span حذف می‌شود.",
+        "status=ERROR همراه با متن استثنا و یک رویداد با نام 'exception'",
+        "نام span به 'error' تغییر می‌کند، اما وضعیت آن بدون تغییر باقی می‌ماند."
+      ],
+      "correct": 2,
+      "explanation": "وضعیت ERROR همراه با رویداد exception با مشخصات OTel سازگار است. exception دوباره پرتاب می‌شود تا کد فراخوان بتواند واکنش نشان دهد."
+    },
+    {
+      "stage": "check",
+      "question": "خروجی Prometheus برای histogram شامل خط‌های _bucket، _sum و _count است. چرا شمارش bucketها تجمعی است (هر bucket با le همه مقادیر کوچک‌تر را هم دربرمی‌گیرد)؟",
+      "options": [
+        "شمارش‌های تجمعی هنگام جمع‌زدن bucketها، خطای ممیز شناور را کاهش می‌دهند.",
+        "شمارش‌های تجمعی به scraperها اجازه می‌دهند با تفریق، تعداد مشاهدات هر bucket را محاسبه کنند.",
+        "شمارش‌های تجمعی تنها قالبی هستند که Grafana برای histogramها پشتیبانی می‌کند.",
+        "این شمارش‌ها تجمعی نیستند؛ exposition درس، گونه‌ای غیراستاندارد است."
+      ],
+      "correct": 1,
+      "explanation": "این انتخاب طراحی Prometheus است: backend شمارش‌های تجمعی را می‌خواند و اختلاف bucketها را محاسبه می‌کند. به این ترتیب، سری زمانی برای هر bucket یک شمارنده ساده و یکنواخت است."
+    },
+    {
+      "stage": "check",
+      "question": "harness اجرای یک ابزار را در span می‌پیچد. کدام کلیدهای ویژگی، آن را طبق قراردادهای GenAI به‌عنوان فراخوانی ابزار مشخص می‌کنند؟",
+      "options": [
+        "operation + tool.name.",
+        "agent.harness.tool + agent.harness.call.",
+        "gen_ai.system + gen_ai.request.model.",
+        "gen_ai.tool.name + gen_ai.tool.call.id."
+      ],
+      "correct": 3,
+      "explanation": "gen_ai.tool.name و gen_ai.tool.call.id کلیدهای استاندارد برای اجرای ابزارها در قراردادهای GenAI هستند."
+    },
+    {
+      "stage": "post",
+      "question": "می‌خواهید بپرسید «تأخیر p95 فراخوانی‌های read_file چقدر است؟» کدام artifact را query می‌کنید؟",
+      "options": [
+        "فیلد status_message هر span که بر اساس نام ابزار تجمیع شده باشد",
+        "شمارنده tools_called_total تقسیم بر بازه زمانی.",
+        "histogram پرومتئوس با نام tool_latency_ms{tool=\"read_file\"}",
+        "duration_ms هر span در traces.jsonl که با یک script parse شود."
+      ],
+      "correct": 2,
+      "explanation": "histogramها ابزار مناسبی برای محاسبه صدک‌ها هستند. شمارنده فقط تعداد را می‌شمارد؛ trace شامل spanهای خام است اما از پیش تجمیع نشده است."
+    },
+    {
+      "stage": "post",
+      "question": "بازبینی‌کننده می‌پرسد چرا درس به‌جای import کردن opentelemetry-sdk، پیاده‌سازی را دستی انجام می‌دهد. کدام پاسخ درست است؟",
+      "options": [
+        "پیاده‌سازی دستی، قالب انتقال داده (wire format) را آموزش می‌دهد؛ سپس می‌توان SDK را جایگزین آن کرد.",
+        "پیاده‌سازی دستی در زمان اجرا از exporterهای SDK سریع‌تر است.",
+        "SDK هنگام import برای دریافت schemaها به اتصال شبکه نیاز دارد.",
+        "SDK هنوز از قراردادهای GenAI در Python پشتیبانی نمی‌کند."
+      ],
+      "correct": 0,
+      "explanation": "قراردادها میان پیاده‌سازی‌های مختلف پایدارند. نسخه دستی برای شفافیت است؛ در محیط production، SDK به کار گرفته می‌شود و همان کلیدهای gen_ai.* را استفاده می‌کند."
+    }
+  ]
+}

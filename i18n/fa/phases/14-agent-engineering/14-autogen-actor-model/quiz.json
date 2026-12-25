@@ -1,0 +1,90 @@
+{
+  "lesson": "14-autogen-actor-model",
+  "title": "The Actor Model for Agents — Async Messages and Typed Runtimes",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "در AutoGen v0.4، بازیگرها فقط از چه راهی مجازند با هم تعامل کنند؟",
+      "options": [
+        "دسترسی مستقیم به dict مشترکی که فرایند runtime نگه می‌دارد.",
+        "تغییر پرامپت‌های یکدیگر از طریق فایل config مشترک.",
+        "تراکنش‌های SQL مشترک روی یک پایگاه‌دادهٔ پشتیبان مشترک.",
+        "پیام‌های ناهمگام از طریق inboxها؛ بدون حافظهٔ مشترک."
+      ],
+      "correct": 3,
+      "explanation": "بازیگرها state خصوصی و inbox دارند؛ پیام‌ها تنها راه تعامل‌اند."
+    },
+    {
+      "stage": "pre",
+      "question": "سه لایهٔ API در AutoGen v0.4 کدام‌اند؟",
+      "options": [
+        "Core، AgentChat، Extensions",
+        "Frontend، Backend، Database",
+        "Tools، Models، Memory",
+        "Plan، Act، Reflect"
+      ],
+      "correct": 0,
+      "explanation": "Core چارچوب سطح پایین بازیگر است، AgentChat API سطح‌بالای وظیفه‌محور است و Extensions یکپارچه‌سازی‌ها را فراهم می‌کند."
+    },
+    {
+      "stage": "check",
+      "question": "چرا جداکردن تحویل پیام از پردازش آن، ایزوله‌سازی خطا ایجاد می‌کند؟",
+      "options": [
+        "runtime خطاهای handlerِ B را می‌گیرد، بی‌آن‌که A از کار بیفتد؛ send() در A بلافاصله برمی‌گردد.",
+        "هر بازیگر روی ماشینی جدا اجرا می‌شود",
+        "handlerها تابع‌های خالص‌اند، پس خطایی ایجاد نمی‌کنند که به فرستنده برسد.",
+        "runtime در صورت شکست کل سیستم‌عامل را راه‌اندازی مجدد می‌کند."
+      ],
+      "correct": 0,
+      "explanation": "send() پیام را در inbox گیرنده قرار می‌دهد و برمی‌گردد؛ خرابی handler به همان بازیگر محدود می‌ماند."
+    },
+    {
+      "stage": "check",
+      "question": "کدام توپولوژی AgentChat عامل‌ها را به‌ترتیب ثابتی می‌چرخاند؟",
+      "options": [
+        "SelectorGroupChat",
+        "Magentic-One",
+        "RoundRobinGroupChat",
+        "Supervisor"
+      ],
+      "correct": 2,
+      "explanation": "RoundRobinGroupChat چرخش ثابت دارد؛ SelectorGroupChat با selector عضو بعدی را انتخاب می‌کند."
+    },
+    {
+      "stage": "check",
+      "question": "Magentic-One در این درس چیست؟",
+      "options": [
+        "یک تیم چندعاملی مرجع برای کارهای وب، کد و فایل که بر AgentChat بنا شده است.",
+        "یک صادرکنندهٔ OTel که spanهای AutoGen را برای داشبوردها به backend ردیابی می‌فرستد.",
+        "یک LLM جدید از Microsoft که برای برنامه‌ریزی چندعاملی آموزش دیده است.",
+        "قالب سریال‌سازی برای ذخیرهٔ وضعیت عامل و سابقهٔ پیام‌ها روی دیسک."
+      ],
+      "correct": 0,
+      "explanation": "Magentic-One تیم مرجع Microsoft است که APIِ AgentChat را نمایش می‌دهد."
+    },
+    {
+      "stage": "post",
+      "question": "وضعیت AutoGen v0.4 در اوایل 2026 طبق این درس چیست؟",
+      "options": [
+        "منسوخ و از PyPI حذف شده، بدون وصلهٔ امنیتی بیشتر.",
+        "جایش را LangGraph گرفته که Microsoft به‌عنوان گزینهٔ پیش‌فرض تازه پذیرفته است.",
+        "تازه به‌صورت پیش‌نمایش اعلام شده و هنوز نسخهٔ پایدار یا راهنمای مهاجرت ندارد.",
+        "پایدار و در حالت نگه‌داری؛ Microsoft Agent Framework جانشین آن است."
+      ],
+      "correct": 3,
+      "explanation": "AutoGen v0.7.x برای پژوهش پایدار است؛ توسعهٔ فعال به Microsoft Agent Framework منتقل شده است."
+    },
+    {
+      "stage": "post",
+      "question": "AutoGen v0.4 به‌طور پیش‌فرض کدام استاندارد مشاهده‌پذیری را منتشر می‌کند؟",
+      "options": [
+        "traceهای Datadog APM که از طریق agent فروشندهٔ نصب‌شده روی هر میزبان ارسال می‌شوند.",
+        "فقط metricهای Prometheus که از endpointِ /metrics هر runtime جمع‌آوری می‌شوند.",
+        "spanهای OpenTelemetry با ویژگی‌های gen_ai.* (قراردادهای معنایی GenAI).",
+        "شمارنده‌ها و زمان‌سنج‌های StatsD که از طریق UDP به daemon تجمیع‌گر محلی فرستاده می‌شوند."
+      ],
+      "correct": 2,
+      "explanation": "هر پیام یک span منتشر می‌کند؛ فراخوانی ابزارها طبق قراردادهای OTel GenAI ویژگی‌های gen_ai.* دارند."
+    }
+  ]
+}

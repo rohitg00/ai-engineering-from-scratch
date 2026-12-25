@@ -1,0 +1,78 @@
+{
+  "lesson": "18-vllm-production-stack-lmcache",
+  "title": "Production Serving Stack — KV Offloading and Cache-Aware Routing",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "LMCache در استقرار vLLM عمدتاً چه مشکلی را برطرف می‌کند؟",
+      "options": [
+        "تداخل ناشی از GIL در tokenizer که هنگام هم‌زمانی بالا، پذیرش درخواست‌ها را متوقف می‌کند",
+        "قوانین فیلترکردن ترافیک خروجی شبکه که فراخوانی‌های خروجی از podهای موتور را مسدود می‌کنند",
+        "تأخیر ناشی از دریافت image در شروع سرد، هنگامی که podهای جدید موتور روی nodeهای GPU تازه‌راه‌اندازی‌شده قرار می‌گیرند",
+        "فشار KV cache در HBM که باعث preemption و اجرای دوبارهٔ prefill برای همان پیشوندها می‌شود"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "کدام API در vLLM امکان افزودن backendهای قابل‌تعویض برای KV cache را معرفی کرد؟",
+      "options": [
+        "پرچم prefix-caching",
+        "Connector API در vLLM v0.9.0",
+        "PagedAttention v2",
+        "ChunkedPrefill API"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "نسخهٔ vLLM 0.11.0 (January 2026) چه چیزی به مسیر offload کردن KV اضافه می‌کند؟",
+      "options": [
+        "حذف پشتیبانی LMCache به نفع یک connector بومی برای offload",
+        "اجباری‌شدن KV cache از نوع FP8",
+        "افزودن مسیر offload ناهمگام تا موتور هنگام offload مسدود نشود",
+        "offload صرفاً همگام که حلقه اجرای موتور را در هر انتقال مسدود می‌کند"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "چه زمانی باید LMCache را به‌جای offload بومی به CPU انتخاب کرد؟",
+      "options": [
+        "هنگامی که روی CPU اجرا می‌کنید و دیگر حافظه‌ای از نوع شتاب‌دهنده برای offload باقی نمانده است",
+        "هنگامی که یک موتور با فشار روی HBM مواجه است و هیچ اشتراک‌گذاری prefix بین مستاجران یا نسخه‌های LoRA وجود ندارد",
+        "هنگامی که چندین موتور، prefixها را بین مستاجران، نسخه‌های LoRA یا زمینه‌های RAG به اشتراک می‌گذارند",
+        "هنگامی که می‌خواهید KV caching را به‌طور کامل غیرفعال کنید تا فضای اشغال‌شده در HBM کاهش یابد"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "وقتی footprint مربوط به KV خیلی کمتر از ظرفیت HBM باشد، مزیت LMCache چه می‌شود؟",
+      "options": [
+        "موتور زمانی از کار می‌افتد که حجم KV کمتر از بودجه HBM باقی بماند",
+        "پیکربندی‌ها با حدود 3-5% سربار به خط مبنا می‌رسند و مزیت واقعی ندارند",
+        "با استفاده مجدد از prefixهای ذخیره‌شده در حافظه CPU، همچنان توان عملیاتی را دو برابر می‌کند",
+        "LMCache هنگام راه‌اندازی به‌طور خودکار خودش را غیرفعال می‌کند و بافر CPU را آزاد می‌سازد"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "چرا LMCache با سرویس‌دهی تفکیک‌شده (Phase 17 · 17) ترکیب‌پذیر است؟",
+      "options": [
+        "KV منتقل‌شده در LMCache ذخیره می‌شود؛ بنابراین درخواست‌های بعدی از مرحله prefill صرف‌نظر می‌کنند و router می‌تواند cache مشترک را تشخیص دهد",
+        "این دو با یکدیگر ترکیب نمی‌شوند، زیرا در vLLM استفاده از LMCache و ارائه سرویس تفکیک‌شده با هم ناسازگار است",
+        "زیرا LMCache جایگزین NIXL به‌عنوان سازوکار انتقال KV بین poolهای prefill و decode می‌شود",
+        "زیرا LMCache روی همان GPU موتور اجرا می‌شود و مستقیماً از تخصیص HBM آن استفاده می‌کند"
+      ],
+      "correct": 0,
+      "explanation": ""
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "17-disaggregated-prefill-decode",
+  "title": "Disaggregated Prefill/Decode — NVIDIA Dynamo and llm-d",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "چرا پیکربندی بهینهٔ GPU برای prefill و decode متفاوت است؟",
+      "options": [
+        "مرحله prefill باید روی GPUهای AMD و مرحله decode روی GPUهای NVIDIA اجرا شود، زیرا محدودیت‌های درایور و kernel چنین الزامی ایجاد می‌کنند",
+        "این دو مرحله از وزن‌های متفاوت مدل استفاده می‌کنند، زیرا prefill به checkpoint کوانتیزه‌شده بزرگ‌تری نیاز دارد",
+        "prefill محدود به توان محاسباتی (compute-bound) و decode محدود به پهنای باند حافظه (memory-bound) است؛ بنابراین اجرای هم‌مکان آن‌ها باعث هدررفت یکی از منابع می‌شود",
+        "decode به پهنای باند شبکه بیشتری نیاز دارد؛ بنابراین باید روی fabric سریع‌تری نسبت به prefill اجرا شود"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "NVIDIA Dynamo برای انتقال KV cache بین poolهای prefill و decode از چه انتقالی استفاده می‌کند؟",
+      "options": [
+        "جریان‌سازی دوطرفه gRPC روی یک اتصال TCP",
+        "NIXL (RDMA/InfiniBand در صورت دسترس بودن، با جایگزینی TCP)",
+        "HTTP ساده با رمزگذاری انتقال قطعه‌ای (chunked transfer encoding) بین poolها",
+        "فایل‌سیستم مشترک مبتنی بر NFS با حافظه نهان بلوکی از نوع write-through"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "طبق درس، چه زمانی تفکیک‌سازی صرفه ندارد؟",
+      "options": [
+        "RAG با پیشوندهای 8K+",
+        "بارهای کاری MoE روی Blackwell که expertها بین چندین node توزیع شده‌اند",
+        "ارائه سرویس چندمستاجری با پرامپت‌های سیستمی مشترک و تاریخچه‌های طولانی چت",
+        "پرامپت‌های کوتاه‌تر از 512 توکن و خروجی‌های کوتاه‌تر از 200 توکن، که در آن‌ها هزینه انتقال KV غالب است"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "تفاوت معماری اصلی Dynamo و llm-d چیست؟",
+      "options": [
+        "Dynamo متن‌باز است، درحالی‌که llm-d یک محصول تجاری بسته با مجوز مبتنی بر تعداد GPU است",
+        "Dynamo استنتاج را روی میزبان‌های CPU اجرا می‌کند، درحالی‌که llm-d نسخه‌ای است که روی nodeهای GPU در یک کلاستر اجرا می‌شود",
+        "Dynamo از لایه بالاتر، اجرای vLLM/SGLang/TRT-LLM را هماهنگ می‌کند؛ llm-d مراحل prefill، decode و router را به‌صورت K8s Service اجرا می‌کند",
+        "Dynamo به GPUهای AMD و درایورهای ROCm نیاز دارد، درحالی‌که llm-d به GPUهای NVIDIA و درایورهای CUDA نیازمند است"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "کدام مؤلفه‌های Dynamo نسبت prefill:decode را برای یک SLO به‌طور خودکار تنظیم می‌کنند؟",
+      "options": [
+        "کرنل‌های Marlin",
+        "Planner Profiler و SLA Planner",
+        "Cluster Autoscaler",
+        "پروکسی Sidecar و فیلتر Envoy"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "تفکیک‌سازی با مسیریابی آگاه از cache در Phase 17 · 11 چگونه تعامل می‌کند؟",
+      "options": [
+        "مسیریابی آگاه از cache مخصوص ارائه سرویس هم‌مکان است، زیرا poolهای تفکیک‌شده هیچ اطلاعاتی از وضعیت prefix در اختیار نمی‌گذارند",
+        "تفکیک مراحل، استفاده مجدد از KV cache را به‌طور کامل غیرفعال می‌کند، زیرا KV با کپی‌کردن مقدارها بین poolها منتقل می‌شود",
+        "این دو رویکرد با یکدیگر ناسازگارند، زیرا router فرض می‌کند هر دو مرحله در یک pool هم‌مکان قرار دارند",
+        "در صورت cache hit، درخواست به pool مربوط به decode که prefix را نگه می‌دارد هدایت می‌شود؛ در صورت cache miss، درخواست از prefill به decode منتقل می‌شود؛ بنابراین این دو رویکرد اثر یکدیگر را تقویت می‌کنند"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

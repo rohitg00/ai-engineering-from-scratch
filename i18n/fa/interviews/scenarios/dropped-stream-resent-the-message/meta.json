@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "بدون مدل؛ ایجنت‌ها fixtureهای قطعی هستند",
+    "hardware": "یک دستگاه، localhost، بدون شبکه"
+  },
+  "evidence": {
+    "first-stream.txt": {
+      "note": "هر خط داده یک frame کامل است. وضعیت frameهای 1 و 2، artifact در frameهای 3 و 4 و خط آخر را بخوانید.",
+      "label": "stream اول؛ چهار فریم، سپس کلاینت اتصال را می‌بندد"
+    },
+    "message-id-rule.txt": {
+      "note": "جملهٔ آخر را بخوانید.",
+      "label": "رفتار هر پیاده‌سازی هنگام تکرار messageId"
+    },
+    "resumed-stream.txt": {
+      "note": "member در frame 1، نام فایل‌های test در frameهای 2 تا 5 و وضعیت در frame 6 را بخوانید.",
+      "label": "stream دوم؛ شش فریم تا پایان"
+    },
+    "snapshot-artifacts.txt": {
+      "note": "تعداد بخش‌ها را بشمارید و با دو بخشی که stream اول داشت مقایسه کنید.",
+      "label": "artifact داخل اولین فریم stream دوم"
+    },
+    "subscribe-after-completion-reason.txt": {
+      "note": "reason و state در metadata.",
+      "label": "جزئیات داخل آن خطا"
+    },
+    "subscribe-after-completion.txt": {
+      "note": "content type و code را بخوانید.",
+      "label": "فراخوانی سوم SubscribeToTask پس از پایان task؛ status و code"
+    },
+    "subscribe-request.txt": {
+      "note": "method و params را با درخواست اول مقایسه کنید. اینجا messageای وجود ندارد.",
+      "label": "درخواستی که stream را از سر می‌گیرد"
+    }
+  }
+}

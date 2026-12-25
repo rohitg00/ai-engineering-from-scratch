@@ -1,0 +1,90 @@
+{
+  "lesson": "24-plan-execute-control-flow",
+  "title": "Plan-Execute Control Flow",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "مسئولیت planner در agent از نوع plan-execute چیست؟",
+      "options": [
+        "مدیریت انتقال JSON-RPC میان مدل و ابزارها",
+        "تولید فهرستی مرتب از گام‌های دارای نوع مشخص برای executor",
+        "اعمال محدودیت زمانی بر هر گام هنگام اجرای آن توسط executor",
+        "فراخوانی dispatcher برای هر گام و جمع‌آوری نتایج"
+      ],
+      "correct": 1,
+      "explanation": "planner طرح ساخت‌یافته می‌دهد و executor آن را اجرا می‌کند. یکی‌کردن این دو همان دام زنجیرهٔ فکر است که درس از آن فاصله می‌گیرد."
+    },
+    {
+      "stage": "pre",
+      "question": "چرا expected_outcome بخشی از شکل Step است، با اینکه executor آن را بررسی نمی‌کند؟",
+      "options": [
+        "زیرا شرط موفقیت اعلام‌شده‌ای در اختیار replannerها و tracerها قرار می‌دهد",
+        "زیرا مدل در مراحل بعدی fine-tuning با آن آموزش می‌بیند",
+        "زیرا dispatcher از آن به‌عنوان کلید حافظه نهان نتایج گام‌ها استفاده می‌کند",
+        "زیرا registry برای ثبت schema هر ابزار به آن نیاز دارد"
+      ],
+      "correct": 0,
+      "explanation": "replanner هنگام بازنگری آن را می‌خواند و tracer در خط زمانی نشانش می‌دهد. این یک قرارداد خوانا برای انسان دربارهٔ گام است."
+    },
+    {
+      "stage": "check",
+      "question": "وقتی گامی شکست می‌خورد و replanner طرح تازه‌ای می‌دهد، executor در جریان رویداد چه منتشر می‌کند؟",
+      "options": [
+        "session.complete با status=failed",
+        "tool.error و سپس session.start",
+        "plan.diff با شناسهٔ گام‌های حذف‌شده/افزوده‌شده/بازنگری‌شده",
+        "هیچ؛ بازطرح‌ریزی بی‌صداست"
+      ],
+      "correct": 2,
+      "explanation": "plan.diff بازنگری را آشکار می‌کند. بازنویسی بی‌صدا همان باگی است که از آن دوری می‌کنیم."
+    },
+    {
+      "stage": "check",
+      "question": "چرا max_steps و max_replans دو بودجهٔ جدا هستند؟",
+      "options": [
+        "زیرا max_steps تعداد گام‌های اجرا را محدود می‌کند، درحالی‌که max_replans تعداد فراخوانی‌های planner را محدود می‌کند",
+        "زیرا dispatcher در مرحله اعتبارسنجی، طرح‌های بدون محدودیت را رد می‌کند",
+        "زیرا asyncio برای زمان‌بندی هر task به هر دو محدودیت نیاز دارد",
+        "زیرا registry تعداد دفعات replanning و گام‌ها را در یک جدول می‌شمارد"
+      ],
+      "correct": 0,
+      "explanation": "max_replans جلوی plannerای را می‌گیرد که مدام همان طرح خراب را می‌دهد. max_steps جلوی طرحی را می‌گیرد که پیوسته بزرگ‌تر می‌شود."
+    },
+    {
+      "stage": "check",
+      "question": "اگر planner در نخستین فراخوانی فهرست خالی بدهد، کدام reason برمی‌گردد؟",
+      "options": [
+        "replan_budget",
+        "step_budget",
+        "no_plan",
+        "goal_met"
+      ],
+      "correct": 2,
+      "explanation": "بدون طرح، اجرایی نیست. نشست با reason=no_plan و status=failed پایان می‌یابد."
+    },
+    {
+      "stage": "post",
+      "question": "PlanDiff.revised شامل چیست؟",
+      "options": [
+        "شناسهٔ گام‌هایی که planner خواسته رد شوند",
+        "شناسهٔ گام‌هایی که tool_name یا args آن‌ها میان بازنگری‌ها تغییر کرده",
+        "شناسهٔ گام‌های طرح جدید که در قبلی نبودند",
+        "شناسهٔ گام‌های طرح قبلی که در جدید نیستند"
+      ],
+      "correct": 1,
+      "explanation": "revised مجموعهٔ شناسه‌هایی است که امضای (tool_name, args) آن‌ها در بازنگری تغییر کرده است."
+    },
+    {
+      "stage": "post",
+      "question": "وقتی executor همهٔ max_replans را مصرف کند، SessionResult.reason چیست؟",
+      "options": [
+        "step_budget",
+        "replan_budget",
+        "no_plan",
+        "goal_met"
+      ],
+      "correct": 1,
+      "explanation": "replan_budget. وضعیت failed است. تاریخچه همهٔ گام‌های اجراشده را نگه می‌دارد، از جمله شکست‌هایی که باعث بازطرح‌ریزی شدند."
+    }
+  ]
+}

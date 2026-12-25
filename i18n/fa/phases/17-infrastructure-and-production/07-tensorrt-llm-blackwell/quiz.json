@@ -1,0 +1,78 @@
+{
+  "lesson": "07-tensorrt-llm-blackwell",
+  "title": "Hardware-Specialized Inference Compilation — FP8 and NVFP4 on Blackwell",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "طبق درس، اختلاف تقریبی هزینه به‌ازای هر یک میلیون توکن میان Blackwell + TRT-LLM + Dynamo و H100 + vLLM برای بارکاری هم‌ردهٔ 120B چقدر است؟",
+      "options": [
+        "حدود 2x",
+        "حدود 7x",
+        "حدود 1.1x",
+        "حدود 100x"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "چرا درس توصیه می‌کند روی Blackwell، KV cache را به‌جای NVFP4 در FP8 نگه دارید؟",
+      "options": [
+        "kernelهای KV cache مبتنی بر NVFP4 هنوز در هیچ موتور استنتاج عملیاتی پیاده‌سازی نشده‌اند",
+        "مقادیر KV cache دامنه گسترده‌ای دارند؛ بنابراین کوانتیزه‌سازی FP4 دقت attention را کاهش می‌دهد",
+        "FP8 نسبت به FP4 حافظه کمتری مصرف می‌کند، زیرا Blackwell هشت مقدار را در هر register بسته‌بندی می‌کند",
+        "FP8 تنها دقتی است که NVLink 5 می‌تواند در عملیات all-reduce میان GPUها منتقل کند"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "TRT-LLM از کدام قابلیت Blackwell استفاده می‌کند تا مدل‌ها بدون مرحلهٔ تبدیل پس از آموزش بارگذاری شوند؟",
+      "options": [
+        "KV cache با BF16",
+        "attention با FP64",
+        "وزن‌های INT2 که هنگام بارگیری مدل از طریق bitsandbytes کوانتیزه می‌شوند",
+        "وزن‌های FP4 آماده از روز اول که ارائه‌دهندگان مدل عرضه می‌کنند"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "طبق درس، مهم‌ترین هزینهٔ انتخاب پشتهٔ TRT-LLM چیست؟",
+      "options": [
+        "نیاز دارد که هر شب تمام engineها روی یک build cluster از نو ساخته شوند",
+        "نمی‌تواند مدل‌های MoE را ارائه کند؛ بنابراین تنها گزینه، مدل‌های dense هستند",
+        "فقط در مقیاس کوچک کار می‌کند و در مقیاسی فراتر از یک node هشت‌GPUای شکست می‌خورد",
+        "شما را به سخت‌افزار NVIDIA محدود می‌کند و هیچ مسیری برای استفاده از AMD یا Intel باقی نمی‌گذارد"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "درس کدام ترکیب دقت را پیکربندی معمول Blackwell معرفی می‌کند؟",
+      "options": [
+        "همه‌چیز با BF16",
+        "وزن‌ها NVFP4، فعال‌سازی‌ها NVFP4، KV cache با FP8 و انبارهٔ attention با FP32",
+        "وزن‌ها INT8، activationها FP32، KV cache برابر INT4 و انباره attention برابر FP16",
+        "وزن‌ها FP4، activationها FP4، KV cache برابر FP4 و انباره attention برابر INT8"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "برای بارکاری‌های استدلال‌محوری که تبدیل وزن به NVFP4 دقت MATH را چند امتیاز کاهش می‌دهد، درس چه توصیه‌ای دارد؟",
+      "options": [
+        "به AMD MI300X مهاجرت کنید",
+        "speculative decoding را غیرفعال کنید، زیرا این ردشدن توکن‌های draft است که دقت استدلال را کاهش می‌دهد",
+        "مدل را با مجموعه ارزیابی خود اعتبارسنجی کنید؛ برخی تیم‌ها از وزن‌های FP8 استفاده می‌کنند یا با FP8 روی H200 باقی می‌مانند",
+        "در هر صورت NVFP4 را به محیط عملیاتی منتقل کنید، زیرا صرفه‌جویی در هزینه از چند امتیاز کاهش دقت MATH مهم‌تر است"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

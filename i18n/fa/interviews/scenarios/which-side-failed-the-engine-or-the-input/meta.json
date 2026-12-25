@@ -1,0 +1,32 @@
+{
+  "system": {
+    "model": "بدون مدل؛ fixtureها باینری‌های ledger هستند که با -O1 و -O2 ساخته شده‌اند",
+    "hardware": "یک Mac با aarch64"
+  },
+  "evidence": {
+    "capability-unavailable.txt": {
+      "note": "پیش از پیام، code، category و retryable را بخوانید.",
+      "label": "کل envelope آن فراخوانی"
+    },
+    "diagnostics-tail.txt": {
+      "note": "engine چیزی در stdout یا stderr ننوشته، ثبت خروجی کامل است و کد remote برابر not_found است.",
+      "label": "انتهای شیء diagnostics"
+    },
+    "invalid-request-envelope.txt": {
+      "note": "code، category و retryable را بخوانید، سپس تنها مورد موجود در details را.",
+      "label": "خطای رمزگشایی‌شدهٔ فراخوانی MCP"
+    },
+    "layout-call-exit-1.txt": {
+      "note": "فرمان، کد خروج، زمان اجرا و فایلی که نوشت.",
+      "label": "فراخوانی CLI که با کد خروج 1 تمام شد"
+    },
+    "server-log-around-the-error.txt": {
+      "note": "دو خط خطا با سطح 40، یکی برای هر لایه؛ سپس فراخوانی بعدی با status برابر ok کامل می‌شود.",
+      "label": "لاگ سرور در حوالی فراخوانی ناموفق"
+    },
+    "session-around-the-error.txt": {
+      "note": "فراخوانی پیش از خطا و فراخوانی پس از آن، هر دو روی یک target باز موفق بودند.",
+      "label": "سه فراخوانی پیاپی از نشست MCP"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "system": {
+    "model": "هیچ‌کدام؛ فرمان‌های shell درون sandbox اجرا می‌شوند",
+    "hardware": "یک Mac با محیط اجرای microVM"
+  },
+  "evidence": {
+    "running-then-stopped.txt": {
+      "note": "sandbox همچنان فهرست شده، اما وضعیتش جدید است.",
+      "label": "sbx ls پیش و پس از بسته‌شدن آخرین session"
+    },
+    "stop-prune-and-the-empty-list.txt": {
+      "note": "پیام توقف می‌گوید چه چیزی نگه داشته می‌شود و چطور می‌توان برگشت؛ prune هر دو sandbox متوقف‌شده را حذف می‌کند.",
+      "label": "یک stop صریح، یک prune و فهرست پس از آن"
+    },
+    "the-daemon-log.txt": {
+      "note": "level و فیلد msg هر خط را بخوانید.",
+      "label": "دو خط auto-stop در log مربوط به daemon برای m101-demo"
+    }
+  }
+}

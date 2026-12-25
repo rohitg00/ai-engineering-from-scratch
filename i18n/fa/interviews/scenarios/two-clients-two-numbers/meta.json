@@ -1,0 +1,32 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-0.6B",
+    "hardware": "دومین L4 مشترک در یک node دو-GPUیی که کلاک آن محدود شده، اما بین 420 تا 495 MHz پایدار است"
+  },
+  "evidence": {
+    "report-the-client.txt": {
+      "note": "جملهٔ آخر را بخوانید.",
+      "label": "نحوهٔ خواندن همین جدول در راهنمای SGLang"
+    },
+    "first-token-by-client.txt": {
+      "note": "در هر ردیف، ستون SGLang client را با ستون vllm bench مقایسه کنید.",
+      "label": "میانهٔ TTFT بر حسب ms برای سه client در دو دما"
+    },
+    "one-server-three-clients.txt": {
+      "note": "خط ساعت و خط آخر را بخوانید: cache پیش از هر اجرا پاک شد و clientها به‌نوبت اجرا شدند.",
+      "label": "یک سرور، سه client و قواعد اجرا"
+    },
+    "the-four-mistakes.txt": {
+      "note": "هر مورد یک متغیر است که باید ثابت نگه داشت.",
+      "label": "چهار اشتباهی که باعث اختلاف دو اجرا می‌شوند"
+    },
+    "throughput-by-client.txt": {
+      "note": "ستون‌های مربوط به 16 و 64 کاربر را مقایسه کنید، سپس به اولین دور SGLang با یک کاربر نگاه کنید.",
+      "label": "توکن خروجی در هر ثانیه برای سه client"
+    },
+    "what-the-run-showed.txt": {
+      "note": "خط سوم عامل مخدوش‌کننده را مشخص می‌کند و خط چهارم هزینهٔ temperature را می‌گوید.",
+      "label": "چهار یافته‌ای که زیر جدول‌ها نوشته شده‌اند"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-8B",
+    "hardware": "دو L4 در یک node؛ دومی با تیم دیگری مشترک است"
+  },
+  "evidence": {
+    "queue-fills.txt": {
+      "note": "در خط اول تعداد در حال اجرا و ازپیش‌اختصاص‌یافته را بخوانید، بعد تعداد ردشده‌ها و خط session را.",
+      "label": "سرور decode منتظر می‌ماند، صف انتقال پر می‌شود و نشست از کار می‌افتد"
+    },
+    "sweep-summary-lines.txt": {
+      "note": "با افزایش بار، tokenهای retokenized و throughput را دنبال کنید.",
+      "label": "خطوط خلاصهٔ sweep با prefill روی کارت کامل و decode روی کارت مشترک"
+    },
+    "the-summary-that-lied.txt": {
+      "note": "درخواست‌های موفق را با tokenهای retokenized و میانگین TTFT مقایسه کنید.",
+      "label": "تعداد انتقال‌های ناموفق و خلاصهٔ بنچمارک در 8 درخواست در ثانیه"
+    },
+    "the-swap.txt": {
+      "note": "تعداد کاربرانی را پیدا کنید که از آن به بعد tokenهای retokenized دیگر با tokenهای تولیدشده تطبیق ندارند.",
+      "label": "همان sweep با جابه‌جایی نقش‌ها"
+    },
+    "two-pools.txt": {
+      "note": "تعداد tokenهای دو pool را مقایسه کنید.",
+      "label": "بک‌اند انتقال و دو استخر KV هنگام راه‌اندازی"
+    }
+  }
+}

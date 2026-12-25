@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "بدون مدل؛ fixtureها باینری‌های ledger هستند که با -O1 و -O2 ساخته شده‌اند",
+    "hardware": "یک Mac با aarch64"
+  },
+  "evidence": {
+    "bundle-summary-head.txt": {
+      "note": "8 رکورد و صفر revision ناشناخته؛ چون پیش از export هیچ مورد ناشناخته‌ای ثبت نشده بود.",
+      "label": "ابتدای خلاصهٔ bundle"
+    },
+    "the-assembly-facet.txt": {
+      "note": "6 دستور. تعداد دستورهایی را بشمارید که کنترل را به تابع دیگری منتقل می‌کنند.",
+      "label": "facet مربوط به assembly در همان dossier"
+    },
+    "the-callees-line.txt": {
+      "note": "آرایه‌ای که agent به‌عنوان مدرک خواند. ارجاع‌های ورودی از خط بعد شروع می‌شوند.",
+      "label": "آرایهٔ callees در dossier"
+    },
+    "the-coverage-block.txt": {
+      "note": "وضعیت را بخوانید، بعد جملهٔ تشخیصی‌ای را که توضیح می‌دهد complete چه چیزی را پوشش می‌دهد.",
+      "label": "بلوک relationship_coverage رکورد"
+    },
+    "the-limitations.txt": {
+      "note": "رشتهٔ هفتم نام flowهایی را می‌گوید که فیلد callees نمی‌تواند نگه دارد.",
+      "label": "ده محدودیت رکورد"
+    },
+    "unresolved-calls.txt": {
+      "note": "این هم خالی است. پیش از تصمیم‌گیری دربارهٔ معنای خالی، آن را همراه با بلوک پوشش بخوانید.",
+      "label": "آرایهٔ unresolved_calls در همان dossier"
+    },
+    "value-flow-counts.txt": {
+      "note": "شیء value_flow شمارش‌ها را همراه با یک flag به‌نام truncated ارائه می‌کند؛ آرایهٔ callees چنین چیزی ندارد.",
+      "label": "شمارنده‌های value_flow همان رکورد در خلاصهٔ bundle"
+    }
+  }
+}

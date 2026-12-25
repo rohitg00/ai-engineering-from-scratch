@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "بدون مدل؛ ایجنت‌ها fixtureهای قطعی هستند",
+    "hardware": "یک دستگاه، localhost، بدون شبکه"
+  },
+  "evidence": {
+    "canonical-and-header.txt": {
+      "note": "خط 2 کل card را بدون signatureها نشان می‌دهد؛ کلیدها مرتب‌شده‌اند و فاصله‌ای وجود ندارد. description داخل آن و alg در header را بخوانید.",
+      "label": "payload کانونی‌شده و header محافظت‌شدهٔ decodeشده"
+    },
+    "rejected-production-deploy.txt": {
+      "note": "وضعیت و پیام agent را که داخل آن است بخوانید.",
+      "label": "پاسخ deployer به درخواست استقرار در production"
+    },
+    "signature-and-two-checks.txt": {
+      "note": "دو خط آخر، بررسی‌ها هستند: card منتشرشده و نسخه‌ای که یک واژه در آن تغییر کرده است.",
+      "label": "ورودی امضای منتشرشده و دو نتیجهٔ راستی‌آزمایی"
+    },
+    "skills-and-signature.txt": {
+      "note": "جایی را بخوانید که skill می‌گوید build در آن قرار می‌گیرد، بعد دو فیلد ورودی signature را.",
+      "label": "مهارت‌ها و امضای کارت منتشرشدهٔ deployer"
+    },
+    "the-agent-when-asked.txt": {
+      "note": "این description را با موردی که planner بر اساس آن عمل کرد مقایسه کنید.",
+      "label": "آنچه خود deployer در پاسخ به درخواست‌کنندهٔ احرازشده می‌گوید"
+    },
+    "verify-first.txt": {
+      "note": "یک جمله دربارهٔ ترتیب عملیات، یکی دربارهٔ کلید و یکی دربارهٔ فهرست الگوریتم‌ها.",
+      "label": "زمان راستی‌آزمایی کلاینت و الگوریتم‌های مورد استفاده"
+    },
+    "verify-rules.txt": {
+      "note": "Rule 3 می‌گوید signature چه چیزی را نمی‌تواند پوشش دهد.",
+      "label": "سه قاعده‌ای که راستی‌آزما برای بازسازی بایت‌های امضاشده دنبال می‌کند"
+    }
+  }
+}

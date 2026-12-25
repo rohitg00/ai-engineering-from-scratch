@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "یک کاست ضبط‌شده از ai/qwen3:4b که بدون مدل بازپخش می‌شود",
+    "hardware": "یک Mac، بدون GPU"
+  },
+  "evidence": {
+    "identical-over-five-turns.txt": {
+      "note": "5 نوبت و هیچ تفاوتی.",
+      "label": "دو بازپخش مقایسه‌شده"
+    },
+    "the-divergence.txt": {
+      "note": "بخوانید هر طرف ابتدا کدام tool را فراخواند و جملهٔ پیش از خطا را.",
+      "label": "جدیدترین session در برابر سومین session جدید، با پرچم CI"
+    },
+    "the-five-turns.txt": {
+      "note": "پاسخ‌های مدل را بشمارید؛ هرکدام برای مقایسه یک نوبت محسوب می‌شود.",
+      "label": "رونوشت مکالمه‌ای که cassette بازپخش می‌کند"
+    },
+    "the-help-form.txt": {
+      "note": "parser ارجاع اول را به‌عنوان flag خواند.",
+      "label": "فرم نخستین تلاش، همان‌طور که متن راهنما نشان می‌دهد"
+    },
+    "the-sessions-table.txt": {
+      "note": "هر اجرای exec عنوان یکسانی دارد؛ بنابراین عنوان نمی‌تواند اجراها را از هم متمایز کند.",
+      "label": "جدول sessions و پنج عنوان جدیدتر"
+    },
+    "the-third-newest-session.txt": {
+      "note": "این اجرا از فایل agent دیگری آمده و اولین فراخوانی tool آن با یکی از دو طرف واگرایی مطابقت دارد.",
+      "label": "اولین نوبت اجرای محدودشدهٔ ایجنت guarded"
+    },
+    "two-replays-of-one-cassette.txt": {
+      "note": "همان flagها، همان cassette، همان پاسخ.",
+      "label": "دو اجرای ایجنت files از یک cassette واحد"
+    }
+  }
+}

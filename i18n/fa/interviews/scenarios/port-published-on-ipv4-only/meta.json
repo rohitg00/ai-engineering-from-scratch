@@ -1,0 +1,28 @@
+{
+  "system": {
+    "model": "هیچ‌کدام؛ فرمان‌های shell درون sandbox اجرا می‌شوند",
+    "hardware": "یک Mac با محیط اجرای microVM"
+  },
+  "evidence": {
+    "a-dual-stack-publish.txt": {
+      "note": "host_ip هر رکورد را بخوانید.",
+      "label": "یک publish با پروتکل مشخص‌شده و listing به‌شکل JSON"
+    },
+    "publish-and-list.txt": {
+      "note": "ستون protocol را بخوانید.",
+      "label": "پورتی که بدون مشخص‌کردن پروتکل publish شده و listing آن"
+    },
+    "the-ports-column.txt": {
+      "note": "این ستون نشانی میزبان و protocol را نام می‌برد.",
+      "label": "binding در ستون PORTSِ sbx ls"
+    },
+    "two-loopbacks.txt": {
+      "note": "کد وضعیت و کد خروج هر درخواست را بخوانید.",
+      "label": "همان URL روی دو آدرس loopback"
+    },
+    "unpublish.txt": {
+      "note": "مشخصات هر unpublish با مشخصات موردی که آن را منتشر کرده مطابقت دارد.",
+      "label": "دو فراخوانی unpublish و listing خالی"
+    }
+  }
+}

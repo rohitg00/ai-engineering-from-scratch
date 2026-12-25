@@ -1,0 +1,28 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "hardware": "یک GB10 با 128 GB حافظهٔ یکپارچه"
+  },
+  "evidence": {
+    "compile-time.txt": {
+      "note": "این ثانیه‌ها را با زمان بارگذاری weightها مقایسه کنید.",
+      "label": "کامپایل و warmup"
+    },
+    "graphs-and-pool.txt": {
+      "note": "زمان capture، حافظهٔ آزاد برای cache و override مربوط به block در خط یکی مانده به آخر را بخوانید.",
+      "label": "ثبت graph و تعیین اندازهٔ KV cache"
+    },
+    "memory-split.txt": {
+      "note": "سه عدد واقعی را جمع کنید و مجموع را با سهم موردنظر مقایسه کنید.",
+      "label": "خط حساب‌وکتاب حافظه در پایان راه‌اندازی"
+    },
+    "the-settings.txt": {
+      "note": "memory fraction و override مربوط به block را بخوانید.",
+      "label": "تنظیمات سروری که راه‌اندازی شد"
+    },
+    "weight-load.txt": {
+      "note": "ثانیه‌های خط اول و آخر و حافظه‌ای را که weightها مصرف کردند بخوانید.",
+      "label": "پایان بارگذاری وزن‌ها"
+    }
+  }
+}

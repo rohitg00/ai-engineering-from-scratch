@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "hardware": "یک GB10 با 128 GB حافظهٔ یکپارچه"
+  },
+  "evidence": {
+    "decode-on-the-gb10.txt": {
+      "note": "دو ستون TPOT را ردیف‌به‌ردیف بخوانید، بعد توضیح زیر جدول را.",
+      "label": "میانهٔ TPOT و خروجی با graph و بدون آن، سه seed، از 1 تا 64 کاربر"
+    },
+    "one-user-with-graphs.txt": {
+      "note": "میانهٔ TPOT و P99 ITL را بخوانید.",
+      "label": "یک اجرای kit با یک کاربر و graphهای فعال"
+    },
+    "one-user-without-graphs.txt": {
+      "note": "میانهٔ TPOT و P99 ITL را با اجرای قبلی مقایسه کنید.",
+      "label": "همان اجرای kit با یک کاربر و graphهای غیرفعال"
+    },
+    "startup-with-graphs.txt": {
+      "note": "خط capture مربوط به decode، اندازهٔ pool و زمان‌بندی startup را بخوانید؛ دو زمان capture داخل آن‌هاست.",
+      "label": "انتهای راه‌اندازی سرور پیش‌فرض، همراه با خط زمان‌بندی‌ها"
+    },
+    "startup-without-graphs.txt": {
+      "note": "scheduler_e2e و tokenizer_e2e را با server پیش‌فرض مقایسه کنید.",
+      "label": "مرحله‌های راه‌اندازی سرور بدون graph"
+    },
+    "the-change.txt": {
+      "note": "دو flag انتهایی تغییر را نشان می‌دهند.",
+      "label": "فرمان سرور با غیرفعال‌بودن هر دو backend مربوط به graph"
+    },
+    "the-position.txt": {
+      "note": "پاراگراف آخر را بخوانید.",
+      "label": "جایگاه راهنمای graphها، حافظه و راه‌اندازی"
+    }
+  }
+}

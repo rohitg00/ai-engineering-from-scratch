@@ -1,0 +1,78 @@
+{
+  "lesson": "35-evidence-confidence-and-unknowns",
+  "title": "Evidence, Confidence, and Unknowns in Binary Analysis",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "rea به هر رکورد Evidence یک مقدار confidence می‌دهد. schema چه مجموعه‌ای از مقادیر را مجاز می‌داند؟",
+      "options": [
+        "عددی از 0.0 تا 1.0",
+        "observed، derived یا inferred",
+        "pass، fail یا unknown",
+        "low، medium، high یا critical"
+      ],
+      "correct": 1,
+      "explanation": "confidence در src/domain/evidence.ts یک enum سه‌مقداری است. شدت و وضعیت تکمیل، فیلدهای جداگانه‌ای با مقادیر مختص خودشان هستند."
+    },
+    {
+      "stage": "check",
+      "question": "دو نفر یک پرس‌وجوی rea را روی یک فایل شیء یکسان، در پوشه‌های متفاوت و روی ماشین‌های متفاوت اجرا می‌کنند. برای evidence_id چه اتفاقی می‌افتد؟",
+      "options": [
+        "تفاوت دارد، چون مسیر محلی بخشی از محتوای هش‌شده است",
+        "یکسان می‌ماند، چون hash، name و local_path را کنار می‌گذارد",
+        "فقط وقتی یکسان است که نام پوشه‌ها در هر دو دستگاه یکی باشد",
+        "تفاوت دارد، چون زمان ساعت دستگاه بخشی از هش است"
+      ],
+      "correct": 1,
+      "explanation": "نمای معنایی، subject digest، format و architecture را نگه می‌دارد و name و local_path را حذف می‌کند. مشاهدهٔ یکسان از بایت‌های یکسان، در هر جایی همان id را می‌گیرد."
+    },
+    {
+      "stage": "check",
+      "question": "ادعا می‌گوید grade(55) == 0. دفتر شواهد، رکورد شبه‌کد Ghidra و مدل جدولیِ مشتق‌شده را دارد. وضعیت ادعا چیست؟",
+      "options": [
+        "pass، چون رکورد شبه‌کد observed است",
+        "pass، چون دو رکورد با ادعا هم‌خوان‌اند",
+        "fail، چون شبه‌کد عبارت دیگری نشان می‌دهد",
+        "unsupported، چون هیچ اجرای مشاهده‌شده‌ای نتیجه را بیان نمی‌کند"
+      ],
+      "correct": 3,
+      "explanation": "شبه‌کد مشاهده‌ای از چیزی است که Ghidra چاپ کرده، نه از چیزی که تابع برمی‌گرداند. فقط اجرای مشاهده‌شدهٔ خود تابع می‌تواند ادعای رفتاری را تأیید کند."
+    },
+    {
+      "stage": "check",
+      "question": "یک snapshot با profile digest برابر a04af771 ذخیره شد. نسخهٔ بعدی rea قرارداد jump_table_evidence را به v2 تغییر می‌دهد. cache با snapshot چه می‌کند؟",
+      "options": [
+        "Ghidra را اجرا می‌کند و ورودی‌های قبلی را بازنویسی می‌کند",
+        "ورودی‌ها را بازپخش می‌کند و هرکدام را stale علامت می‌زند",
+        "ورودی را با profile_mismatch رد می‌کند",
+        "فقط ورودی‌هایی را بازپخش می‌کند که jump table ندارند"
+      ],
+      "correct": 2,
+      "explanation": "profile digest همهٔ رشته‌های نسخهٔ قرارداد را پوشش می‌دهد. با تغییر نسخه، digest جدیدی ساخته می‌شود و snapshot دیگر با binding فعال تطبیق ندارد."
+    },
+    {
+      "stage": "post",
+      "question": "چه چیزی یک unknown باقی‌مانده را با disposition برابر verified می‌بندد؟",
+      "options": [
+        "دست‌کم یک evidence id با confidence و authority موردنیاز",
+        "حذف unknown از دفتر",
+        "یک جملهٔ توجیهی که تحلیل‌گر نوشته باشد",
+        "یک revision جدید با وضعیت resolved و فهرست شواهد خالی"
+      ],
+      "correct": 0,
+      "explanation": "حل‌وفصل verified شناسه‌های evidence را نام می‌برد و دفتر بررسی می‌کند که هرکدام observed باشند و authority درخواستی unknown را داشته باشند."
+    },
+    {
+      "stage": "post",
+      "question": "اجراهای build میزبان نشان دادند grade(95) == 4 و grade(100) == 4. ادعا همهٔ امتیازهای 90 تا 100 را پوشش می‌دهد. وضعیت درست چیست؟",
+      "options": [
+        "unknown، چون برای 2 مورد از 11 ورودی اجرای مشاهده‌شده داریم",
+        "pass، چون هر اجرای مشاهده‌شده با ادعا سازگار بود",
+        "پشتیبانی‌نشده، چون خود فایل شیء x86-64 اجرا نشده است",
+        "fail، چون نه ورودی اجرا نشده‌اند"
+      ],
+      "correct": 0,
+      "explanation": "پوشش ناقص unknown است، نه pass و نه fail. رکورد unknown باز می‌ماند تا برای نه ورودی دیگر هم اجرای مشاهده‌شده وجود داشته باشد."
+    }
+  ]
+}

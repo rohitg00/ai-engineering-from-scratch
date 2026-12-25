@@ -14,5 +14,6 @@
   "phases/07-transformers-deep-dive/13-scaling-laws/docs/en.md": "5400535eb637eda26854e2184af2b7e6642d8ad98dcebfbee7419410a0960fca",
   "phases/07-transformers-deep-dive/14-build-a-transformer-capstone/docs/en.md": "1f8468652dd27eb7b8005038ce04c75fd536e18d887f7a8bc507d2c8fd42ced9",
   "phases/07-transformers-deep-dive/15-attention-variants/docs/en.md": "ed3439d74a2a2d0bae9bbcce17fc103eb926ee48cf6a652fb3ff91e9c5c7ec0e",
-  "phases/07-transformers-deep-dive/16-speculative-decoding/docs/en.md": "33c4041ef51369ae0d9530a6137379e1a8bcf1cace7f17fdb4c7341d3c87e8ff"
+  "phases/07-transformers-deep-dive/16-speculative-decoding/docs/en.md": "33c4041ef51369ae0d9530a6137379e1a8bcf1cace7f17fdb4c7341d3c87e8ff",
+  "phases/07-transformers-deep-dive/02-self-attention-from-scratch/quiz.json": "1e346d4a9490f42fc983dde5560e1f9c1706eadc8f13e161b6fa0025acce522f"
 }

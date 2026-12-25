@@ -1,0 +1,78 @@
+{
+  "lesson": "29-mcp-reliability-cancellation-and-flow-control",
+  "title": "MCP Reliability, Cancellation, and Flow Control",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ترجمهٔ فارسی: A mutation response is lost and the client retries with a new JSON-RPC id. What makes the retry safe?",
+      "options": [
+        "گزینه: The new JSON-RPC id automatically deduplicates the mutation",
+        "گزینه: The tool descriptor includes an idempotentHint",
+        "گزینه: A durable application idempotency key reused with identical arguments",
+        "گزینه: The retry uses the same HTTP connection"
+      ],
+      "correct": 2,
+      "explanation": "توضیح فارسی: JSON-RPC ids correlate messages. Business idempotency requires a durable key, an argument fingerprint, and a stored committed result."
+    },
+    {
+      "stage": "check",
+      "question": "ترجمهٔ فارسی: How does a client cancel an in-flight request over stdio in MCP 2026-07-28?",
+      "options": [
+        "برای درخواستِ در حال اجرا، tasks/cancel را همراه با شناسهٔ JSON-RPC آن فراخوانی کنید",
+        "گزینه: Send notifications/cancelled with the active request id",
+        "جریان SSE مربوط به همان درخواست را ببندید",
+        "برای آن درخواست، یک درخواست DELETE به endpoint مربوط به MCP بفرستید"
+      ],
+      "correct": 1,
+      "explanation": "توضیح فارسی: stdio has no per-request response stream, so the client sends the fire-and-forget notifications/cancelled notification."
+    },
+    {
+      "stage": "check",
+      "question": "ترجمهٔ فارسی: How does a client cancel an in-flight Streamable HTTP request?",
+      "options": [
+        "گزینه: Close that request's SSE response stream",
+        "گزینه: POST notifications/cancelled to the MCP endpoint",
+        "گزینه: Wait for the server to send notifications/cancelled",
+        "گزینه: Send Last-Event-ID with an empty value"
+      ],
+      "correct": 0,
+      "explanation": "توضیح فارسی: For modern Streamable HTTP, closing the request-specific response stream is the cancellation signal."
+    },
+    {
+      "stage": "check",
+      "question": "ترجمهٔ فارسی: Progress keeps arriving before every idle timeout. Which deadline must still end a runaway request?",
+      "options": [
+        "گزینه: An absolute maximum timeout measured from request start",
+        "زمان انقضای بعدیِ نشانگر صفحه‌بندی که سرور تعیین کرده است",
+        "فاصلهٔ keepalive پراکسی که روی درگاه پیکربندی شده است",
+        "فاصلهٔ polling مربوط به Task که در رکورد task برگردانده شده است"
+      ],
+      "correct": 0,
+      "explanation": "توضیح فارسی: Valid progress may reset the idle clock, but an absolute maximum deadline must remain in force."
+    },
+    {
+      "stage": "post",
+      "question": "ترجمهٔ فارسی: What does a successful tasks/cancel response prove?",
+      "options": [
+        "گزینه: The durable result was deleted",
+        "گزینه: The worker has already stopped",
+        "گزینه: The server acknowledged cancellation intent",
+        "گزینه: The Task must eventually become cancelled"
+      ],
+      "correct": 2,
+      "explanation": "توضیح فارسی: Task cancellation is cooperative. The Task may remain working, finish first, or reach cancelled after a worker checkpoint."
+    },
+    {
+      "stage": "post",
+      "question": "ترجمهٔ فارسی: A subscription SSE stream drops after several progress events. Which recovery plan fits MCP 2026-07-28?",
+      "options": [
+        "از Last-Event-ID ادامه دهید و همهٔ تغییرات در حال اجرا را در جریان جدید دوباره اعمال کنید",
+        "یک جریان رویداد GET باز کنید، Mcp-Session-Id را بازیابی کنید و درخواست قبلی را ادامه دهید",
+        "شناسهٔ درخواست قبلی را نگه دارید و فرض کنید هنگام قطع اتصال هیچ به‌روزرسانی‌ای از دست نرفته است",
+        "یک درخواست listen جدید باز کنید، وضعیت را دوباره بگیرید و از بازپخش تغییرات ناایمن خودداری کنید"
+      ],
+      "correct": 3,
+      "explanation": "توضیح فارسی: Modern MCP streams are not resumable with Last-Event-ID. Recovery uses a new request plus authoritative refetch and explicit retry safety."
+    }
+  ]
+}

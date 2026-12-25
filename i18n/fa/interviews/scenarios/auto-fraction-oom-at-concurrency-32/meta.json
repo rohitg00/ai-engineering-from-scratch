@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "mlx-community/Qwen3-0.6B-4bit",
+    "hardware": "یک لپ‌تاپ با حافظهٔ یکپارچه که با برنامه‌های دیگر یک نشست دسکتاپ مشترک است"
+  },
+  "evidence": {
+    "how-to-read-the-crash.txt": {
+      "note": "با token usage شروع کنید.",
+      "label": "راهنما crash را چطور تفسیر می‌کند"
+    },
+    "run-1-startup.txt": {
+      "note": "sys_available، kv_budget و pool_size را بخوانید.",
+      "label": "خط pool در start اول"
+    },
+    "run-2-startup.txt": {
+      "note": "sys_available و kv_budget را با اولین start مقایسه کنید و resolved fraction را بخوانید.",
+      "label": "خط‌های pool در start دوم، چند دقیقه بعد"
+    },
+    "the-benchmark-that-finished.txt": {
+      "note": "هم‌زمانی و تعداد درخواست‌های موفق را بخوانید.",
+      "label": "همان benchmark روی سرور kit"
+    },
+    "the-crash.txt": {
+      "note": "پیش از خواندن RuntimeError، token usage را در خط‌های decode بخوانید.",
+      "label": "benchmark با concurrency برابر 32 و crash"
+    },
+    "the-kit-start.txt": {
+      "note": "kv_budget را بر sys_available تقسیم کنید.",
+      "label": "خط pool سرور kit، با fraction مشخص"
+    },
+    "why-the-two-starts-differ.txt": {
+      "note": "یک پاراگراف از راهنما.",
+      "label": "چرا اندازهٔ pool در دو start متفاوت بود"
+    }
+  }
+}

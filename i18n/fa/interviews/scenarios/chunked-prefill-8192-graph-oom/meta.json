@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-8B",
+    "hardware": "یک L4، نخستین GPU از یک node دو-GPUیی"
+  },
+  "evidence": {
+    "default-chunk-by-gpu-memory.txt": {
+      "note": "ردیف مربوط به card با حجم 20 تا 35 GB را پیدا کنید.",
+      "label": "chunk پیش‌فرض و بزرگ‌ترین batch مربوط به decode، بر اساس حافظهٔ GPU"
+    },
+    "default-start-pool-and-capture.txt": {
+      "note": "حافظهٔ آزاد پس از pool، تعداد token در اولین shape ثبت‌شده و حافظه‌ای را که capture مصرف کرد بخوانید.",
+      "label": "راه‌اندازی پیش‌فرض روی همان کارت: pool، حافظهٔ آزاد و ثبت prefill"
+    },
+    "default-start-settings-line.txt": {
+      "note": "chunked_prefill_size و available_gpu_mem را بخوانید.",
+      "label": "خط تنظیماتِ راه‌اندازی پیش‌فرض"
+    },
+    "the-control.txt": {
+      "note": "یک جمله از گزارش رخداد.",
+      "label": "همان سرور با chunk پیش‌فرض"
+    },
+    "the-failed-start.txt": {
+      "note": "پیش از خواندن assert مربوط به PyTorch، خطی را که با Capturing شروع می‌شود و خط بعدش را بخوانید.",
+      "label": "شش خط آخرِ راه‌اندازی ناموفق"
+    },
+    "the-manual-reading.txt": {
+      "note": "یک پاراگراف. خط آخر log خطای واقعی نیست.",
+      "label": "راهنما راه‌اندازی ناموفق را چطور تفسیر می‌کند"
+    },
+    "the-settings.txt": {
+      "note": "این chunk تنها تنظیمی است که با start پیش‌فرض تفاوت دارد.",
+      "label": "موتور، مدل، کارت و تنها فلگی که تغییر کرده است"
+    }
+  }
+}
