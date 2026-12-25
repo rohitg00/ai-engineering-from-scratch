@@ -446,6 +446,7 @@ flowchart TB
 Twenty phases. Click any phase to expand its lesson list.
 
 <a id="phase-0"></a>
+
 ### Phase 0: Setup & Tooling `13 lessons`
 > Get your environment ready for everything that follows.
 
