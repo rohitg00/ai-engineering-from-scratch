@@ -19,9 +19,31 @@
     "@pierre/diffs": "1.7.2",
     "@shikijs/langs": "4.5.0",
     "@shikijs/themes": "4.5.0",
+    "@types/node": "^26.6.12",
     "esbuild": "0.28.2",
     "pagefind": "1.5.2",
     "pyodide": "314.0.7",
-    "shiki": "4.5.0"
-  }
+    "shiki": "4.5.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "version": "1.0.0",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gayan957/ai-engineering-from-scratch.git"
+  },
+  "keywords": [],
+  "author": "",
+  "bugs": {
+    "url": "https://github.com/gayan957/ai-engineering-from-scratch/issues"
+  },
+  "homepage": "https://github.com/gayan957/ai-engineering-from-scratch#readme"
 }
