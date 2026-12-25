@@ -23,5 +23,7 @@
   "phases/16-multi-agent-and-swarms/22-production-scaling-queues-checkpoints/docs/en.md": "56afa515e8bc34cb408cd23481bd9b0e2bfc5a9bf089e0ba00bfc12a5af32bbd",
   "phases/16-multi-agent-and-swarms/23-failure-modes-mast-groupthink/docs/en.md": "6db80722b20fd759dd38a4529f262c2b573fa78a663bae1e933ac53674aa6f9f",
   "phases/16-multi-agent-and-swarms/24-evaluation-coordination-benchmarks/docs/en.md": "23d8cd9d0440b70ba9da7299a9b07c687437f1200f266890a2e109b405d16ce1",
-  "phases/16-multi-agent-and-swarms/25-case-studies-2026-sota/docs/en.md": "7292a73dcd0342a6bd2fcedace7291975fe50c04cd79df71242d608d67a69153"
+  "phases/16-multi-agent-and-swarms/25-case-studies-2026-sota/docs/en.md": "7292a73dcd0342a6bd2fcedace7291975fe50c04cd79df71242d608d67a69153",
+  "phases/16-multi-agent-and-swarms/01-why-multi-agent/quiz.json": "286c8baf1e005e231edfdc24d313d9d11c870e41a1af7064d6fbbc2e5bda47f9",
+  "phases/16-multi-agent-and-swarms/03-communication-protocols/quiz.json": "f3b195dd0dc28982bf7ee2a235590c9aba7303ac466e444332cf48935eb2a4a1"
 }

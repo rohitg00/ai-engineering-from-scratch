@@ -1,0 +1,78 @@
+{
+  "lesson": "32-token-positional-embeddings",
+  "title": "Token and Positional Embeddings",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "لایهی embedding از شناسههای ورودی با شکل (B, T) چه شکلی تولید میکند؟",
+      "options": [
+        "(B, T, D) که D بُعد مدل است",
+        "(B, V)",
+        "(B, T, V) که V اندازهی واژگان است",
+        "(B, T)"
+      ],
+      "correct": 0,
+      "explanation": "هر شناسه به یک بردار D-بُعدی نگاشت میشود. batch مقادیر B و T را نگه میدارد و یک بُعد ویژگی جدید D به دست میآورد."
+    },
+    {
+      "stage": "check",
+      "question": "در این درس embeddingهای token و positional چگونه ترکیب میشوند؟",
+      "options": [
+        "با اعمال یک projection خطی اضافی روی بردارهای به‌هم‌پیوسته",
+        "با گرفتن بیشینه عنصر‌به‌عنصر دو بردار embedding",
+        "با جمع عنصر‌به‌عنصر و broadcast کردن موقعیت‌ها در سراسر batch",
+        "با الحاق در امتداد محور ویژگی‌ها که d_model را دو برابر می‌کند"
+      ],
+      "correct": 2,
+      "explanation": "دو tensor با شکل (B, T, D) و (T, D) با هم جمع میشوند. Broadcasting جدول موقعیت را روی محور batch تکرار میکند."
+    },
+    {
+      "stage": "check",
+      "question": "یک SinusoidalPositionalEmbedding چند پارامتر قابل یادگیری دارد؟",
+      "options": [
+        "max_context_length * d_model",
+        "صفر",
+        "max_context_length",
+        "d_model"
+      ],
+      "correct": 1,
+      "explanation": "جدول sinusoidal از یک فرمول محاسبه و بهصورت buffer ذخیره میشود. هیچ پارامتری ندارد."
+    },
+    {
+      "stage": "check",
+      "question": "کدام positional encoding نمیتواند دنبالهای بلندتر از حد ساختِ خود را بپذیرد؟",
+      "options": [
+        "Sinusoidal positional embedding",
+        "هیچکدام",
+        "هر دو",
+        "Learned positional embedding"
+      ],
+      "correct": 2,
+      "explanation": "در پیادهسازی این درس، هر دو کلاس در زمان forward مقدار max_context_length را الزام میکنند. Learned ذاتاً محدود به جدول است؛ sinusoidal هم اینجا محدود است چون از یک جدول از پیش ساختهشده استفاده میکند."
+    },
+    {
+      "stage": "post",
+      "question": "چرا طرح sinusoidal روی جفتهای ویژگی مجاور هم از sin و هم از cos استفاده میکند؟",
+      "options": [
+        "تا بردار موقعیت p+k تابعی خطی از بردار موقعیت p باشد.",
+        "زیرا نمی‌توان از cos به‌تنهایی به‌طور قابل‌اعتماد backpropagation انجام داد.",
+        "زیرا sin به‌تنهایی در یک پنجره context طولانی تناوبی نیست.",
+        "زیرا تعداد پارامترهای جدول embedding را دو برابر می‌کند."
+      ],
+      "correct": 0,
+      "explanation": "جفت کردن sin و cos در همان طول موج یعنی جابهجایی موقعیت به اندازهی k یک چرخش است، که یک نگاشت خطی است. سپس attention میتواند جابهجاییهای نسبی را از طریق projectionهای خطی یاد بگیرد."
+    },
+    {
+      "stage": "post",
+      "question": "چرا pass backward در embedding فقط سطرهایی از جدول token را بهروزرسانی میکند که در batch ظاهر شدهاند؟",
+      "options": [
+        "طبق قاعده زنجیره‌ای، گرادیان ردیف‌هایی که در forward pass استفاده نشده‌اند، صفر می‌شود.",
+        "optimizer از به‌روزرسانی ردیف‌هایی که در گام‌های قبلی مشاهده نکرده است، صرف‌نظر می‌کند.",
+        "PyTorch فقط گرادیان‌های مربوط به درایه‌های غیرصفر یک tensor را ذخیره می‌کند.",
+        "شناسه‌های توکن توسط loader در یک ساختار داده تنک ذخیره می‌شوند."
+      ],
+      "correct": 0,
+      "explanation": "سطری که به هیچ خروجیای کمک نکرده باشد، مشتق صفر نسبت به loss دارد، پس گرادیانش در آن گام صفر است."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "23-capstone-tool-ecosystem",
+  "title": "Capstone: Stateless Tool Ecosystem",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "اجرای موفق harness این درس که از stdlib استفاده می‌کند، چه چیزی را ثابت می‌کند؟",
+      "options": [
+        "سیاست و جریان دادهٔ درون‌پردازه‌ای مطابق انتظار عمل کرده‌اند",
+        "یک انتقال واقعی MCP مرحلهٔ راه‌اندازی را کامل کرده است",
+        "یک سرور مجوزدهی OAuth توکن معتبری صادر کرده است",
+        "یک collector همهٔ spanهای OpenTelemetry را دریافت کرده است"
+      ],
+      "correct": 0,
+      "explanation": "این harness از تابع‌های Python، توکن‌های ثابت، fixtureها و spanهای درون‌حافظه‌ای استفاده می‌کند. مرزهای محلی را اعتبارسنجی می‌کند و بررسی یکپارچگی پروتکل، مجوزدهی، خروجی‌گیری، مرورگر و sandbox را به آزمون‌های بعدی می‌سپارد."
+    },
+    {
+      "stage": "check",
+      "question": "کدام جریان با بازنگری 2026-07-28 پروتکل MCP برای کشف سرور و بررسی دوره‌ای کارهای طولانی‌مدت سازگار است؟",
+      "options": [
+        "server/connect, tools/poll, tasks/status",
+        "server/discover، tools/call، tasks/get",
+        "initialize, tools/call, tasks/result",
+        "GET /mcp, tools/call, tasks/list"
+      ],
+      "correct": 1,
+      "explanation": "بازنگری بدون‌حالت از `server/discover` اجباری استفاده می‌کند. افزونهٔ اختیاری `io.modelcontextprotocol/tasks` شناسهٔ کار را برمی‌گرداند و از `tasks/get` استفاده می‌کند؛ نتیجهٔ نهایی در کارِ پایان‌یافته قرار دارد. دست‌دهی قدیمی، endpoint از نوع GET، `tasks/result` و `tasks/list` در این جریان نیستند."
+    },
+    {
+      "stage": "check",
+      "question": "A2A v1 در bindingهای gRPC و JSON-RPC عملیات ارسال پیام را چه می‌نامد؟",
+      "options": [
+        "AgentMessage",
+        "message/create",
+        "tasks/send",
+        "SendMessage"
+      ],
+      "correct": 3,
+      "explanation": "A2A v1 برای gRPC و JSON-RPC از `SendMessage` استفاده می‌کند. binding از نوع HTTP+JSON آن `POST /message:send` را عرضه می‌کند."
+    },
+    {
+      "stage": "check",
+      "question": "کدام فراخوانی در MCP Apps SDK به یک App امکان می‌دهد از سروری که از آن آمده، ابزاری درخواست کند؟",
+      "options": [
+        "host.callTool(name, args)",
+        "app.callServerTool({ name, arguments })",
+        "app.invoke(name, args)",
+        "server.tools.call(args)"
+      ],
+      "correct": 1,
+      "explanation": "نمونهٔ App، `callServerTool` را با شیئی شامل `name` و `arguments` اختیاری فراخوانی می‌کند؛ host درخواست زیربنایی `tools/call` را واسطه‌گری می‌کند."
+    },
+    {
+      "stage": "post",
+      "question": "Agent Skill پروژهٔ پایانی چه اختیاری بر ابزارهای MCP و sandbox دارد؟",
+      "options": [
+        "پس از فراخوانی صریح کاربر، تأیید را دور می‌زند",
+        "همه ابزارهایی را که در بدنه فایل SKILL.md نام برده شده‌اند مجاز می‌کند",
+        "دسترسی شبکه فقط‌خواندنی درون sandbox برای مستندات می‌دهد",
+        "هیچ‌کدام؛ adapterها و سیاست host همچنان هر قابلیت را مجاز می‌کنند"
+      ],
+      "correct": 3,
+      "explanation": "skill رویه را فراهم می‌کند. کشف، فراخوانی، عرضهٔ ابزار، مجوزدهی، اعتبارنامه‌ها و جداسازی در مرزهای host و runtime بیرونی اعمال می‌شوند."
+    },
+    {
+      "stage": "post",
+      "question": "کدام مدرک بهتر ثابت می‌کند telemetry از مرز خروجی‌گیری محیط production عبور کرده است؟",
+      "options": [
+        "دستوری در skill که می‌گوید برای هر فراخوانی ابزار span ثبت شود",
+        "دیکشنری محلی‌ای که کلید traceId و شناسه span والد دارد",
+        "نموداری از سلسله‌مراتب span موردنظر در بازبینی طراحی",
+        "دادهٔ collector در سمت گیرنده همراه با assertionهای trace و parent"
+      ],
+      "correct": 3,
+      "explanation": "مشاهده در سمت گیرنده ثابت می‌کند مسیر SDK، propagator، exporter، انتقال و collector کار کرده است. داده‌های محلی و نمودارها فقط ساخت محلی یا نیت را نشان می‌دهند."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "30-mcp-registry-supply-chain-and-drift",
+  "title": "MCP Registry Supply Chain: Admission, Drift, and Rollback",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ترجمهٔ فارسی: What does successful publication in an MCP Registry establish for a production gateway?",
+      "options": [
+        "رکورد از کنترل‌های Registry عبور کرده، اما پذیرش در runtime محلی همچنان لازم است",
+        "endpoint زنده دقیقاً با بستهٔ منتشرشده و توصیف‌گرهای ابزار آن مطابقت دارد",
+        "جدیدترین نسخه باید فوراً جایگزین همهٔ مسیرهای قدیمی‌تر در جدول درگاه شود",
+        "سرور برای هر principal امن است، چون منتشرکنندگان Registry تأیید شده‌اند"
+      ],
+      "correct": 0,
+      "explanation": "توضیح فارسی: Registry publication establishes publication facts. Artifact, runtime, authorization, and local approval checks remain separate."
+    },
+    {
+      "stage": "check",
+      "question": "ترجمهٔ فارسی: Which namespace comparison rejects com.exampleevil/tool when the verified namespace is com.example?",
+      "options": [
+        "گزینه: Check whether the whole name starts with com.example",
+        "گزینه: Search for the substring example",
+        "گزینه: Split at the slash and compare the namespace segment exactly",
+        "گزینه: Trust the namespace written inside server.json"
+      ],
+      "correct": 2,
+      "explanation": "توضیح فارسی: An exact segment comparison preserves the namespace boundary and uses authority supplied by a trusted verifier."
+    },
+    {
+      "stage": "check",
+      "question": "ترجمهٔ فارسی: A live server adds a new tool while its Registry record and package coordinate stay unchanged. Which evidence detects this?",
+      "options": [
+        "گزینه: A fresh normalized descriptor digest compared with the admitted toolset pin",
+        "مقایسهٔ زمان انتشار در Registry با تاریخ پذیرش ثبت‌شده",
+        "روش احراز هویت namespace که هنگام ثبت منتشرکننده ثبت شده است",
+        "فقط رشتهٔ نسخهٔ معنایی، در مقایسه با شمارهٔ نسخهٔ pin‌شده"
+      ],
+      "correct": 0,
+      "explanation": "توضیح فارسی: Live descriptor pinning detects behavior drift that publication metadata and package coordinates cannot show."
+    },
+    {
+      "stage": "check",
+      "question": "ترجمهٔ فارسی: What should happen when an admitted Registry version changes from active to deprecated?",
+      "options": [
+        "گزینه: Quarantine it from new routing and retain the historical admission evidence",
+        "رکورد منتشرشده را دوباره به وضعیت active برگردانید و سپس ترافیک جدید را به آن هدایت کنید",
+        "تمام شواهد پذیرش را حذف کنید تا کلاینت‌ها نتوانند سرور را پیدا کنند",
+        "وضعیت را نادیده بگیرید، چون مالکیت بسته هنگام پذیرش تأیید شده بود"
+      ],
+      "correct": 0,
+      "explanation": "توضیح فارسی: Status is operational input. Quarantine stops new use while retained evidence supports audit and rollback analysis."
+    },
+    {
+      "stage": "post",
+      "question": "ترجمهٔ فارسی: Which target is eligible for an automatic rollback?",
+      "options": [
+        "هر نسخه‌ای که نامش در فهرست Registry پیش از نام نسخهٔ نامزد مرتب می‌شود",
+        "یک نسخهٔ pin‌شده که قبلاً پذیرفته شده، active و سالم است و در قرنطینه نیست",
+        "نسخه‌ای که latest علامت خورده است، حتی اگر درگاه هرگز آن را بررسی نکرده باشد",
+        "یک نسخهٔ حذف‌شده از Registry که نام بسته‌اش برای تیم آشناست"
+      ],
+      "correct": 1,
+      "explanation": "توضیح فارسی: Rollback restores a known admissible route. It does not bypass current status, health, or quarantine checks."
+    },
+    {
+      "stage": "post",
+      "question": "ترجمهٔ فارسی: Why should admission ledger heads be anchored in a separate trust domain?",
+      "options": [
+        "این کار نیاز به digestهای artifact را از بین می‌برد، چون anchor هر بسته را تأیید می‌کند",
+        "به منتشرکنندگان اجازه می‌دهد بدون تأیید جداگانه، وضعیت تحت مدیریت Registry را تنظیم کنند",
+        "بازه‌های نسخهٔ تغییرپذیر را برای مسیر هر کلاینت به pinهای دقیق تبدیل می‌کند",
+        "زنجیرهٔ محلی ویرایش‌ها را تشخیص می‌دهد و anchor جداگانه بازنویسی کامل محلی را آشکار می‌کند"
+      ],
+      "correct": 3,
+      "explanation": "توضیح فارسی: An attacker who can rewrite the whole local ledger can recompute its chain. An external signed or write-once anchor exposes that rewrite."
+    }
+  ]
+}

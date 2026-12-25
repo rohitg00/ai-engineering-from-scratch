@@ -1,0 +1,78 @@
+{
+  "lesson": "06-mcp-fundamentals",
+  "title": "MCP Fundamentals: Stateless Requests and JSON-RPC",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "چه چیزی میان دو درخواست MCP 2026-07-28 وضعیت پروتکل ایجاد می‌کند؟",
+      "options": [
+        "اتصال HTTP",
+        "هیچ‌چیزی در هستهٔ پروتکل",
+        "Mcp-Session-Id",
+        "فرایند stdio"
+      ],
+      "correct": 1,
+      "explanation": "هستهٔ پروتکل مدرن بدون‌وضعیت است. هر درخواست نسخه و قابلیت‌های خودش را همراه دارد."
+    },
+    {
+      "stage": "check",
+      "question": "در هر درخواست مدرن، کدام دو فیلد params._meta الزامی‌اند؟",
+      "options": [
+        "clientInfo و requestedCacheScope",
+        "protocolVersion و clientCapabilities",
+        "sessionId و serverCapabilities",
+        "serverInfo و supportedVersions"
+      ],
+      "correct": 1,
+      "explanation": "نسخهٔ پروتکل و قابلیت‌های کلاینت الزامی‌اند. هویت کلاینت توصیه می‌شود."
+    },
+    {
+      "stage": "check",
+      "question": "هر سرور مدرن MCP برای کشف پیشاپیش باید کدام متد را پیاده‌سازی کند؟",
+      "options": [
+        "tools/list",
+        "initialize",
+        "server/discover",
+        "notifications/initialized"
+      ],
+      "correct": 2,
+      "explanation": "server/discover نسخه‌های پشتیبانی‌شده، قابلیت‌ها، دستورالعمل‌ها و هویت سرور را اعلام می‌کند."
+    },
+    {
+      "stage": "check",
+      "question": "کد خطای -32022 چه معنایی دارد؟",
+      "options": [
+        "متد در سرور پیدا نشد",
+        "خطای داخلی سرور",
+        "ناسازگاری سربرگ درخواست",
+        "نسخهٔ پروتکل پشتیبانی نمی‌شود"
+      ],
+      "correct": 3,
+      "explanation": "UnsupportedProtocolVersionError نسخهٔ درخواستی و نسخه‌هایی را که سرور پشتیبانی می‌کند در بر دارد."
+    },
+    {
+      "stage": "post",
+      "question": "در MCP 2026-07-28، کدام نتیجه به ttlMs و cacheScope نیاز دارد؟",
+      "options": [
+        "خطای JSON-RPC",
+        "نتیجهٔ tools/list",
+        "نتیجهٔ tools/call",
+        "اعلان لغو"
+      ],
+      "correct": 1,
+      "explanation": "نتایج فهرست‌کردن و resources/read نتایج cacheپذیرند و باید راهنمای cache لازم را داشته باشند."
+    },
+    {
+      "stage": "post",
+      "question": "سرور باید قابلیت‌های درخواست فعلی را چگونه تعیین کند؟",
+      "options": [
+        "آن‌ها را از Mcp-Session-Id بخوانید",
+        "آن‌ها را از فرایند استنباط کنید",
+        "اعلام درخواست نخست را دوباره به‌کار ببرید",
+        "آن‌ها را از فرادادهٔ درخواست فعلی بخوانید"
+      ],
+      "correct": 3,
+      "explanation": "سرور نباید قابلیت‌های مدرن را از اتصال یا وضعیت درخواست‌های قبلی استنباط کند."
+    }
+  ]
+}

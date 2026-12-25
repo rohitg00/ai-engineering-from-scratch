@@ -15,5 +15,22 @@
   "phases/11-llm-engineering/14-model-context-protocol/docs/en.md": "f91bb617a0f8bd3b6fa78add214b8bd113ff99d2e52d3bbbff3ff8e4f937a166",
   "phases/11-llm-engineering/15-prompt-caching/docs/en.md": "b357f1a1e5f6afd5886ca2230d54e5b606ad0c848a6d3a40316451235154c47e",
   "phases/11-llm-engineering/16-langgraph-state-machines/docs/en.md": "6e01cbdb7e9bae143984f667df25f5e57a42ec70a93305963823939b2e2ed6ca",
-  "phases/11-llm-engineering/17-agent-framework-tradeoffs/docs/en.md": "12430c15a30c3f95a202a23c80838712db3a7b3c477c99ae744f5c54898d30d8"
+  "phases/11-llm-engineering/17-agent-framework-tradeoffs/docs/en.md": "12430c15a30c3f95a202a23c80838712db3a7b3c477c99ae744f5c54898d30d8",
+  "phases/11-llm-engineering/01-prompt-engineering/quiz.json": "f32ed19cd0b1b376b015c96f13e160087eca05645f167ef2a8bf331abccb998f",
+  "phases/11-llm-engineering/02-few-shot-cot/quiz.json": "e66cc1db25c5122e8aaae1575995715d9ee85cfe28c948d4a3d6823570dac691",
+  "phases/11-llm-engineering/03-structured-outputs/quiz.json": "7c90462b574faac493970141077dd9357f6bf812773128463cae93746cfa5804",
+  "phases/11-llm-engineering/04-embeddings/quiz.json": "f5c2bb450b001887d910cf33efb4b09b6bcf28f1568ba4d3f0fe22b298b112ab",
+  "phases/11-llm-engineering/05-context-engineering/quiz.json": "1973584e9ce75e9a316d1dc53d44b0bac4588f8cb27e4fe66ac151414559df03",
+  "phases/11-llm-engineering/06-rag/quiz.json": "aef1ea82367da297b5a94e8718e627234cf45f8209dd19057af859dcd9be802f",
+  "phases/11-llm-engineering/07-advanced-rag/quiz.json": "7e5049769de655a6d84c4c4f27e57f004df0001dbf101dbfd679dba48b343cc4",
+  "phases/11-llm-engineering/08-fine-tuning-lora/quiz.json": "1aaf071d973fc11e43f2f3a960e8b9d795cacf2c51646c7794d5c819dd82acbb",
+  "phases/11-llm-engineering/09-function-calling/quiz.json": "d367f5a077760f5d9a1a4a0778789414d4f9215cb0fd458911d3602b6d6d3634",
+  "phases/11-llm-engineering/10-evaluation/quiz.json": "968a8b6c04ed225517bfbaa5a6f136f974db9df8910f86f0db586becffe5be89",
+  "phases/11-llm-engineering/11-caching-cost/quiz.json": "5a264f146484edaa22f711980593ef0b308922c90fc65f2266349c5268f9917b",
+  "phases/11-llm-engineering/12-guardrails/quiz.json": "8476d2d2b8ad46c1990a8e5f768c11d79de4468a444eed8f3dfa15d8495800cc",
+  "phases/11-llm-engineering/13-production-app/quiz.json": "861bd42e7675f58f109c88de02534e81fc0e35ef7551753ba4c0b6e47749d702",
+  "phases/11-llm-engineering/14-model-context-protocol/quiz.json": "99970ff98ad342019a438a243b65bd20338fee7e2abbf742ead4edc5ff97ae12",
+  "phases/11-llm-engineering/15-prompt-caching/quiz.json": "ff72876a96726a2bf4492f277ece2fdf43600bcde385d62c70d5040bcddd2328",
+  "phases/11-llm-engineering/16-langgraph-state-machines/quiz.json": "435de1ff6f9c53549f8f4e0481d8f1e1e47b5c490c804210ab9340eb3b58083c",
+  "phases/11-llm-engineering/17-agent-framework-tradeoffs/quiz.json": "513045f6cedaf5560e8c9b7d33909a9f8e93910fbaa50ebba19f3aa433b7508c"
 }
