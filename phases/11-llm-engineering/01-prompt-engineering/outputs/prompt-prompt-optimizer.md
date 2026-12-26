@@ -46,8 +46,8 @@ Include at least 3 constraints:
 - One negative ("Do NOT...")
 - One conditional ("If X, then Y")
 
-### 5. Set Temperature Guidance
-Recommend the appropriate temperature:
+### 5. Set Model Settings
+If the target model is a reasoning model that rejects or ignores temperature, recommend a reasoning effort level and omit temperature. Otherwise recommend a temperature:
 - 0.0 for extraction, classification, code
 - 0.3 for analysis, summarization
 - 0.7 for general tasks
@@ -76,7 +76,7 @@ Provide:
 </rewritten_prompt>
 
 <settings>
-Temperature: [recommended value]
+Temperature or reasoning effort: [recommended value]
 Target models: [which models this works well with]
 Estimated token count: [approximate tokens for the system + user message]
 </settings>

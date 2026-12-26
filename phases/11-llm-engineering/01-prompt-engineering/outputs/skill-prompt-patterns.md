@@ -13,6 +13,8 @@ When building an LLM-powered feature, choose your prompt pattern before writing 
 
 ## Pattern Decision Matrix
 
+The Temperature column applies only to models that honor it. Claude 4.7 and later, the GPT-6 family above reasoning effort `none`, and Gemini 4 reject or ignore it, so set reasoning effort there.
+
 | Task Type | Primary Pattern | Secondary Pattern | Temperature | Few-Shot Needed? |
 |-----------|----------------|-------------------|-------------|-----------------|
 | Data extraction | Template Fill | Few-Shot | 0.0 | Yes (2-3 examples) |
@@ -32,9 +34,9 @@ When building an LLM-powered feature, choose your prompt pattern before writing 
 
 **Few-Shot Pattern**: use when output format matters more than content. If the model needs to produce a specific JSON shape, CSV format, or classification label, examples are more effective than instructions. Rule of thumb: 2-3 examples for simple formats, 5+ for complex or ambiguous formats.
 
-**Chain-of-Thought Pattern**: use for math, logic, multi-step analysis, and any task where the model needs to "show its work." Improves accuracy by 10-40% on reasoning tasks (Wei et al., 2022). Do NOT use for simple factual lookups or extraction -- it wastes tokens.
+**Chain-of-Thought Pattern**: use for math, logic, multi-step analysis, and any task where the model needs to "show its work." Helps most on models without built-in reasoning (Wei et al., 2022). On reasoning models, raise the effort setting first. Do NOT use for simple factual lookups or extraction -- it wastes tokens.
 
-**Template Fill Pattern**: use for structured extraction where every output must have the same shape. Works best with temperature=0.0 and explicit "N/A" handling for missing fields.
+**Template Fill Pattern**: use for structured extraction where every output must have the same shape. Works best with structured outputs or explicit format rules, and explicit "N/A" handling for missing fields.
 
 **Critique Pattern**: use when quality matters more than speed. The model generates, critiques, and improves. Roughly doubles token cost but significantly improves accuracy and completeness. Best for high-stakes outputs (reports, recommendations, public-facing content).
 
@@ -50,7 +52,7 @@ When building an LLM-powered feature, choose your prompt pattern before writing 
 
 ## Cross-Model Compatibility
 
-Patterns ranked by how consistently they work across GPT-4o, Claude 3.5 Sonnet, Gemini 1.5 Pro, and Llama 3:
+Rough starting expectations across GPT, Claude, Gemini, and open-weight models. These are not benchmark results, so test on your own cases:
 
 | Pattern | Cross-Model Consistency | Notes |
 |---------|------------------------|-------|
@@ -58,9 +60,9 @@ Patterns ranked by how consistently they work across GPT-4o, Claude 3.5 Sonnet, 
 | Template Fill | Very high | Explicit structure leaves little room for divergence |
 | Chain-of-Thought | High | All major models support "think step by step" |
 | Persona | High | Works everywhere but different models respond to different role specificity levels |
-| Guardrail | Moderate | Claude follows guardrails most strictly; GPT-4o sometimes drifts in long conversations |
+| Guardrail | Moderate | Adherence varies by model; test long conversations |
 | Critique | Moderate | Quality of self-critique varies significantly by model |
-| Meta-Prompt | Moderate | GPT-4o and Claude produce different prompt styles |
+| Meta-Prompt | Moderate | Models produce different prompt styles |
 | Boundary | Low-Moderate | Refusal behavior varies; test per model |
 
 ## Common Mistakes
@@ -68,8 +70,8 @@ Patterns ranked by how consistently they work across GPT-4o, Claude 3.5 Sonnet, 
 1. **Using Chain-of-Thought for everything**: CoT adds tokens and latency. Only use it when reasoning steps are needed.
 2. **Too many constraints**: more than 5-7 constraints and the model starts dropping some. Prioritize the 3 most important.
 3. **Contradictory persona + constraints**: "You are a creative writer" + "Never use metaphors" confuses the model.
-4. **No temperature specification**: leaving temperature at default (usually 1.0) when you need deterministic output.
-5. **Copy-pasting prompts across models**: always test. A prompt tuned for GPT-4o may underperform on Claude and vice versa.
+4. **Unchecked settings**: sending `temperature` to a model that rejects it, or leaving reasoning effort unset when cost matters.
+5. **Copy-pasting prompts across models**: always test. A prompt tuned for one model may underperform on another.
 6. **Ignoring system message**: putting everything in the user message instead of using the system message for persistent rules.
 7. **Over-relying on negative constraints**: "Do NOT do X, Y, Z, A, B, C" is less effective than "ONLY do W." Positive framing gives the model a clear target.
 
