@@ -146,23 +146,23 @@ PROMPT_PATTERNS = {
 
 
 MODEL_CONFIGS = {
-    "gpt-4o": {
+    "openai": {
         "provider": "openai",
-        "model": "gpt-4o",
-        "max_tokens": 2048,
-        "context_window": 128_000,
+        "model": "gpt-6.2-sol",
+        "max_tokens": 16000,
+        "context_window": 1_050_000,
     },
-    "claude-3.5-sonnet": {
+    "anthropic": {
         "provider": "anthropic",
-        "model": "claude-sonnet-5",
-        "max_tokens": 2048,
+        "model": "claude-sonnet-5-6",
+        "max_tokens": 16000,
         "context_window": 1_000_000,
     },
-    "gemini-1.5-pro": {
+    "google": {
         "provider": "google",
-        "model": "gemini-2.5-pro",
-        "max_tokens": 2048,
-        "context_window": 1_000_000,
+        "model": "gemini-3.8-flash",
+        "max_tokens": 16000,
+        "context_window": 1_048_576,
     },
 }
 
@@ -210,37 +210,33 @@ def build_multi_turn(pattern_name, turns, system_override=None):
 
 def format_openai_request(prompt):
     return {
-        "model": MODEL_CONFIGS["gpt-4o"]["model"],
-        "messages": [
-            {"role": "system", "content": prompt["system"]},
-            {"role": "user", "content": prompt["user"]},
-        ],
-        "temperature": prompt["temperature"],
-        "max_tokens": MODEL_CONFIGS["gpt-4o"]["max_tokens"],
+        "model": MODEL_CONFIGS["openai"]["model"],
+        "instructions": prompt["system"],
+        "input": prompt["user"],
+        "max_output_tokens": MODEL_CONFIGS["openai"]["max_tokens"],
     }
 
 
 def format_anthropic_request(prompt):
     return {
-        "model": MODEL_CONFIGS["claude-3.5-sonnet"]["model"],
+        "model": MODEL_CONFIGS["anthropic"]["model"],
         "system": prompt["system"],
         "messages": [
             {"role": "user", "content": prompt["user"]},
         ],
-        "temperature": prompt["temperature"],
-        "max_tokens": MODEL_CONFIGS["claude-3.5-sonnet"]["max_tokens"],
+        "max_tokens": MODEL_CONFIGS["anthropic"]["max_tokens"],
     }
 
 
 def format_google_request(prompt):
     return {
-        "model": MODEL_CONFIGS["gemini-1.5-pro"]["model"],
+        "model": MODEL_CONFIGS["google"]["model"],
+        "systemInstruction": {"parts": [{"text": prompt["system"]}]},
         "contents": [
-            {"role": "user", "parts": [{"text": f"{prompt['system']}\n\n{prompt['user']}"}]},
+            {"role": "user", "parts": [{"text": prompt["user"]}]},
         ],
         "generationConfig": {
-            "temperature": prompt["temperature"],
-            "maxOutputTokens": MODEL_CONFIGS["gemini-1.5-pro"]["max_tokens"],
+            "maxOutputTokens": MODEL_CONFIGS["google"]["max_tokens"],
         },
     }
 
@@ -257,28 +253,28 @@ def simulate_llm_call(model_name, request):
     prompt_hash = hashlib.md5(json.dumps(request, sort_keys=True).encode()).hexdigest()[:8]
 
     simulated_responses = {
-        "gpt-4o": {
+        "openai": {
             "response": (
-                f"[GPT-4o response {prompt_hash}] This is a simulated response. "
-                "GPT-4o tends to be thorough and well-structured with strong instruction following."
+                f"[OpenAI response {prompt_hash}] This is a simulated response. "
+                "The model tends to be thorough and well-structured with strong instruction following."
             ),
             "tokens_used": {"prompt": 150, "completion": 45, "total": 195},
             "latency_ms": 850,
             "finish_reason": "stop",
         },
-        "claude-3.5-sonnet": {
+        "anthropic": {
             "response": (
-                f"[Claude 3.5 Sonnet response {prompt_hash}] This is a simulated response. "
-                "Claude tends to be direct, precise, and follows system instructions closely."
+                f"[Anthropic response {prompt_hash}] This is a simulated response. "
+                "The model tends to be direct, precise, and follows system instructions closely."
             ),
             "tokens_used": {"prompt": 145, "completion": 40, "total": 185},
             "latency_ms": 720,
             "finish_reason": "end_turn",
         },
-        "gemini-1.5-pro": {
+        "google": {
             "response": (
-                f"[Gemini 1.5 Pro response {prompt_hash}] This is a simulated response. "
-                "Gemini tends to be comprehensive with strong factual grounding."
+                f"[Google response {prompt_hash}] This is a simulated response. "
+                "The model tends to be comprehensive with strong factual grounding."
             ),
             "tokens_used": {"prompt": 155, "completion": 42, "total": 197},
             "latency_ms": 900,

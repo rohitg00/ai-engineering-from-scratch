@@ -111,9 +111,9 @@ type ModelConfig = {
 };
 
 const MODEL_CONFIGS: Readonly<Record<string, ModelConfig>> = {
-  "gpt-4o": { provider: "openai", model: "gpt-4o", maxTokens: 2048, contextWindow: 128_000 },
-  "claude-3.5-sonnet": { provider: "anthropic", model: "claude-sonnet-5", maxTokens: 2048, contextWindow: 1_000_000 },
-  "gemini-1.5-pro": { provider: "google", model: "gemini-2.5-pro", maxTokens: 2048, contextWindow: 1_000_000 },
+  openai: { provider: "openai", model: "gpt-6.2-sol", maxTokens: 16000, contextWindow: 1_050_000 },
+  anthropic: { provider: "anthropic", model: "claude-sonnet-5-6", maxTokens: 16000, contextWindow: 1_000_000 },
+  google: { provider: "google", model: "gemini-3.8-flash", maxTokens: 16000, contextWindow: 1_048_576 },
 };
 
 type BuiltPrompt = {
@@ -155,23 +155,23 @@ function buildPrompt(
 
 type OpenAIRequest = {
   model: string;
-  messages: ReadonlyArray<{ role: "system" | "user"; content: string }>;
-  temperature: number;
-  max_tokens: number;
+  instructions: string;
+  input: string;
+  max_output_tokens: number;
 };
 
 type AnthropicRequest = {
   model: string;
   system: string;
   messages: ReadonlyArray<{ role: "user"; content: string }>;
-  temperature: number;
   max_tokens: number;
 };
 
 type GoogleRequest = {
   model: string;
+  systemInstruction: { parts: ReadonlyArray<{ text: string }> };
   contents: ReadonlyArray<{ role: "user"; parts: ReadonlyArray<{ text: string }> }>;
-  generationConfig: { temperature: number; maxOutputTokens: number };
+  generationConfig: { maxOutputTokens: number };
 };
 
 type ProviderRequest = OpenAIRequest | AnthropicRequest | GoogleRequest;
@@ -179,12 +179,9 @@ type ProviderRequest = OpenAIRequest | AnthropicRequest | GoogleRequest;
 function formatOpenAI(p: BuiltPrompt, cfg: ModelConfig): OpenAIRequest {
   return {
     model: cfg.model,
-    messages: [
-      { role: "system", content: p.system },
-      { role: "user", content: p.user },
-    ],
-    temperature: p.temperature,
-    max_tokens: cfg.maxTokens,
+    instructions: p.system,
+    input: p.user,
+    max_output_tokens: cfg.maxTokens,
   };
 }
 
@@ -193,7 +190,6 @@ function formatAnthropic(p: BuiltPrompt, cfg: ModelConfig): AnthropicRequest {
     model: cfg.model,
     system: p.system,
     messages: [{ role: "user", content: p.user }],
-    temperature: p.temperature,
     max_tokens: cfg.maxTokens,
   };
 }
@@ -201,8 +197,9 @@ function formatAnthropic(p: BuiltPrompt, cfg: ModelConfig): AnthropicRequest {
 function formatGoogle(p: BuiltPrompt, cfg: ModelConfig): GoogleRequest {
   return {
     model: cfg.model,
-    contents: [{ role: "user", parts: [{ text: p.system + "\n\n" + p.user }] }],
-    generationConfig: { temperature: p.temperature, maxOutputTokens: cfg.maxTokens },
+    systemInstruction: { parts: [{ text: p.system }] },
+    contents: [{ role: "user", parts: [{ text: p.user }] }],
+    generationConfig: { maxOutputTokens: cfg.maxTokens },
   };
 }
 
@@ -222,20 +219,20 @@ type SimulatedResponse = {
 function simulateLlmCall(modelName: string, request: ProviderRequest): SimulatedResponse {
   const promptHash = createHash("md5").update(JSON.stringify(request)).digest("hex").slice(0, 8);
   const responses: Record<string, SimulatedResponse> = {
-    "gpt-4o": {
-      response: "[GPT-4o " + promptHash + "] Simulated response. Thorough and well-structured.",
+    openai: {
+      response: "[OpenAI " + promptHash + "] Simulated response. Thorough and well-structured.",
       tokensUsed: { prompt: 150, completion: 45, total: 195 },
       latencyMs: 850,
       finishReason: "stop",
     },
-    "claude-3.5-sonnet": {
-      response: "[Claude 3.5 Sonnet " + promptHash + "] Simulated response. Direct and precise.",
+    anthropic: {
+      response: "[Anthropic " + promptHash + "] Simulated response. Direct and precise.",
       tokensUsed: { prompt: 145, completion: 40, total: 185 },
       latencyMs: 720,
       finishReason: "end_turn",
     },
-    "gemini-1.5-pro": {
-      response: "[Gemini 1.5 Pro " + promptHash + "] Simulated response. Comprehensive grounding.",
+    google: {
+      response: "[Google " + promptHash + "] Simulated response. Comprehensive grounding.",
       tokensUsed: { prompt: 155, completion: 42, total: 197 },
       latencyMs: 900,
       finishReason: "STOP",
