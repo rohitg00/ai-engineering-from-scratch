@@ -238,6 +238,13 @@ def train_test_split(X, y, test_ratio=0.2, seed=42):
     )
 
 
+def standardized_split(X, y):
+    X_train, y_train, X_test, y_test = train_test_split(X, y)
+    X_train, means, stds = standardize(X_train)
+    X_test = apply_standardize(X_test, means, stds)
+    return X_train, y_train, X_test, y_test
+
+
 def demo_basic_knn():
     print("=" * 65)
     print("KNN CLASSIFICATION: THE BASICS")
@@ -275,8 +282,7 @@ def demo_distance_metrics():
     print()
 
     X, y = generate_classification_data(200, seed=42)
-    X_scaled, means, stds = standardize(X)
-    X_train, y_train, X_test, y_test = train_test_split(X_scaled, y)
+    X_train, y_train, X_test, y_test = standardized_split(X, y)
 
     metrics = [
         ("L2 (Euclidean)", l2_distance),
@@ -320,8 +326,7 @@ def demo_weighted_knn():
     print()
 
     X, y = generate_classification_data(200, seed=42)
-    X_scaled, _, _ = standardize(X)
-    X_train, y_train, X_test, y_test = train_test_split(X_scaled, y)
+    X_train, y_train, X_test, y_test = standardized_split(X, y)
 
     k_values = [3, 7, 15, 25]
     print(f"  {'K':>6s}  {'Unweighted':>12s}  {'Weighted':>12s}  {'Diff':>8s}")
@@ -435,8 +440,7 @@ def demo_curse_of_dimensionality():
 
     for d in [2, 5, 10, 20, 50]:
         X, y = generate_high_dim_data(400, n_dims=d, seed=42)
-        X_scaled, _, _ = standardize(X)
-        X_train, y_train, X_test, y_test = train_test_split(X_scaled, y)
+        X_train, y_train, X_test, y_test = standardized_split(X, y)
 
         knn5 = KNN(k=5, task="classification")
         knn15 = KNN(k=15, task="classification")

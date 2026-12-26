@@ -377,6 +377,13 @@ function trainTestSplit(X: Vector[], y: number[], testRatio = 0.2, seed = 42): [
   return [trainIdx.map((i) => X[i]), trainIdx.map((i) => y[i]), testIdx.map((i) => X[i]), testIdx.map((i) => y[i])];
 }
 
+function standardizedSplit(X: Vector[], y: number[]): [Vector[], number[], Vector[], number[]] {
+  const [train, ytr, test, yte] = trainTestSplit(X, y);
+  const [Xtr, means, stds] = standardize(train);
+  const Xte = applyStandardize(test, means, stds);
+  return [Xtr, ytr, Xte, yte];
+}
+
 function header(title: string): void {
   console.log("=".repeat(65));
   console.log(title);
@@ -413,8 +420,7 @@ function demoBasicKnn(): void {
 function demoDistanceMetrics(): void {
   header("DISTANCE METRICS: SAME DATA, DIFFERENT NEIGHBORS");
   const [X, y] = generateClassificationData(200, 3, 42);
-  const [Xs] = standardize(X);
-  const [Xtr, ytr, Xte, yte] = trainTestSplit(Xs, y);
+  const [Xtr, ytr, Xte, yte] = standardizedSplit(X, y);
   const metrics: [string, DistanceFn][] = [
     ["L2 (Euclidean)", l2Distance],
     ["L1 (Manhattan)", l1Distance],
@@ -450,8 +456,7 @@ function demoDistanceMetrics(): void {
 function demoWeightedKnn(): void {
   header("WEIGHTED vs UNWEIGHTED KNN");
   const [X, y] = generateClassificationData(200, 3, 42);
-  const [Xs] = standardize(X);
-  const [Xtr, ytr, Xte, yte] = trainTestSplit(Xs, y);
+  const [Xtr, ytr, Xte, yte] = standardizedSplit(X, y);
   console.log(`  ${"K".padStart(6)}  ${"Unweighted".padStart(12)}  ${"Weighted".padStart(12)}  ${"Diff".padStart(8)}`);
   console.log(`  ${"-".repeat(6)}  ${"-".repeat(12)}  ${"-".repeat(12)}  ${"-".repeat(8)}`);
   for (const k of [3, 7, 15, 25]) {
@@ -546,8 +551,7 @@ function demoCurseOfDimensionality(): void {
   console.log(`  ${"-".repeat(12)}  ${"-".repeat(10)}  ${"-".repeat(10)}`);
   for (const d of [2, 5, 10, 20, 50]) {
     const [X, y] = generateHighDimData(400, d, 42);
-    const [Xs] = standardize(X);
-    const [Xtr, ytr, Xte, yte] = trainTestSplit(Xs, y);
+    const [Xtr, ytr, Xte, yte] = standardizedSplit(X, y);
     const knn5 = new KNN({ k: 5, task: "classification" });
     const knn15 = new KNN({ k: 15, task: "classification" });
     knn5.fit(Xtr, ytr);
