@@ -23,13 +23,13 @@ function pyStr(s: string): string {
 
 class CircuitBreaker {
   state = "closed";
-  tripped: string | null = null;
+  tripped = new Set<string>();
   recent: string[] = [];
 
   constructor(public threshold: number = 5) {}
 
   record(actionKey: string): boolean {
-    if (this.state === "open" && actionKey === this.tripped) {
+    if (this.state === "open" && this.tripped.has(actionKey)) {
       return false;
     }
     this.recent.push(actionKey);
@@ -37,7 +37,7 @@ class CircuitBreaker {
       const tail = this.recent.slice(-this.threshold);
       if (tail.every((a) => a === tail[0])) {
         this.state = "open";
-        this.tripped = actionKey;
+        this.tripped.add(actionKey);
         return false;
       }
     }
