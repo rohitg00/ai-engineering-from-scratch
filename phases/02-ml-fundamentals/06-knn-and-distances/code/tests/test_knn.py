@@ -1,4 +1,7 @@
-"""Regression tests for the KNN demos in 06-knn-and-distances/docs/en.md."""
+# Phase 02, lesson 06: K-Nearest Neighbors and Distances
+# Source: phases/02-ml-fundamentals/06-knn-and-distances/docs/en.md
+# Check that held-out data cannot change the scaling of training points.
+# Run from the lesson directory: python3 -m unittest discover -s code/tests
 
 from pathlib import Path
 from statistics import mean, pstdev
