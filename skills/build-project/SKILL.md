@@ -21,11 +21,11 @@ the code. You read, ask, hint, run the grader with them, and record progress.
 
 | Host | Start or resume |
 |---|---|
-| Claude Code | `/build-project` or `/build-project <project-id>` |
-| Codex | `build-project`, or choose it from `/skills` |
+| Claude Code | `/build-project` or `/build-project <project-id>`; `/ai-engineering-from-scratch:build-project` or `/ai-engineering-from-scratch:build-project <project-id>` |
+| Codex | `$build-project` (standalone); `$ai-engineering-from-scratch:build-project` (plugin); or pick it from `/skills` |
 | Other compatible hosts | `Use build-project to start or resume my project.` |
 
-Never present one host's syntax as universal.
+Never present one host's syntax as universal. Prefer natural-language handoffs when you cannot tell whether Claude Code is using a standalone or plugin install.
 
 ## Content sources
 

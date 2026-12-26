@@ -201,7 +201,22 @@ Nếu bạn đã cài Node.js, `npx` và một tác tử lập trình hỗ trợ
 npx skills add rohitg00/ai-engineering-from-scratch
 ```
 
-Chọn host và phạm vi khi trình cài đặt hỏi. Dùng `start-learning` trong Codex, `/start-learning` trong Claude Code hoặc yêu cầu host dùng skill theo tên.
+Chọn host và phạm vi khi trình cài đặt hỏi. Dùng `$start-learning` trong Codex, `/start-learning` trong Claude Code hoặc yêu cầu host dùng skill theo tên.
+
+Các skill cũng được xuất bản dưới dạng marketplace plugin (`.agents/plugins/marketplace.json`), nên các agent hỗ trợ marketplace plugin có thể cài đặt tất cả chỉ trong một bước:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
+Sau khi cài plugin Codex, chạy `$ai-engineering-from-scratch:start-learning`. Các skill plugin khác cũng dùng cùng tiền tố `$ai-engineering-from-scratch:`.
+Sau khi cài plugin Claude Code, chạy `/ai-engineering-from-scratch:start-learning`. Các skill plugin khác cũng dùng cùng tiền tố `/ai-engineering-from-scratch:`.
 
 <details>
 <summary>Thiết lập gia sư và lệnh của môi trường chủ</summary>
@@ -220,11 +235,11 @@ Cú pháp gọi do host quyết định, không phải do định dạng `SKILL.
 
 | Ứng dụng host | Bắt đầu khóa học | Bắt đầu Model Context Protocol (MCP) | Bắt đầu Agent Skills | Làm bài kiểm tra giai đoạn |
 |---|---|---|---|---|
-| Codex | `start-learning`, hoặc chọn trong `/skills` | `learn-mcp`, hoặc chọn trong `/skills` | `learn-agent-skills`, hoặc chọn trong `/skills` | `check-understanding 13`, hoặc chọn trong `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Codex | `$start-learning`; `$ai-engineering-from-scratch:start-learning`, hoặc chọn trong `/skills` | `$learn-mcp`; `$ai-engineering-from-scratch:learn-mcp`, hoặc chọn trong `/skills` | `$learn-agent-skills`; `$ai-engineering-from-scratch:learn-agent-skills`, hoặc chọn trong `/skills` | `$check-understanding 13`; `$ai-engineering-from-scratch:check-understanding 13`, hoặc chọn trong `/skills` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Host tương thích khác | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
-Bài kiểm tra trình độ gồm mười câu hỏi đối chiếu kiến thức hiện có của bạn với giai đoạn bắt đầu phù hợp, rồi lưu kế hoạch học cá nhân vào `LEARNING.md`. Từ đó, skill `learn` dạy một bài mỗi phiên: khái niệm, toán, mã, câu hỏi kiểm tra. Nội dung được lấy trực tiếp từ kho mã này, còn skill `course-guide` đưa bạn đến đúng bài giải thích phần đang vướng. Trong Codex, gọi bằng `learn` và `course-guide`; trong Claude Code, dùng `/learn` và `/course-guide`; với host tương thích khác, yêu cầu dùng skill theo tên.
+Bài kiểm tra trình độ gồm mười câu hỏi đối chiếu kiến thức hiện có của bạn với giai đoạn bắt đầu phù hợp, rồi lưu kế hoạch học cá nhân vào `LEARNING.md`. Từ đó, skill `learn` dạy một bài mỗi phiên: khái niệm, toán, mã, câu hỏi kiểm tra. Nội dung được lấy trực tiếp từ kho mã này, còn skill `course-guide` đưa bạn đến đúng bài giải thích phần đang vướng. Trong Codex, gọi bằng `$learn` (`$ai-engineering-from-scratch:learn`) và `$course-guide` (`$ai-engineering-from-scratch:course-guide`); trong Claude Code, dùng `/learn` và `/course-guide` (`/ai-engineering-from-scratch:learn` và `/ai-engineering-from-scratch:course-guide`); với host tương thích khác, yêu cầu dùng skill theo tên.
 
 Chỉ muốn học Model Context Protocol (MCP)? Dùng cách gọi MCP dành cho host của bạn. Skill tạo `MCP-LEARNING.md` và theo một lộ trình gồm 17 bài về yêu cầu không trạng thái, kênh truyền, công việc hai chiều, bảo mật, độ tin cậy, quản trị registry và bằng chứng tuân thủ. Thứ tự chính xác và các điểm kiểm tra nằm trong [bản kê Model Context Protocol (MCP)](../../learning-paths/model-context-protocol.json).
 
@@ -1142,7 +1157,7 @@ Sách là ảnh chụp tại một thời điểm; kho mã này là phiên bản
 
 [Claude Certification Academy](../../certifications/claude/README.md) là chương trình ôn thi miễn phí, mã nguồn mở cho cả bốn lộ trình chứng chỉ chính thức của Claude: Associate Foundations, Developer Foundations, Architect Foundations và Architect Professional. Mỗi lộ trình kết hợp bài học bám sát khung đề thi, bài thực hành có thể chạy, bài chẩn đoán, đồ án và một đề luyện tập nguyên bản đầy đủ thời lượng.
 
-Dùng [hướng dẫn bắt đầu trên GitHub với AI](../../certifications/claude/GETTING_STARTED.md) cùng Claude Code, Codex, ChatGPT, Cursor hoặc tác tử khác. Chạy `claude-certification` trong Codex, `/claude-certification` trong Claude Code, hoặc yêu cầu host khác dùng `claude-certification`. Skill chọn lộ trình, tạo tuyến học được lưu bền vững trong `CLAUDE-CERTIFICATION.md`, dạy từng bước, chạy bài thực hành thật và phản hồi dựa trên sản phẩm. Cùng chương trình đó vẫn có trên [trang web chứng chỉ](https://aiengineeringfromscratch.com/certifications.html).
+Dùng [hướng dẫn bắt đầu trên GitHub với AI](../../certifications/claude/GETTING_STARTED.md) cùng Claude Code, Codex, ChatGPT, Cursor hoặc tác tử khác. Chạy `$claude-certification` (`$ai-engineering-from-scratch:claude-certification`) trong Codex, `/claude-certification` (`/ai-engineering-from-scratch:claude-certification`) trong Claude Code, hoặc yêu cầu host khác dùng `claude-certification`. Skill chọn lộ trình, tạo tuyến học được lưu bền vững trong `CLAUDE-CERTIFICATION.md`, dạy từng bước, chạy bài thực hành thật và phản hồi dựa trên sản phẩm. Cùng chương trình đó vẫn có trên [trang web chứng chỉ](https://aiengineeringfromscratch.com/certifications.html).
 
 Học viện cung cấp tài liệu tự học độc lập dựa trên mục tiêu thi công khai. Học viện không liên kết với Anthropic, không sao chép câu hỏi của kỳ thi đang tổ chức và không bảo đảm đỗ.
 
@@ -1153,7 +1168,7 @@ Học viện cung cấp tài liệu tự học độc lập dựa trên mục ti
 
 [Chương trình Chứng chỉ MCPA](../../certifications/mcpa/README.md) là chương trình ôn thi miễn phí, mã nguồn mở cho kỳ thi Model Context Protocol Associate của Agentic AI Foundation, được triển khai qua Linux Foundation Training. 34 bài học giảng dạy giao thức không trạng thái 2026-07-28 trong năm lĩnh vực thi: `_meta` theo từng yêu cầu và `server/discover` thay cơ chế bắt tay cũ, yêu cầu nhiều lượt trao đổi, đăng ký theo dõi, lưu đệm, phần mở rộng tasks và MCP Apps, ủy quyền OAuth, cùng các cấp registry và SDK. Mỗi bài có thực hành chạy bằng thư viện chuẩn, với bản ghi được kiểm tra theo định dạng giao tiếp hiện hành. Lộ trình còn có bài chẩn đoán, đồ án và ba đề luyện tập nguyên bản đầy đủ thời lượng, với tỷ lệ câu hỏi theo trọng số khung đề đã công bố.
 
-Dùng [hướng dẫn bắt đầu trên GitHub với AI](../../certifications/mcpa/GETTING_STARTED.md) cùng Claude Code, Codex, ChatGPT, Cursor hoặc tác tử khác. Chạy `mcpa-certification` trong Codex, `/mcpa-certification` trong Claude Code, hoặc yêu cầu host khác dùng `mcpa-certification`. Skill tạo tuyến học lưu bền vững trong `MCPA-CERTIFICATION.md`, dạy từng bước, chạy bài thực hành thật và phản hồi dựa trên sản phẩm. Cùng chương trình đó có trên [trang lộ trình MCPA](https://aiengineeringfromscratch.com/certification?id=mcpa-f).
+Dùng [hướng dẫn bắt đầu trên GitHub với AI](../../certifications/mcpa/GETTING_STARTED.md) cùng Claude Code, Codex, ChatGPT, Cursor hoặc tác tử khác. Chạy `$mcpa-certification` (`$ai-engineering-from-scratch:mcpa-certification`) trong Codex, `/mcpa-certification` (`/ai-engineering-from-scratch:mcpa-certification`) trong Claude Code, hoặc yêu cầu host khác dùng `mcpa-certification`. Skill tạo tuyến học lưu bền vững trong `MCPA-CERTIFICATION.md`, dạy từng bước, chạy bài thực hành thật và phản hồi dựa trên sản phẩm. Cùng chương trình đó có trên [trang lộ trình MCPA](https://aiengineeringfromscratch.com/certification?id=mcpa-f).
 
 Đây là tài liệu tự học độc lập dựa trên mục tiêu thi công khai. Chương trình không liên kết với Agentic AI Foundation hoặc Linux Foundation, không sao chép câu hỏi của kỳ thi đang tổ chức và không bảo đảm đỗ.
 
