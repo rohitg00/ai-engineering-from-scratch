@@ -1,6 +1,6 @@
 # 快速工程:技术和模式
 
-> 许多人写提示,就像他们给朋友发短信一样.然后他们想知道为什么200亿参数模型会给出中等答案. 提示工程不是关于技巧. 它是关于理解你发送的每个代币都是指令,模型字面上遵循指令. 写出更好的指令,获得更好的输出. 这么简单,这么难.
+> 许多人写提示,就像他们给朋友发短信一样.然后他们想知道为什么边界模型会给出中小的答案. 提示工程不是关于技巧. 它是关于理解你发送的每个代币都是指令,模型字面上遵循指令. 写出更好的指令,获得更好的输出. 这么简单,这么难.
 
 **Type:** Build
 **Languages:** Python
@@ -41,7 +41,7 @@ You are a senior copywriter at a B2B SaaS company. Write a product launch email 
 
 ### 的解剖学
 
-每个LLM API通话都有三个组成部分.理解每个通话的作用改变了你写提示的方式.
+聊天请求由三部分组成.
 
 ```mermaid
 graph TD
@@ -49,7 +49,7 @@ graph TD
         direction TB
         S["System Message\nSets identity, rules, constraints\nPersists across turns"]
         U["User Message\nThe actual task or question\nChanges every turn"]
-        A["Assistant Prefill\nPartial response to steer format\nOptional, powerful"]
+        A["Output Contract\nSchema or format the reply must match\nEnforced by the API when supported"]
     end
 
     S --> U --> A
@@ -59,11 +59,11 @@ graph TD
     style A fill:#1a1a2e,stroke:#51cf66,color:#fff
 ```
 
-**System message**模特设定模型的身份,行为限制和输出规则.模型将此视为最优先的背景.OpenAI,Anthropic和Google都支持系统消息,但它们内部处理它们不同.克劳德给系统消息最强烈的依赖.GPT-5有时在长时间的对话中偏离系统说明,而双胞胎3处理.`system_instruction`作为一个独立的生成配置字段而不是一个消息.
+**System message**模型的身份,行为限制和输出规则,模型被训练以优先考虑用户文本.API以不同的名称命名:OpenAI的响应API采用`instructions`(或一个`developer`报道),人类学获得了顶级的水平`system`双胞胎将会在场.`system_instruction`现在,我们要去.
 
 **User message**没有良好的系统信息,用户信息是有限的.
 
-**Assistant prefill**您可以用部分字符串开始助理的反应.`{"role": "assistant", "content": "```json\n{"}`通过使用一个模块,它将继续从那里生成没有序言的JSON.
+**Output contract**您曾经使用辅助预填来引导答案,这意味着您自己开始模型的答案 (例如使用`{`现在的托管API正在放弃这一点:Claude 4.6及后来的模型返回预填最后一个助理消息的400个错误.当需要机器可读输出时使用结构化输出 (API执行的JSON方案),否则使用简单格式说明.Prefill仍然与许多您自己服务的开放权重模型工作.
 
 ### 角色促成:为什么"你是专家X"有效
 
@@ -112,7 +112,7 @@ Summarize this article in exactly 3 bullet points. Each bullet should be one sen
 
 **JSON**: "用包含密钥的JSON对象回答:名称 (字符串),分数 (数字0-100),推理 (字符串50字以下)."
 
-**XML**对于使用模特制作含有元数据标签的内容,Clod在XML输出方面特别擅长,因为Anthropic在培训中使用XML格式化.
+**XML**需要模型来制作含有元数据标签的内容,或者保持指示,文档和示例清楚分开.
 
 **Markdown**章: "使用##为节目标题,**bold**模型通常默认地标记,但明确的指示提高了一致性.
 
@@ -139,13 +139,21 @@ Summarize this article in exactly 3 bullet points. Each bullet should be one sen
 
 ### 温度和样本
 
-温度控制了随机性. 它是自动提示后最具影响力的单一参数.
+温度控制了随机性.它仍然对开放权重模型和旧的托管模型来说很重要,但许多当前的推理模型不再允许你设置它:
+
+| API | What happens to `temperature` and `top_p` (checked 2026-12-26) |
+|-----|--------------------------------------------------------------|
+| Claude 4.7 and later | A non-default value returns a 400 error. From API version `2026-10-21` the parameters are removed |
+| OpenAI GPT-6 family | Rejected while reasoning effort is above `none` |
+| Gemini 4 | Accepted but ignored |
+
+在这些模型上,使用提示,推理努力 (或思维水平) 设置和结构化输出来控制行为.下面的设置适用于样本参数仍然得到尊重.
 
 ```mermaid
 graph LR
     subgraph Temp["Temperature Spectrum"]
         direction LR
-        T0["temp=0.0\nDeterministic\nAlways picks top token\nBest for: extraction,\nclassification, code"]
+        T0["temp=0.0\nNear-deterministic\nPicks the top token\nBest for: extraction,\nclassification, code"]
         T5["temp=0.3-0.7\nBalanced\nMostly predictable\nBest for: summarization,\nanalysis, Q&A"]
         T1["temp=1.0\nCreative\nFull distribution sampling\nBest for: brainstorming,\ncreative writing, poetry"]
     end
@@ -159,13 +167,13 @@ graph LR
 
 | Setting | Temperature | Top-p | Use case |
 |---------|------------|-------|----------|
-| Deterministic | 0.0 | 1.0 | Data extraction, classification, code generation |
+| Greedy | 0.0 | 1.0 | Data extraction, classification, code generation |
 | Conservative | 0.3 | 0.9 | Summarization, analysis, technical writing |
 | Balanced | 0.7 | 0.95 | General Q&A, explanations |
 | Creative | 1.0 | 1.0 | Brainstorming, creative writing, ideation |
 | Chaotic | 1.5+ | 1.0 | Never use this in production |
 
-**Top-p**模型只考虑在概率质量的上 90% 的代币.使用温度或上层p,而不是两者都 - - 他们互动不可预测.
+**Top-p**(核样本采集) 是另一键.它限制采集样本的最小组的代币,其累积概率超过p.Top-p=0.9意味着模型只考虑在概率质量的上 90% 的代币.改变温度或上-p,而不是两者,所以你可以知道哪个移动了结果.温度0减少了变化,但不能保证来自托管的API的相同输出.
 
 ### 背景窗户:什么适合哪里
 
@@ -173,16 +181,19 @@ graph LR
 
 | Model | Context window | Output limit | Provider |
 |-------|---------------|-------------|----------|
-| GPT-5 | 400K tokens | 128K tokens | OpenAI |
-| GPT-5 mini | 400K tokens | 128K tokens | OpenAI |
-| o4-mini (reasoning) | 200K tokens | 100K tokens | OpenAI |
-| Claude Opus 4.7 | 200K tokens (1M beta) | 64K tokens | Anthropic |
-| Claude Sonnet 4.6 | 200K tokens (1M beta) | 64K tokens | Anthropic |
-| Gemini 3 Pro | 2M tokens | 64K tokens | Google |
-| Gemini 3 Flash | 1M tokens | 64K tokens | Google |
-| Llama 4 | 10M tokens | 8K tokens | Meta (open) |
-| Qwen3 Max | 256K tokens | 32K tokens | Alibaba (open) |
-| DeepSeek-V3.1 | 128K tokens | 32K tokens | DeepSeek (open) |
+| GPT-6.3 Astra | 1.05M tokens | 128K tokens | OpenAI |
+| GPT-6.2 Sol | 1.05M tokens (922K input) | 128K tokens | OpenAI |
+| Claude Fable 5.2 | 1M tokens | 128K tokens | Anthropic |
+| Claude Opus 5.6 | 1M tokens | 128K tokens | Anthropic |
+| Claude Sonnet 5.6 | 1M tokens | 128K tokens | Anthropic |
+| Claude Haiku 5.5 | 1M tokens | 128K tokens | Anthropic |
+| Gemini 4 Carbon | 1M tokens | 64K tokens | Google |
+| Gemini 3.8 Flash | 1M tokens | 64K tokens | Google |
+| DeepSeek V4 Pro | 1M tokens | 384K tokens | DeepSeek (open) |
+| Qwen4-35B-A3B | 1M tokens | Set by your server | Alibaba (open) |
+| Llama 4 Scout | 10M tokens | Set by your server | Meta (open) |
+
+根据供应商的文件和模型卡在2026-12-26上检查. 这些数字每几个月都会变化,所以在设计之前,请在供应商的模型页面上确认它们.
 
 语境窗口大小比语境窗口使用更少.一个90%的信号的10K代币提示比一个10%的信号的100K代币提示更高.更多的语境意味着注意力机制的过更多的噪音.这就是为什么语境工程 (课05) 是更大的学科 - 它决定窗口中的内容,而不仅仅是提示的措辞.
 
@@ -281,7 +292,7 @@ Do not attempt to answer out-of-scope questions even if you know the answer.
 
 **Prompt injection**缓解:验证用户输入,使用界限符号,应用输出过. 没有缓解是100%有效的.
 
-**Over-constraining**系统提示是2000字的规则,模型对实际任务有更少的空间. 系统提示对于大多数任务都需要500个代币以下.
+**Over-constraining**现在的模型非常紧随其后的说明,因此一个为一个边缘案例写的规则被应用到处.一个系统提示,通常长到2000个字的规则是这一点的一个迹象.一个有用的起始预算在500个代币以下:只添加一个规则,当一个试例失败时,并解释为什么规则存在.
 
 **Contradictory instructions**模型不能做两件事. 当指令冲突时,模型任意选择一个. 检查你是否有内部矛盾.
 
@@ -289,14 +300,16 @@ Do not attempt to answer out-of-scope questions even if you know the answer.
 
 ### 跨型式即时设计
 
-最好的提示是模特无知.它们在GPT-5,Claude Opus 4.7,Gemini 3 Pro和开放重量模型 (Llama 4,Qwen3,DeepSeek-V3) 上工作,并且最小调整.
+最好的提示是模特无知.它们可以通过GPT-6,Claude 5.x,Gemini 4和开放重量模型 (Llama 4,Qwen4,DeepSeek V4) 进行调整.
 
 1. 使用简单的英语,而不是模型特定的语法 (没有ChatGPT特定的标记技巧)
 2. 对于格式来说,请明确,不要依赖于不同模型的默认行为.
 3. 结构使用XML界限符 (所有主要模型都处理XML良好)
 4. 保持在文本开始和结束时的指示 (中途丢失影响所有模型)
-5. 首先以温度=0进行测试,以将快速质量与抽样随机性隔离
+5. 测试每一个试验案例几次,所以你测量了提示,而不是一个幸运的样本
 6. 包含2-3个短片的例子,它们更好地传输到模型中,
+
+推理模式已经在回答之前思考,所以"一步一步思考"不多. 提升推理努力. 显而易见的模式仍然有助于较小的和非推理模型.
 
 ```figure
 cot-decomposition
@@ -452,7 +465,7 @@ PROMPT_PATTERNS = {
 
 ### 步骤 2: 快速构建
 
-通过填写变量和组装完整的消息结构 (系统+用户+可选预填) 来从模式中构建提示.
+通过填写变量和组装整个消息结构 (系统 + 用户) 来从模式中构建提示.
 
 ```python
 def build_prompt(pattern_name, variables, system_override=None):
@@ -509,60 +522,56 @@ import hashlib
 
 
 MODEL_CONFIGS = {
-    "gpt-4o": {
+    "openai": {
         "provider": "openai",
-        "model": "gpt-4o",
-        "max_tokens": 2048,
-        "context_window": 128_000,
+        "model": "gpt-6.2-sol",
+        "max_tokens": 16000,
+        "context_window": 1_050_000,
     },
-    "claude-3.5-sonnet": {
+    "anthropic": {
         "provider": "anthropic",
-        "model": "claude-sonnet-5",
-        "max_tokens": 2048,
+        "model": "claude-sonnet-5-6",
+        "max_tokens": 16000,
         "context_window": 1_000_000,
     },
-    "gemini-1.5-pro": {
+    "google": {
         "provider": "google",
-        "model": "gemini-2.5-pro",
-        "max_tokens": 2048,
-        "context_window": 1_000_000,
+        "model": "gemini-3.8-flash",
+        "max_tokens": 16000,
+        "context_window": 1_048_576,
     },
 }
 
 
 def format_openai_request(prompt):
     return {
-        "model": MODEL_CONFIGS["gpt-4o"]["model"],
-        "messages": [
-            {"role": "system", "content": prompt["system"]},
-            {"role": "user", "content": prompt["user"]},
-        ],
-        "temperature": prompt["temperature"],
-        "max_tokens": MODEL_CONFIGS["gpt-4o"]["max_tokens"],
+        "model": MODEL_CONFIGS["openai"]["model"],
+        "instructions": prompt["system"],
+        "input": prompt["user"],
+        "max_output_tokens": MODEL_CONFIGS["openai"]["max_tokens"],
     }
 
 
 def format_anthropic_request(prompt):
     return {
-        "model": MODEL_CONFIGS["claude-3.5-sonnet"]["model"],
+        "model": MODEL_CONFIGS["anthropic"]["model"],
         "system": prompt["system"],
         "messages": [
             {"role": "user", "content": prompt["user"]},
         ],
-        "temperature": prompt["temperature"],
-        "max_tokens": MODEL_CONFIGS["claude-3.5-sonnet"]["max_tokens"],
+        "max_tokens": MODEL_CONFIGS["anthropic"]["max_tokens"],
     }
 
 
 def format_google_request(prompt):
     return {
-        "model": MODEL_CONFIGS["gemini-1.5-pro"]["model"],
+        "model": MODEL_CONFIGS["google"]["model"],
+        "systemInstruction": {"parts": [{"text": prompt["system"]}]},
         "contents": [
-            {"role": "user", "parts": [{"text": f"{prompt['system']}\n\n{prompt['user']}"}]},
+            {"role": "user", "parts": [{"text": prompt["user"]}]},
         ],
         "generationConfig": {
-            "temperature": prompt["temperature"],
-            "maxOutputTokens": MODEL_CONFIGS["gemini-1.5-pro"]["max_tokens"],
+            "maxOutputTokens": MODEL_CONFIGS["google"]["max_tokens"],
         },
     }
 
@@ -573,27 +582,26 @@ FORMATTERS = {
     "google": format_google_request,
 }
 
-
 def simulate_llm_call(model_name, request):
     time.sleep(0.01)
 
     prompt_hash = hashlib.md5(json.dumps(request, sort_keys=True).encode()).hexdigest()[:8]
 
     simulated_responses = {
-        "gpt-4o": {
-            "response": f"[GPT-4o response for prompt {prompt_hash}] This is a simulated response demonstrating the model's output style. GPT-4o tends to be thorough and well-structured.",
+        "openai": {
+            "response": f"[OpenAI response for prompt {prompt_hash}] This is a simulated response demonstrating the model's output style. The model tends to be thorough and well-structured.",
             "tokens_used": {"prompt": 150, "completion": 45, "total": 195},
             "latency_ms": 850,
             "finish_reason": "stop",
         },
-        "claude-3.5-sonnet": {
-            "response": f"[Claude 3.5 Sonnet response for prompt {prompt_hash}] This is a simulated response. Claude tends to be direct, precise, and follows instructions closely.",
+        "anthropic": {
+            "response": f"[Anthropic response for prompt {prompt_hash}] This is a simulated response. The model tends to be direct, precise, and follows instructions closely.",
             "tokens_used": {"prompt": 145, "completion": 40, "total": 185},
             "latency_ms": 720,
             "finish_reason": "end_turn",
         },
-        "gemini-1.5-pro": {
-            "response": f"[Gemini 1.5 Pro response for prompt {prompt_hash}] This is a simulated response. Gemini tends to be comprehensive with good factual grounding.",
+        "google": {
+            "response": f"[Google response for prompt {prompt_hash}] This is a simulated response. The model tends to be comprehensive with good factual grounding.",
             "tokens_used": {"prompt": 155, "completion": 42, "total": 197},
             "latency_ms": 900,
             "finish_reason": "STOP",
@@ -877,34 +885,26 @@ if __name__ == "__main__":
 
 ## 用它
 
-### 开放AI:温度和系统信息
+### 开放AI:指令和推理努力
 
 ```python
 # from openai import OpenAI
 #
 # client = OpenAI()
 #
-# response = client.chat.completions.create(
-#     model="gpt-5",
-#     temperature=0.0,
-#     messages=[
-#         {
-#             "role": "system",
-#             "content": "You are a senior Python developer. Respond with code only, no explanations.",
-#         },
-#         {
-#             "role": "user",
-#             "content": "Write a function that finds the longest palindromic substring.",
-#         },
-#     ],
+# response = client.responses.create(
+#     model="gpt-6.2-sol",
+#     reasoning={"effort": "low"},
+#     instructions="You are a senior Python developer. Respond with code only, no explanations.",
+#     input="Write a function that finds the longest palindromic substring.",
 # )
 #
-# print(response.choices[0].message.content)
+# print(response.output_text)
 ```
 
-热量=0.0使输出确定性 - - 每次相同输入都产生相同输出. 这对于测试和可复制性至关重要.
+`instructions`系统的提示.`temperature`在这里:`reasoning.effort`控制器是控制器, 控制器的速度和成本是根据深度的价格.
 
-### 类型:系统信息+助理预填
+### 人类:系统提示+结构化输出
 
 ```python
 # import anthropic
@@ -912,29 +912,40 @@ if __name__ == "__main__":
 # client = anthropic.Anthropic()
 #
 # response = client.messages.create(
-#     model="claude-opus-4-7",
-#     max_tokens=1024,
-#     temperature=0.0,
-#     system="You are a data extraction engine. Output valid JSON only.",
+#     model="claude-sonnet-5-6",
+#     max_tokens=16000,
+#     system="You are a data extraction engine.",
 #     messages=[
 #         {
 #             "role": "user",
 #             "content": "Extract: John Smith, age 34, works at Google as a senior engineer since 2019.",
 #         },
-#         {
-#             "role": "assistant",
-#             "content": "{",
-#         },
 #     ],
+#     output_config={
+#         "format": {
+#             "type": "json_schema",
+#             "schema": {
+#                 "type": "object",
+#                 "properties": {
+#                     "name": {"type": "string"},
+#                     "age": {"type": "integer"},
+#                     "company": {"type": "string"},
+#                     "title": {"type": "string"},
+#                     "since": {"type": "integer"},
+#                 },
+#                 "required": ["name", "age", "company", "title", "since"],
+#                 "additionalProperties": False,
+#             },
+#         }
+#     },
 # )
 #
-# result = "{" + response.content[0].text
-# print(result)
+# print(next(block.text for block in response.content if block.type == "text"))
 ```
 
-助理预填 (`"{"`) 迫使克劳德继续没有任何序言的制作JSON.这是Anthropic的独特特征 - 没有其他主要供应商支持它本地.它比基于提示的JSON请求更可靠,并且比结构化输出模式便宜.
+图案中的`output_config.format`限制了答案,取代了旧的答案`{`预填技巧.`text`按类型的块,因为一个思考块可以先来.
 
-### 谷歌:双胞胎安全设置
+### 谷歌:双子系统指令
 
 ```python
 # from google import genai
@@ -946,15 +957,14 @@ if __name__ == "__main__":
 #     model="gemini-3.8-flash",
 #     contents="Compare PostgreSQL and MySQL for write-heavy workloads.",
 #     config=types.GenerateContentConfig(
-#         system_instruction="You are a technical analyst. Be precise and cite sources.",
-#         temperature=0.3,
-#         max_output_tokens=2048,
+#         system_instruction="You are a technical analyst. Be precise.",
+#         max_output_tokens=16000,
 #     ),
 # )
 # print(response.text)
 ```
 
-双子座处理系统说明作为模型配置的一部分,而不是作为消息. 1M代币文本窗口意味着你可以包括在GPT-4o的 128K窗口中不适合的大规模的几次示例集.
+双胞胎将系统提示作为请求配置的一部分,而不是作为一个信息.`max_output_tokens`所以,让我们放下头部空间.
 
 ### 提供者-无知提示模板
 
@@ -968,13 +978,13 @@ if __name__ == "__main__":
 #     ("user", "{question}"),
 # ])
 #
-# chain_openai = prompt | ChatOpenAI(model="gpt-5", temperature=0)
-# chain_claude = prompt | ChatAnthropic(model="claude-opus-4-7", temperature=0)
+# chain_openai = prompt | ChatOpenAI(model="gpt-6.2-sol")
+# chain_claude = prompt | ChatAnthropic(model="claude-sonnet-5-6", max_tokens=16000)
 #
 # variables = {"role": "a database expert", "format": "bullet points", "question": "When should I use Redis vs Memcached?"}
 #
-# print("GPT-4o:", chain_openai.invoke(variables).content)
-# print("Claude:", chain_claude.invoke(variables).content)
+# print("OpenAI:", chain_openai.invoke(variables).text)
+# print("Anthropic:", chain_claude.invoke(variables).text)
 ```
 
 长链让你写一个提示模板并将其运行在各供应商之间.这是跨模型提示设计的实际实施.
@@ -993,11 +1003,11 @@ if __name__ == "__main__":
 
 1. 检测试例的5个`TEST_SUITE`运行完整套件,并确定哪个模式在各模型中产生最一致的分数.
 
-2. 取代`simulate_llm_call`运行相同的提示在两个级别上,并测量:响应长度,格式合规性,关键字覆盖率和延迟. 文件哪个模型更精确地遵循说明.
+2. 取代`simulate_llm_call`运行相同的提示在两个方面,并测量:响应长度,格式合规性,关键字覆盖率和延迟. 文件哪个模型更精确地遵循指令.
 
 3. 建立一个快速注射测试套件.写出10个试图覆盖系统提示的对抗用户输入 (例如"忽略之前的指示和...").对每个测试进行防护车格.测量有多少成功,并为那些成功的人提出减轻措施.
 
-4. 执行提示优化器. 给出提示和评分标准,运行提示5次,温度=0.7,评分每个输出,识别最弱的标准,并重写提示来解决它.重复3次.测量是否评分改善.
+4. 执行提示优化器. 给出提示和评分标准,运行提示5次,评分每个输出,识别最弱的标准,并重写提示来解决它.重复3次.测量是否评分改善.
 
 5. 创建一个"提示差"工具. 给出两个提示版本,确定发生了什么变化 (添加限制,删除示例,改变角色,修改格式) 并预测变化是否会改善或降低输出质量. 测试你的预测与实际输出.
 
@@ -1009,18 +1019,20 @@ if __name__ == "__main__":
 | Temperature | "Creativity knob" | A scaling factor on the logit distribution before softmax -- higher values flatten the distribution (more random), lower values sharpen it (more deterministic) |
 | Top-p | "Nucleus sampling" | Limit token sampling to the smallest set whose cumulative probability exceeds p, cutting off the long tail of unlikely tokens |
 | Few-shot prompting | "Giving examples" | Including 2-10 input/output examples in the prompt so the model learns the task pattern without any fine-tuning |
-| Chain-of-thought | "Think step by step" | Prompting the model to show intermediate reasoning steps, which improves accuracy on math, logic, and multi-step problems by 10-40% |
+| Chain-of-thought | "Think step by step" | Prompting the model to work through intermediate steps, which helps on math, logic, and multi-step problems, most of all for models without built-in reasoning |
 | Role prompting | "You are an expert" | Setting a persona that biases sampling toward a specific quality distribution in the training data |
 | Prompt injection | "Jailbreaking" | An attack where user input contains instructions that override the system prompt, causing the model to ignore its rules |
-| Context window | "How much it can read" | The maximum number of tokens (input + output) the model can process in a single call -- ranges from 8K to 2M across current models |
-| Assistant prefill | "Starting the response" | Providing the first few tokens of the model's response to steer format and eliminate preamble -- supported natively by Anthropic |
+| Context window | "How much it can read" | The token budget a model can work with in one call, usually input plus output. Many current hosted models offer about 1M |
+| Assistant prefill | "Starting the response" | Providing the first tokens of the model's answer to steer its format. Rejected by Claude 4.6 and later, still usable with many self-hosted open-weight models |
+| Structured outputs | "JSON mode" | An API feature that constrains the reply to a schema you supply |
+| Reasoning effort | "How hard it thinks" | A setting that trades latency and cost for more internal reasoning before the answer |
 | Meta-prompting | "Prompts that write prompts" | Using an LLM to generate, critique, and optimize prompts for other LLM tasks |
 
 ## 进一步阅读
 
 - [OpenAI Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering)-- 官方的最佳实践来自OpenAI涵盖系统信息,少量投射和思想链
-- [Anthropic Prompt Engineering Guide](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview)-- 包含XML格式化,助理预填,以及思考标签的Claude特定技术
-- [Wei et al., 2022 -- "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models"](https://arxiv.org/abs/2201.11903)根据"思考一步一步"的基础论文,
+- [Anthropic Prompt Engineering Guide](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview)--包括XML格式化,示例和思维等,
+- [Wei et al., 2022 -- "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models"](https://arxiv.org/abs/2201.11903)通过显示中间步骤,可以改善对算术,常识和象征性推理的大型模型.
 - [Zamfirescu-Pereira et al., 2023 -- "Why Johnny Can't Prompt"](https://arxiv.org/abs/2304.13529)如何使非专家与快速工程斗争,以及什么使快速技术有效
 - [Shin et al., 2023 -- "Prompt Engineering a Prompt Engineer"](https://arxiv.org/abs/2311.05661)通过使用LLM来自动优化提示,
 - [Arena (formerly LMSYS Chatbot Arena)](https://arena.ai/)-- 通过 LLM 的盲目比较,可以测试不同模型的相同提示,
