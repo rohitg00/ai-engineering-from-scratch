@@ -21,9 +21,11 @@ syntax as universal.
 
 | Host | Start or resume |
 |---|---|
-| Codex | `learn-agent-skills`, or choose it from `/skills` |
-| Claude Code | `/learn-agent-skills` |
+| Codex | `$learn-agent-skills` (standalone); `$ai-engineering-from-scratch:learn-agent-skills` (plugin); or pick it from `/skills` |
+| Claude Code | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` |
 | Other compatible hosts | `Use learn-agent-skills to start or resume the Agent Skills Engineering path.` |
+
+Prefer natural-language handoffs when you cannot tell whether Claude Code is using a standalone or plugin install.
 
 ## Sources
 

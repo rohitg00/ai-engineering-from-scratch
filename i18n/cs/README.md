@@ -201,7 +201,22 @@ Máte-li už Node.js, `npx` a programovacího agenta podporujícího dovednosti,
 npx skills add rohitg00/ai-engineering-from-scratch
 ```
 
-Vyberte hostitele a rozsah, až se instalátor zeptá. Použijte `start-learning` v Codexu, `/start-learning` v Claude Code nebo požádejte hostitele o použití dovednosti podle názvu.
+Vyberte hostitele a rozsah, až se instalátor zeptá. Použijte `$start-learning` v Codexu, `/start-learning` v Claude Code nebo požádejte hostitele o použití dovednosti podle názvu.
+
+Skills jsou také publikovány jako marketplace pluginů (`.agents/plugins/marketplace.json`), takže agenti, kteří marketplace pluginů podporují, je mohou nainstalovat všechny najednou:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
+Po instalaci pluginu Codex spusťte `$ai-engineering-from-scratch:start-learning`. Ostatní skilli pluginu používají stejnou předponu `$ai-engineering-from-scratch:`.
+Po instalaci pluginu Claude Code spusťte `/ai-engineering-from-scratch:start-learning`. Ostatní skilli pluginu používají stejnou předponu `/ai-engineering-from-scratch:`.
 
 <details>
 <summary>Nastavení tutora a příkazy hostitelského prostředí</summary>
@@ -220,11 +235,11 @@ Syntaxe vyvolání závisí na hostiteli, nikoli na přenositelném formátu `SK
 
 | Hostitelská aplikace | Začít kurz | Začít Model Context Protocol (MCP) | Začít Agent Skills | Spustit kvíz fáze |
 |---|---|---|---|---|
-| Codex | `start-learning`, nebo vyberte z `/skills` | `learn-mcp`, nebo vyberte z `/skills` | `learn-agent-skills`, nebo vyberte z `/skills` | `check-understanding 13`, nebo vyberte z `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Codex | `$start-learning`; `$ai-engineering-from-scratch:start-learning`, nebo vyberte z `/skills` | `$learn-mcp`; `$ai-engineering-from-scratch:learn-mcp`, nebo vyberte z `/skills` | `$learn-agent-skills`; `$ai-engineering-from-scratch:learn-agent-skills`, nebo vyberte z `/skills` | `$check-understanding 13`; `$ai-engineering-from-scratch:check-understanding 13`, nebo vyberte z `/skills` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Jiní kompatibilní hostitelé | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
-Rozřazovací kvíz s deseti otázkami přiřadí vaše znalosti k počáteční fázi a uloží osobní studijní plán do `LEARNING.md`. Dovednost `learn` potom vyučuje jednu lekci na sezení: koncept, matematiku, kód a kvíz. Lekce načítá přímo z tohoto repozitáře a `course-guide` odkáže na přesnou lekci k tématu, na kterém jste se zasekli. V Codexu vyvolávejte `learn` a `course-guide`; v Claude Code používejte `/learn` a `/course-guide`; u ostatních kompatibilních hostitelů požádejte o dovednost jejím názvem.
+Rozřazovací kvíz s deseti otázkami přiřadí vaše znalosti k počáteční fázi a uloží osobní studijní plán do `LEARNING.md`. Dovednost `learn` potom vyučuje jednu lekci na sezení: koncept, matematiku, kód a kvíz. Lekce načítá přímo z tohoto repozitáře a `course-guide` odkáže na přesnou lekci k tématu, na kterém jste se zasekli. V Codexu vyvolávejte `$learn` (`$ai-engineering-from-scratch:learn`) a `$course-guide` (`$ai-engineering-from-scratch:course-guide`); v Claude Code používejte `/learn` a `/course-guide` (`/ai-engineering-from-scratch:learn` a `/ai-engineering-from-scratch:course-guide`); u ostatních kompatibilních hostitelů požádejte o dovednost jejím názvem.
 
 Chcete pouze Model Context Protocol (MCP)? Použijte vyvolání MCP pro svého hostitele. Vytvoří `MCP-LEARNING.md` a provede vás 17 lekcemi o bezstavových požadavcích, transportech, obousměrné práci, bezpečnosti, spolehlivosti, správě registru a důkazech shody. Přesné pořadí a kontrolní body jsou v [manifestu Model Context Protocol (MCP)](../../learning-paths/model-context-protocol.json).
 
@@ -1142,7 +1157,7 @@ Kniha je snímek, repozitář živá edice. Každá kapitola končí odkazy na a
 
 [Certifikační akademie Claude](../../certifications/claude/README.md) je bezplatný otevřený přípravný program pro všechny čtyři oficiální cesty: Associate Foundations, Developer Foundations, Architect Foundations a Architect Professional. Každá kombinuje lekce navázané na osnovu zkoušky, spustitelná cvičení, diagnostiku, závěrečný projekt a úplnou původní cvičnou zkoušku.
 
-Používejte [úvodního průvodce GitHubem s AI](../../certifications/claude/GETTING_STARTED.md) v Claude Code, Codexu, ChatGPT, Cursoru nebo jiném agentovi. Spusťte `claude-certification` v Codexu, `/claude-certification` v Claude Code nebo požádejte jiného hostitele o `claude-certification`. Dovednost vybere cestu, vytvoří trvalý plán v `CLAUDE-CERTIFICATION.md`, učí krok za krokem, spouští skutečná cvičení a poskytuje zpětnou vazbu podle artefaktů. Stejný program je na [certifikačním webu](https://aiengineeringfromscratch.com/certifications.html).
+Používejte [úvodního průvodce GitHubem s AI](../../certifications/claude/GETTING_STARTED.md) v Claude Code, Codexu, ChatGPT, Cursoru nebo jiném agentovi. Spusťte `$claude-certification` (`$ai-engineering-from-scratch:claude-certification`) v Codexu, `/claude-certification` (`/ai-engineering-from-scratch:claude-certification`) v Claude Code nebo požádejte jiného hostitele o `claude-certification`. Dovednost vybere cestu, vytvoří trvalý plán v `CLAUDE-CERTIFICATION.md`, učí krok za krokem, spouští skutečná cvičení a poskytuje zpětnou vazbu podle artefaktů. Stejný program je na [certifikačním webu](https://aiengineeringfromscratch.com/certifications.html).
 
 Akademie je nezávislý studijní materiál založený na veřejných cílech zkoušek. Není spojena s Anthropic, nereprodukuje skutečné zkušební otázky a nemůže zaručit úspěšný výsledek.
 
@@ -1153,7 +1168,7 @@ Akademie je nezávislý studijní materiál založený na veřejných cílech zk
 
 [Certifikační program MCPA](../../certifications/mcpa/README.md) je bezplatná otevřená příprava na zkoušku Model Context Protocol Associate od Agentic AI Foundation, poskytovanou přes Linux Foundation Training. Jeho 34 lekcí učí bezstavový protokol 2026-07-28 v pěti zkušebních oblastech: `_meta` pro každý požadavek a `server/discover` místo starého navazování spojení, vícerundové požadavky, odběry, cachování, rozšíření úloh a MCP Apps, autorizaci OAuth a úrovně registru a SDK. Každá lekce obsahuje spustitelné cvičení se standardní knihovnou, jehož přepis se kontroluje vůči aktuálnímu formátu komunikace. Cesta přidává diagnostiku, závěrečný projekt a tři úplné původní cvičné zkoušky s rozložením otázek podle zveřejněných vah osnovy.
 
-Používejte [úvodního průvodce GitHubem s AI](../../certifications/mcpa/GETTING_STARTED.md) v Claude Code, Codexu, ChatGPT, Cursoru nebo jiném agentovi. Spusťte `mcpa-certification` v Codexu, `/mcpa-certification` v Claude Code nebo požádejte jiného hostitele o `mcpa-certification`. Vytvoří trvalou cestu v `MCPA-CERTIFICATION.md`, učí krok za krokem, spouští skutečná cvičení a hodnotí vzniklé artefakty. Stejný program je na [stránce cesty MCPA](https://aiengineeringfromscratch.com/certification?id=mcpa-f).
+Používejte [úvodního průvodce GitHubem s AI](../../certifications/mcpa/GETTING_STARTED.md) v Claude Code, Codexu, ChatGPT, Cursoru nebo jiném agentovi. Spusťte `$mcpa-certification` (`$ai-engineering-from-scratch:mcpa-certification`) v Codexu, `/mcpa-certification` (`/ai-engineering-from-scratch:mcpa-certification`) v Claude Code nebo požádejte jiného hostitele o `mcpa-certification`. Vytvoří trvalou cestu v `MCPA-CERTIFICATION.md`, učí krok za krokem, spouští skutečná cvičení a hodnotí vzniklé artefakty. Stejný program je na [stránce cesty MCPA](https://aiengineeringfromscratch.com/certification?id=mcpa-f).
 
 Tento program je nezávislý studijní materiál založený na veřejných cílech zkoušek. Není spojen s Agentic AI Foundation ani Linux Foundation, nereprodukuje skutečné zkušební otázky a nemůže zaručit úspěch.
 

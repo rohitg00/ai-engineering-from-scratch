@@ -201,7 +201,22 @@ python3 scripts/project_test.py tool-call-firewall \
 npx skills add rohitg00/ai-engineering-from-scratch
 ```
 
-安装程序询问时，选择宿主和安装范围。在 Codex 中使用 `start-learning`，在 Claude Code 中使用 `/start-learning`，或让宿主按名称使用该技能。
+安装程序询问时，选择宿主和安装范围。在 Codex 中使用 `$start-learning`，在 Claude Code 中使用 `/start-learning`，或让宿主按名称使用该技能。
+
+这些技能也以插件市场的形式发布（`.agents/plugins/marketplace.json`），因此支持插件市场的智能体可以一步安装全部技能：
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
+安装 Codex 插件后，运行 `$ai-engineering-from-scratch:start-learning`。该插件的其他技能使用相同的 `$ai-engineering-from-scratch:` 前缀。
+安装 Claude Code 插件后，运行 `/ai-engineering-from-scratch:start-learning`。该插件的其他技能使用相同的 `/ai-engineering-from-scratch:` 前缀。
 
 <details>
 <summary>导师设置与宿主命令</summary>
@@ -220,11 +235,11 @@ python3 --version
 
 | 宿主 | 开始课程 | 开始模型上下文协议（MCP）路线 | 开始 Agent Skills 路线 | 进行阶段测验 |
 |---|---|---|---|---|
-| Codex | 输入 `start-learning`，或在 `/skills` 中选择 | 输入 `learn-mcp`，或在 `/skills` 中选择 | 输入 `learn-agent-skills`，或在 `/skills` 中选择 | 输入 `check-understanding 13`，或在 `/skills` 中选择 |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Codex | 输入 `$start-learning`; `$ai-engineering-from-scratch:start-learning`，或在 `/skills` 中选择 | 输入 `$learn-mcp`; `$ai-engineering-from-scratch:learn-mcp`，或在 `/skills` 中选择 | 输入 `$learn-agent-skills`; `$ai-engineering-from-scratch:learn-agent-skills`，或在 `/skills` 中选择 | 输入 `$check-understanding 13`; `$ai-engineering-from-scratch:check-understanding 13`，或在 `/skills` 中选择 |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | 其他兼容宿主 | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
-入门测评有十道题，会根据你已掌握的知识推荐起始阶段，并将个性化学习计划保存到 `LEARNING.md`。之后，`learn` 技能每次带你学一节课：概念、数学、代码、测验；`course-guide` 则帮你定位当前问题对应的具体课程。Codex 中输入 `learn` 或 `course-guide`；Claude Code 中使用 `/learn` 或 `/course-guide`；其他兼容宿主可直接要求使用相应技能。
+入门测评有十道题，会根据你已掌握的知识推荐起始阶段，并将个性化学习计划保存到 `LEARNING.md`。之后，`learn` 技能每次带你学一节课：概念、数学、代码、测验；`course-guide` 则帮你定位当前问题对应的具体课程。Codex 中输入 `$learn` (`$ai-engineering-from-scratch:learn`) 或 `$course-guide` (`$ai-engineering-from-scratch:course-guide`)；Claude Code 中使用 `/learn` 或 `/course-guide` (`/ai-engineering-from-scratch:learn` 或 `/ai-engineering-from-scratch:course-guide`)；其他兼容宿主可直接要求使用相应技能。
 
 只想学习 MCP？使用上表中对应宿主的调用方式。它会创建 `MCP-LEARNING.md`，带你沿着 17 节课的路线学习无状态请求、传输方式、双向交互、安全、可靠性、注册表治理和一致性证据。顺序与检查点见 [MCP 路线清单](../../learning-paths/model-context-protocol.json)。
 
@@ -1142,7 +1157,7 @@ flowchart TB
 
 [Claude 认证学院](../../certifications/claude/README.md)是一套免费、开源的备考课程，覆盖四条官方认证路线：Associate Foundations、Developer Foundations、Architect Foundations 和 Architect Professional。每条路线都结合考试蓝图对应的课程、可运行实验、诊断测验、综合项目，以及一套原创的完整模拟试卷。
 
-可在 Claude Code、Codex、ChatGPT、Cursor 或其他智能体中使用 [GitHub 入门指南](../../certifications/claude/GETTING_STARTED.md)。在 Codex 中输入 `claude-certification`，在 Claude Code 中使用 `/claude-certification`，其他宿主则可直接要求使用 `claude-certification` 技能。它会帮你选路线，在 `CLAUDE-CERTIFICATION.md` 中保存持续更新的学习计划，逐步讲解课程、运行真实实验，并根据成果文件给出反馈。你也可以在[认证课程网站](https://aiengineeringfromscratch.com/certifications.html)学习同一套内容。
+可在 Claude Code、Codex、ChatGPT、Cursor 或其他智能体中使用 [GitHub 入门指南](../../certifications/claude/GETTING_STARTED.md)。在 Codex 中输入 `$claude-certification` (`$ai-engineering-from-scratch:claude-certification`)，在 Claude Code 中使用 `/claude-certification` (`/ai-engineering-from-scratch:claude-certification`)，其他宿主则可直接要求使用 `claude-certification` 技能。它会帮你选路线，在 `CLAUDE-CERTIFICATION.md` 中保存持续更新的学习计划，逐步讲解课程、运行真实实验，并根据成果文件给出反馈。你也可以在[认证课程网站](https://aiengineeringfromscratch.com/certifications.html)学习同一套内容。
 
 这是一套依据公开考试目标编写的独立学习资料，与 Anthropic 没有关联；它不复现真实考试题目，也不能保证通过考试。
 
@@ -1153,7 +1168,7 @@ flowchart TB
 
 [MCPA 认证课程](../../certifications/mcpa/README.md)是针对 Agentic AI Foundation 的 Model Context Protocol Associate 考试编写的免费开源备考资料，该考试通过 Linux Foundation Training 提供。34 节课覆盖五个考试领域，并围绕 2026-07-28 版无状态协议展开：以每次请求的 `_meta` 和 `server/discover` 替代旧握手、多轮请求、订阅、缓存、tasks 与 MCP Apps 扩展、OAuth 授权，以及注册表和 SDK 分层。每节课都附有可运行的标准库实验，检查运行记录是否符合当前协议格式；整条路线还包含诊断测验、综合项目和三套按公开蓝图权重编排的原创完整模拟试卷。
 
-可在 Claude Code、Codex、ChatGPT、Cursor 或其他智能体中使用 [GitHub 入门指南](../../certifications/mcpa/GETTING_STARTED.md)。在 Codex 中输入 `mcpa-certification`，在 Claude Code 中使用 `/mcpa-certification`，其他宿主则可直接要求使用 `mcpa-certification` 技能。它会在 `MCPA-CERTIFICATION.md` 中保存学习路线，逐步讲解、运行实验，并根据成果给出反馈。[MCPA 网站路线](https://aiengineeringfromscratch.com/certification?id=mcpa-f)也提供相同课程。
+可在 Claude Code、Codex、ChatGPT、Cursor 或其他智能体中使用 [GitHub 入门指南](../../certifications/mcpa/GETTING_STARTED.md)。在 Codex 中输入 `$mcpa-certification` (`$ai-engineering-from-scratch:mcpa-certification`)，在 Claude Code 中使用 `/mcpa-certification` (`/ai-engineering-from-scratch:mcpa-certification`)，其他宿主则可直接要求使用 `mcpa-certification` 技能。它会在 `MCPA-CERTIFICATION.md` 中保存学习路线，逐步讲解、运行实验，并根据成果给出反馈。[MCPA 网站路线](https://aiengineeringfromscratch.com/certification?id=mcpa-f)也提供相同课程。
 
 这是一套依据公开考试目标编写的独立资料，与 Agentic AI Foundation 或 Linux Foundation 没有关联；它不复现真实考试题目，也不能保证通过考试。
 
