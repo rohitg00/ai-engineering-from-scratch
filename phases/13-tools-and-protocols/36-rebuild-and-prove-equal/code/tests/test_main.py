@@ -2,6 +2,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -254,6 +255,38 @@ class McpClientTests(unittest.TestCase):
         with main.McpStdioClient([sys.executable, str(FAKE_SERVER)], timeout=30) as client:
             result = client.call_tool("analyze_function", {"procedure": "total"})
         self.assertTrue(result["isError"])
+
+
+class LiveEnvironmentTests(unittest.TestCase):
+    def test_live_run_passes_the_server_only_the_listed_variables(self) -> None:
+        seen = {}
+
+        class Recorder:
+            def __init__(self, command: list[str], env: dict[str, str] | None = None) -> None:
+                seen["env"] = env
+
+            def __enter__(self) -> None:
+                raise main.McpError("recorded")
+
+            def __exit__(self, *exc: object) -> None:
+                return None
+
+        kept = {
+            "GHIDRA_INSTALL_DIR": "/opt/ghidra",
+            "GHIDRA_MAXMEM": "4G",
+            "JAVA_HOME": "/opt/jdk",
+            "LC_CTYPE": "en_US.UTF-8",
+            "REA_GHIDRA_STARTUP_TIMEOUT_MS": "600000",
+            "HTTPS_PROXY": "http://proxy.example:3128",
+            "npm_config_registry": "https://registry.example",
+        }
+        dropped = {"ANTHROPIC_API_KEY": "sk-test", "GITHUB_TOKEN": "ghp-test", "AWS_SECRET_ACCESS_KEY": "aws-test"}
+        with mock.patch.dict(main.os.environ, {**kept, **dropped}), mock.patch.object(main, "rea_available", return_value=True), mock.patch.object(main, "McpStdioClient", Recorder):
+            with self.assertRaises(main.McpError):
+                main.run_agent(True)
+        env = seen["env"]
+        self.assertEqual({key: env.get(key) for key in kept}, kept)
+        self.assertEqual(set(dropped) & set(env), set())
 
 
 class ProofTests(unittest.TestCase):
