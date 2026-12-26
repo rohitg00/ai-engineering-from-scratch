@@ -634,15 +634,49 @@ if __name__ == "__main__":
 通过 scikit-learn,评估是工作流程中内置的:
 
 ```python
-from sklearn.model_selection import cross_val_score, StratifiedKFold, learning_curve
+import numpy as np
+from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.metrics import (
     accuracy_score, precision_score, recall_score, f1_score,
     roc_auc_score, confusion_matrix, mean_squared_error, r2_score,
 )
-from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import (
+    StratifiedKFold, cross_val_score, learning_curve, train_test_split,
+)
 
-model = LogisticRegression()
-scores = cross_val_score(model, X, y, cv=StratifiedKFold(5), scoring="f1")
+np.random.seed(42)
+X = np.random.randn(200, 4)
+y_clf = (X[:, 0] + X[:, 1] > 0).astype(int)
+y_reg = 2 * X[:, 0] + X[:, 1] - X[:, 2] + 0.1 * np.random.randn(200)
+
+idx = np.arange(len(X))
+X_tr, X_te, y_tr, y_te, i_tr, i_te = train_test_split(
+    X, y_clf, idx, test_size=0.2, stratify=y_clf, random_state=42
+)
+
+clf = LogisticRegression()
+scores = cross_val_score(clf, X_tr, y_tr, cv=StratifiedKFold(5), scoring="f1")
+print(f"stratified 5-fold F1: {scores.mean():.4f} +/- {scores.std():.4f}")
+
+sizes, train_sc, val_sc = learning_curve(clf, X_tr, y_tr, cv=StratifiedKFold(5), scoring="f1")
+for s, tr, va in zip(sizes, train_sc.mean(axis=1), val_sc.mean(axis=1)):
+    print(f"n={s:>3}  train {tr:.4f}  val {va:.4f}")
+
+clf.fit(X_tr, y_tr)
+y_pred = clf.predict(X_te)
+y_prob = clf.predict_proba(X_te)[:, 1]
+print(f"accuracy  {accuracy_score(y_te, y_pred):.4f}")
+print(f"precision {precision_score(y_te, y_pred):.4f}")
+print(f"recall    {recall_score(y_te, y_pred):.4f}")
+print(f"f1        {f1_score(y_te, y_pred):.4f}")
+print(f"roc_auc   {roc_auc_score(y_te, y_prob):.4f}")
+print("confusion matrix rows/cols = [1, 0] = [[TP, FN], [FP, TN]]:")
+print(confusion_matrix(y_te, y_pred, labels=[1, 0]))
+
+reg = LinearRegression().fit(X_tr, y_reg[i_tr])
+y_hat = reg.predict(X_te)
+print(f"rmse      {mean_squared_error(y_reg[i_te], y_hat) ** 0.5:.4f}")
+print(f"r2        {r2_score(y_reg[i_te], y_hat):.4f}")
 ```
 
 从零开始的版本显示了交叉验证的作用 (没有魔法,只是前循环和指数跟踪),每个指标是如何计算的 (仅计算TP/FP/TN/FN),以及为什么层次化是重要的 (保留每个折叠中的类比).图书馆版本增加了平行性,更多的得分选项和与管道的集成.
