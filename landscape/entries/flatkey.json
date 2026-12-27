@@ -1,0 +1,9 @@
+{
+  "name": "Flatkey",
+  "url": "https://flatkey.ai",
+  "category": "gateways",
+  "description": "AI infrastructure platform with one API key for image models such as Nano Banana 3 and GPT Image, video models such as Seedance and Kling, and text models.",
+  "open_source": false,
+  "x": "flatkeyai_101",
+  "logo": "flatkey.svg"
+}
