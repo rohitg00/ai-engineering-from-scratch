@@ -278,6 +278,7 @@ class LiveEnvironmentTests(unittest.TestCase):
             "LC_CTYPE": "en_US.UTF-8",
             "REA_GHIDRA_STARTUP_TIMEOUT_MS": "600000",
             "HTTPS_PROXY": "http://proxy.example:3128",
+            "NODE_USE_SYSTEM_CA": "1",
             "npm_config_registry": "https://registry.example",
         }
         dropped = {"ANTHROPIC_API_KEY": "sk-test", "GITHUB_TOKEN": "ghp-test", "AWS_SECRET_ACCESS_KEY": "aws-test"}

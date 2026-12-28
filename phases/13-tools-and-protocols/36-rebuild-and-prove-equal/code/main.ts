@@ -27,7 +27,7 @@ export const INT_MAX = 2 ** 31 - 1;
 export const TRAP = "trap";
 export const FUNCTIONS = ["percent_change", "grade"];
 export const REA_COMMAND = (process.env.REA_MCP_COMMAND ?? "npx -y rea-agents@6.5.0 mcp").split(/\s+/).filter((part) => part !== "");
-export const LIVE_ENV_KEYS = ["HOME", "LOGNAME", "PATH", "SHELL", "TERM", "USER", "LANG", "TMPDIR", "JAVA_HOME", "NODE_EXTRA_CA_CERTS", "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy"];
+export const LIVE_ENV_KEYS = ["HOME", "LOGNAME", "PATH", "SHELL", "TERM", "USER", "LANG", "TMPDIR", "JAVA_HOME", "NODE_EXTRA_CA_CERTS", "NODE_USE_SYSTEM_CA", "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy"];
 export const LIVE_ENV_PREFIXES = ["REA_", "GHIDRA_", "LC_", "npm_config_", "NPM_CONFIG_"];
 export const MCP_PROTOCOL_VERSION = "2025-11-25";
 
