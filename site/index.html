@@ -253,6 +253,52 @@
       color: var(--ink-soft);
     }
 
+    .home-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+      margin-top: 16px;
+    }
+
+    .home-badge {
+      display: inline-flex;
+      align-items: center;
+      border: 0;
+      text-decoration: none;
+      transition: opacity var(--motion-feedback) ease, transform var(--motion-press) var(--ease-out);
+    }
+
+    .home-badge img {
+      display: block;
+      width: auto;
+      height: 46px;
+    }
+
+    .home-badge .home-badge-dark,
+    [data-theme="dark"] .home-badge .home-badge-light { display: none; }
+    [data-theme="dark"] .home-badge .home-badge-dark { display: block; }
+
+    .home-badge:active { transform: scale(0.97); }
+    .home-badge:focus-visible {
+      outline: 2px solid var(--blueprint);
+      outline-offset: 3px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .home-badge:hover { opacity: 0.88; }
+    }
+
+    @media (max-width: 600px) {
+      .home-badges { gap: 8px 10px; margin-top: 14px; }
+      .home-badge img { height: 40px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .home-badge { transition-property: opacity; }
+      .home-badge:active { transform: none; }
+    }
+
     .home-sponsors {
       padding: 28px 0 32px;
       border-bottom: 1px solid var(--rule-soft);
@@ -1305,6 +1351,16 @@
       <!-- GENERATED:HOME-VIEWS:START -->
       <p class="home-views reveal"><abbr title="6,723,000 page views, all time, as of 2026-12-08">6.7M</abbr> <span>page views, all time</span> <small>as of 2026-12-08</small></p>
       <!-- GENERATED:HOME-VIEWS:END -->
+      <div class="home-badges reveal" aria-label="Product Hunt and GitHub global rank">
+        <a class="home-badge" href="https://www.producthunt.com/products/ai-engineering-from-scratch?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-ai-engineering-from-scratch" target="_blank" rel="noopener">
+          <img class="home-badge-light" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1369654&amp;theme=light" alt="Featured on Product Hunt" width="250" height="54" decoding="async">
+          <img class="home-badge-dark" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1369654&amp;theme=dark" alt="Featured on Product Hunt" width="250" height="54" decoding="async">
+        </a>
+        <a class="home-badge" href="https://www.star-history.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">
+          <img class="home-badge-light" src="https://api.star-history.com/badge?repo=rohitg00/ai-engineering-from-scratch&amp;type=rank" alt="GitHub Top Repository Global Rank on Star History" width="216" height="64" decoding="async">
+          <img class="home-badge-dark" src="https://api.star-history.com/badge?repo=rohitg00/ai-engineering-from-scratch&amp;type=rank&amp;theme=dark" alt="GitHub Top Repository Global Rank on Star History" width="216" height="64" decoding="async">
+        </a>
+      </div>
       </div>
       <figure class="descent" data-descent aria-labelledby="descentTitle">
         <div class="descent-plot">
