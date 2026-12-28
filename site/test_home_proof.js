@@ -31,7 +31,7 @@ function cssRules(html) {
     .map(match => ({ selector: match[1].trim(), body: match[2] }));
 }
 
-const NEW_BLOCKS = /home-views|home-sponsor|sponsor-views/;
+const NEW_BLOCKS = /home-views|home-badge|home-sponsor|sponsor-views/;
 
 test('the page views stat shows the all-time figure from stats.json, compact with the exact number in its title', () => {
   const views = readPageViews();
@@ -155,9 +155,38 @@ test('new blocks follow the motion, hover, and legibility rules', () => {
 test('the primary call to action comes before the new blocks and the hero is unchanged', () => {
   const cta = homepage.indexOf('id="mastheadStart"');
   assert.ok(cta < homepage.indexOf(MARKERS.views[0]));
+  assert.ok(cta < homepage.indexOf('class="home-badges reveal"'));
   assert.ok(cta < homepage.indexOf('class="home-sponsors container"'));
   assert.match(homepage, /<h1 class="manual-title">AI Engineering<br>from Scratch<\/h1>/);
   assert.match(homepage, /<title>AI Engineering from Scratch \| Free AI Engineering Course<\/title>/);
   const jsonLd = homepage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
   assert.doesNotMatch(jsonLd, /"sponsor"|interactionStatistic|Organization/);
+});
+
+test('the homepage shows theme-aware Product Hunt and Star History rank badges', () => {
+  const block = homepage.match(/<div class="home-badges reveal"[\s\S]*?<\/div>/);
+  assert.ok(block, 'home badges block is missing');
+  assert.ok(block[0].includes('https://www.producthunt.com/products/ai-engineering-from-scratch'));
+  assert.ok(block[0].includes('https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1369654&amp;theme=light'));
+  assert.ok(block[0].includes('https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1369654&amp;theme=dark'));
+  assert.ok(block[0].includes('https://www.star-history.com/rohitg00/ai-engineering-from-scratch'));
+  assert.ok(block[0].includes('https://api.star-history.com/badge?repo=rohitg00/ai-engineering-from-scratch&amp;type=rank"'));
+  assert.ok(block[0].includes('https://api.star-history.com/badge?repo=rohitg00/ai-engineering-from-scratch&amp;type=rank&amp;theme=dark'));
+  const anchors = [...block[0].matchAll(/<a\b([^>]*)>/g)];
+  assert.equal(anchors.length, 2);
+  for (const [, attrs] of anchors) {
+    assert.match(attrs, /target="_blank"/);
+    assert.match(attrs, /rel="noopener"/);
+  }
+  const imgs = [...block[0].matchAll(/<img\b([^>]*)>/g)];
+  assert.equal(imgs.length, 4);
+  for (const [, attrs] of imgs) {
+    assert.match(attrs, /\bwidth="\d+"/);
+    assert.match(attrs, /\bheight="\d+"/);
+    assert.match(attrs, /\balt="[^"]+"/);
+  }
+  const ungated = homepage.replace(/@media \(hover: hover\) and \(pointer: fine\) \{[\s\S]*?\n    \}/g, '');
+  assert.doesNotMatch(ungated, /\.home-badge:hover/);
+  const reduced = [...homepage.matchAll(/@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n    \}/g)].map(match => match[1]).join('\n');
+  assert.match(reduced, /\.home-badge:active \{ transform: none; \}/);
 });
