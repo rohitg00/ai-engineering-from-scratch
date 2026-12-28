@@ -1,0 +1,9 @@
+{
+  "name": "Apache APISIX",
+  "url": "https://apisix.apache.org/ai-gateway/",
+  "category": "gateways",
+  "description": "Apache APISIX routes requests to multiple model providers and supports load balancing, retries and token limits.",
+  "open_source": true,
+  "repo": "https://github.com/apache/apisix",
+  "logo_url": "https://apisix.apache.org/img/plugin/apisix.svg"
+}
