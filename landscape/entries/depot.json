@@ -2,7 +2,8 @@
   "name": "Depot",
   "url": "https://depot.dev",
   "category": "sandboxes",
-  "description": "Fast container builds and CI runners.",
+  "description": "Sandboxes for running agents and their code, plus container builds, CI runners and a remote build cache.",
   "open_source": false,
+  "x": "depotdev",
   "logo": "depot.png"
 }
