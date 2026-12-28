@@ -37,9 +37,9 @@ class CircuitBreaker:
 
     def record(self, action_key: str) -> bool:
         """Return True if the action may proceed, False if this pattern is blocked."""
+        self.recent.append(action_key)
         if self.state == "open" and action_key in self.tripped:
             return False
-        self.recent.append(action_key)
         if len(self.recent) >= self.threshold:
             tail = self.recent[-self.threshold:]
             if all(a == tail[0] for a in tail):

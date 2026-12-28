@@ -29,10 +29,10 @@ class CircuitBreaker {
   constructor(public threshold: number = 5) {}
 
   record(actionKey: string): boolean {
+    this.recent.push(actionKey);
     if (this.state === "open" && this.tripped.has(actionKey)) {
       return false;
     }
-    this.recent.push(actionKey);
     if (this.recent.length >= this.threshold) {
       const tail = this.recent.slice(-this.threshold);
       if (tail.every((a) => a === tail[0])) {
