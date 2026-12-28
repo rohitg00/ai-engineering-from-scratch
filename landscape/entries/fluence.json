@@ -1,0 +1,9 @@
+{
+  "name": "Fluence",
+  "url": "https://fluence.ai",
+  "category": "gpu-clouds",
+  "description": "GPU cloud for renting on-demand GPU containers and virtual machines from multiple data center providers.",
+  "open_source": false,
+  "x": "fluence_project",
+  "logo_url": "https://framerusercontent.com/images/mn8OPb63ZTLkrllicFuTX9hMWTg.png"
+}
