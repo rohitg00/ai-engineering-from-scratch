@@ -1,0 +1,8 @@
+{
+  "name": "Zipline",
+  "url": "https://zipline.fast",
+  "category": "sandboxes",
+  "description": "Runs GitHub Actions jobs on Linux virtual machines with 2 to 64 vCPU, a new machine for each job.",
+  "open_source": false,
+  "logo": "zipline.svg"
+}
