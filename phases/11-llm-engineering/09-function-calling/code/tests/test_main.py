@@ -108,6 +108,8 @@ result = d["n"]
         self.assertTrue(run_code(big_dict_aug).get("error"))
         big_dict_unpack = "d = dict(zip(range(60000), range(60000)))\ne = dict(zip(range(60000, 120000), range(60000, 120000)))\nresult = {**d, **e}"
         self.assertTrue(run_code(big_dict_unpack).get("error"))
+        big_dict_or = "d = dict(zip(range(60000), range(60000)))\ne = dict(zip(range(60000, 120000), range(60000, 120000)))\nresult = d | e"
+        self.assertTrue(run_code(big_dict_or).get("error"))
         big_call = "x = [1] * 60000\nresult = max(*x, *x)"
         self.assertTrue(run_code(big_call).get("error"))
 
@@ -115,6 +117,9 @@ result = d["n"]
         out = run_code('d = {"a": 1}\nalias = d\nd |= [("b", 2)]\nresult = alias')
         self.assertTrue(out.get("success"))
         self.assertEqual(out["result"], {"a": 1, "b": 2})
+        live = run_code("d = {0: 0}\nd |= ((i, len(d)) for i in range(1, 4))\nresult = d")
+        self.assertTrue(live.get("success"))
+        self.assertEqual(live["result"], {0: 0, 1: 1, 2: 2, 3: 3})
         bad_fmt = run_code("x = 1\nresult = f'{x:²}'")
         self.assertTrue(bad_fmt.get("error"))
         self.assertIn("Unknown format code", bad_fmt.get("message", ""))

@@ -174,6 +174,28 @@ def _safe_lshift(left, right):
     return left << right
 
 
+def _safe_bitor(left, right):
+    if isinstance(left, dict) and isinstance(right, dict):
+        extra = sum(1 for k in right if k not in left)
+        if len(left) + extra > _MAX_COLLECTION_SIZE:
+            raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+    elif isinstance(left, (set, frozenset)) and isinstance(right, (set, frozenset)):
+        extra = sum(1 for item in right if item not in left)
+        if len(left) + extra > _MAX_COLLECTION_SIZE:
+            raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+    return left | right
+
+
+def _safe_bitxor(left, right):
+    if isinstance(left, (set, frozenset)) and isinstance(right, (set, frozenset)):
+        new_count = len(left)
+        for item in right:
+            new_count += -1 if item in left else 1
+        if new_count > _MAX_COLLECTION_SIZE:
+            raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+    return left ^ right
+
+
 _BIN_OPS = {
     ast.Add: _safe_add,
     ast.Sub: operator.sub,
@@ -183,8 +205,8 @@ _BIN_OPS = {
     ast.Mod: operator.mod,
     ast.Pow: _safe_pow,
     ast.BitAnd: operator.and_,
-    ast.BitOr: operator.or_,
-    ast.BitXor: operator.xor,
+    ast.BitOr: _safe_bitor,
+    ast.BitXor: _safe_bitxor,
     ast.LShift: _safe_lshift,
     ast.RShift: operator.rshift,
 }
@@ -639,17 +661,12 @@ def _run_restricted_code(tree, max_steps=_MAX_STEPS):
                     raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
                 current |= delta
                 return current
-            pending = {}
-            extra = 0
             for pair in delta:
                 tick()
                 key, val = pair
-                if key not in current and key not in pending:
-                    extra += 1
-                    if len(current) + extra > _MAX_COLLECTION_SIZE:
-                        raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
-                pending[key] = val
-            current |= pending
+                if key not in current and len(current) >= _MAX_COLLECTION_SIZE:
+                    raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+                current[key] = val
             return current
         op = _BIN_OPS.get(op_type)
         if op is None:
