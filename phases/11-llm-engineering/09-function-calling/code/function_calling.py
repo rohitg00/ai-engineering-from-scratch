@@ -429,7 +429,7 @@ def _run_restricted_code(tree, max_steps=_MAX_STEPS):
             yield None
             return
         gen = generators[idx]
-        iterable = pre_evaluated if pre_evaluated is not None else eval_expr(gen.iter, scope)
+        iterable = pre_evaluated if idx == 0 else eval_expr(gen.iter, scope)
         for item in iterable:
             tick()
             assign_target(gen.target, item, scope)

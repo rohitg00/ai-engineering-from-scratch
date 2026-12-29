@@ -116,6 +116,15 @@ squares = [result * result for result in range(4)]
         self.assertTrue(out2.get("success"))
         self.assertNotIn("tmp", out2["variables"])
 
+    def test_comprehension_none_iterable_does_not_reevaluate(self):
+        snippet = """
+groups = enumerate([None, [4, 5]])
+result = [n for n in min(zip([0], groups))[1][1]]
+"""
+        out = run_code(snippet)
+        self.assertTrue(out.get("error"))
+        self.assertIn("TypeError", out.get("message", ""))
+
     def test_generator_expression_is_lazy_and_single_use(self):
         snippet = """
 values = (n for n in range(4))
