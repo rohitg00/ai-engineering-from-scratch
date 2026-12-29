@@ -1,3 +1,5 @@
+# requires: numpy
+
 """CrewAI-shaped Crew and Flow primitives in stdlib.
 
 Three-agent crew (researcher, writer, editor) producing a brief on
