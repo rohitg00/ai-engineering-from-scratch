@@ -295,24 +295,28 @@ def run_code(code, language="python"):
         tree = ast.parse(code)
     except SyntaxError as e:
         return {"error": True, "message": f"SyntaxError: {e}", "code": "SYNTAX_ERROR"}
-    unsafe_names = {"exec", "eval", "compile", "__import__", "open", "globals", "locals", "vars", "getattr", "setattr", "delattr"}
     for node in ast.walk(tree):
         if isinstance(node, (ast.Import, ast.ImportFrom)):
             return {"error": True, "message": "Forbidden operation: import is not allowed", "code": "SECURITY_VIOLATION"}
         if isinstance(node, ast.Attribute) and node.attr.startswith("__") and node.attr.endswith("__"):
             return {"error": True, "message": "Forbidden operation: dunder attribute access is not allowed", "code": "SECURITY_VIOLATION"}
-        if isinstance(node, ast.Name) and node.id in unsafe_names:
+        if isinstance(node, ast.Name) and node.id in _UNSAFE_NAMES:
             return {"error": True, "message": f"Forbidden operation: {node.id} is not allowed", "code": "SECURITY_VIOLATION"}
     try:
-        local_vars = {}
-        exec(code, {"__builtins__": {"print": print, "range": range, "len": len, "str": str, "int": int, "float": float, "list": list, "dict": dict, "sum": sum, "min": min, "max": max, "abs": abs, "round": round, "sorted": sorted, "enumerate": enumerate, "zip": zip, "map": map, "filter": filter, "math": math}}, local_vars)
+        local_vars = _run_restricted_code(tree)
         result = local_vars.get("result", None)
-        return {"success": True, "result": result, "variables": {k: str(v) for k, v in local_vars.items() if not k.startswith("_")}}
+        return {
+            "success": True,
+            "result": result,
+            "variables": {k: str(v) for k, v in local_vars.items() if not k.startswith("_")},
+        }
+    except _SecurityViolation as e:
+        return {"error": True, "message": str(e), "code": "SECURITY_VIOLATION"}
     except Exception as e:
         return {"error": True, "message": f"{type(e).__name__}: {e}"}
 ```
 
-A substring blocklist reads the code as text, so it misses anything the string match does not literally spell. Parsing the code into a syntax tree and walking it lets the guard reject `import` statements, dunder attribute access (the `__class__` and `__globals__` chains that reach back to the real interpreter), and unsafe builtin names by structure rather than spelling. Even so, treat this as a teaching filter, not a real boundary. Any in-process guard shares the interpreter with the code it runs, and a determined caller can still find reachable objects. Production systems run untrusted code in a separate process or container (a subprocess with dropped privileges, gVisor, Firecracker, or a hosted code runner), where an escape lands the attacker in a throwaway box instead of your service.
+A substring blocklist reads the code as text, so it misses anything the string match does not literally spell. Passing code to `exec()` behind a blocklist also leaves escapes open, such as `"{0.__class__.__base__}".format(())`, generator frame access (`gi_frame.f_builtins`), and unbounded loops (`while True: pass`). Parsing the code into a syntax tree lets `run_code` reject `import` statements, dunder attributes, and unsafe names upfront, then execute the AST inside `_run_restricted_code()` instead of calling `exec()`. That tree-walking interpreter lives in `code/function_calling.py` (with `import operator` and its allowlists) and only permits basic statements (`Assign`, `AugAssign`, `If`, `For`, `While`, `Break`, `Continue`, `Pass`), safe expressions and comprehensions, an explicit allowlist of builtins, and safe `math.*` attributes, bounded by step, collection-size, shift, repetition, factorial, and exponent limits. Even so, treat this as a teaching filter, not a real boundary. Production systems run untrusted code in a separate process or container (a subprocess with dropped privileges, gVisor, Firecracker, or a hosted code runner), where an escape lands the attacker in a throwaway box instead of your service.
 
 ### Step 3: Register All Tools
 

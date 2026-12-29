@@ -19,6 +19,34 @@ class RunCodeGuardTests(unittest.TestCase):
         self.assertTrue(out.get("success"))
         self.assertEqual(out["result"], 1.414)
 
+    def test_loops_conditionals_and_comprehensions(self):
+        snippet = """
+total = 0
+for i in range(10):
+    if i % 2 == 0:
+        continue
+    total += i
+squares = [x * x for x in range(4)]
+mapping = {str(k): k for k in squares}
+result = (total, squares, mapping["9"], f"sum={total}")
+"""
+        out = run_code(snippet)
+        self.assertTrue(out.get("success"))
+        self.assertEqual(out["result"], (25, [0, 1, 4, 9], 9, "sum=25"))
+
+    def test_while_break_and_dict_subscript_assignment(self):
+        snippet = """
+d = {"n": 0}
+while d["n"] < 10:
+    d["n"] += 1
+    if d["n"] == 4:
+        break
+result = d["n"]
+"""
+        out = run_code(snippet)
+        self.assertTrue(out.get("success"))
+        self.assertEqual(out["result"], 4)
+
     def test_import_statement_blocked(self):
         out = run_code("import os\nresult = os.getpid()")
         self.assertEqual(out.get("code"), "SECURITY_VIOLATION")
@@ -36,9 +64,48 @@ class RunCodeGuardTests(unittest.TestCase):
         out = run_code("result = eval('1 + 1')")
         self.assertEqual(out.get("code"), "SECURITY_VIOLATION")
 
+    def test_str_format_escape_blocked(self):
+        out = run_code('result = "{0.__class__.__base__}".format(())')
+        self.assertEqual(out.get("code"), "SECURITY_VIOLATION")
+
+    def test_generator_frame_escape_blocked(self):
+        payload = "def f(): yield 1\ng = f()\ng.send(None)\nresult = g.gi_frame.f_builtins"
+        out = run_code(payload)
+        self.assertEqual(out.get("code"), "SECURITY_VIOLATION")
+
+    def test_lambda_and_class_def_blocked(self):
+        self.assertEqual(run_code("f = lambda x: x + 1").get("code"), "SECURITY_VIOLATION")
+        self.assertEqual(run_code("class A:\n    pass").get("code"), "SECURITY_VIOLATION")
+
+    def test_non_math_attribute_blocked(self):
+        self.assertEqual(run_code("x = []\nx.append(1)").get("code"), "SECURITY_VIOLATION")
+        self.assertEqual(run_code("result = math.__name__").get("code"), "SECURITY_VIOLATION")
+
+    def test_infinite_loop_hits_step_limit(self):
+        out = run_code("while True:\n    pass")
+        self.assertTrue(out.get("error"))
+        self.assertIn("step limit", out.get("message", ""))
+
+    def test_resource_limits_enforced(self):
+        self.assertTrue(run_code("result = 9 ** 9 ** 9 ** 9").get("error"))
+        self.assertTrue(run_code("result = sum(range(10 ** 12))").get("error"))
+        self.assertTrue(run_code("result = 'a' * (10 ** 7)").get("error"))
+        self.assertTrue(run_code("result = 1 << 10000").get("error"))
+        self.assertTrue(run_code("result = math.factorial(10 ** 6)").get("error"))
+        self.assertTrue(run_code("x = 'a'\nfor _ in range(30):\n    x = x + x").get("error"))
+
+    def test_math_factorial_within_limit(self):
+        out = run_code("result = math.factorial(5)")
+        self.assertTrue(out.get("success"))
+        self.assertEqual(out["result"], 120)
+
     def test_syntax_error_reported(self):
         out = run_code("result = (")
         self.assertEqual(out.get("code"), "SYNTAX_ERROR")
+
+    def test_unsupported_language_rejected(self):
+        out = run_code("console.log(1)", language="javascript")
+        self.assertTrue(out.get("error"))
 
 
 class OtherToolGuardTests(unittest.TestCase):
