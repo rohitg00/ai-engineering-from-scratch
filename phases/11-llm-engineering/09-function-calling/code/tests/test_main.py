@@ -103,6 +103,60 @@ result = d["n"]
         out = run_code("result = (")
         self.assertEqual(out.get("code"), "SYNTAX_ERROR")
 
+    def test_comprehension_has_isolated_scope(self):
+        snippet = """
+result = 42
+squares = [result * result for result in range(4)]
+"""
+        out = run_code(snippet)
+        self.assertTrue(out.get("success"))
+        self.assertEqual(out["result"], 42)
+        self.assertEqual(out["variables"]["squares"], "[0, 1, 4, 9]")
+        out2 = run_code("items = [tmp * 2 for tmp in range(3)]\nresult = items")
+        self.assertTrue(out2.get("success"))
+        self.assertNotIn("tmp", out2["variables"])
+
+    def test_generator_expression_is_lazy_and_single_use(self):
+        snippet = """
+values = (n for n in range(4))
+result = (sum(values), sum(values))
+"""
+        out = run_code(snippet)
+        self.assertTrue(out.get("success"))
+        self.assertEqual(out["result"], (6, 0))
+        lazy = run_code("g = (1 / 0 for n in [1])\nresult = 'created'")
+        self.assertTrue(lazy.get("success"))
+        self.assertEqual(lazy["result"], "created")
+        exhaust = run_code("g = (n for n in [1, 2])\nresult = [sum(g), list(g)]")
+        self.assertTrue(exhaust.get("success"))
+        self.assertEqual(exhaust["result"], [3, []])
+
+    def test_augmented_assignment_mutates_in_place(self):
+        snippet = """
+items = [1]
+alias = items
+items += [2]
+tags = {1}
+tag_alias = tags
+tags |= {2}
+cfg = {"a": 1}
+cfg_alias = cfg
+cfg |= {"b": 2}
+result = (alias, sorted(tag_alias), cfg_alias)
+"""
+        out = run_code(snippet)
+        self.assertTrue(out.get("success"))
+        self.assertEqual(out["result"], ([1, 2], [1, 2], {"a": 1, "b": 2}))
+
+    def test_dict_literal_evaluates_key_before_value(self):
+        snippet = """
+values = enumerate(["a", "b"])
+result = {min(zip([0], values))[1][1]: min(zip([0], values))[1][1]}
+"""
+        out = run_code(snippet)
+        self.assertTrue(out.get("success"))
+        self.assertEqual(out["result"], {"a": "b"})
+
     def test_unsupported_language_rejected(self):
         out = run_code("console.log(1)", language="javascript")
         self.assertTrue(out.get("error"))
