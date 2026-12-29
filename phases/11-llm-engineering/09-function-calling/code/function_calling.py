@@ -352,14 +352,18 @@ def _preview_str(value):
         return f"<truncated: exceeded {_MAX_COLLECTION_SIZE} chars>"
 
 
-def _safe_print(*args, sep=" ", end="\n"):
+def _safe_print(*args, sep=" ", end="\n", file=None, flush=False):
+    if file is not None:
+        raise _SecurityViolation("Forbidden operation: print file argument is not allowed")
+    sep = " " if sep is None else sep
+    end = "\n" if end is None else end
     if not isinstance(sep, str) or not isinstance(end, str):
         raise TypeError("sep and end must be strings")
     parts = [_safe_str(arg) for arg in args]
     total = sum(len(p) for p in parts) + max(0, len(parts) - 1) * len(sep) + len(end)
     if total > _MAX_COLLECTION_SIZE:
         raise ValueError(f"printed output exceeds limit ({_MAX_COLLECTION_SIZE})")
-    print(*parts, sep=sep, end=end)
+    print(*parts, sep=sep, end=end, flush=flush)
 
 
 _SAFE_BUILTINS = {

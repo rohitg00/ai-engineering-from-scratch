@@ -204,6 +204,13 @@ result = {min(zip([0], values))[1][1]: min(zip([0], values))[1][1]}
         self.assertTrue(out.get("success"))
         self.assertEqual(out["result"], {"a": "b"})
 
+    def test_print_accepts_standard_options_and_blocks_file(self):
+        ok = run_code('print("a", "b", sep=None, end=None, file=None, flush=True)\nresult = "ok"')
+        self.assertTrue(ok.get("success"))
+        self.assertEqual(ok["result"], "ok")
+        bad = run_code('print("a", file="out.txt")')
+        self.assertEqual(bad.get("code"), "SECURITY_VIOLATION")
+
     def test_unsupported_language_rejected(self):
         out = run_code("console.log(1)", language="javascript")
         self.assertTrue(out.get("error"))
