@@ -1,3 +1,5 @@
+from contextlib import redirect_stdout
+import io
 import unittest
 import sys
 from pathlib import Path
@@ -205,11 +207,25 @@ result = {min(zip([0], values))[1][1]: min(zip([0], values))[1][1]}
         self.assertEqual(out["result"], {"a": "b"})
 
     def test_print_accepts_standard_options_and_blocks_file(self):
-        ok = run_code('print("a", "b", sep=None, end=None, file=None, flush=True)\nresult = "ok"')
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            ok = run_code('print("a", "b", sep=None, end=None, file=None, flush=True)\nresult = "ok"')
         self.assertTrue(ok.get("success"))
         self.assertEqual(ok["result"], "ok")
+        self.assertEqual(buf.getvalue(), "a b\n")
         bad = run_code('print("a", file="out.txt")')
         self.assertEqual(bad.get("code"), "SECURITY_VIOLATION")
+
+    def test_fstring_container_format_spec_matches_python(self):
+        invalid = run_code("result = f'{[1]:>10}'")
+        self.assertTrue(invalid.get("error"))
+        self.assertIn("TypeError", invalid.get("message", ""))
+        converted = run_code("result = f'{[1]!s:>10}'")
+        self.assertTrue(converted.get("success"))
+        self.assertEqual(converted["result"], "       [1]")
+        empty_spec = run_code("result = f'{[1]:}'")
+        self.assertTrue(empty_spec.get("success"))
+        self.assertEqual(empty_spec["result"], "[1]")
 
     def test_unsupported_language_rejected(self):
         out = run_code("console.log(1)", language="javascript")

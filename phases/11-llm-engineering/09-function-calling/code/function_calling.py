@@ -497,8 +497,6 @@ def _run_restricted_code(tree, max_steps=_MAX_STEPS):
                 val = _bounded_format(val, _MAX_COLLECTION_SIZE, repr, False)
             elif node.conversion == 97:
                 val = _bounded_format(val, _MAX_COLLECTION_SIZE, ascii, False)
-            elif isinstance(val, (list, tuple, dict, set, frozenset)):
-                val = _bounded_format(val, _MAX_COLLECTION_SIZE, repr, True)
             if node.format_spec is not None:
                 spec = eval_expr(node.format_spec, scope)
                 if not isinstance(spec, str) or len(spec) > 16:
@@ -506,7 +504,8 @@ def _run_restricted_code(tree, max_steps=_MAX_STEPS):
                 digits = "".join(ch for ch in spec if "0" <= ch <= "9")
                 if digits and int(digits) > 1_000:
                     raise ValueError("format width exceeds safety limit")
-                return format(val, spec)
+                if spec:
+                    return format(val, spec)
             return _safe_str(val)
         if isinstance(node, ast.Attribute):
             if node.attr.startswith("__") and node.attr.endswith("__"):
