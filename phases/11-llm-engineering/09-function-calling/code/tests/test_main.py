@@ -94,6 +94,39 @@ result = d["n"]
         self.assertTrue(run_code("result = math.factorial(10 ** 6)").get("error"))
         self.assertTrue(run_code("x = 'a'\nfor _ in range(30):\n    x = x + x").get("error"))
 
+    def test_slice_assignment_and_dag_format_limits(self):
+        self.assertTrue(run_code("xs = [0]\nfor _ in range(18):\n    xs[0:0] = xs").get("error"))
+        dag = run_code("a = ['x' * 100]\nfor _ in range(18):\n    a = [a, a]\nresult = 'ok'")
+        self.assertTrue(dag.get("success"))
+        self.assertIn("truncated", dag["variables"]["a"])
+        self.assertTrue(run_code("a = ['x' * 100]\nfor _ in range(18):\n    a = [a, a]\ns = str(a)").get("error"))
+        self.assertTrue(run_code("a = ['x' * 100]\nfor _ in range(18):\n    a = [a, a]\ns = f'{a}'").get("error"))
+        self.assertTrue(run_code("a = ['x' * 100]\nfor _ in range(18):\n    a = [a, a]\nprint(a)").get("error"))
+
+    def test_dict_bitor_iterable_and_call_arg_limits(self):
+        big_dict_aug = "d = dict(zip(range(60000), range(60000)))\nd |= zip(range(60000, 120000), range(60000, 120000))"
+        self.assertTrue(run_code(big_dict_aug).get("error"))
+        big_dict_unpack = "d = dict(zip(range(60000), range(60000)))\ne = dict(zip(range(60000, 120000), range(60000, 120000)))\nresult = {**d, **e}"
+        self.assertTrue(run_code(big_dict_unpack).get("error"))
+        big_call = "x = [1] * 60000\nresult = max(*x, *x)"
+        self.assertTrue(run_code(big_call).get("error"))
+
+    def test_dict_bitor_pairs_and_unicode_format_spec(self):
+        out = run_code('d = {"a": 1}\nalias = d\nd |= [("b", 2)]\nresult = alias')
+        self.assertTrue(out.get("success"))
+        self.assertEqual(out["result"], {"a": 1, "b": 2})
+        bad_fmt = run_code("x = 1\nresult = f'{x:²}'")
+        self.assertTrue(bad_fmt.get("error"))
+        self.assertIn("Unknown format code", bad_fmt.get("message", ""))
+
+    def test_unpacking_stops_early_and_cycle_safe_preview(self):
+        unpack = run_code("a, b = (n for n in range(100000))")
+        self.assertTrue(unpack.get("error"))
+        self.assertIn("too many values to unpack", unpack.get("message", ""))
+        cycle = run_code("a = [None]\na[0] = a\nresult = str(a)")
+        self.assertTrue(cycle.get("success"))
+        self.assertEqual(cycle["result"], "[[...]]")
+
     def test_math_factorial_within_limit(self):
         out = run_code("result = math.factorial(5)")
         self.assertTrue(out.get("success"))

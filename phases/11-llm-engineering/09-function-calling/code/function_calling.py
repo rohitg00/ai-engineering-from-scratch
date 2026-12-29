@@ -217,8 +217,131 @@ _SAFE_MATH = {
     "gcd": math.gcd, "lcm": math.lcm, "isnan": math.isnan, "isinf": math.isinf,
     "isfinite": math.isfinite, "isclose": math.isclose, "factorial": _safe_factorial,
 }
+def _bounded_format(value, limit=_MAX_COLLECTION_SIZE, leaf_fmt=repr, top_level=True):
+    chunks = []
+    size = 0
+    active = set()
+
+    def emit(text):
+        nonlocal size
+        size += len(text)
+        if size > limit:
+            raise ValueError(f"formatted output exceeds limit ({limit})")
+        chunks.append(text)
+
+    def walk(obj, is_top):
+        obj_id = id(obj)
+        if isinstance(obj, list):
+            if obj_id in active:
+                emit("[...]")
+                return
+            active.add(obj_id)
+            emit("[")
+            for idx, item in enumerate(obj):
+                if idx:
+                    emit(", ")
+                walk(item, False)
+            emit("]")
+            active.remove(obj_id)
+            return
+        if isinstance(obj, tuple):
+            if obj_id in active:
+                emit("(...)")
+                return
+            active.add(obj_id)
+            emit("(")
+            for idx, item in enumerate(obj):
+                if idx:
+                    emit(", ")
+                walk(item, False)
+            if len(obj) == 1:
+                emit(",")
+            emit(")")
+            active.remove(obj_id)
+            return
+        if isinstance(obj, dict):
+            if obj_id in active:
+                emit("{...}")
+                return
+            active.add(obj_id)
+            emit("{")
+            for idx, (k, v) in enumerate(obj.items()):
+                if idx:
+                    emit(", ")
+                walk(k, False)
+                emit(": ")
+                walk(v, False)
+            emit("}")
+            active.remove(obj_id)
+            return
+        if isinstance(obj, set):
+            if not obj:
+                emit("set()")
+                return
+            if obj_id in active:
+                emit("{...}")
+                return
+            active.add(obj_id)
+            emit("{")
+            for idx, item in enumerate(obj):
+                if idx:
+                    emit(", ")
+                walk(item, False)
+            emit("}")
+            active.remove(obj_id)
+            return
+        if isinstance(obj, frozenset):
+            if not obj:
+                emit("frozenset()")
+                return
+            if obj_id in active:
+                emit("frozenset({...})")
+                return
+            active.add(obj_id)
+            emit("frozenset({")
+            for idx, item in enumerate(obj):
+                if idx:
+                    emit(", ")
+                walk(item, False)
+            emit("})")
+            active.remove(obj_id)
+            return
+        emit(str(obj) if is_top and leaf_fmt is str else leaf_fmt(obj))
+
+    walk(value, top_level)
+    return "".join(chunks)
+
+
+def _safe_str(value="", *args, **kwargs):
+    if args or kwargs:
+        return str(value, *args, **kwargs)
+    return _bounded_format(value, _MAX_COLLECTION_SIZE, repr, True) if isinstance(value, (list, tuple, dict, set, frozenset)) else str(value)
+
+
+def _preview_str(value):
+    try:
+        if isinstance(value, (list, tuple, dict, set, frozenset)):
+            return _bounded_format(value, _MAX_COLLECTION_SIZE, repr, True)
+        text = str(value)
+        if len(text) > _MAX_COLLECTION_SIZE:
+            return text[:_MAX_COLLECTION_SIZE] + "... (truncated)"
+        return text
+    except ValueError:
+        return f"<truncated: exceeded {_MAX_COLLECTION_SIZE} chars>"
+
+
+def _safe_print(*args, sep=" ", end="\n"):
+    if not isinstance(sep, str) or not isinstance(end, str):
+        raise TypeError("sep and end must be strings")
+    parts = [_safe_str(arg) for arg in args]
+    total = sum(len(p) for p in parts) + max(0, len(parts) - 1) * len(sep) + len(end)
+    if total > _MAX_COLLECTION_SIZE:
+        raise ValueError(f"printed output exceeds limit ({_MAX_COLLECTION_SIZE})")
+    print(*parts, sep=sep, end=end)
+
+
 _SAFE_BUILTINS = {
-    "print": print, "range": _safe_range, "len": len, "str": str,
+    "print": _safe_print, "range": _safe_range, "len": len, "str": _safe_str,
     "int": int, "float": float, "list": list, "dict": dict,
     "sum": sum, "min": min, "max": max, "abs": abs, "round": round,
     "sorted": sorted, "enumerate": enumerate, "zip": zip,
@@ -277,6 +400,9 @@ def _run_restricted_code(tree, max_steps=_MAX_STEPS):
                     mapping = eval_expr(v, scope)
                     if not isinstance(mapping, dict):
                         raise TypeError("dict unpacking requires a mapping")
+                    extra = sum(1 for mk in mapping if mk not in out)
+                    if len(out) + extra > _MAX_COLLECTION_SIZE:
+                        raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
                     out.update(mapping)
                 else:
                     key = eval_expr(k, scope)
@@ -340,20 +466,22 @@ def _run_restricted_code(tree, max_steps=_MAX_STEPS):
         if isinstance(node, ast.FormattedValue):
             val = eval_expr(node.value, scope)
             if node.conversion == 115:
-                val = str(val)
+                val = _safe_str(val)
             elif node.conversion == 114:
-                val = repr(val)
+                val = _bounded_format(val, _MAX_COLLECTION_SIZE, repr, False)
             elif node.conversion == 97:
-                val = ascii(val)
+                val = _bounded_format(val, _MAX_COLLECTION_SIZE, ascii, False)
+            elif isinstance(val, (list, tuple, dict, set, frozenset)):
+                val = _bounded_format(val, _MAX_COLLECTION_SIZE, repr, True)
             if node.format_spec is not None:
                 spec = eval_expr(node.format_spec, scope)
                 if not isinstance(spec, str) or len(spec) > 16:
                     raise ValueError("format specifier exceeds safety limit")
-                digits = "".join(ch for ch in spec if ch.isdigit())
+                digits = "".join(ch for ch in spec if "0" <= ch <= "9")
                 if digits and int(digits) > 1_000:
                     raise ValueError("format width exceeds safety limit")
                 return format(val, spec)
-            return str(val)
+            return _safe_str(val)
         if isinstance(node, ast.Attribute):
             if node.attr.startswith("__") and node.attr.endswith("__"):
                 raise _SecurityViolation("Forbidden operation: dunder attribute access is not allowed")
@@ -368,8 +496,13 @@ def _run_restricted_code(tree, max_steps=_MAX_STEPS):
             args = []
             for arg in node.args:
                 if isinstance(arg, ast.Starred):
-                    args.extend(eval_expr(arg.value, scope))
+                    for item in eval_expr(arg.value, scope):
+                        if len(args) >= _MAX_COLLECTION_SIZE:
+                            raise ValueError(f"call arguments exceed limit ({_MAX_COLLECTION_SIZE})")
+                        args.append(item)
                 else:
+                    if len(args) >= _MAX_COLLECTION_SIZE:
+                        raise ValueError(f"call arguments exceed limit ({_MAX_COLLECTION_SIZE})")
                     args.append(eval_expr(arg, scope))
             kwargs = {}
             for kw in node.keywords:
@@ -377,8 +510,13 @@ def _run_restricted_code(tree, max_steps=_MAX_STEPS):
                     mapping = eval_expr(kw.value, scope)
                     if not isinstance(mapping, dict):
                         raise TypeError("keyword unpacking requires a mapping")
+                    extra = sum(1 for mk in mapping if mk not in kwargs)
+                    if len(kwargs) + extra > _MAX_COLLECTION_SIZE:
+                        raise ValueError(f"call keyword arguments exceed limit ({_MAX_COLLECTION_SIZE})")
                     kwargs.update(mapping)
                 else:
+                    if kw.arg not in kwargs and len(kwargs) >= _MAX_COLLECTION_SIZE:
+                        raise ValueError(f"call keyword arguments exceed limit ({_MAX_COLLECTION_SIZE})")
                     kwargs[kw.arg] = eval_expr(kw.value, scope)
             return fn(*args, **kwargs)
         if isinstance(node, ast.ListComp):
@@ -499,7 +637,19 @@ def _run_restricted_code(tree, max_steps=_MAX_STEPS):
                 extra = sum(1 for k in delta if k not in current)
                 if len(current) + extra > _MAX_COLLECTION_SIZE:
                     raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
-            current |= delta
+                current |= delta
+                return current
+            pending = {}
+            extra = 0
+            for pair in delta:
+                tick()
+                key, val = pair
+                if key not in current and key not in pending:
+                    extra += 1
+                    if len(current) + extra > _MAX_COLLECTION_SIZE:
+                        raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+                pending[key] = val
+            current |= pending
             return current
         op = _BIN_OPS.get(op_type)
         if op is None:
@@ -520,9 +670,20 @@ def _run_restricted_code(tree, max_steps=_MAX_STEPS):
             scope[target.id] = value
             return
         if isinstance(target, (ast.Tuple, ast.List)):
-            values = list(value)
-            if len(values) != len(target.elts):
-                raise ValueError(f"expected {len(target.elts)} values to unpack, got {len(values)}")
+            expected = len(target.elts)
+            it = iter(value)
+            values = []
+            for _ in range(expected):
+                try:
+                    values.append(next(it))
+                except StopIteration:
+                    raise ValueError(f"not enough values to unpack (expected {expected}, got {len(values)})") from None
+            try:
+                next(it)
+            except StopIteration:
+                pass
+            else:
+                raise ValueError(f"too many values to unpack (expected {expected})")
             for sub_target, sub_value in zip(target.elts, values):
                 assign_target(sub_target, sub_value, scope)
             return
@@ -531,6 +692,17 @@ def _run_restricted_code(tree, max_steps=_MAX_STEPS):
             if not isinstance(container, (list, dict)):
                 raise _SecurityViolation("Forbidden operation: subscript assignment on this type is not allowed")
             index = eval_slice(target.slice, scope)
+            if isinstance(container, list) and isinstance(index, slice):
+                replaced = len(range(*index.indices(len(container))))
+                items = []
+                limit = _MAX_COLLECTION_SIZE if index.step not in (None, 1) else _MAX_COLLECTION_SIZE - (len(container) - replaced)
+                for item in value:
+                    tick()
+                    if len(items) >= limit:
+                        raise ValueError(f"sequence length exceeds limit ({_MAX_COLLECTION_SIZE})")
+                    items.append(item)
+                container[index] = items
+                return
             container[index] = value
             return
         raise _SecurityViolation(f"Forbidden operation: assignment to {type(target).__name__} is not allowed")
@@ -638,7 +810,7 @@ def run_code(code, language="python"):
         return {
             "success": True,
             "result": result,
-            "variables": {k: str(v) for k, v in local_vars.items() if not k.startswith("_")},
+            "variables": {k: _preview_str(v) for k, v in local_vars.items() if not k.startswith("_")},
         }
     except _SecurityViolation as e:
         return {"error": True, "message": str(e), "code": "SECURITY_VIOLATION"}
