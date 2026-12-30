@@ -137,6 +137,7 @@ This lesson produces `outputs/skill-observability-stack.md`. Given stack, scale,
 
 ## Further Reading
 
+- [Kubesimplify: LLM costs and observability with agentgateway on Kubernetes](https://blog.kubesimplify.com/llm-costs-and-observability-with-agentgateway-on-kubernetes) — scrape token usage with Prometheus and build a Grafana dashboard for cost and tool usage.
 - [SigNoz — Top LLM Observability Tools 2026](https://signoz.io/comparisons/llm-observability-tools/)
 - [Langfuse — Arize AX Alternative analysis](https://langfuse.com/faq/all/best-phoenix-arize-alternatives)
 - [PremAI — Setting Up Langfuse, LangSmith, Helicone, Phoenix](https://blog.premai.io/llm-observability-setting-up-langfuse-langsmith-helicone-phoenix/)

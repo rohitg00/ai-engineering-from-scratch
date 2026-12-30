@@ -95,4 +95,9 @@ Ollama is built for local development, desktop apps, and coding agents. Compare 
 | 5-minute idle unload, `OLLAMA_NUM_PARALLEL`, 512 queue limit, 503 | Ollama FAQ | Current docs | 2026-12-18 | Documented only |
 | Context length configuration and GPU/CPU layer splitting | Ollama Context Length & GPU docs | Current docs | 2026-12-18 | Documented only |
 
+## Further Reading
+
+- [Kubesimplify: 7 Days of Local LLM](https://blog.kubesimplify.com/series/7-days-of-dgx-spark) — a DGX Spark series on model fit, quantization, and choosing a local inference engine.
+- [Kubesimplify: Local LLM Glossary](https://blog.kubesimplify.com/local-llm-glossary) — look up prefill, decode, memory formats, and common Ollama and llama.cpp flags as you run models locally.
+
 {{faq}}

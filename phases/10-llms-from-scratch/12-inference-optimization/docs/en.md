@@ -776,6 +776,8 @@ This lesson produces:
 
 ## Further Reading
 
+- [Token Quest: Inference journey](https://tokenquest.kubesimplify.com/#journey) -- trace one prompt from the request queue through GPU execution and streaming.
+- [Kubesimplify: Anatomy of an LLM inference request](https://blog.kubesimplify.com/day-2-anatomy-of-an-llm-inference-request-from-prompt-to-answer-step-by-step) -- see how batching changes throughput and why prefill and decode have different bottlenecks.
 - Kwon et al., "Efficient Memory Management for Large Language Model Serving with PagedAttention" (2023) -- the vLLM paper that introduced paged KV cache management, now the industry standard for inference serving
 - Leviathan et al., "Fast Inference from Transformers via Speculative Decoding" (2023) -- the foundational paper proving that draft-verify speculation produces exact target model distributions while achieving 2-3x speedup
 - Li et al., "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty" (2024) -- achieves higher acceptance rates by training a head on the target model's own features instead of using a separate draft model
