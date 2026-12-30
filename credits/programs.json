@@ -428,29 +428,6 @@
       "logo": { "file": "microsoft.png", "source": "https://www.microsoft.com/favicon.ico?v2" }
     },
     {
-      "slug": "super-for-startups",
-      "name": "Super for Startups",
-      "provider": "Super Protocol",
-      "category": "cloud",
-      "audience": ["startups"],
-      "offer": "$5,000 in credits, valid 12 months from the day they land in your console, for confidential GPU-hours, Confidential Router tokens and Marketplace apps. Also an architecture session and a security review kit. 0% equity, no exclusivity.",
-      "summary": "$5,000 in confidential AI compute credits for 12 months",
-      "max_usd": 5000,
-      "access": "direct",
-      "eligibility": [
-        "Pre-seed to Series A",
-        "Building AI on sensitive data, such as patient records, financial transactions, legal documents, personal data or proprietary models",
-        "New to Super credits",
-        "Willing to tell Super what works and what doesn't"
-      ],
-      "apply": "Fill in the five-minute form on the page. The team reads every application and may ask for a short call.",
-      "deadline": null,
-      "status": "open",
-      "url": "https://superprotocol.com/developers/startups",
-      "checked_on": "2026-12-07",
-      "logo": { "file": "super-protocol.svg", "source": "https://superprotocol.com/icon.svg" }
-    },
-    {
       "slug": "together-ai-startup-accelerator",
       "name": "Together AI Startup Accelerator",
       "provider": "Together AI",
@@ -1386,7 +1363,7 @@
       "status": "open",
       "url": "https://www.resemble.ai/start/builders-grant-startup-program",
       "checked_on": "2026-12-07",
-      "logo": null
+      "logo": { "file": "resemble.png", "source": "https://cdn.prod.website-files.com/69bc3de63d285e297507b3ef/6b22b3cd6a369c4936759263_resemble%20webclip.png" }
     },
     {
       "slug": "runware-startup-program",
@@ -6639,7 +6616,7 @@
       "status": "open",
       "url": "https://www.cerebras.ai/ambassadors",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": { "file": "cerebras.png", "source": "https://cdn.sanity.io/images/e4qjo92p/production/4e196f90b4cd97d5704179d155d215180f463dca-512x512.png?w=128&h=128&fit=max" }
     },
     {
       "slug": "convex-developer-champions",
@@ -6745,7 +6722,7 @@
       "status": "open",
       "url": "https://www.context.dev/ambassadors",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": { "file": "context-dev.png", "source": "https://www.context.dev/apple-touch-icon.png" }
     },
     {
       "slug": "command-code-ambassadors",
@@ -6765,7 +6742,7 @@
       "status": "open",
       "url": "https://commandcode.ai/community/ambassadors",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": { "file": "command-code.png", "source": "https://commandcode.ai/favicon/2024/android-chrome-192x192.png" }
     },
     {
       "slug": "computesdk-ambassadors",
@@ -6786,7 +6763,7 @@
       "status": "open",
       "url": "https://www.computesdk.com/ambassadors",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": { "file": "computesdk.png", "source": "https://www.computesdk.com/favicon-96x96.png" }
     },
     {
       "slug": "factory-guild",
@@ -6807,7 +6784,7 @@
       "status": "open",
       "url": "https://factory.com/ambassador",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": { "file": "factory.svg", "source": "https://factory.com/favicon.svg" }
     },
     {
       "slug": "heygen-ambassadors",
@@ -6827,7 +6804,7 @@
       "status": "open",
       "url": "https://www.heygen.com/geniverse/ambassador-program",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": { "file": "heygen.png", "source": "https://www.heygen.com/favicon.ico?favicon.2m321y0geyyfh.ico" }
     },
     {
       "slug": "nebius-fellows",
@@ -6891,7 +6868,7 @@
       "status": "open",
       "url": "https://www.browserstack.com/open-source",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": { "file": "browserstack.png", "source": "https://bstackprod.kinsta.cloud/wp-content/themes/browserstack/img/brand-v2/apple-touch-icon.png" }
     },
     {
       "slug": "docker-sponsored-open-source",
@@ -6913,7 +6890,7 @@
       "status": "open",
       "url": "https://www.docker.com/community/open-source/application/",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": { "file": "docker.svg", "source": "https://www.docker.com/app/uploads/brand/logo/docker-mark-ether.svg" }
     },
     {
       "slug": "sentry-for-open-source",
@@ -6976,7 +6953,7 @@
       "status": "open",
       "url": "https://www.testmuai.com/open-source/",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": { "file": "testmu-ai.png", "source": "https://www.testmuai.com/favicon.png" }
     },
     {
       "slug": "codecov-for-open-source",
@@ -6996,7 +6973,7 @@
       "status": "open",
       "url": "https://about.codecov.io/for/open-source/",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": { "file": "codecov.png", "source": "https://about.codecov.io/wp-content/themes/codecov/assets/brand/icons/favicons/favicon-96x96.png" }
     },
     {
       "slug": "supabase-partner-program",
@@ -7017,7 +6994,7 @@
       "status": "open",
       "url": "https://supabase.com/partners",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": { "file": "supabase.png", "source": "https://supabase.com/favicon/apple-icon-180x180.png" }
     },
     {
       "slug": "airtable-services-partners",
@@ -7039,7 +7016,7 @@
       "status": "open",
       "url": "https://www.airtable.com/partners",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": { "file": "airtable.png", "source": "https://www.airtable.com/favicon.ico" }
     },
     {
       "slug": "n8n-partner-program",
@@ -7122,7 +7099,318 @@
       "status": "open",
       "url": "https://www.hubspot.com/partners/technology",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": { "file": "hubspot.png", "source": "https://www.hubspot.com/hubfs/HubSpot_Logos/HubSpot-Inversed-Favicon.png" }
+    },
+    {
+      "slug": "jetbrains-licenses-for-open-source",
+      "name": "Licenses for Open Source Development",
+      "provider": "JetBrains",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "Complimentary JetBrains All Products Pack subscriptions for qualifying maintainers.",
+      "summary": "Free All Products Pack subscriptions for qualifying open-source maintainers",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Maintain an established open-source project with active development and broad impact on the developer community"
+      ],
+      "apply": "Follow the open-source support application on the program page.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.jetbrains.com/community/opensource/",
+      "checked_on": "2026-12-30",
+      "logo": { "file": "jetbrains.svg", "source": "https://www.jetbrains.com/icon.svg" }
+    },
+    {
+      "slug": "vercel-open-source-program",
+      "name": "Vercel Open Source Program",
+      "provider": "Vercel",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "$3,600 in Vercel platform credits over three years, plus third-party starter-pack offers and community support. Marketplace services are not covered by Vercel credits.",
+      "summary": "$3,600 in Vercel credits over three years, plus starter-pack offers",
+      "max_usd": 3600,
+      "access": "direct",
+      "eligibility": [
+        "Actively maintain an open-source project hosted or intended to be hosted on Vercel",
+        "Show measurable impact or growth potential and follow a Code of Conduct",
+        "Use the credits only for the open-source project"
+      ],
+      "apply": "Applications are currently closed. Check the program page for the next cohort.",
+      "deadline": null,
+      "status": "closed",
+      "url": "https://vercel.com/open-source-program",
+      "checked_on": "2026-12-30",
+      "logo": { "file": "vercel.png", "source": "https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-144x144.png" }
+    },
+    {
+      "slug": "datadog-for-open-source",
+      "name": "Datadog for Open Source Projects",
+      "provider": "Datadog",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "Access to Datadog observability and security at no cost. Datadog may limit hosts, compute units or telemetry events.",
+      "summary": "No-cost Datadog observability and security for eligible projects",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Non-commercial project under an approved open-source license, at least one year old with five regular contributors",
+        "At least two maintainers work for different companies",
+        "Use Datadog for infrastructure or applications that directly support the project"
+      ],
+      "apply": "Submit the form on the program page. Datadog reviews each application individually.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.datadoghq.com/partner/open-source/",
+      "checked_on": "2026-12-30",
+      "logo": { "file": "datadog.png", "source": "https://corp.dd-static.net/img/favicons/dd-favicon.png" }
+    },
+    {
+      "slug": "algolia-docsearch",
+      "name": "DocSearch",
+      "provider": "Algolia",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "Free hosted search for open-source and technical documentation, with scheduled indexing and a configurable search interface.",
+      "summary": "Free hosted search and indexing for open-source and technical docs",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Have an open-source or technical documentation site to index"
+      ],
+      "apply": "Use the sign-up link on the DocSearch page.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://docsearch.algolia.com/",
+      "checked_on": "2026-12-30",
+      "logo": { "file": "algolia.svg", "source": "https://www.algolia.com/files/live/sites/algolia-assets/files/icons/algolia-logo-for-favicon.svg" }
+    },
+    {
+      "slug": "circleci-open-source-plan",
+      "name": "CircleCI Open Source Plan",
+      "provider": "CircleCI",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "Open-source organizations get up to 400,000 credits per month for Linux, Arm and Docker builds, and 30,000 credits for macOS and Windows builds.",
+      "summary": "Up to 400,000 monthly Linux, Arm and Docker build credits",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Build an open-source project on CircleCI's open-source plan"
+      ],
+      "apply": "Sign up and follow the linked open-source setup documentation for your repository.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://circleci.com/open-source/",
+      "checked_on": "2026-12-30",
+      "logo": { "file": "circleci.png", "source": "https://d2qm0z2kzhiwa.cloudfront.net/assets/apple-touch-icon-ae782d6339f660e1c51fe68f58d7f0bb.png" }
+    },
+    {
+      "slug": "sonarqube-for-open-source",
+      "name": "SonarQube for OSS",
+      "provider": "Sonar",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "Free SonarQube analysis for open-source projects to check code quality and security.",
+      "summary": "Free SonarQube analysis for open-source projects",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Have an open-source project to analyze"
+      ],
+      "apply": "Follow the SonarQube for OSS link to create an organization and connect your project.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.sonarsource.com/open-source/",
+      "checked_on": "2026-12-30",
+      "logo": { "file": "sonar.png", "source": "https://www.sonarsource.com/app-icon.png" }
+    },
+    {
+      "slug": "appveyor-open-source-plan",
+      "name": "AppVeyor Open-source Plan",
+      "provider": "AppVeyor",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "Free hosted CI/CD for unlimited public projects, with one concurrent job, five self-hosted jobs and community support.",
+      "summary": "Free hosted CI/CD for unlimited public projects",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Use public projects to qualify for the open-source plan"
+      ],
+      "apply": "Choose the free account under Open-source on the hosted CI/CD pricing page.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.appveyor.com/pricing/",
+      "checked_on": "2026-12-30",
+      "logo": { "file": "appveyor.png", "source": "https://www.appveyor.com/assets/img/favicons/apple-touch-icon.png" }
+    },
+    {
+      "slug": "coveralls-for-open-source",
+      "name": "Coveralls for Open Source",
+      "provider": "Coveralls",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "Free hosted test coverage reporting for open-source projects.",
+      "summary": "Free hosted test coverage reports for open-source repositories",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Use an open-source repository"
+      ],
+      "apply": "Choose Use Coveralls for Free and connect your repository.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://coveralls.io/pricing",
+      "checked_on": "2026-12-30",
+      "logo": { "file": "coveralls.png", "source": "https://coveralls.io/apple-touch-icon-precomposed.png" }
+    },
+    {
+      "slug": "aws-community-builders",
+      "name": "AWS Community Builders",
+      "provider": "AWS",
+      "category": "ambassador",
+      "audience": ["ambassadors", "developers"],
+      "offer": "AWS Promotional Credits, webinars with AWS teams and support for publishing technical content and speaking at events. Membership is free and offered in one-year terms.",
+      "summary": "AWS credits, technical webinars and support for community content",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Be at least 18 and interested in building with AWS",
+        "Selection emphasizes publicly accessible technical contributions that help AWS builders"
+      ],
+      "apply": "Join the waitlist on the program page; it is not an application for the current cohort.",
+      "deadline": null,
+      "status": "closed",
+      "url": "https://builder.aws.com/community/community-builders",
+      "checked_on": "2026-12-30",
+      "logo": { "file": "aws.png", "source": "https://a0.awsstatic.com/libra-css/images/site/touch-icon-ipad-144-smile.png" }
+    },
+    {
+      "slug": "google-developer-experts",
+      "name": "Google Developer Experts",
+      "provider": "Google",
+      "category": "ambassador",
+      "audience": ["ambassadors", "developers"],
+      "offer": "Speaking and networking opportunities, invitations to Google-run events, early access to new products and features, and a listing in the GDE directory.",
+      "summary": "Early product access, Google events and expert networking",
+      "max_usd": null,
+      "access": "invite",
+      "eligibility": [
+        "Be at least 18 and able to interview and communicate in English",
+        "Show expertise in Google technology and significant contributions to the developer community"
+      ],
+      "apply": "Reach out to a Google employee or active Google Developer Expert for a referral before applying.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://developers.google.com/community/experts/faq",
+      "checked_on": "2026-12-30",
+      "logo": { "file": "google-developers.png", "source": "https://www.gstatic.com/devrel-devsite/prod/v44f2b410b630921124fa07b0778c464f7712d8f06e1bd27c873fa41e09eb5079/developers/images/touchicon-180-new.png" }
+    },
+    {
+      "slug": "cncf-ambassadors",
+      "name": "CNCF Ambassador Program",
+      "provider": "CNCF",
+      "category": "ambassador",
+      "audience": ["ambassadors", "developers"],
+      "offer": "Support and training for community work, networking with other Ambassadors, event discounts and opportunities to provide input to CNCF.",
+      "summary": "Community support, training, networking and event discounts",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Be at least 18 and agree to sign the Ambassador Standards of Excellence annually",
+        "Demonstrate at least two areas of contribution, such as CNCF project work, event leadership, public speaking, mentorship or content"
+      ],
+      "apply": "Applications for the 2026 cohort are closed. Check the application page for future dates.",
+      "deadline": "2026-07-12",
+      "status": "closed",
+      "url": "https://www.cncf.io/people/ambassadors/application-process/",
+      "checked_on": "2026-12-30",
+      "logo": { "file": "cncf.svg", "source": "https://www.cncf.io/wp-content/themes/cncf-twenty-two/images/favicon.svg" }
+    },
+    {
+      "slug": "docker-captains",
+      "name": "Docker Captains",
+      "provider": "Docker",
+      "category": "ambassador",
+      "audience": ["ambassadors", "developers"],
+      "offer": "Product beta access, an education budget, a private Slack community, Docker swag and discounts, and direct access to Docker staff.",
+      "summary": "Docker beta access, an education budget and a private community",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Be 18 or older with Docker expertise, an active community presence and significant contributions",
+        "Meet an advisor, thought-leader or community-contributor criterion listed on the program page",
+        "Follow the Docker Community Code of Conduct"
+      ],
+      "apply": "Use the application linked on the Captains page and explain how you meet the criteria.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.docker.com/community/captains/",
+      "checked_on": "2026-12-30",
+      "logo": { "file": "docker.svg", "source": "https://www.docker.com/app/uploads/brand/logo/docker-mark-ether.svg" }
+    },
+    {
+      "slug": "github-campus-experts",
+      "name": "GitHub Campus Experts",
+      "provider": "GitHub",
+      "category": "ambassador",
+      "audience": ["ambassadors", "developers"],
+      "offer": "Training and support for student community leaders, including public speaking, technical writing and community management.",
+      "summary": "Training and support for student technology community leaders",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Be a student who wants to build a technical community on campus",
+        "Use a GitHub account to access the application"
+      ],
+      "apply": "During the July application window, use the Apply link on the Campus Experts site and sign in with GitHub.",
+      "deadline": null,
+      "status": "closed",
+      "url": "https://githubcampus.expert/",
+      "checked_on": "2026-12-30",
+      "logo": { "file": "github.svg", "source": "https://github.githubassets.com/favicons/favicon.svg" }
+    },
+    {
+      "slug": "grafana-champions",
+      "name": "Grafana Champions",
+      "provider": "Grafana Labs",
+      "category": "ambassador",
+      "audience": ["ambassadors", "developers"],
+      "offer": "Event invitations, promotion of contributions, access to a swag store and a private Slack channel with Champions and Grafana staff.",
+      "summary": "Grafana event invitations, contribution spotlights and a private community",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Make at least four core contributions per year, such as technical content, talks or open-source work",
+        "Keep in touch through monthly meetings and the private Slack channel"
+      ],
+      "apply": "Use Apply today on the Champions page.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://grafana.com/community/champions/",
+      "checked_on": "2026-12-30",
+      "logo": { "file": "grafana-labs.svg", "source": "https://a-us.storyblok.com/f/567658451994139/143x24/8360e7918b/grafana-header-logo.svg" }
+    },
+    {
+      "slug": "mongodb-champions",
+      "name": "MongoDB Champions Program",
+      "provider": "MongoDB",
+      "category": "ambassador",
+      "audience": ["ambassadors", "developers"],
+      "offer": "Product previews and roadmap access, a peer network and annual summit, speaking opportunities, and coaching on public speaking and content creation.",
+      "summary": "MongoDB product previews, peer networking and speaking support",
+      "max_usd": null,
+      "access": "invite",
+      "eligibility": [
+        "Show advanced or expert MongoDB knowledge and a record of educating or supporting the community"
+      ],
+      "apply": "A MongoDB employee, current Champion or program alum must nominate you.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.mongodb.com/community/champions",
+      "checked_on": "2026-12-30",
+      "logo": { "file": "mongodb.png", "source": "https://www.mongodb.com/favicon.ico" }
     }
   ]
 }

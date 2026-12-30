@@ -87,10 +87,27 @@
       });
     });
 
+    function selectCategory(selected) {
+      category = selected.getAttribute('data-category');
+      chips.forEach(function (chip) { chip.setAttribute('aria-pressed', String(chip === selected)); });
+    }
+
+    function openLinkedProgram() {
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (!target || !target.classList.contains('cr-item')) return;
+      if (target.hidden) {
+        selectCategory(chips[0]);
+        search.value = '';
+        direct.setAttribute('aria-pressed', 'false');
+        update();
+      }
+      toggle(target.querySelector('.cr-toggle'), true);
+      target.scrollIntoView();
+    }
+
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
-        category = chip.getAttribute('data-category');
-        chips.forEach(function (other) { other.setAttribute('aria-pressed', String(other === chip)); });
+        selectCategory(chip);
         update();
       });
     });
@@ -110,8 +127,8 @@
     tools.hidden = false;
     document.documentElement.classList.add('cr-js');
     update();
-    var target = location.hash && document.getElementById(location.hash.slice(1));
-    if (target && target.classList.contains('cr-item')) toggle(target.querySelector('.cr-toggle'), true);
+    openLinkedProgram();
+    window.addEventListener('hashchange', openLinkedProgram);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
