@@ -146,8 +146,8 @@ Shape:
 - `Agent` and `Task` describe each role and its assignment.
 - `SequentialCrew.kickoff(inputs)` runs tasks in declaration order, threading outputs as `context`.
 - `HierarchicalCrew.kickoff(topic)` adds a manager Agent picking the next specialist each round, stops at "done".
-- `Flow` with `@start` and `@listen(topic)` decorators, a tiny event loop, and a trace.
-- `tool(name)` decorator mirroring CrewAI's `@tool` shape.
+- Python registers steps with `@flow.start` and `@flow.listen(topic)`. TypeScript calls `flow.start(fn)` and `flow.listen(topic)(fn)`. Each kickoff starts a fresh trace.
+- Python marks a search function with `@tool("Search the web")`. TypeScript wraps the function with `tool("Search the web")(fn)`.
 - `Memory` stores short-term, long-term and entity data. Both demos rank long-term entries by cosine similarity.
 - Mock LLM responses are hardcoded strings keyed off role plus input prefix. No network. Deterministic.
 

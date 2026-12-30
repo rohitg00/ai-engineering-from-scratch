@@ -114,8 +114,9 @@ export class Flow<T = string> {
 
   kickoff(payload: T): Trace<T> {
     if (!this.startStep) return [];
+    this.trace = [];
     let [topic, value] = this.startStep(payload);
-    this.trace = [["start", topic, value]];
+    this.trace.push(["start", topic, value]);
     while (true) {
       const step = this.listeners.get(topic);
       if (!step) break;

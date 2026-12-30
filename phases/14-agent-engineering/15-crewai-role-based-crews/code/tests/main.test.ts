@@ -73,6 +73,21 @@ test("flow records emitted events only and resets its trace on each kickoff", ()
   assert.deepEqual(flow.kickoff(5), [["start", "add", 5], ["increment", "end", 6]]);
 });
 
+test("a failing start cannot see or leave events from the previous kickoff", () => {
+  const flow = new Flow();
+  flow.start(value => ["ready", value]);
+  const first = flow.kickoff("first");
+  let seen = -1;
+  flow.start(() => {
+    seen = flow.trace.length;
+    throw new Error("start failed");
+  });
+  assert.throws(() => flow.kickoff("second"), /start failed/);
+  assert.equal(seen, 0);
+  assert.deepEqual(flow.trace, []);
+  assert.deepEqual(first, [["start", "ready", "first"]]);
+});
+
 test("an identical query ranks first, with stable ties and unit vectors", () => {
   const memory = new Memory(7);
   assert.deepEqual(memory.recallLongTerm("brief"), []);
