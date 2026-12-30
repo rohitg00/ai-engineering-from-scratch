@@ -833,7 +833,7 @@ flowchart TB
 | 12 | [Anthropic کے کام کے بہاؤ کے نمونے](../../phases/14-agent-engineering/12-anthropic-workflow-patterns/) | بنائیں | Python, TypeScript |
 | 13 | [حالت والے گراف کی ترتیب: پائیدار عمل اور چیک پوائنٹ](../../phases/14-agent-engineering/13-langgraph-stateful-graphs/) | بنائیں | Python, TypeScript |
 | 14 | [ایجنٹس کے لیے Actor ماڈل](../../phases/14-agent-engineering/14-autogen-actor-model/) | بنائیں | Python, TypeScript |
-| 15 | [کرداروں پر مبنی ایجنٹ ٹیم: کردار، کام، عمل](../../phases/14-agent-engineering/15-crewai-role-based-crews/) | بنائیں | Python |
+| 15 | [کرداروں پر مبنی ایجنٹ ٹیم: کردار، کام، عمل](../../phases/14-agent-engineering/15-crewai-role-based-crews/) | بنائیں | Python, TypeScript |
 | 16 | [OpenAI Agents SDK: حوالگی، حفاظتی حدود، ٹریسنگ](../../phases/14-agent-engineering/16-openai-agents-sdk/) | بنائیں | Python, TypeScript |
 | 17 | [لائبریری کے طور پر اجرائی ڈھانچہ: ذیلی ایجنٹ اور سیشن اسٹور](../../phases/14-agent-engineering/17-claude-agent-sdk/) | بنائیں | Python, TypeScript |
 | 18 | [عملی استعمال کے ایجنٹ رن ٹائم](../../phases/14-agent-engineering/18-agno-and-mastra-runtimes/) | سیکھیں | Python, TypeScript |

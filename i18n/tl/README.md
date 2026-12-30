@@ -833,7 +833,7 @@ Binubuo ng mga aralin 22 at 24-27 ang nakatuong [landas sa pag-aaral ng Agent Sk
 | 12 | [Mga workflow pattern ng Anthropic](../../phases/14-agent-engineering/12-anthropic-workflow-patterns/) | Buuin | Python, TypeScript |
 | 13 | [Orkestrasyon ng graph na may state: matibay na pagpapatupad at checkpoint](../../phases/14-agent-engineering/13-langgraph-stateful-graphs/) | Buuin | Python, TypeScript |
 | 14 | [Ang Actor model para sa mga agent](../../phases/14-agent-engineering/14-autogen-actor-model/) | Buuin | Python, TypeScript |
-| 15 | [Mga pangkat ng agent ayon sa papel: papel, gawain, proseso](../../phases/14-agent-engineering/15-crewai-role-based-crews/) | Buuin | Python |
+| 15 | [Mga pangkat ng agent ayon sa papel: papel, gawain, proseso](../../phases/14-agent-engineering/15-crewai-role-based-crews/) | Buuin | Python, TypeScript |
 | 16 | [OpenAI Agents SDK: handoff, guardrail, tracing](../../phases/14-agent-engineering/16-openai-agents-sdk/) | Buuin | Python, TypeScript |
 | 17 | [Ang harness bilang library: mga subagent at imbakan ng session](../../phases/14-agent-engineering/17-claude-agent-sdk/) | Buuin | Python, TypeScript |
 | 18 | [Mga runtime ng agent para sa aktuwal na paggamit](../../phases/14-agent-engineering/18-agno-and-mastra-runtimes/) | Pag-aralan | Python, TypeScript |

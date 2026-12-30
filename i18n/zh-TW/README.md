@@ -833,7 +833,7 @@ flowchart TB
 | 12 | [Anthropic 的工作流模式](../../phases/14-agent-engineering/12-anthropic-workflow-patterns/) | 建置 | Python, TypeScript |
 | 13 | [有狀態圖編排：持久執行與檢查點](../../phases/14-agent-engineering/13-langgraph-stateful-graphs/) | 建置 | Python, TypeScript |
 | 14 | [代理程式的 Actor 模型](../../phases/14-agent-engineering/14-autogen-actor-model/) | 建置 | Python, TypeScript |
-| 15 | [基於角色的代理程式團隊：角色、任務與流程](../../phases/14-agent-engineering/15-crewai-role-based-crews/) | 建置 | Python |
+| 15 | [基於角色的代理程式團隊：角色、任務與流程](../../phases/14-agent-engineering/15-crewai-role-based-crews/) | 建置 | Python, TypeScript |
 | 16 | [OpenAI Agents SDK：移交、護欄與追蹤](../../phases/14-agent-engineering/16-openai-agents-sdk/) | 建置 | Python, TypeScript |
 | 17 | [將執行框架作為庫：子代理程式與工作階段儲存](../../phases/14-agent-engineering/17-claude-agent-sdk/) | 建置 | Python, TypeScript |
 | 18 | [生產級代理程式執行階段](../../phases/14-agent-engineering/18-agno-and-mastra-runtimes/) | 學習 | Python, TypeScript |

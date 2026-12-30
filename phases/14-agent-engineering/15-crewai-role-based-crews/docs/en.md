@@ -3,7 +3,7 @@
 > Four primitives: Agent, Task, Crew, Process. Two top-level shapes: Crews (autonomous, role-based collaboration) and Flows (event-driven, deterministic). CrewAI is the 2026 reference implementation, and its docs are blunt: "for any production-ready application, start with a Flow."
 
 **Type:** Learn + Build
-**Languages:** Python (with numpy)
+**Languages:** Python (with numpy), TypeScript
 **Prerequisites:** Phase 14 · 12 (Workflow Patterns), Phase 14 · 14 (Actor Model)
 **Time:** ~75 minutes
 
@@ -139,25 +139,30 @@ ae-crew-vs-flow
 
 ## Build It
 
-`code/main.py` implements plain-Python versions of both shapes plus a three-agent crew. The only dependency outside the standard library is numpy, for the mocked similarity.
+Run the same three-agent team in Python (`code/main.py`) or TypeScript (`code/main.ts`). Python uses NumPy for the simulated memory vectors. The TypeScript example uses only the Node.js standard library.
 
 Shape:
 
-- `Agent`, `Task` dataclasses matching CrewAI's surface.
+- `Agent` and `Task` describe each role and its assignment.
 - `SequentialCrew.kickoff(inputs)` runs tasks in declaration order, threading outputs as `context`.
 - `HierarchicalCrew.kickoff(topic)` adds a manager Agent picking the next specialist each round, stops at "done".
 - `Flow` with `@start` and `@listen(topic)` decorators, a tiny event loop, and a trace.
 - `tool(name)` decorator mirroring CrewAI's `@tool` shape.
-- `Memory` with `short_term`, `long_term`, `entity` stores; mocked similarity uses numpy.
+- `Memory` stores short-term, long-term and entity data. Both demos rank long-term entries by cosine similarity.
 - Mock LLM responses are hardcoded strings keyed off role plus input prefix. No network. Deterministic.
 
 Concrete demo: researcher, writer, editor crew producing a brief on "agent engineering 2026". Researcher pulls (mocked) sources. Writer drafts. Editor tightens. Same crew runs through a Flow to show the deterministic shape.
 
-Run it:
+From the lesson folder, run either example.
 
 ```bash
 python3 code/main.py
+npx tsx code/main.ts
 ```
+
+Compare the manager’s choices and the two memory counts. Both demos retrieve the editor’s brief. The scores differ because NumPy and the TypeScript example use different seeded random generators.
+
+To test the TypeScript example, run `npx tsx --test code/tests/main.test.ts`.
 
 Trace covers: sequential crew threading outputs through `context`, hierarchical crew with manager picks (researcher, writer, editor, then "done"), flow running the same three steps with explicit topics (`researched`, `drafted`, `edited`), tool calls routed through `@tool`, and long-term memory surviving across two kickoffs.
 
