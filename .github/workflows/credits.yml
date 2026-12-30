@@ -65,12 +65,23 @@ jobs:
         run: |
           node scripts/track_credits.js --report --out /tmp/credits-report.md
           cat /tmp/credits-report.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Open or update the rolling issue
+      - name: Sync the rolling issue
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           report=/tmp/credits-report.md
+          title='Free credits weekly tracker'
+          issue="$(gh issue list --repo "$GITHUB_REPOSITORY" --state all \
+            --app github-actions --search "in:title \"$title\"" --json author,number,state,title \
+            --jq 'map(select((.author.login == "app/github-actions" or .author.login == "github-actions[bot]") and .title == "Free credits weekly tracker")) | sort_by(.state != "OPEN", .number) | .[0] // empty | [.number, .state] | @tsv')"
           if grep -Fxq 'No actionable findings.' "$report"; then
+            if [[ -n "$issue" ]]; then
+              read -r number state <<< "$issue"
+              if [[ "$state" == OPEN ]]; then
+                gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file "$report"
+                gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment "The latest weekly run found no new leads or listing issues."
+              fi
+            fi
             exit 0
           fi
           if [[ $(wc -c < "$report") -gt 65000 ]]; then
@@ -80,10 +91,6 @@ jobs:
               "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$body"
             report="$body"
           fi
-          title='Free credits weekly tracker'
-          issue="$(gh issue list --repo "$GITHUB_REPOSITORY" --state all \
-            --app github-actions --search "in:title \"$title\"" --json author,number,state,title \
-            --jq 'map(select((.author.login == "app/github-actions" or .author.login == "github-actions[bot]") and .title == "Free credits weekly tracker")) | sort_by(.state != "OPEN", .number) | .[0] // empty | [.number, .state] | @tsv')"
           if [[ -z "$issue" ]]; then
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$report"
           else

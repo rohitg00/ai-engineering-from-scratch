@@ -66,6 +66,29 @@ test('parses labels with nested or escaped brackets but skips unbalanced labels'
   assert.equal(candidates[0].summary, '$200 in credits');
 });
 
+test('recognizes named programs and matches the source category despite other signals', () => {
+  const oss = [
+    '- [CodeRabbit for Open Source](https://coderabbit.example/apply) - Free code reviews',
+    '- [Codex for Open Source](https://codex.example/apply) - API credits for developer champions',
+    '- [Microsoft FOSS Fund](https://foss.example/apply) - Funding for open-source projects',
+    '- [Upstash for Open Source](https://upstash.example/apply) - $1,000 monthly credit grant',
+    '- [Startup Credits](https://startup.example/apply) - API credits',
+  ].join('\n');
+  const ambassadors = [
+    '- [GitHub Stars](https://stars.example/apply) - Recognition and API credits',
+    '- [CodeRabbit for Open Source](https://coderabbit.example/apply) - Free code reviews',
+  ].join('\n');
+  assert.deepEqual(tracker.parseMarkdownCandidates(oss, { category: 'oss' }).map(({ name, category }) => [name, category]), [
+    ['CodeRabbit for Open Source', 'oss'],
+    ['Codex for Open Source', 'oss'],
+    ['Microsoft FOSS Fund', 'oss'],
+    ['Upstash for Open Source', 'oss'],
+  ]);
+  assert.deepEqual(tracker.parseMarkdownCandidates(ambassadors, { category: 'ambassador' }).map(({ name, category }) => [name, category]), [
+    ['GitHub Stars', 'ambassador'],
+  ]);
+});
+
 test('dedupes URL variants and host-scoped slugs without discarding distinct programs', () => {
   const candidates = [
     program({ slug: 'different', name: 'First', url: 'https://acme.example/startups?ref=source#apply' }),

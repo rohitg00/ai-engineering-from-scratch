@@ -14,9 +14,11 @@ const SOURCES = [
 const CATEGORIES = { credits: 'Credits', oss: 'OSS', ambassador: 'Ambassador' };
 const USER_AGENT = 'AIFS-Free-Credits-Tracker/1.0 (+https://aiengineeringfromscratch.com/free-credits)';
 const DAY_MS = 86_400_000;
-const AMBASSADOR = /\b(?:ambass[ae]dors?|champions?|captains?|heroes|supernovas|developer[-\s]+experts?|community[-\s]+builders?|campus[-\s]+(?:experts?|leaders?)|student[-\s]+ambassadors?)\b/i;
-const OPEN_SOURCE_OFFER = /\b(?:(?:free|credits?|grants?|sponsorships?|perks?|discounts?)[^.!?]{0,36}\b(?:for|to)[-\s]+(?:(?:qualifying|eligible)[-\s]+)?(?:open[-\s]+source|oss|foss)|(?:open[-\s]+source|oss|foss)[-\s]+(?:credits?|program|grants?|sponsorships?|perks?))\b/i;
-const CREDIT_OFFER = /\b(?:(?:cloud|cloud[-\s]+computing|ai|api|compute|hosting|developer|free|startup|platform|usage|promotional)[-\s]+credits?|(?:for[-\s]+startups|startup[-\s]+(?:program|grant|accelerator)))\b/i;
+const CATEGORY_SIGNALS = {
+  ambassador: /\b(?:ambass[ae]dors?|champions?|captains?|heroes|supernovas|developer[-\s]+experts?|experts?[-\s]+programs?|community[-\s]+builders?|campus[-\s]+(?:experts?|leaders?)|github[-\s]+stars|stars[-\s]+programs?)\b/i,
+  oss: /\b(?:(?:for|to)[-\s]+(?:(?:qualifying|eligible)[-\s]+)?(?:open[-\s]+source|oss|foss|maintainers?)|(?:open[-\s]+source|oss|foss|maintainers?)[-\s]+(?:credits?|programs?|funds?|grants?|sponsorships?|perks?))\b/i,
+  credits: /\b(?:(?:cloud|cloud[-\s]+computing|ai|api|compute|hosting|developer|free|startup|platform|usage|promotional)[-\s]+credits?|for[-\s]+startups|startup[-\s]+(?:program|grant|accelerator))\b|\$[\d,.]+[kmb]?\s+(?:in\s+)?credits?\b/i,
+};
 
 function cleanUrl(value) {
   const url = parseHttps(value);
@@ -34,10 +36,9 @@ function normalizeUrl(value) {
   return url.href.replace(/\/$/, '');
 }
 
-function inferCategory(text) {
-  if (AMBASSADOR.test(text)) return 'ambassador';
-  if (OPEN_SOURCE_OFFER.test(text)) return 'oss';
-  return CREDIT_OFFER.test(text) || /\$[\d,.]+[kmb]?\s+(?:in\s+)?credits?\b/i.test(text) ? 'credits' : null;
+function inferCategory(text, category) {
+  if (category) return CATEGORY_SIGNALS[category]?.test(text) ? category : null;
+  return Object.keys(CATEGORY_SIGNALS).find(kind => CATEGORY_SIGNALS[kind].test(text)) || null;
 }
 
 function parseMarkdownEntry(line) {
@@ -83,8 +84,8 @@ function parseMarkdownCandidates(markdown, { name: source = '', category } = {})
     const summary = tail.replace(/^\s*(?:\*\*|__)?\s*[-–—:|]?\s*/, '').replace(/\s*\|\s*$/, '').trim();
     const section = headings.map(item => item.text).join(' / ');
     if (/\b(?:discontinued|archived|expired|defunct|unverified)\b/i.test(section)) continue;
-    const kind = inferCategory([name, url, summary].join(' '));
-    if (kind && (!category || category === kind)) candidates.push({ name, slug, url, summary, category: kind, source });
+    const kind = inferCategory([name, url, summary].join(' '), category);
+    if (kind) candidates.push({ name, slug, url, summary, category: kind, source });
   }
   return candidates;
 }
