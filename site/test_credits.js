@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
+const vm = require('node:vm');
 const zlib = require('node:zlib');
 const path = require('node:path');
 const test = require('node:test');
@@ -79,6 +80,13 @@ function jsonLd(html) {
 
 test('the checked-in programs pass validation today', () => {
   assert.deepEqual(credits.validateCredits(data()), []);
+});
+
+test('every production listing uses a real local logo', () => {
+  for (const entry of data().programs) {
+    assert.ok(entry.logo, entry.slug);
+    assert.ok(fs.statSync(path.join(credits.LOGO_DIR, entry.logo.file)).size <= 20 * 1024, entry.slug);
+  }
 });
 
 test('every program records its source page, check date, category and audience', () => {
@@ -338,6 +346,53 @@ test('details stay visible until the script that opens them has run', () => {
   assert.doesNotMatch(html, /classList\.add\('cr-js'\)/);
   const script = fs.readFileSync(path.join(__dirname, 'credits.js'), 'utf8');
   assert.ok(script.indexOf("classList.add('cr-js')") > script.indexOf("button.addEventListener('click'"));
+});
+
+test('program deep links open on load and after hash changes, including filtered rows', () => {
+  function element(attributes = {}) {
+    return {
+      value: '',
+      hidden: false,
+      listeners: {},
+      getAttribute: name => attributes[name] ?? null,
+      hasAttribute: name => name in attributes,
+      setAttribute: (name, value) => { attributes[name] = value; },
+      addEventListener(name, fn) { this.listeners[name] = fn; },
+      classList: { add() {}, contains: name => name === 'cr-item', toggle() {} },
+    };
+  }
+  const all = element({ 'data-category': '' });
+  const oss = element({ 'data-category': 'oss' });
+  const tools = { ...element(), querySelectorAll: () => [all, oss] };
+  const row = element({ 'data-name': 'Acme', 'data-category': 'cloud', 'data-access': 'direct' });
+  const button = element({ 'aria-expanded': 'false', 'aria-controls': 'detail-acme' });
+  row.querySelector = selector => selector === '.cr-toggle' ? button : row;
+  row.textContent = 'Acme';
+  let scrolls = 0;
+  row.scrollIntoView = () => { scrolls += 1; };
+  const table = { querySelectorAll: () => [row] };
+  const location = { hash: '#program-acme' };
+  const window = element();
+  const nodes = {
+    creditsTools: tools, creditsTable: table, creditsSearch: element(),
+    creditsDirect: element(), creditsSort: { ...element(), value: 'value' },
+    creditsCount: element(), creditsEmpty: element(), 'program-acme': row, 'detail-acme': element(),
+  };
+  const document = { ...element(), documentElement: element(), getElementById: id => nodes[id] };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'credits.js'), 'utf8'), { document, location, window });
+  assert.equal(button.getAttribute('aria-expanded'), 'true');
+  assert.equal(scrolls, 1);
+  oss.listeners.click();
+  assert.equal(row.hidden, true);
+  location.hash = '#program-missing';
+  window.listeners.hashchange();
+  assert.equal(row.hidden, true);
+  assert.equal(scrolls, 1);
+  location.hash = '#program-acme';
+  window.listeners.hashchange();
+  assert.equal(row.hidden, false);
+  assert.equal(all.getAttribute('aria-pressed'), 'true');
+  assert.equal(scrolls, 2);
 });
 
 test('search also matches the full category name', () => {

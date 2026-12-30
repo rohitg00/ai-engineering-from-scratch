@@ -33,12 +33,13 @@ const CONFIRM = 'Terms change often. Confirm the amount and the rules on the pro
 const DISCLOSURE = 'There are no affiliate or referral links on this page. Logos only identify each provider next to its own listing; a listing does not mean the provider endorses this site, or the reverse. Know a program that belongs here?';
 const SUBTITLE = 'Credits, perks and programs for startups, developers, open-source maintainers and researchers, each checked against the provider\'s own page.';
 const METHOD = [
+  'We include programs whose official terms confirm a concrete benefit for software builders, eligibility rules and a way to apply.',
   'We read the provider\'s own program page and record the offer, the rules, how to apply and any deadline in the page\'s own terms.',
   'An amount appears as "up to" only when the page says "up to". When the page names no amount, the listing says so.',
   'A program that has ended, or whose deadline has passed, moves to the bottom with a Closed label.',
 ];
 const METHOD_DATA = 'Every listing carries the date it was checked. The data is in';
-const MAX_PNG_BYTES = 20 * 1024;
+const MAX_LOGO_BYTES = 20 * 1024;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const TRACKING_PARAM = /^(?:ref|refer|referrer|referral|ref_src|ref_id|via|aff|affiliate|aff_id|partner|promo|source|src|campaign|utm_[a-z_]+|gclid|fbclid|msclkid|mc_[a-z]+|_hs[a-z]+|igshid)$/i;
@@ -141,7 +142,7 @@ function logoProblems(logo, label, logoDir) {
   const bytes = fs.readFileSync(file);
   const type = logo.file.endsWith('.svg') ? 'svg' : 'png';
   const image = imageProblems(type, bytes).map(problem => `${label}: ${problem}`);
-  if (type === 'png' && bytes.length > MAX_PNG_BYTES) image.push(`${label}: PNG logo is larger than ${MAX_PNG_BYTES / 1024} KB`);
+  if (bytes.length > MAX_LOGO_BYTES) image.push(`${label}: ${type.toUpperCase()} logo is larger than ${MAX_LOGO_BYTES / 1024} KB`);
   return image;
 }
 
@@ -331,7 +332,7 @@ function toolsHtml(view) {
 }
 
 function tableHtml(view) {
-  return `<table class="cr-table" id="creditsTable"><caption class="sr-only cr-sr">Free credit programs, highest value first</caption>`
+  return `<table class="cr-table" id="creditsTable"><caption class="sr-only cr-sr">Free credits and programs for builders</caption>`
     + `<thead><tr><th scope="col">Company</th><th scope="col">Offer</th><th scope="col">Access</th><th scope="col" class="cr-num">Up to</th></tr></thead>`
     + view.programs.map(rowHtml).join('')
     + `<tbody class="cr-empty" id="creditsEmpty" data-markdown-ignore hidden><tr><td colspan="4">No programs match these filters.</td></tr></tbody></table>`;

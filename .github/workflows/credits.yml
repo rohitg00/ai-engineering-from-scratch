@@ -1,0 +1,102 @@
+name: Free credits
+
+on:
+  pull_request:
+    paths:
+      - 'credits/**'
+      - 'site/logos/credits/**'
+      - 'site/*credits*'
+      - 'scripts/*credits*'
+      - '.github/workflows/credits.yml'
+  push:
+    paths:
+      - 'credits/**'
+      - 'site/logos/credits/**'
+      - 'site/*credits*'
+      - 'scripts/*credits*'
+      - '.github/workflows/credits.yml'
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: credits-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
+
+jobs:
+  check:
+    name: Check credits listings and tracking tests
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node site/build-credits.js --check
+      - run: node --test site/test_credits.js
+      - run: node --test scripts/test_track_credits.js
+
+  track:
+    name: Track credits listings
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: free-credits-weekly-tracker
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Write weekly report
+        run: |
+          node scripts/track_credits.js --report --out /tmp/credits-report.md
+          cat /tmp/credits-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Sync the rolling issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          report=/tmp/credits-report.md
+          title='Free credits weekly tracker'
+          issue="$(gh issue list --repo "$GITHUB_REPOSITORY" --state all \
+            --app github-actions --search "in:title \"$title\"" --json author,number,state,title \
+            --jq 'map(select((.author.login == "app/github-actions" or .author.login == "github-actions[bot]") and .title == "Free credits weekly tracker")) | sort_by(.state != "OPEN", .number) | .[0] // empty | [.number, .state] | @tsv')"
+          if grep -Fxq 'No actionable findings.' "$report"; then
+            if [[ -n "$issue" ]]; then
+              read -r number state <<< "$issue"
+              if [[ "$state" == OPEN ]]; then
+                gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file "$report"
+                gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment "The latest weekly run found no new leads or listing issues."
+              fi
+            fi
+            exit 0
+          fi
+          if [[ $(wc -c < "$report") -gt 65000 ]]; then
+            body="$RUNNER_TEMP/credits-issue.md"
+            LC_ALL=C awk '{ bytes += length($0) + 1; if (bytes > 64000) exit; print }' "$report" > "$body"
+            printf '\n> This issue is shortened to fit GitHub’s issue body limit. [Read the complete report in the workflow summary](%s/%s/actions/runs/%s).\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$body"
+            report="$body"
+          fi
+          if [[ -z "$issue" ]]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$report"
+          else
+            read -r number state <<< "$issue"
+            gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file "$report"
+            if [[ "$state" == CLOSED ]]; then
+              gh issue reopen "$number" --repo "$GITHUB_REPOSITORY"
+            fi
+          fi
