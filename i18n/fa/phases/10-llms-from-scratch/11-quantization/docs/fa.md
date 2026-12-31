@@ -878,6 +878,8 @@ vLLM به طور بومی از مدل های AWQ و GPTQ پشتیبانی می �
 
 ## خواندن بیشتر
 
+- [Token Quest: Inference journey](https://tokenquest.kubesimplify.com/#journey)-- ببینید که در کجا وزن مدل و حافظه کش KV استفاده می شود وقتی یک درخواست از طریق GPU حرکت می کند.
+- [Kubesimplify: Anatomy of an LLM inference request](https://blog.kubesimplify.com/day-2-anatomy-of-an-llm-inference-request-from-prompt-to-answer-step-by-step)-- ببینید چرا مقداری کردن حافظه کش KV می تواند در زمینه های طولانی کمک کند.
 - [Frantar et al., 2022 -- "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers"](https://arxiv.org/abs/2210.17323)-- مقاله ای که کوانتاسیون INT4 را برای LLM ها با استفاده از گرد کردن وزن هدایت شده توسط Hessian عملی کرد
 - [Lin et al., 2023 -- "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration"](https://arxiv.org/abs/2306.00978)-- حفاظت از وزن های برجسته با مقیاس گذاری قبل از کوانتایی، مطابقت یا شکست GPTQ
 - [Dettmers et al., 2022 -- "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale"](https://arxiv.org/abs/2208.07339)-- INT8 با دقت مخلوط که ویژگی های عجیب را در FP16 حفظ می کند، نتیجه گیری INT8 را بدون از دست دادن کیفیت امکان می دهد
