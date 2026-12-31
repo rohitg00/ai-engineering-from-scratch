@@ -1,0 +1,9 @@
+{
+  "name": "Platinum",
+  "url": "https://www.platinum.dev/",
+  "category": "sandboxes",
+  "description": "Runs AI agents' code and cloud browsers in Linux microVM sandboxes, with an API for processes, files, snapshots and templates.",
+  "open_source": false,
+  "x": "platinumdotdev",
+  "logo": "platinum.svg"
+}
