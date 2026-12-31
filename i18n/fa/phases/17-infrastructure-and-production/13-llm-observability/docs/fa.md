@@ -137,6 +137,7 @@ i4-otel-glue
 
 ## خواندن بیشتر
 
+- [Kubesimplify: LLM costs and observability with agentgateway on Kubernetes](https://blog.kubesimplify.com/llm-costs-and-observability-with-agentgateway-on-kubernetes) استفاده از توکن ها را با Prometeus از بین ببرید و یک داشبورد Grafana برای هزینه و استفاده از ابزار بسازید.
 - [SigNoz — Top LLM Observability Tools 2026](https://signoz.io/comparisons/llm-observability-tools/)
 - [Langfuse — Arize AX Alternative analysis](https://langfuse.com/faq/all/best-phoenix-arize-alternatives)
 - [PremAI — Setting Up Langfuse, LangSmith, Helicone, Phoenix](https://blog.premai.io/llm-observability-setting-up-langfuse-langsmith-helicone-phoenix/)

@@ -131,6 +131,8 @@ autoscaling
 
 ## خواندن بیشتر
 
+- [Kubesimplify: Share GPUs in Kubernetes with HAMi](https://blog.kubesimplify.com/sharing-gpus-in-kubernetes-with-hami) درخواست حافظه GPU و تراشه های محاسبه در مشخصات پود.
+- [Kubesimplify: Slice GPUs in Kubernetes with NVIDIA MIG](https://blog.kubesimplify.com/slicing-gpus-in-kubernetes-with-nvidia-mig) تنظیم نمونه های GPU های محرمانه در سخت افزار و قرار دادن آنها در معرض Kubernetes.
 - [KAI Scheduler GitHub](https://github.com/kai-scheduler/KAI-Scheduler) اسناد طراحی و نمونه های پیکربندی
 - [Karpenter Disruption Controls](https://karpenter.sh/docs/concepts/disruption/) سیمانیک سیاست های تحکیم و معیارهای ایمن GPU
 - [NVIDIA — Disaggregated LLM Inference on Kubernetes](https://developer.nvidia.com/blog/deploying-disaggregated-llm-inference-workloads-on-kubernetes/) برنامه ريزي دينامو سيگنال هاي مقیاس
