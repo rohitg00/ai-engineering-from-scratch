@@ -1,0 +1,102 @@
+{
+  "lesson": "01-text-processing",
+  "title": "Text Processing — Tokenization, Stemming, Lemmatization",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "چرا یک language model پیش از training به preprocessing نیاز دارد؟",
+      "options": [
+        "مدل‌ها رشته‌ها را به‌طور مستقیم می‌خوانند",
+        "Preprocessing بهره‌وری GPU را بالا می‌برد",
+        "مدل‌ها توکن‌های گسستهٔ عدد صحیح را مصرف می‌کنند، نه متن خام",
+        "Preprocessing فقط برای زبان‌های بدون فاصله لازم است"
+      ],
+      "correct": 2,
+      "explanation": "مدل‌ها روی token IDهای عدد صحیح کار می‌کنند؛ preprocessing زبان پیوسته را به ورودی‌های گسسته پل می‌زند."
+    },
+    {
+      "stage": "pre",
+      "question": "کدام عملیات preprocessing حذف پسوند به‌روش قاعده‌محور است؟",
+      "options": [
+        "POS tagging",
+        "Stemming",
+        "Lemmatization",
+        "Tokenization"
+      ],
+      "correct": 1,
+      "explanation": "Stemming با قواعد پسوندها را می‌برد؛ سریع است اما می‌تواند اشتباه کند."
+    },
+    {
+      "stage": "check",
+      "question": "در step 1a از Porter stemmer، خروجی واژهٔ «ponies» چیست؟",
+      "options": [
+        "poni",
+        "ponies",
+        "pony",
+        "ponie"
+      ],
+      "correct": 0,
+      "explanation": "قاعدهٔ «ies» پسوند را با «i» جایگزین می‌کند و «poni» تولید می‌شود؛ در Porter واقعی، step 1b آن را پاکسازی می‌کند."
+    },
+    {
+      "stage": "check",
+      "question": "چرا lemmatization معمولاً به یک POS tag نیاز دارد؟",
+      "options": [
+        "نرمال‌سازی Unicode میان اسم‌ها و فعل‌ها تفاوت دارد",
+        "سرعت، چون واژه‌های برچسب‌خورده از جست‌وجو در واژه‌نامه بی‌نیازند",
+        "برچسب دستوری مشخص می‌کند که «better» صفت است یا فعل",
+        "برچسب‌ها به lemmatizer امکان می‌دهند نتیجه‌ها را cache کند و سریع‌تر اجرا شود"
+      ],
+      "correct": 2,
+      "explanation": "lemma به نقش دستوری وابسته است؛ بدون این tag جست‌وجو مبهم است."
+    },
+    {
+      "stage": "check",
+      "question": "هنگام ترجمهٔ POS tagهای Penn Treebank در NLTK به tagهای WordNet، یک tag که با «V» شروع می‌شود به چه چیزی نگاشت می‌شود؟",
+      "options": [
+        "«r» (قید)",
+        "«a» (صفت)",
+        "«v» (فعل)",
+        "«n» (اسم)"
+      ],
+      "correct": 2,
+      "explanation": "tagهای Penn Treebank که با فعل شروع می‌شوند به «v» در WordNet نگاشت می‌شوند."
+    },
+    {
+      "stage": "post",
+      "question": "«training/inference mismatch» در preprocessing NLP چیست؟",
+      "options": [
+        "ترکیب کتابخانه‌های tokenizer در یک notebook، checkpoint ذخیره‌شده را خراب می‌کند",
+        "استفاده از اندازهٔ batch متفاوت در آموزش و آزمون، وزن‌های یادگرفته‌شده را جابه‌جا می‌کند",
+        "پیش‌پردازش متن در آموزش و ارائهٔ سرویس متفاوت است، پس ورودی‌ها هنگام استنتاج تغییر توزیع می‌دهند",
+        "هنگام آموزش، اگر دنباله‌ها از دنباله‌های زمان ارائهٔ سرویس بلندتر باشند، GPU کمبود حافظه پیدا می‌کند"
+      ],
+      "correct": 2,
+      "explanation": "پیش‌پردازش متفاوت در training و inference رایج‌ترین شکست تولیدی NLP است."
+    },
+    {
+      "stage": "post",
+      "question": "در یک pipeline ترنسفورمر به‌جای preprocessing کلاسیک سراغ کدام ابزار می‌روید؟",
+      "options": [
+        "NLTK word_tokenize",
+        "توکن‌ساز خود مدل",
+        "spaCy en_core_web_sm",
+        "توکن‌ساز regex دست‌نویس"
+      ],
+      "correct": 1,
+      "explanation": "مدل‌های ترنسفورمر یک tokenizer جفت‌شده همراه دارند؛ preprocessing کلاسیک کنار گذاشته می‌شود."
+    },
+    {
+      "stage": "post",
+      "question": "چرا نسخه‌های NLTK و spaCy را در requirements pin می‌کنید؟",
+      "options": [
+        "نسخه‌های جدیدتر به مجوزی تغییر می‌کنند که بازتوزیع تجاری را ممنوع می‌کند",
+        "نسخه‌های قدیمی‌تر مدل‌های زبانی‌ای دارند که نسخه‌های جدیدتر کاملاً حذف کرده‌اند",
+        "خروجی tokenizer در نسخه‌های فرعی تغییر می‌کند و بی‌سروصدا ویژگی‌ها را عوض می‌کند",
+        "نسخه‌های جدیدتر مراحل بیشتری به pipeline اضافه می‌کنند که استنتاج را به‌وضوح کند می‌کند"
+      ],
+      "correct": 2,
+      "explanation": "ارتقای نسخهٔ کتابخانه می‌تواند خروجی tokenization را تغییر دهد و از توزیع training منحرف شود."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-8B",
+    "hardware": "یک L4 با 24 GB حافظه و یک GB10 به‌عنوان دستگاه دوم"
+  },
+  "evidence": {
+    "id-at-end.txt": {
+      "note": "در هر خط cached_tokens را با prompt_tokens مقایسه کنید.",
+      "label": "همان شناسهٔ درخواست که در انتهای system prompt قرار گرفته"
+    },
+    "id-at-start.txt": {
+      "note": "در هر خط cached_tokens و سپس ttft_ms را بخوانید.",
+      "label": "پنج درخواست که system prompt آن‌ها با شناسهٔ درخواست شروع می‌شود"
+    },
+    "scheduler-view.txt": {
+      "note": "فیلد cached-token را در پرامپت پایدار، شناسهٔ ابتدای آن و شناسهٔ انتهای آن دنبال کنید.",
+      "label": "لاگ scheduler هنگام عبور هر سه شکل درخواست"
+    },
+    "second-machine.txt": {
+      "note": "زمان‌ها با L4 فرق دارند، اما تعداد cached-tokenها نه.",
+      "label": "خلاصهٔ همان آزمایش روی GB10 با مدلی بزرگ‌تر"
+    },
+    "stable-prompt.txt": {
+      "note": "دور اول cache را پر می‌کند؛ پس چهار دور بعد از آن را بخوانید.",
+      "label": "همان پنج درخواست با system prompt ثابت"
+    }
+  }
+}

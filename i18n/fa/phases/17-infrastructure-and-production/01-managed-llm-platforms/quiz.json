@@ -1,0 +1,90 @@
+{
+  "lesson": "01-managed-llm-platforms",
+  "title": "Managed LLM Platforms — Bedrock, Vertex AI, Azure OpenAI",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "پیش از این درس، اگر مشتری Claude، Llama و Cohere را پشت یک API می‌خواست، ابتدا سراغ کدام پلتفرم می‌رفتید؟",
+      "options": [
+        "AWS Bedrock",
+        "Vertex AI",
+        "API مستقیم Anthropic",
+        "Azure OpenAI Service"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "کدام شرط‌بندی hyperscaler به‌صورت مشارکت انحصاری توصیف شده، نه marketplace؟",
+      "options": [
+        "Vertex AI",
+        "AWS Bedrock",
+        "OCI Generative AI",
+        "Azure OpenAI"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "شکاف میانهٔ اندازه‌گیری‌شدهٔ TTFT میان Azure OpenAI (با PTUها) و Bedrock on-demand برای معادل‌های Llama 3.1 405B تقریباً چقدر است؟",
+      "options": [
+        "~250 ms",
+        "~5 ms",
+        "~100 ms",
+        "~25 ms"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "کدام قابلیت Bedrock در 2025، انتساب هزینهٔ هر محصول را به‌شکل بومی و شفاف‌تر در CloudWatch فراهم می‌کند؟",
+      "options": [
+        "عامل‌های Bedrock",
+        "پایگاه‌های دانش Bedrock",
+        "پروفایل‌های inference برنامه",
+        "محافظ‌های Bedrock"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "PTUهای Azure معمولاً در چه بازه‌ای از بهره‌برداری پایدار، در مقایسه با on-demand به نقطهٔ سربه‌سر می‌رسند؟",
+      "options": [
+        "40-60%",
+        "80-95%",
+        "5-10%",
+        "20-30%"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "چرا سیاست پیشنهادی درس برای 2026، استفاده از دست‌کم دو ارائه‌دهنده برای فراخوانی‌های LLM حیاتی محصول است؟",
+      "options": [
+        "SOC 2 Type II آن را الزامی کرده است",
+        "قراردادهای تک‌فروشنده‌ای هر سال قیمت هر توکن را به‌صورت ثابت 40% افزایش می‌دهند",
+        "برتری مدل‌ها هر ماه تغییر می‌کند؛ بنابراین وابستگی به یک فروشنده دسترسی شما به مدل‌های پیشرو را محدود می‌کند",
+        "ارائه‌دهندگان بزرگ خدمات ابری از امضای BAA برای مشتریانی که فقط به یک ارائه‌دهنده متکی هستند خودداری می‌کنند"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "کدام گزاره وضعیت قابلیت‌های FinOps را در این سه پلتفرم بهتر توصیف می‌کند؟",
+      "options": [
+        "هر سه پلتفرم، انتساب هزینه یکسانی را برای هر درخواست و بدون نیاز به برچسب‌گذاری ارائه می‌کنند",
+        "Bedrock از نظر بومی‌سازی FinOps شفاف‌ترین است، Vertex از طریق BigQuery بیشترین انعطاف‌پذیری را دارد و Azure بدون ابزارگذاری مناسب مبهم‌ترین است",
+        "Vertex هیچ سازوکاری برای انتساب هزینه ندارد؛ بنابراین تیم‌ها باید تمام فراخوانی‌ها را از طریق یک gateway عبور دهند",
+        "Azure از نظر قابلیت‌های بومی شفاف‌ترین است، Bedrock بدون ابزارگذاری مبهم است و Vertex انعطاف‌پذیری محدودی دارد"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

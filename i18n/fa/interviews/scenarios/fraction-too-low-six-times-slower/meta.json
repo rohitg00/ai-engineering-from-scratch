@@ -1,0 +1,32 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-0.6B",
+    "hardware": "یک GB10 با 128 GB حافظهٔ یکپارچه"
+  },
+  "evidence": {
+    "default-run-settings.txt": {
+      "note": "تعداد promptها در هر step، تعداد پاسخ‌ها برای هر prompt و محدودیت پاسخ، سپس memory fraction موتور را بخوانید.",
+      "label": "تنظیمات پیش‌فرض اجرای راهنما"
+    },
+    "engine-pool-line.txt": {
+      "note": "خط poolای که engine پیش از اولین step چاپ می‌کند.",
+      "label": "خط cache مربوط به KV در زمان راه‌اندازی اجرای کند"
+    },
+    "how-the-split-works.txt": {
+      "note": "این fraction هم weightها و هم KV pool را دربرمی‌گیرد و pool آنچه را پس از بارگذاری weightها باقی می‌ماند می‌گیرد.",
+      "label": "اینکه engine چطور کسر حافظه را به pool تبدیل می‌کند"
+    },
+    "manual-entry.txt": {
+      "note": "خط Check را برای حالتی بخوانید که fraction بیش‌ازحد پایین است.",
+      "label": "بخش عیب‌یابی مربوط به کسر حافظهٔ engine"
+    },
+    "three-runs.txt": {
+      "note": "زمان rollout ردیف اول را با دو ردیف دیگر مقایسه کنید، بعد اندازهٔ pool را برحسب token بخوانید.",
+      "label": "اندازهٔ pool، زمان rollout و پاداش سه اجرا"
+    },
+    "what-each-run-set.txt": {
+      "note": "خط دوم fraction هر اجرا را نشان می‌دهد.",
+      "label": "تنها flag متفاوت بین اجراها"
+    }
+  }
+}

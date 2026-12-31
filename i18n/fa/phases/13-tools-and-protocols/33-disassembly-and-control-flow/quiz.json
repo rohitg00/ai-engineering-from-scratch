@@ -1,0 +1,78 @@
+{
+  "lesson": "33-disassembly-and-control-flow",
+  "title": "Disassembly and Control Flow: From Bytes to a Graph You Can Check",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ترجمهٔ فارسی: A disassembly listing from llvm-objdump shows every byte of a function decoded into real mnemonics. What does that prove?",
+      "options": [
+        "این‌که تابع پرش غیرمستقیم ندارد، چون هر بایت به opcode معتبری تبدیل شده است",
+        "این‌که هر دستورِ فهرست دست‌کم در یکی از مسیرهای تابع اجرا می‌شود",
+        "این‌که گراف جریان کنترل کامل است، چون در فهرست هیچ بایتی بدون رمزگشایی نمانده است",
+        "فقط این‌که پیمایش خطی همهٔ بایت‌ها را رمزگشایی کرده است؛ این روش وقتی داده داخل کد باشد می‌تواند اشتباه کند"
+      ],
+      "correct": 3,
+      "explanation": "توضیح فارسی: A sweep decodes data as code and re-synchronises within a few bytes, so a plausible listing is not proof of the instruction boundaries or of reachability."
+    },
+    {
+      "stage": "check",
+      "question": "ترجمهٔ فارسی: The bytes 48 8d 0d 00 00 00 00 decode to leaq (%rip), %rcx and .rela.text holds R_X86_64_PC32 .rodata-0x4 at the displacement field. Where does the operand point after linking?",
+      "options": [
+        ".rodata+0x0، چون فیلد به نشانی دستور بعدی اضافه می‌شود",
+        "گزینه: .rodata-0x4",
+        "نشانی خود دستور lea، چون فیلد نسبت به ابتدای آن است",
+        "گزینه: .rodata+0x4"
+      ],
+      "correct": 0,
+      "explanation": "توضیح فارسی: R_X86_64_PC32 stores S + A - P. The field is the last 4 bytes of the instruction, so the final target is S + A + 4 = .rodata + 0."
+    },
+    {
+      "stage": "check",
+      "question": "ترجمهٔ فارسی: In the trap fixture the table bytes are 31 c0 90 48 and the next real instruction is 83 c0 01 (addl $1, %eax). What does a linear sweep print at the jump target 0x14?",
+      "options": [
+        "گزینه: A nop at 0x14",
+        "خطای opcode نامعتبر در 0x13، چون یک بایت 48 به‌تنهایی نمی‌تواند شروع هیچ دستوری باشد",
+        "گزینه: addl $0x1, %eax at 0x14",
+        "در 0x14 چیزی شروع نمی‌شود؛ بایت 48 در 0x13 پیشوند REX است، پس addq $0x1, %rax در 0x13 نمایش داده می‌شود"
+      ],
+      "correct": 3,
+      "explanation": "توضیح فارسی: The REX byte joins the three bytes of the real add, so the listing shows a 64-bit add one byte early and no instruction at the branch target."
+    },
+    {
+      "stage": "check",
+      "question": "ترجمهٔ فارسی: Recursive descent over grade at -O0 stops at jmpq *%rax and reports three blocks. What evidence lets it continue to the four case blocks?",
+      "options": [
+        "بایت‌های جدول در .rodata که در فایل شیء همگی صفرند، به‌همراه اندازهٔ تابع",
+        "اندازهٔ تابع در جدول نمادها، در مقایسه با مجموع اندازهٔ سه بلوکی که تاکنون پیدا شده‌اند",
+        "relocation دستور lea که جدول را مشخص می‌کند، cmp و ja که کران اندیس را تعیین می‌کنند، و پنج ورودی PC32 در .rela.rodata",
+        "ترتیب بلوک‌ها در فهرست، با این فرض که با ترتیب عددی برچسب‌های case در switch یکی است"
+      ],
+      "correct": 2,
+      "explanation": "توضیح فارسی: In a relocatable object the table holds placeholders. The relocations on the table entries are the only source of the targets, and the bounds check gives the entry count."
+    },
+    {
+      "stage": "post",
+      "question": "ترجمهٔ فارسی: Why does the iterative dominator algorithm of Cooper, Harvey, and Kennedy process blocks in reverse postorder?",
+      "options": [
+        "چون بلوک ورودی باید در آخر پردازش شود، پس از همهٔ بلوک‌هایی که می‌توانند به خروج برسند",
+        "تا هنگام بازدید از یک بلوک، بیشتر predecessorهای آن از قبل dominator داشته باشند و الگوریتم سریع همگرا شود",
+        "چون با یکتا کردن dominator هر بلوک، دیگر نیازی به مرحلهٔ intersect نیست",
+        "چون ترتیب معکوس پیمایش پس‌ترتیب با ترتیب نشانی‌ها در حافظه یکی است و نیازی به مرتب‌سازی نیست"
+      ],
+      "correct": 1,
+      "explanation": "توضیح فارسی: Reverse postorder visits a block after its forward predecessors, so each pass propagates dominators along forward edges and only back edges need another pass."
+    },
+    {
+      "stage": "post",
+      "question": "ترجمهٔ فارسی: At -O1 clang compiles grade to cmpl $4, %ecx; ja; leaq (%rip), %rcx with a relocation to .rodata; movl (%rcx,%rax,4), %eax; retq. What should the analysis report?",
+      "options": [
+        "فراخوانی از طریق جدول، با استفاده از واژهٔ بارگذاری‌شده به‌عنوان نشانی تابع",
+        "جدول مقدار در .rodata+0x14 با مقادیر 1، 2، 3، 4، 4 و بدون انتقال غیرمستقیم",
+        "پرش غیرمستقیمِ حل‌نشده، چون اندیس جدول کران ندارد",
+        "جدول پرش با پنج مقصد کد که تحلیل باید به گراف اضافه کند"
+      ],
+      "correct": 1,
+      "explanation": "توضیح فارسی: The load is a plain movl and the function returns right after it. The optimizer replaced the case blocks with a table of return values, which changes a load and not the control flow."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-30B-A3B-Instruct-2507 با draft مدل lmsys/SGLang-EAGLE3-Qwen3-30B-A3B-Instruct-2507-SpecForge-Nex و Qwen/Qwen3-8B با draft مدل Tengyunw/qwen3_8b_eagle3",
+    "hardware": "یک GB10 با حافظهٔ یکپارچه و یک L4 به‌عنوان دستگاه دوم"
+  },
+  "evidence": {
+    "l4-draft-loaded.txt": {
+      "note": "نوع draft، حافظهٔ آزاد پس از آن و pool را بخوانید.",
+      "label": "مدل هدف 8B و draft آن روی L4، بدون override"
+    },
+    "l4-pool-and-context.txt": {
+      "note": "context_len و max_running_requests را بخوانید.",
+      "label": "خط تنظیمات اجرای L4"
+    },
+    "override-accepted.txt": {
+      "note": "هشدار همچنان وجود دارد و خط بعد می‌گوید override چه چیزی را تغییر داد.",
+      "label": "همان بررسی با override تنظیم‌شده"
+    },
+    "pool-with-draft.txt": {
+      "note": "دو خط، تعداد token یکسانی را با اندازه‌های بسیار متفاوت گزارش می‌کنند.",
+      "label": "دو pool مدل هدف و draft"
+    },
+    "the-command-that-started.txt": {
+      "note": "اولین واژه را با انتهای ValueError مقایسه کنید.",
+      "label": "فرمان اجرای موفق"
+    },
+    "the-refusal.txt": {
+      "note": "دو طول context در ValueError و جملهٔ آخر پیام را بخوانید.",
+      "label": "انتهای traceback مربوط به شروع ناموفق"
+    },
+    "what-the-variable-does.txt": {
+      "note": "دو پاراگراف. بخوانید چرا start مربوط به L4 به override نیاز نداشت.",
+      "label": "override چه کاری می‌کند و چه کاری نمی‌کند"
+    }
+  }
+}

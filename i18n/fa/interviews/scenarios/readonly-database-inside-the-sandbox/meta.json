@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "هیچ‌کدام؛ اجرا پیش از نخستین فراخوانی مدل متوقف شد",
+    "hardware": "یک Mac با محیط اجرای microVM"
+  },
+  "evidence": {
+    "a-data-directory-outside-the-workspace.txt": {
+      "note": "یک خط، قاعدهٔ مربوط به data directory را نام می‌برد.",
+      "label": "همان اجرا با دایرکتوری‌های state در حالت پیش‌فرض"
+    },
+    "a-sqlite-write-and-the-mounts.txt": {
+      "note": "خطا را با حروفِ mode مربوط به اولین mount مقایسه کنید.",
+      "label": "یک نوشتن سادهٔ SQLite داخل VM و سپس mountهای workspace"
+    },
+    "the-agent-binary-inside.txt": {
+      "note": "این template نسخه‌ای را اجرا نمی‌کند که میزبان اجرا می‌کند.",
+      "label": "نسخهٔ باینری agent داخل VM"
+    },
+    "the-command-and-its-mounts.txt": {
+      "note": "یادداشت پس از فرمان را بخوانید تا ببینید سه state directory کجا قرار دارند؛ سپس چهار خط workspace و modeهایشان را بررسی کنید.",
+      "label": "اجرای sandboxشده، فلگ‌های state آن و خلاصهٔ راه‌اندازی"
+    },
+    "the-error-that-ended-the-run.txt": {
+      "note": "اجرا در session store تمام می‌شود، پیش از هرگونه فراخوانی مدل.",
+      "label": "پنج خط آخر اجرای sandboxشده"
+    },
+    "the-run-that-worked-inside.txt": {
+      "note": "سه فلگ state را در فرمان بخوانید، سپس پاسخ را.",
+      "label": "همان فایل agent که دستی داخل VM اجرا شده"
+    },
+    "what-the-staged-kit-holds.txt": {
+      "note": "manifest دو فیلد دارد و هیچ اشاره‌ای به پایگاه داده نمی‌کند.",
+      "label": "auto-kitای که docker-agent زیر workspace قرار داده"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "09-mcp-transports",
+  "title": "MCP Transports: stdio and Stateless Streamable HTTP",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "در Streamable HTTP مدرن، کدام متد HTTP همهٔ پیام‌ها را حمل می‌کند؟",
+      "options": [
+        "PATCH",
+        "DELETE",
+        "GET",
+        "POST"
+      ],
+      "correct": 3,
+      "explanation": "هر درخواست یا اعلان مدرن JSON-RPC با یک POST جدید به یک endpoint از MCP فرستاده می‌شود."
+    },
+    {
+      "stage": "check",
+      "question": "یک endpoint صرفاً مدرن MCP برای GET و DELETE چه پاسخی باید بدهد؟",
+      "options": [
+        "301",
+        "200",
+        "202",
+        "405"
+      ],
+      "correct": 3,
+      "explanation": "GET و DELETE مستقل جزو Streamable HTTP 2026-07-28 نیستند."
+    },
+    {
+      "stage": "check",
+      "question": "در هر درخواست مدرن، کدام سربرگ‌ها باید با بدنه مطابقت داشته باشند؟",
+      "options": [
+        "Mcp-Session-Id و Last-Event-ID",
+        "ETag و If-None-Match",
+        "MCP-Protocol-Version و Mcp-Method",
+        "Cookie و Host"
+      ],
+      "correct": 2,
+      "explanation": "برای tools/call، resources/read و prompts/get، سربرگ Mcp-Name نیز الزامی است."
+    },
+    {
+      "stage": "check",
+      "question": "کلاینت چگونه اعلان‌های تغییرِ بلندمدت را درخواست می‌کند؟",
+      "options": [
+        "POST subscriptions/listen",
+        "resources/subscribe",
+        "Mcp-Session-Id",
+        "GET /mcp"
+      ],
+      "correct": 0,
+      "explanation": "subscriptions/listen جریان پاسخ را باز می‌کند. تأیید، اعلان‌ها و نتیجهٔ نهایی، شناسهٔ درخواست listen را به‌عنوان فرادادهٔ اشتراک حمل می‌کنند."
+    },
+    {
+      "stage": "post",
+      "question": "جریان SSE محدود به درخواست مدرن پیش از پاسخ نهایی قطع می‌شود. گام بعد چیست؟",
+      "options": [
+        "نشست را DELETE کند",
+        "از همان جریان پاسخ استفاده کند",
+        "با Last-Event-ID ادامه دهد",
+        "با شناسهٔ جدید JSON-RPC، به‌شکل امن تلاش مجدد کند"
+      ],
+      "correct": 3,
+      "explanation": "SSE مدرن ازسرگرفتنی نیست. تلاش مجدد امن یعنی درخواست تازه با شناسه‌ای تازه."
+    },
+    {
+      "stage": "post",
+      "question": "سرور باید با Mcp-Session-Id در درخواست 2026-07-28 چه کند؟",
+      "options": [
+        "آن را نادیده بگیرد و بازتاب ندهد",
+        "هر درخواست دارای آن را رد کند",
+        "از آن برای مسیریابی استفاده کند",
+        "آن را بچرخاند"
+      ],
+      "correct": 0,
+      "explanation": "نشست‌های پروتکل و سربرگ نشست از بازبینی مدرن حذف شده‌اند."
+    }
+  ]
+}

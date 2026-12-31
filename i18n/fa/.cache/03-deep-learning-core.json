@@ -11,5 +11,18 @@
   "phases/03-deep-learning-core/10-mini-framework/docs/en.md": "0169d89014aae606ba49bb74ed4753f82249b9ef7de8ddc662cc7dde09656fb1",
   "phases/03-deep-learning-core/11-intro-to-pytorch/docs/en.md": "097a4d314a056d0a9ddafedf0f6c2bfcc3812fe916591e48c3ae5daec7048331",
   "phases/03-deep-learning-core/12-intro-to-jax/docs/en.md": "9fe3133043ee5c5841555859f2e60f3cd11c6ee194ae7dd4ff6788a97d307a50",
-  "phases/03-deep-learning-core/13-debugging-neural-networks/docs/en.md": "dc610caff98900df37b4c9d66a8dd7f1e959706f664201e7190268c9aa81a378"
+  "phases/03-deep-learning-core/13-debugging-neural-networks/docs/en.md": "dc610caff98900df37b4c9d66a8dd7f1e959706f664201e7190268c9aa81a378",
+  "phases/03-deep-learning-core/01-the-perceptron/quiz.json": "0482b6b3dd94be9df28eaa36792aa97e0f57fb000da5a717689e8210db25e1ed",
+  "phases/03-deep-learning-core/02-multi-layer-networks/quiz.json": "2b8b6c483ccef38f37f716b296f8a9b54f2899c4107c6fc2907395ccca150341",
+  "phases/03-deep-learning-core/03-backpropagation/quiz.json": "c22479443ec12f8fd9379241a6252a7caf9c13e757a87470ac3f58e9c9f38152",
+  "phases/03-deep-learning-core/04-activation-functions/quiz.json": "0b1b15e2d03cb69741b82bf48341a3ce967ade9fe5645732cb8ef7ce7dd1272e",
+  "phases/03-deep-learning-core/05-loss-functions/quiz.json": "77c3f275e64767883c0a9f16ee3c8329868a93a53c3e57304329e577abdca272",
+  "phases/03-deep-learning-core/06-optimizers/quiz.json": "cd98e209e10bbfb8d26d711dddcd66f03d3a0503e7ac23727d6a499f58cfa5f6",
+  "phases/03-deep-learning-core/07-regularization/quiz.json": "20941ef080bd9ce0606d36a5d2a0f84b5a8733dfe8201796f69326ab93719d21",
+  "phases/03-deep-learning-core/08-weight-initialization/quiz.json": "1d2485ac50ef29eea60b85001cc1d169ae952788512e17b0404d8dd1fb9ee06d",
+  "phases/03-deep-learning-core/09-learning-rate-schedules/quiz.json": "303b9e74c1ae3ce2cd7917487017fa395f0839646987c4e1747681ddc1f57b74",
+  "phases/03-deep-learning-core/10-mini-framework/quiz.json": "fda582a74dd0eaf298e67b8b446b4a62cabe7d96a666f6f9ae6b88070b33485f",
+  "phases/03-deep-learning-core/11-intro-to-pytorch/quiz.json": "6519d00b3be9a7e1048fd8daecda79e3ea99ae18a64790bd5e77f3c238774a97",
+  "phases/03-deep-learning-core/12-intro-to-jax/quiz.json": "5de0e84335ec52e829e5a01509b0acdb292dc76a70eb7aff83410a4c58e4336c",
+  "phases/03-deep-learning-core/13-debugging-neural-networks/quiz.json": "754e0fb33e18a69a2d72e950968c5a2525df79b11db4c651dcfdffb2af5cb828"
 }

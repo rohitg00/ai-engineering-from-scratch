@@ -1,0 +1,78 @@
+{
+  "lesson": "16-mcp-security-oauth-2-1",
+  "title": "MCP Authorization: CIMD, Issuer Binding, PKCE, and Step-Up",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "برای ثبت‌نام کلاینت OAuth جدید MCP در 2026-07-28 کدام سازوکار ترجیح داده می‌شود؟",
+      "options": [
+        "توکن دسترسی در URL",
+        "Mcp-Session-Id",
+        "Client ID Metadata Documents",
+        "Dynamic Client Registration"
+      ],
+      "correct": 2,
+      "explanation": "CIMD روش ترجیحی است؛ DCR منسوخ شده و به‌عنوان مسیر سازگاری نگه داشته می‌شود."
+    },
+    {
+      "stage": "check",
+      "question": "یک کلاینت دسکتاپ با redirect حلقه‌باز در مسیر جایگزین DCR باید چه application_typeای اعلام کند؟",
+      "options": [
+        "web",
+        "stateless",
+        "native",
+        "confidential"
+      ],
+      "correct": 2,
+      "explanation": "کلاینت‌های دسکتاپ، موبایل، خط فرمان و حلقه‌باز، برنامه‌های native هستند."
+    },
+    {
+      "stage": "check",
+      "question": "کلاینت باید با مقدار iss در پاسخ مجوزدهی چه کند؟",
+      "options": [
+        "آن را نرمال‌سازی کنید و پیش از استفاده از پاسخ، نام میزبان‌ها را مقایسه کنید",
+        "آن را به‌عنوان clientInfo ذخیره کنید و برای برچسب‌گذاری کلاینت ثبت‌شده به کار ببرید",
+        "پس از موفقیت PKCE آن را نادیده بگیرید، چون code verifier پاسخ را مقید می‌کند",
+        "پیش از استفاده از پاسخ، آن را دقیقاً با صادرکنندهٔ ثبت‌شده مقایسه کند"
+      ],
+      "correct": 3,
+      "explanation": "بررسی صادرکننده طبق RFC 9207 از قاطی‌شدن پاسخ مجوزدهی میان صادرکننده‌ها جلوگیری می‌کند."
+    },
+    {
+      "stage": "check",
+      "question": "کلاینت چگونه باید اعتبارنامه‌های OAuth صادرشده و توکن‌های دسترسی را کلیدگذاری کند؟",
+      "options": [
+        "اعتبارنامه‌های صادرشده بر اساس صادرکننده و توکن‌ها بر اساس صادرکننده به‌علاوهٔ منبع",
+        "همه ثبت‌ها و توکن‌ها را زیر یک نام کلاینت و issuer سراسری نگه دارد",
+        "فقط بر اساس نام نمایشی سرور، به‌صورت مشترک میان همه issuerهای آن",
+        "بر اساس شناسه نشست پروتکل، و با هر بار اتصال مجدد کلاینت آن را تازه کند"
+      ],
+      "correct": 0,
+      "explanation": "کلیدهای صادرکننده و منبع مانع عبور اعتبارنامه‌های صادرشده از مرز مراجع امنیتی یا مخاطبان می‌شوند. نشانی CIMD خودمیزبان همچنان قابل‌انتقال است."
+    },
+    {
+      "stage": "post",
+      "question": "یک منبع با scope برابر notes:delete پاسخ 403 می‌دهد. گام بعدی درست چیست؟",
+      "options": [
+        "بدون مجوز کاربر، notes:delete را به فهرست scopeهای توکن محلی اضافه کند",
+        "scope را توضیح دهد، رضایت بگیرد، برای آن مجوز صادر کند و سپس با شناسه درخواست جدید دوباره تلاش کند",
+        "توکن MCP را به API پایین‌دستی بفرستد و حذف را آنجا دوباره امتحان کند",
+        "از توکن فعلی دوباره استفاده کند و چالش را نادیده بگیرد؛ سپس با همان شناسه درخواست تلاش کند"
+      ],
+      "correct": 1,
+      "explanation": "ارتقای دسترسی پیش از تلاش دوباره برای عملیات، توکنی با مجوزهای تازه می‌گیرد."
+    },
+    {
+      "stage": "post",
+      "question": "نشانی فرادادهٔ RFC 9728 برای منبع MCP به نشانی https://notes.example.com/mcp چیست؟",
+      "options": [
+        "https://notes.example.com/.well-known/oauth-protected-resource/mcp",
+        "https://auth.example.com/.well-known/oauth-protected-resource",
+        "https://notes.example.com/.well-known/oauth-protected-resource",
+        "https://notes.example.com/mcp/.well-known/oauth-protected-resource"
+      ],
+      "correct": 0,
+      "explanation": "RFC 9728 مسیر منبع محافظت‌شده را پس از بخش well-known حفظ می‌کند؛ بنابراین پسوند /mcp لازم است."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-8B",
+    "hardware": "یک L4 با 24 GB حافظه"
+  },
+  "evidence": {
+    "accuracy-check.txt": {
+      "note": "پیش از جدول جملهٔ مربوط به مقیاس‌ها را بخوانید، بعد عرض هر بازه را.",
+      "label": "دقت GSM8K برای چهار پیکربندی در هر دو engine"
+    },
+    "first-start-fails.txt": {
+      "note": "backendای را بخوانید که خط دوم انتخاب می‌کند، بعد خطای خط چهارم را.",
+      "label": "نخستین اجرای KV cache از نوع FP8 روی L4"
+    },
+    "known-loader-bugs.txt": {
+      "note": "ردیف اول و سوم نام loaderای را می‌برند که scaleها را حذف می‌کند و هر دو issue باز هستند.",
+      "label": "سه ردیف از فهرست رخدادها در نسخهٔ 0.31.0"
+    },
+    "speed-at-a-fixed-pool.txt": {
+      "note": "پیش از خواندن زمان هر token، ساعت و تعداد seed هر ردیف را مقایسه کنید.",
+      "label": "KV cache از نوع FP8 با backend مربوط به Triton در مقایسه با پیش‌فرض BF16، با pool ثابت"
+    },
+    "the-check.txt": {
+      "note": "خط آخر هشداری را نام می‌برد که باید در log دنبالش بگردید.",
+      "label": "بررسی راهنما برای scaleها در checkpoint و startup log"
+    }
+  }
+}

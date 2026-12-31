@@ -1,0 +1,78 @@
+{
+  "lesson": "21-tool-registry-schema-validation",
+  "title": "Tool Registry with Schema Validation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "چرا schema ابزار را جدا از handler آن ثبت می‌کنیم؟",
+      "options": [
+        "زیرا handlerها بدون یک schema پیوست‌شده نمی‌توانند JSON برگردانند",
+        "تا validator به‌صورت داده‌ای خالص باقی بماند و handler به‌عنوان یک پیاده‌سازی مستقل و غیرشفاف حفظ شود",
+        "زیرا پیش از بارگذاری handlerها، باید schemaها کامپایل شوند",
+        "زیرا schemaها باید در فایل‌های YAML و در کنار هر handler قرار بگیرند"
+      ],
+      "correct": 1,
+      "explanation": "جدا نگه‌داشتن schema به‌عنوان داده و handler به‌عنوان کد باعث می‌شود validator تابعی خالص روی درخت schema باشد."
+    },
+    {
+      "stage": "check",
+      "question": "کدام کلیدواژه‌ها عمداً بیرون از زیرمجموعهٔ پیاده‌سازی‌شدهٔ این درس‌اند؟",
+      "options": [
+        "items, enum",
+        "oneOf, anyOf, $ref, allOf",
+        "minLength, maxLength, pattern",
+        "type, properties, required"
+      ],
+      "correct": 1,
+      "explanation": "کلیدواژه‌های حذف‌شده چرخه و حل ارجاع را اضافه می‌کنند. زیرمجموعه را خطی نگه می‌داریم تا validator فقط یک پیمایش بازگشتی داشته باشد."
+    },
+    {
+      "stage": "check",
+      "question": "چرا register() به‌طور پیش‌فرض موارد تکراری را رد می‌کند؟",
+      "options": [
+        "چون schema را نمی‌توان دوباره اعتبارسنجی کرد",
+        "بازنویسی بی‌صدا باعث انحراف فهرست ابزارها در محیط عملیاتی می‌شود",
+        "چون registry برای هر نام فقط یک رکورد نگه می‌دارد",
+        "چون handlerها را نمی‌توان جایگزین کرد"
+      ],
+      "correct": 1,
+      "explanation": "اجباری‌کردن override=True حالتی را آشکار می‌کند که دو بخش کد قصد مالکیت یک نام ابزار را دارند."
+    },
+    {
+      "stage": "check",
+      "question": "اگر schema نوع integer را مشخص کند اما مقدار True برسد، validator چه می‌کند؟",
+      "options": [
+        "مقدار را بی‌سروصدا به عدد صحیح تبدیل می‌کند و به handler تحویل می‌دهد",
+        "آن را معادل 1 در نظر می‌گیرد و به‌صورت یک عدد صحیح به handler تحویل می‌دهد",
+        "یک استثنای مدیریت‌نشده ایجاد می‌کند که حلقه dispatcher را متوقف می‌کند",
+        "خطای نوع داده برمی‌گرداند، زیرا در اینجا bool یک عدد صحیح محسوب نمی‌شود"
+      ],
+      "correct": 3,
+      "explanation": "در Python، bool زیرکلاس int است، اما validator در بررسی integer مقدارهای bool را کنار می‌گذارد. در JSON، boolean و integer متمایزند."
+    },
+    {
+      "stage": "post",
+      "question": "اگر ورودی {'user': {'email': 0}} باشد و schema بخواهد user.email رشته باشد، مسیر خطا چیست؟",
+      "options": [
+        "/user",
+        "/user/email",
+        "/",
+        "user.email"
+      ],
+      "correct": 1,
+      "explanation": "JSON pointer پایین‌رفتن از user و سپس email را به‌شکل /user/email کدگذاری می‌کند."
+    },
+    {
+      "stage": "post",
+      "question": "چرا registry مرز امنیتی نیست؟",
+      "options": [
+        "زیرا handlerها async هستند و ممکن است در رشته اجرایی دیگری اجرا شوند",
+        "چون handlerها حتی پس از موفقیت اعتبارسنجی هم می‌توانند بدرفتاری کنند",
+        "زیرا registry درون همان فرایند اجرا می‌شود و حافظه handlerها را به اشتراک می‌گذارد",
+        "زیرا schema از نوع JSON است و می‌توان آن را در زمان اجرا ویرایش کرد"
+      ],
+      "correct": 1,
+      "explanation": "registry شکل داده را بررسی می‌کند. رفتار، مهلت زمانی و ایزوله‌سازی به dispatcher و sandbox مربوط‌اند."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-8B",
+    "hardware": "یک L4 با 24 GB حافظه؛ sweep نخست با حداکثر کلاک اجرا شد و در اجرای دوباره، کلاک SM روی 900 MHz قفل شد"
+  },
+  "evidence": {
+    "cap-of-16-at-32-users.txt": {
+      "note": "میانهٔ TTFT، P99 ITL و خروجی دو ردیف را مقایسه کنید.",
+      "label": "سقف 16 sequence در مقایسه با مقدار پیش‌فرض، با 32 کاربر"
+    },
+    "caps-at-64-users.txt": {
+      "note": "فقط ردیف‌هایی را بخوانید که ساعتشان 900 MHz است و با پایین‌آمدن cap، ستون TTFT را دنبال کنید.",
+      "label": "تمام سقف‌های پذیرشی که با 64 کاربر امتحان کردیم"
+    },
+    "chat-target-by-users.txt": {
+      "note": "ستون output و ستون share را ردیف‌به‌ردیف با هم بخوانید.",
+      "label": "آزمون چت و سهم درخواست‌هایی که به هدف رسیدند"
+    },
+    "flushed-against-unflushed.txt": {
+      "note": "عدد پیش از slash مربوط به اجرای reset‌شده است. تعداد کاربرانی را پیدا کنید که share در آن کمتر از نصف می‌شود.",
+      "label": "سهم درخواست‌هایی که به هدف رسیدند و P99 ITL، با reset کردن cache پیش از هر اجرا و بدون آن"
+    },
+    "sglang-stats-at-64.txt": {
+      "note": "running requestها و queued requestها را در خط دوم بشمارید.",
+      "label": "pool مربوط به SGLang و یک خط decode با سقف 64"
+    },
+    "two-engines-at-a-full-pool.txt": {
+      "note": "در 64 کاربر، میانهٔ TTFT و P99 ITL هر engine را بخوانید.",
+      "label": "دو engine با یک pool یکسان، از 1 تا 64 کاربر"
+    },
+    "vllm-stats-at-64.txt": {
+      "note": "تعداد درخواست‌های در حال اجرا و در انتظار را بشمارید و میزان استفاده از KV cache و توان عملیاتی پردازش پرامپت را بخوانید.",
+      "label": "pool مربوط به vLLM و یک خط stats با سقف 64"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "phase-19/29-end-to-end-coding-task-demo",
+  "title": "End-to-End Coding Agent on the Harness",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "پیش از خواندن درس: چرا نمایش سرتاسری، LLM را با یک سیاست قطعی جایگزین می‌کند؟",
+      "options": [
+        "سیاست‌های قطعی همیشه در taskهای کدنویسی از LLMها بهتر عمل می‌کنند.",
+        "درس نمی‌تواند هزینه inference اجرای طولانی‌مدت را تأمین کند.",
+        "اجرای LLM در آزمون‌ها روی CPU یک لپ‌تاپ معمولی بیش‌ازحد کند است.",
+        "آنچه آزمایش می‌شود harness است؛ policy بخشی قابل‌جایگزینی از معماری محسوب می‌شود."
+      ],
+      "correct": 3,
+      "explanation": "قرارداد harness اهمیتی نمی‌دهد که policy یک LLM باشد یا ماشین حالت. حذف LLM، شبکه و نوسان را کنار می‌گذارد و درس را به آزمون یکپارچه‌سازی تکرارپذیر تبدیل می‌کند."
+    },
+    {
+      "stage": "check",
+      "question": "ماشین حالت agent پنج حالت دارد. در یک اجرای عادی و موفق، این حالت‌ها به چه ترتیبی اجرا می‌شوند؟",
+      "options": [
+        "RUN_TESTS -> SURVEY -> INSPECT -> FIX -> VERIFY.",
+        "SURVEY -> RUN_TESTS -> INSPECT -> FIX -> VERIFY.",
+        "SURVEY -> FIX -> VERIFY -> RUN_TESTS -> INSPECT.",
+        "SURVEY -> INSPECT -> FIX -> RUN_TESTS -> VERIFY."
+      ],
+      "correct": 1,
+      "explanation": "agent پروژه را بررسی می‌کند، آزمون‌ها را اجرا می‌کند، آزمون ناموفق را وارسی می‌کند، اشکال را رفع می‌کند و سپس نتیجه را تأیید می‌کند. RUN_TESTS پیش از INSPECT می‌آید، چون شکست آزمون سیگنالی است که policy می‌خواند."
+    },
+    {
+      "stage": "check",
+      "question": "اشکال fixture همراه، خطای off-by-one در src/fizz.py است: range(1, n) به‌جای range(1, n + 1). policy در کدام مرحله تصمیم می‌گیرد اصلاح را انجام دهد؟",
+      "options": [
+        "در وضعیت SURVEY، با خواندن بلوک توضیحات ابتدای فایل.",
+        "خارج از ماشین حالت، در زنجیره gateها و پیش از هر dispatch.",
+        "در وضعیت VERIFY، پس از آنکه اجرای مجدد از assertionها با موفقیت عبور کرد.",
+        "در وضعیت INSPECT، به‌محض آنکه خطا خروجی مورد انتظار را مشخص کند."
+      ],
+      "correct": 3,
+      "explanation": "policy در INSPECT آزمون ناموفق را می‌خواند و شکل مورد انتظار را متوجه می‌شود. اصلاح همان‌جا مشخص و در حالت FIX بعدی نوشته می‌شود."
+    },
+    {
+      "stage": "check",
+      "question": "هر فراخوانی ابزار به‌ترتیب از چه زنجیره مؤلفه‌هایی عبور می‌کند؟",
+      "options": [
+        "ObservationLedger -> GateChain -> Sandbox -> SpanBuilder.",
+        "SpanBuilder -> GateChain -> Sandbox -> ObservationLedger.",
+        "GateChain -> SpanBuilder -> Sandbox -> ObservationLedger.",
+        "Sandbox -> GateChain -> SpanBuilder -> ObservationLedger."
+      ],
+      "correct": 2,
+      "explanation": "ابتدا gate (اجازه یا رد)، سپس span (تا ردشدن هم ثبت شود)، بعد sandbox (فقط در صورت مجازبودن) و در پایان ledger (فقط در صورت موفقیت) اجرا می‌شود. کد درس به همین ترتیب آن‌ها را به هم وصل می‌کند."
+    },
+    {
+      "stage": "post",
+      "question": "policy قطعی را با یک LLM واقعی جایگزین می‌کنید. کدام مؤلفه harness تغییر می‌کند؟",
+      "options": [
+        "sandbox باید با seccomp سخت‌سازی شود.",
+        "قالب خروجی Prometheus ناسازگار می‌شود.",
+        "زنجیره gate باید برای مدیریت تصادفی‌بودن LLM بازنویسی شود.",
+        "هیچ بخشی از harness تغییر نمی‌کند؛ فقط policy جایگزین می‌شود."
+      ],
+      "correct": 3,
+      "explanation": "نکته درس این است که harness به policy وابسته نیست. نقطه اتصال، رابط next_action / observe است. LLM بدون دست‌زدن به gate، sandbox، ledger یا spanها از همان‌جا وصل می‌شود."
+    },
+    {
+      "stage": "post",
+      "question": "نمایش ادعا می‌کند agent، fixture را در کمتر از 12 گام حل می‌کند. policy قطعی 5 گام استفاده می‌کند. agent مبتنی بر LLM واقعی احتمالاً چه می‌کند و harness چگونه آن را مدیریت می‌کند؟",
+      "options": [
+        "ممکن است از گام‌های بیشتری استفاده کند؛ step_budget تعداد تکرارهای حلقه را محدود می‌کند و halted_reason را ثبت می‌کند.",
+        "LLM نیز از 5 گام استفاده می‌کند؛ بنابراین harness بدون تغییر باقی می‌ماند و demo موفق می‌شود.",
+        "harness بی‌سروصدا بودجه را تا زمان حل مسئله توسط LLM افزایش می‌دهد.",
+        "LLM بدون یک adapter سفارشی برای policy نمی‌تواند در این harness اجرا شود."
+      ],
+      "correct": 0,
+      "explanation": "بودجه گام، معیار توقف روشن و قطعی است. اگر LLM از مسیر خارج شود، سقف اجرا اعمال می‌شود و گزارش دقیقاً دلیل آن را نشان می‌دهد."
+    }
+  ]
+}

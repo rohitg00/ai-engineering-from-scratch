@@ -22,5 +22,16 @@
   "phases/10-llms-from-scratch/21-jamba-hybrid-ssm-transformer/docs/en.md": "348d181647cd42ccb46d035110ddcf6308cc26f37b559673596c59d99a236f79",
   "phases/10-llms-from-scratch/22-async-hogwild-inference/docs/en.md": "3e003a937780e90af6aba4893d5104effdb98d95dca66454b3d4422788e6c7b4",
   "phases/10-llms-from-scratch/25-speculative-decoding/docs/en.md": "b62292991800cb2662f181c8a58e1928301aa57eca26bdbc1c6eb86ab540ad21",
-  "phases/10-llms-from-scratch/34-gradient-checkpointing/docs/en.md": "30bb600be3b6c35db99d4333d3c87398721294ee9f722a829749d9174bc12ff8"
+  "phases/10-llms-from-scratch/34-gradient-checkpointing/docs/en.md": "30bb600be3b6c35db99d4333d3c87398721294ee9f722a829749d9174bc12ff8",
+  "phases/10-llms-from-scratch/01-tokenizers/quiz.json": "1ef3aedf3bee6baad76de143625b17939a1992b1f66c339518b6004f66985ddd",
+  "phases/10-llms-from-scratch/02-building-a-tokenizer/quiz.json": "bb83f8fe31dfab2caa1cf57fbb099f5bfe8665ace33cf4ba5e9ffc0120dad161",
+  "phases/10-llms-from-scratch/03-data-pipelines/quiz.json": "be1dd46b93bf1f34720a5064854f270bf659f18c08b0f3840638193af0db7231",
+  "phases/10-llms-from-scratch/04-pre-training-mini-gpt/quiz.json": "a078c9e1ec0da319a8cd6b7f3cb719cdb39ce000b0cfcbb651723483e5182ec7",
+  "phases/10-llms-from-scratch/05-scaling-distributed/quiz.json": "c98f400339965e2d573e887c408d1a9ff146fe248f6f78aedb3e1fe64d8a081f",
+  "phases/10-llms-from-scratch/06-instruction-tuning-sft/quiz.json": "6aebf75c84810e2f26ac2f477367dc48a279830dd6ccafc2a98bae12128c002a",
+  "phases/10-llms-from-scratch/07-rlhf/quiz.json": "cfbe6ca6531c2da4a6bd3baec1ba4b850bbff2a104d8e7d5b537e94855523714",
+  "phases/10-llms-from-scratch/08-dpo/quiz.json": "d9b5dbe4669b5ad2e8e8a4b0c0e38ff5389602a8083b442e36b2a392d7e0c4cb",
+  "phases/10-llms-from-scratch/10-evaluation/quiz.json": "47e2cb4df172caca1739a9f1581f9610ee1bc379b5704ffdd8f9a059091800e9",
+  "phases/10-llms-from-scratch/11-quantization/quiz.json": "227afe08a55dc8c2960c19db3310b883379cd723678c26c12bb900a1277a930e",
+  "phases/10-llms-from-scratch/12-inference-optimization/quiz.json": "72e375a589f858f0ec5df63cdcbed11e21665bd0805bd11f902621063f9d17ab"
 }

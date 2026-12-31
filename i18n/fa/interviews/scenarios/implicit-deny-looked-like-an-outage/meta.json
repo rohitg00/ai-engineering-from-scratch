@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "هیچ‌کدام؛ فرمان‌های shell درون sandbox اجرا می‌شوند",
+    "hardware": "یک Mac با محیط اجرای microVM"
+  },
+  "evidence": {
+    "a-deny-against-an-existing-allow.txt": {
+      "note": "CLI آن را نمی‌پذیرد و قاعده‌ای را که با آن تعارض دارد نام می‌برد.",
+      "label": "قانون deny که درحالی‌که قانون allow هنوز وجود دارد اضافه شده است"
+    },
+    "an-explicit-deny-reads-differently.txt": {
+      "note": "body را با body تأییدشده در listing اول مقایسه کنید.",
+      "label": "درخواست GET پس از جایگزینی قانون allow با deny"
+    },
+    "check-network-before-any-rule.txt": {
+      "note": "deny_kind و reason را بخوانید.",
+      "label": "نتیجهٔ بررسی example.com با sbx policy check network"
+    },
+    "one-allow-rule-later.txt": {
+      "note": "scope در پاسخ اول و تعداد hostها در فهرست را بخوانید.",
+      "label": "یک قانون allow در محدودهٔ sandbox و فهرست policy پس از افزودنش"
+    },
+    "the-policy-log.txt": {
+      "note": "یک ردیف مسدودشده همراه با متن قاعده و دو ردیف مجاز همراه با مسیر proxy.",
+      "label": "لاگ policy مربوط به m101-policy"
+    },
+    "the-same-request-after-the-allow.txt": {
+      "note": "خط status اول را با موردی که در listing اول آمده مقایسه کنید.",
+      "label": "درخواست HEAD پس از افزودن قانون allow"
+    },
+    "what-the-agent-saw.txt": {
+      "note": "دو خط status درخواست اول، body درخواست دوم و exit codeها را بخوانید.",
+      "label": "درخواست HEAD و درخواست GET به example.com از داخل m101-policy"
+    }
+  }
+}

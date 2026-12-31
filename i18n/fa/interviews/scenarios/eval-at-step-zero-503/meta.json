@@ -1,0 +1,32 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-0.6B",
+    "hardware": "یک GB10 با 128 GB حافظهٔ یکپارچه"
+  },
+  "evidence": {
+    "eval-command.txt": {
+      "note": "interval تعداد stepها را می‌شمارد و data همان test splitای است که launcher دانلود می‌کند.",
+      "label": "فلگ‌هایی که eval را روی موتورهای آموزش اجرا می‌کنند"
+    },
+    "router-and-503.txt": {
+      "note": "دو تعریف از صفحهٔ watchdog.",
+      "label": "روتر چیست و پاسخ 503 از آن چه معنایی دارد"
+    },
+    "same-day-runs-without-eval.txt": {
+      "note": "بررسی‌های tracker با همان recipe و همان ماشین انجام شدند و هیچ eval flagای نداشتند.",
+      "label": "دو اجرای 2 مرحله‌ای در همان روز، بدون eval، که به مرحلهٔ 0 و مرحلهٔ 1 رسیدند"
+    },
+    "three-places.txt": {
+      "note": "ستون cost را بخوانید، بعد دو محدودیت زیر جدول را.",
+      "label": "سه جایی که eval می‌تواند اجرا شود و محدودیت‌های fleet"
+    },
+    "two-eval-tries.txt": {
+      "note": "تعداد stepها، تعداد خط‌های 503 و exceptionای را بخوانید که هر job را متوقف کرد.",
+      "label": "دو تلاش برای اجرای eval روی موتورهای آموزش، هر دو پیش از مرحلهٔ 0"
+    },
+    "what-the-manual-saw.txt": {
+      "note": "پاراگراف دوم، گزارش خود راهنما از این failure است.",
+      "label": "eval روی موتورهای آموزش چطور کار می‌کند و روی GB10 چه اتفاقی افتاد"
+    }
+  }
+}

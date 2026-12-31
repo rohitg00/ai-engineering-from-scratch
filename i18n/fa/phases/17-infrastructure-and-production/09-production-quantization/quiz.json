@@ -1,0 +1,78 @@
+{
+  "lesson": "09-production-quantization",
+  "title": "Production Quantization — AWQ, GPTQ, GGUF K-quants, FP8, MXFP4/NVFP4",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "درس کدام قالب کوانتیزه‌سازی را گزینهٔ پیش‌فرض محیط عملیاتی برای سرویس‌دهی روی CPU و edge می‌داند؟",
+      "options": [
+        "GGUF Q4_K_M / Q5_K_M",
+        "NVFP4",
+        "FP8",
+        "AWQ INT4"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "وقتی در vLLM به multi-LoRA نیاز است، انتخاب درس برای سرویس‌دهی روی GPU مرکز داده کدام قالب است؟",
+      "options": [
+        "NVFP4",
+        "GGUF Q4_K_M",
+        "GPTQ با kernelهای Marlin",
+        "AWQ همراه با kernelهای GEMM ادغام‌شده"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "دامِ «مدلم حالا 4 GB است» در AWQ چیست؟",
+      "options": [
+        "AWQ حجم وزن‌ها را روی دیسک کاهش نمی‌دهد؛ بنابراین اندازهٔ checkpoint هنگام بارگذاری همچنان نزدیک به اندازهٔ FP16 باقی می‌ماند",
+        "AWQ با vLLM سازگار نیست؛ بنابراین checkpointهای کوانتیزه‌شده هنگام راه‌اندازی بارگذاری نمی‌شوند",
+        "AWQ به KV cache با INT8 نیاز دارد",
+        "AWQ وزن‌ها را کوچک‌تر می‌کند، اما KV cache و activationها جداگانه هستند و ده‌ها GB به حافظهٔ موردنیاز اضافه می‌کنند"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "چرا کالیبره‌کردن AWQ با متن عمومی وب به مدل‌های حوزه‌ای آسیب می‌زند؟",
+      "options": [
+        "اندازهٔ مدل را با ذخیره‌سازی tensorهای scale اضافی برای هر لایه افزایش می‌دهد",
+        "فقط روی GPUهای AMD کار می‌کند و روی سخت‌افزار NVIDIA اجرا نمی‌شود",
+        "از وزن‌های نامناسب محافظت می‌کند و در نتیجه دقت مدل در حوزهٔ تخصصی را به‌اندازهٔ چند امتیاز HumanEval Pass@1 کاهش می‌دهد",
+        "kernelهای Marlin را غیرفعال می‌کند؛ بنابراین مدل کوانتیزه‌شده به روش کند dequantization بازمی‌گردد"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "برای بارکاری استدلال‌محوری که کیفیت در آن قابل‌چشم‌پوشی نیست، درس به‌طور پیش‌فرض کدام دقت را توصیه می‌کند؟",
+      "options": [
+        "وزن‌های NVFP4",
+        "GPTQ INT4",
+        "وزن‌های FP8",
+        "INT2 GGUF"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "درس در اوایل 2026 به کدام محدودیت کوانتیزه‌سازی NVFP4 اشاره می‌کند؟",
+      "options": [
+        "نمی‌توان آن را با KV cache با FP8 ترکیب کرد",
+        "فقط روی CPU اجرا می‌شود",
+        "هنوز از LoRA پشتیبانی نمی‌کند",
+        "روی H100 پشتیبانی نمی‌شود"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

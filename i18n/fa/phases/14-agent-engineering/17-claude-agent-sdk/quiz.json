@@ -1,0 +1,90 @@
+{
+  "lesson": "17-claude-agent-sdk",
+  "title": "The Harness as a Library — Subagents and Session Store",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "تفاوت Anthropic Client SDK و Claude Agent SDK چیست؟",
+      "options": [
+        "Client SDK همان Messages API خام است؛ اما Agent SDK ابزارهای داخلی، hookها، عامل‌های فرعی و sessionها را اضافه می‌کند.",
+        "هیچ تفاوتی وجود ندارد؛ Agent SDK همان Client SDK است که فقط با نام بسته‌ای جدیدتر دوباره منتشر شده است.",
+        "Client SDK فقط برای Python است؛ Agent SDK نسخه TypeScript و Go از همان بسته است.",
+        "هزینه Client SDK به‌ازای هر فراخوانی محاسبه و اندازه‌گیری می‌شود؛ Agent SDK رایگان است و همراه با یک طرح Claude Code ارائه می‌شود."
+      ],
+      "correct": 0,
+      "explanation": "Client SDK حلقه را در اختیارتان می‌گذارد؛ Agent SDK حلقهٔ آماده را ارائه می‌کند."
+    },
+    {
+      "stage": "pre",
+      "question": "دو کاربرد مستندشدهٔ عامل‌های فرعی چیست؟",
+      "options": [
+        "احراز هویت و مجوزدهی",
+        "موازی‌سازی و ایزوله‌سازی context",
+        "ثبت گزارش‌ها و تجمیع معیارها",
+        "کش‌کردن پرامپت و محدودسازی نرخ درخواست"
+      ],
+      "correct": 1,
+      "explanation": "عامل‌های فرعی کار مستقل را هم‌زمان اجرا می‌کنند و با ایزوله‌کردن context، بودجهٔ context هماهنگ‌کننده را حفظ می‌کنند."
+    },
+    {
+      "stage": "check",
+      "question": "کدام متد جزو رابط مخزن Session نیست؟",
+      "options": [
+        "append",
+        "compile_prompt",
+        "load",
+        "list_subkeys"
+      ],
+      "correct": 1,
+      "explanation": "مخزن Session متدهای append، load، list_sessions، delete و list_subkeys را دارد؛ compile_prompt یک API مربوط به Session نیست."
+    },
+    {
+      "stage": "check",
+      "question": "کدام‌یک hook چرخهٔ عمر Claude Agent SDK نیست؟",
+      "options": [
+        "PreEmbedding",
+        "PreToolUse",
+        "PostToolUse",
+        "PreCompact"
+      ],
+      "correct": 0,
+      "explanation": "hookها شامل PreToolUse، PostToolUse، SessionStart/End، UserPromptSubmit، PreCompact، Stop و Notification هستند. PreEmbedding یک hook نیست."
+    },
+    {
+      "stage": "check",
+      "question": "context ردگیری چگونه میان عامل و زیرفرایند CLI منتقل می‌شود؟",
+      "options": [
+        "از طریق W3C trace context که به فرایند فرعی CLI منتقل می‌شود",
+        "از طریق داشبورد ارائه‌دهنده، پس از پایان هر اجرا",
+        "فقط از طریق متغیرهای محیطی که یک‌بار هنگام راه‌اندازی تنظیم می‌شوند",
+        "از طریق یک فایل Trace که در فایل‌سیستم مشترک نوشته می‌شود"
+      ],
+      "correct": 0,
+      "explanation": "spanهای OTel در فراخواننده از طریق W3C trace context به زیرفرایند CLI منتقل می‌شوند؛ بنابراین کل اجرای چندفرایندی یک trace است."
+    },
+    {
+      "stage": "post",
+      "question": "ایجاد بیش‌ازحد عامل فرعی چیست و چه زمانی رخ می‌دهد؟",
+      "options": [
+        "ایجاد تعداد بیشتری عامل فرعی نسبت به تعداد هسته‌های CPU دستگاه میزبان",
+        "ایجاد یک عامل فرعی پیش از اجرای hook مربوط به SessionStart در عامل والد",
+        "ایجاد 100 عامل فرعی برای 100 وظیفه بسیار کوچک، به‌طوری‌که سربار اجرا بر کل فرایند غالب شود؛ در عوض وظایف را دسته‌بندی کنید.",
+        "فراموش کردن بستن عامل‌های فرعی که باعث می‌شود sessionهای آن‌ها روی میزبان همچنان فعال بمانند."
+      ],
+      "correct": 2,
+      "explanation": "عامل‌های فرعی سربار دارند؛ وظایف کوچک را دسته‌بندی کنید، نه اینکه برای هرکدام یکی بسازید."
+    },
+    {
+      "stage": "post",
+      "question": "Claude Managed Agents در برابر SDK خودمیزبان، چه چیزی را با چه چیزی معاوضه می‌کند؟",
+      "options": [
+        "Tracing در اجرای جریانی: اجراهای مدیریت‌شده فقط نتیجه نهایی را برمی‌گردانند و هیچ spanای ارائه نمی‌کنند.",
+        "ابزارهای حافظه، زیرا عامل‌های مدیریت‌شده یک مخزن حافظه ارائه می‌کنند اما از ابزارهای سفارشی پشتیبانی نمی‌کنند.",
+        "تأخیر در برابر هزینه: اجراهای مدیریت‌شده کندتر هستند، اما هزینه هر توکن در آن‌ها کمتر است.",
+        "کنترل در برابر زیرساخت مدیریت‌شده (اجرای ناهمگام و طولانی‌مدت، همراه با caching و compaction داخلی)"
+      ],
+      "correct": 3,
+      "explanation": "Managed Agents جایگزین میزبانی‌شده برای کار ناهمگام طولانی است؛ کنترل کمتر و بار عملیاتی کمتری دارد."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-0.6B",
+    "hardware": "یک GB10 با 128 GB حافظهٔ یکپارچه"
+  },
+  "evidence": {
+    "first-perf-line.txt": {
+      "note": "طول پاسخ‌ها، تعداد zero_std، نسبت truncated و زمان rollout را بخوانید.",
+      "label": "خط perf مربوط به نخستین rollout"
+    },
+    "first-rollout-line.txt": {
+      "note": "سهم truncated، rewardهای centered و advantageها را بخوانید.",
+      "label": "خط rollout 0 مربوط به trainer"
+    },
+    "first-step-line.txt": {
+      "note": "loss، clip fraction، ppo_kl، gap، KL و gradient norm را بخوانید.",
+      "label": "خط step 0 مربوط به trainer"
+    },
+    "healthy-ranges.txt": {
+      "note": "هر ردیف نام فیلد log و بازهٔ آن را مشخص می‌کند.",
+      "label": "بازه‌های سالم پنج عدد در ده گام اول، برای سه seed"
+    },
+    "signs-of-a-broken-run.txt": {
+      "note": "چهار ردیف؛ هرکدام شامل معنا و صفحه‌ای که باید به آن مراجعه کرد.",
+      "label": "نشانه‌های خراب‌بودن اجرا"
+    },
+    "ten-gaps.txt": {
+      "note": "همان 10 step. کمترین و بیشترین مقدار را بخوانید.",
+      "label": "اختلاف log probability در ده گام اول"
+    },
+    "ten-rewards.txt": {
+      "note": "هر خط یک step است. پیش از بررسی روند، پراکندگی را بخوانید.",
+      "label": "پاداش ده گام اول"
+    }
+  }
+}

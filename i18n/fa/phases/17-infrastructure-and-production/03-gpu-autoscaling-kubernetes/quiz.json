@@ -1,0 +1,78 @@
+{
+  "lesson": "03-gpu-autoscaling-kubernetes",
+  "title": "GPU Autoscaling on Kubernetes — Karpenter, KAI Scheduler, Gang Scheduling",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "HPA معمولاً به‌طور پیش‌فرض بر اساس کدام سیگنال مقیاس‌گذاری می‌کند که درس آن را برای سروینگ به‌سبک vLLM نامناسب می‌داند؟",
+      "options": [
+        "P99 TTFT",
+        "DCGM_FI_DEV_GPU_UTIL duty cycle",
+        "عمق صف زمان‌بند به‌ازای هر replica",
+        "میزان استفاده از KV cache به‌ازای هر replica"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "gang scheduling در KAI Scheduler عمدتاً از بروز کدام مشکل جلوگیری می‌کند؟",
+      "options": [
+        "رقابت بر سر GIL در tokenizer میان فرایندهای worker مستقر روی یک node",
+        "تخصیص ناقص منابع؛ وضعیتی که در آن 7 مورد از 8 GPU بیکار می‌مانند و منتظر GPU هشتم هستند",
+        "تأخیر راه‌اندازی سرد ناشی از بارگیری وزن‌های حجیم مدل روی یک node تازه",
+        "تکه‌تکه‌شدن حافظه GPU به‌دلیل بلوک‌های KV cache با طول متغیر برای هر درخواست"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "چرا consolidationPolicy پیش‌فرض Karpenter یعنی WhenEmptyOrUnderutilized برای poolهای GPU مربوط به inference خطرناک است؟",
+      "options": [
+        "تا زمان بازنشانی بودجه NodePool، از تأمین nodeهای جدید توسط Karpenter جلوگیری می‌کند",
+        "برای ادغام nodeها، podهای در حال اجرا را تخلیه می‌کند و باعث قطع درخواست‌ها و بارگیری مجدد وزن‌های مدل می‌شود",
+        "هنگام افزایش ناگهانی ترافیک، تا زمانی که تمام nodeهای موجود کاملاً پر نشده باشند از افزایش ظرفیت خودداری می‌کند",
+        "ظرفیت spot را پس می‌گیرد و باعث می‌شود poolهای GPU از نوع on-demand بیش‌ازحد بزرگ و پرهزینه باقی بمانند"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Karpenter در فراهم‌سازی یک node از نوع GPU، تقریباً چقدر سریع‌تر از Cluster Autoscaler است؟",
+      "options": [
+        "حدود 5% سریع‌تر",
+        "تقریباً به همان میزان (~90-120s در هر دو autoscaler)",
+        "حدود 40% سریع‌تر (~45-60s در برابر ~90-120s)",
+        "حدود 10x کندتر"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "برای podهای prefill / decode تفکیک‌شده (Phase 17 · 17)، درس کدام سیگنال‌های مقیاس‌گذاری را توصیه می‌کند؟",
+      "options": [
+        "استفاده از Cluster Autoscaler برای هر دو نوع pod، بر اساس میانگین میزان استفاده از CPU در node",
+        "استفاده از یک HPA واحد بر اساس چرخه کاری GPU برای هر دو نوع pod و با یک تعداد replica مشترک",
+        "مقیاس‌گذاری دستی توسط مهندس on-call که هر بار با فعال‌شدن هشدارهای تأخیر، replicaهای جدید اضافه می‌کند",
+        "عمق صف برای podهای prefill و فشار KV cache برای podهای decode، با دو HPA مستقل برای هر نقش"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "درس برای جلوگیری از بیرون‌انداختن کارهای در حال اجرا، کدام تنظیم disruption در Karpenter را برای pool مربوط به GPU inference توصیه می‌کند؟",
+      "options": [
+        "همیشه با spot instance و بدون ادغام اجرا کنید",
+        "Karpenter را در pool مربوط به GPUهای استنتاج غیرفعال کنید",
+        "consolidationPolicy: WhenEmptyOrUnderutilized with consolidateAfter: 0s",
+        "consolidationPolicy: WhenEmpty with consolidateAfter: 1h"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

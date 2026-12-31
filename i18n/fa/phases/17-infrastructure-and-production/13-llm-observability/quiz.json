@@ -1,0 +1,78 @@
+{
+  "lesson": "13-llm-observability",
+  "title": "LLM Observability Stack Selection",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "درس بازار observability مربوط به LLM در 2026 را چگونه دسته‌بندی می‌کند؟",
+      "options": [
+        "پلتفرم‌های توسعه‌ای که evalها، promptها و sessionها را یکپارچه می‌کنند، در برابر ابزارهای gateway و telemetry",
+        "ابزارهای مبتنی بر Python با پشتیبانی عمیق از notebook، در برابر ابزارهای وب مبتنی بر TypeScript",
+        "ابزارهای SaaS میزبانی‌شده توسط فروشنده، در برابر ابزارهای متن‌باز خودمیزبان با پشتیبانی جامعهٔ کاربری",
+        "استقرارهای on-prem داخل VPC شما، در برابر SaaS ابری چندمستاجری با مدیریت کاملاً برون‌سپاری‌شده"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "درس کدام ابزار را با هستهٔ دارای مجوز MIT، قابلیت خودمیزبانی قوی و سطح رایگان ابری 50K رویداد در ماه معرفی می‌کند؟",
+      "options": [
+        "Phoenix",
+        "Arize AX",
+        "LangSmith",
+        "Langfuse"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ادعای اصلی Arize AX دربارهٔ مقیاس‌پذیری در مقایسه با پشته‌های یکپارچهٔ observability مانند Datadog چیست؟",
+      "options": [
+        "برای کمتر از 1M رویداد در روز رایگان است",
+        "در مقیاس بالا، با یکپارچه‌سازی zero-copy با Iceberg/Parquet، حدود 100x ارزان‌تر است",
+        "در تمام سطوح حجم، گران‌تر است؛ زیرا هر trace را در دو قالب ذخیره می‌کند",
+        "10% ارزان‌تر است"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "درس کدام لایهٔ instrumentation را برای قابلیت جابه‌جایی نامناسب می‌داند؟",
+      "options": [
+        "ابزارگذاری در لایهٔ HTTP/OpenAI-SDK که تعداد توکن‌ها را پنهان می‌کند",
+        "نمونه‌گیری 5% از موفقیت‌ها",
+        "استفاده از قراردادهای معنایی OpenTelemetry GenAI که traceها را به یک فروشندهٔ خاص وابسته می‌کنند",
+        "ابزارگذاری درون چارچوب agent خودتان که باعث وابستگی به همان چارچوب می‌شود"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "درس کدام قراردادهای OpenTelemetry را لایهٔ تعامل‌پذیری میان ابزارهای observability در 2026 می‌داند؟",
+      "options": [
+        "قراردادهای معنایی GenAI (gen_ai.system, gen_ai.request.model, gen_ai.usage.input_tokens)",
+        "قراردادهای معنایی HTTP در OTel (http.request.method, http.route, http.response.status_code)",
+        "قراردادهای معنایی messaging در OTel (messaging.system, messaging.operation.name, messaging.destination.name)",
+        "قراردادهای معنایی database در OTel (db.system.name, db.operation.name, db.collection.name)"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "چرا درس می‌گوید نگه‌داری کامل traceها در مقیاس بیش از 1M درخواست در روز جواب نمی‌دهد؟",
+      "options": [
+        "فروشندگان پس از عبور حساب از 1M درخواست در روز، نگهداری کامل traceها را مسدود می‌کنند",
+        "Phoenix در هر پروژه فقط از 1M trace پشتیبانی می‌کند و پس از آن تمام spanهای جدید را رد می‌کند",
+        "هزینهٔ ذخیره‌سازی داده‌های نگهداری‌شده از هزینهٔ فراخوانی‌های LLM بیشتر می‌شود؛ بنابراین تیم‌ها باید درخواست‌های موفق را نیز نمونه‌برداری کنند",
+        "OpenTelemetry در exporter پیش‌فرض خود حجم trace را به 1M span در روز محدود می‌کند"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

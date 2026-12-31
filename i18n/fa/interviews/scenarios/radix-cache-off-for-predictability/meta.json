@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-30B-A3B-Instruct-2507 روی GB10 و Qwen/Qwen3-8B روی L4",
+    "hardware": "یک GB10 با 128 GB حافظهٔ یکپارچه و یک L4 با 24 GB حافظه"
+  },
+  "evidence": {
+    "gb10-with-the-cache.txt": {
+      "note": "مدت‌زمان، تعداد توکن‌های ورودی، توان عملیاتی خروجی و میانهٔ TTFT را بخوانید.",
+      "label": "اجرای پیشوند مشترک روی GB10 با radix cache روشن"
+    },
+    "gb10-without-the-cache.txt": {
+      "note": "تعداد توکن‌های ورودی مثل قبل است؛ مدت‌زمان، خروجی و بخش TTFT را مقایسه کنید.",
+      "label": "همان اجرا روی GB10 با ‎--disable-radix-cache"
+    },
+    "l4-prefill-with-the-cache.txt": {
+      "note": "#new-token را با #cached-token مقایسه کنید.",
+      "label": "دو خط prefill روی L4 با cache و 2,048 توکن مشترک"
+    },
+    "l4-prefill-without-the-cache.txt": {
+      "note": "همهٔ توکن‌ها جدیدند و توکن‌های در انتظار تا chunk بعدی صبر می‌کنند.",
+      "label": "دو خط prefill روی L4 بدون cache و 4,096 توکن مشترک"
+    },
+    "the-factor-and-its-caveat.txt": {
+      "note": "دو پاراگراف زیر جدول، بازهٔ عامل را مشخص می‌کنند.",
+      "label": "جدول SGLang روی L4 بر اساس طول پیشوند مشترک، همراه با نکتهٔ مربوط به کلاک"
+    },
+    "the-other-engine.txt": {
+      "note": "اول ردیف 1,024-token را بخوانید؛ متن زیر جدول می‌گوید چرا باید با دو ردیف آخر محتاط بود.",
+      "label": "همان آزمایش روی موتور دیگر، با cache روشن و خاموش بر اساس طول پیشوند مشترک"
+    },
+    "the-shared-prefix-workload.txt": {
+      "note": "پاراگراف دوم را بخوانید.",
+      "label": "بنچمارک پیشوند مشترک: چهار گروه 16‌تایی از پرامپت‌ها، هرکدام با یک system prompt"
+    }
+  }
+}

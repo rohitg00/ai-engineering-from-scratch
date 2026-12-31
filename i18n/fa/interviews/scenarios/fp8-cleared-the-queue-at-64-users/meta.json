@@ -1,0 +1,36 @@
+{
+  "system": {
+    "model": "Qwen/Qwen3-8B در BF16 در برابر Qwen/Qwen3-8B-FP8 با KV cache در FP8",
+    "hardware": "یک L4 با 24 GB حافظه"
+  },
+  "evidence": {
+    "accuracy-check.txt": {
+      "note": "اول جملهٔ مربوط به مقیاس‌ها را بخوانید، بعد عرض هر بازه را.",
+      "label": "دقت GSM8K روی 500 پرسش برای چهار پیکربندی SGLang"
+    },
+    "bf16-pool.txt": {
+      "note": "weightها 15.28 GB هستند و pool گنجایش 24094 token دارد.",
+      "label": "سرور BF16 هنگام شروع به کار: وزن‌ها و pool"
+    },
+    "fp8-pool.txt": {
+      "note": "weightها 8.81 GB هستند و pool با یک byte برای هر مقدار، 142369 token جا می‌دهد.",
+      "label": "سرور FP8 هنگام شروع به کار: وزن‌ها و pool"
+    },
+    "goodput-and-the-cause.txt": {
+      "note": "هدف، first token در کمتر از 1 s و زمان هر token در کمتر از 100 ms بود.",
+      "label": "آنچه لاگ scheduler دربارهٔ 64 کاربر می‌گوید و نتیجهٔ goodput"
+    },
+    "the-scale-warning.txt": {
+      "note": "پیش از خط‌های weight و pool، جملهٔ مربوط به scaling factorها را بخوانید.",
+      "label": "شروع FP8: تشخیص checkpoint و هشدار مربوط به scaleها"
+    },
+    "the-sweep-table.txt": {
+      "note": "دو ستون سمت راست را در 32 و 64 کاربر بخوانید.",
+      "label": "throughput و زمان رسیدن نخستین توکن از 1 تا 64 کاربر، برای هر دو سرور"
+    },
+    "two-decode-lines-at-64-users.txt": {
+      "note": "running requestها، token usage و queue را بین دو خط مقایسه کنید.",
+      "label": "یک خط decode از هر سرور با 64 کاربر"
+    }
+  }
+}
