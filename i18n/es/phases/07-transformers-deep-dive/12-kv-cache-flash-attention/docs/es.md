@@ -231,6 +231,8 @@ El caché de prefijos en las solicitudes es un gran éxito para 2026  el mismo s
 
 ## Leer más
 
+- [Token Quest: Inference journey](https://tokenquest.kubesimplify.com/#journey) rastrear una solicitud desde la cola a la GPU y ver dónde se utiliza la caché KV.
+- [Kubesimplify: Anatomy of an LLM inference request](https://blog.kubesimplify.com/day-2-anatomy-of-an-llm-inference-request-from-prompt-to-answer-step-by-step) seguir la tokenización, preemplar, KV caché y decodificar en un ejemplo trabajado.
 - [Dao et al. (2022). FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135) Flash 1.
 - [Dao (2023). FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](https://arxiv.org/abs/2307.08691) Flash 2.
 - [Shah et al. (2024). FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision](https://arxiv.org/abs/2407.08608) Flash 3.
