@@ -148,11 +148,200 @@
     render(false);
   }
 
+  var SECTION_NAMES = {
+    'Short answer': 1, 'Full answer': 1, 'Follow-ups': 1, 'Wrong answers': 1, 'Taught in': 1,
+    'Situation': 1, 'Evidence': 1, 'Questions': 1, 'Walkthrough': 1, 'Resolution': 1,
+    'Wrong turns': 1, 'Generalize': 1
+  };
+  var LEVEL_NAMES = { 1: 'Screen', 2: 'Working', 3: 'Senior', 4: 'Staff' };
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function contentLang() {
+    try {
+      if (typeof window.AIFS_currentLang === 'function') return window.AIFS_currentLang() || 'en';
+    } catch (_) {}
+    try {
+      var fromQuery = new URLSearchParams(location.search).get('lang');
+      if (fromQuery) return fromQuery;
+    } catch (_) {}
+    try { return localStorage.getItem('lang') || 'en'; } catch (_) { return 'en'; }
+  }
+
+  function translationFile(relative) {
+    var lang = contentLang();
+    var source = window.AIFSContentSource;
+    if (!lang || lang === 'en' || !source || typeof source.translationFileUrl !== 'function') return '';
+    return source.translationFileUrl(lang, relative);
+  }
+
+  function fetchText(url) {
+    if (!url) return Promise.resolve(null);
+    return fetch(url).then(function (response) {
+      return response.ok ? response.text() : null;
+    }).catch(function () { return null; });
+  }
+
+  function markdownHtml(md) {
+    var api = window.AIFSLessonMarkdown;
+    return api && typeof api.parseMd === 'function' ? api.parseMd(md) : '';
+  }
+
+  function inlineHtml(md) {
+    var api = window.AIFSLessonMarkdown;
+    return api && typeof api.inlineFormat === 'function' ? api.inlineFormat(md) : escapeHtml(md);
+  }
+
+  function levelChip(level) {
+    return '<span class="iv-level" data-level="' + level + '" data-markdown-ignore><span class="iv-level-n">L' + level + '</span>' + escapeHtml(LEVEL_NAMES[level] || '') + '</span>';
+  }
+
+  function splitSections(md) {
+    var text = String(md || '').replace(/\r\n/g, '\n');
+    if (text.indexOf('---\n') === 0) {
+      var end = text.indexOf('\n---\n', 4);
+      if (end >= 0) text = text.slice(end + 5);
+    }
+    var preamble = [];
+    var map = {};
+    var current = null;
+    text.split('\n').forEach(function (line) {
+      var match = /^##\s+(.+?)\s*$/.exec(line);
+      if (match && SECTION_NAMES[match[1]]) {
+        current = match[1];
+        map[current] = [];
+        return;
+      }
+      if (current) map[current].push(line);
+      else preamble.push(line);
+    });
+    var sections = {};
+    Object.keys(map).forEach(function (name) { sections[name] = map[name].join('\n').trim(); });
+    return { preamble: preamble.join('\n').trim(), sections: sections };
+  }
+
+  function applyHtml(el, html, translatedClass) {
+    if (!el) return;
+    el.innerHTML = html;
+    if (translatedClass !== false) el.classList.add('iv-translated');
+  }
+
+  function followItems(md) {
+    var items = [];
+    String(md || '').split('\n').forEach(function (line) {
+      var match = /^- \*\*Level ([1-4]):\*\* (.+?) Expected: (.+)$/.exec(line.trim());
+      if (!match) return;
+      items.push('<li data-level="' + match[1] + '"><p class="iv-follow-q">' + levelChip(match[1]) + '<span>' + inlineHtml(match[2]) + '</span></p><details class="iv-answer iv-answer-small"><summary data-markdown-ignore>Show expected answer</summary><div class="iv-answer-body"><p>' + inlineHtml(match[3]) + '</p></div></details></li>');
+    });
+    return items.join('');
+  }
+
+  function wrongItems(md) {
+    var items = [];
+    String(md || '').split('\n').forEach(function (line) {
+      var match = /^- "([^"]+)" (.+)$/.exec(line.trim());
+      if (!match) return;
+      items.push('<li><p class="iv-wrong-a">“' + inlineHtml(match[1]) + '”</p><p class="iv-wrong-r">' + inlineHtml(match[2]) + '</p></li>');
+    });
+    return items.join('');
+  }
+
+  function questionItems(md) {
+    var items = [];
+    String(md || '').split('\n').forEach(function (line) {
+      var match = /^\d+\.\s+(.+)$/.exec(line.trim());
+      if (match) items.push('<li>' + inlineHtml(match[1]) + '</li>');
+    });
+    return items.join('');
+  }
+
+  function applyMeta(page, meta) {
+    if (!meta) return;
+    if (meta.system) {
+      var values = page.querySelectorAll('.iv-spec dd');
+      if (values.length >= 3) {
+        if (meta.system.model) values[1].textContent = meta.system.model;
+        if (meta.system.hardware) values[2].textContent = meta.system.hardware;
+      }
+    }
+    if (meta.evidence) {
+      Array.prototype.slice.call(page.querySelectorAll('.iv-ev[data-evidence]')).forEach(function (section) {
+        var name = section.getAttribute('data-evidence');
+        var entry = meta.evidence[name];
+        if (!entry) return;
+        var label = section.querySelector('.iv-ev-head h3');
+        if (label && entry.label) label.textContent = entry.label;
+        var note = section.querySelector('.iv-ev-note');
+        if (note && entry.note) {
+          note.textContent = entry.note;
+          note.classList.add('iv-translated');
+        }
+      });
+    }
+  }
+
+  function localizeItem(page) {
+    var key = page.getAttribute('data-interviews-item');
+    if (!key) return;
+    var parts = key.split('/');
+    if (parts.length !== 2) return;
+    var scenario = parts[0] === 'scenarios';
+    var mdPath = scenario ? 'interviews/scenarios/' + parts[1] + '/README.md' : 'interviews/questions/' + parts[0] + '/' + parts[1] + '.md';
+    var mdUrl = translationFile(mdPath);
+    if (!mdUrl) return;
+    var metaUrl = scenario ? translationFile('interviews/scenarios/' + parts[1] + '/meta.json') : '';
+    Promise.all([fetchText(mdUrl), metaUrl ? fetchText(metaUrl) : Promise.resolve(null)]).then(function (result) {
+      var md = result[0];
+      var meta = null;
+      if (result[1]) {
+        try { meta = JSON.parse(result[1]); } catch (_) {}
+      }
+      applyMeta(page, meta);
+      if (!md) return;
+      var parsed = splitSections(md);
+      var sections = parsed.sections;
+      if (scenario) {
+        applyHtml(page.querySelector('.iv-prompt-body'), markdownHtml(sections.Situation || ''));
+        var questions = page.querySelector('.iv-questions');
+        if (questions && sections.Questions) {
+          questions.innerHTML = questionItems(sections.Questions);
+          questions.classList.add('iv-translated');
+        }
+        applyHtml(page.querySelector('[data-answer="walkthrough"] .iv-answer-body'), markdownHtml(sections.Walkthrough || ''));
+        applyHtml(page.querySelector('[data-answer="resolution"] .iv-answer-body'), markdownHtml(sections.Resolution || ''));
+        applyHtml(page.querySelector('[data-answer="generalize"] .iv-answer-body'), markdownHtml(sections.Generalize || ''));
+        var scenarioWrong = page.querySelector('[data-answer="wrong"] .iv-wrong');
+        if (scenarioWrong && sections['Wrong turns']) {
+          scenarioWrong.innerHTML = wrongItems(sections['Wrong turns']);
+          scenarioWrong.classList.add('iv-translated');
+        }
+      } else {
+        applyHtml(page.querySelector('.iv-prompt-body'), markdownHtml(parsed.preamble || ''));
+        applyHtml(page.querySelector('[data-answer="short"] .iv-answer-body'), markdownHtml(sections['Short answer'] || ''));
+        applyHtml(page.querySelector('[data-answer="full"] .iv-answer-body'), markdownHtml(sections['Full answer'] || ''));
+        var follow = page.querySelector('.iv-follow');
+        if (follow && sections['Follow-ups']) {
+          follow.innerHTML = followItems(sections['Follow-ups']);
+          follow.classList.add('iv-translated');
+        }
+        var wrong = page.querySelector('.iv-wrong');
+        if (wrong && sections['Wrong answers']) {
+          wrong.innerHTML = wrongItems(sections['Wrong answers']);
+          wrong.classList.add('iv-translated');
+        }
+      }
+      if (sections['Taught in']) applyHtml(page.querySelector('.iv-taught > div'), markdownHtml(sections['Taught in']));
+    });
+  }
+
   function start() {
     var page = document.querySelector('.iv-page');
     if (!page) return;
     setupFilters(page);
     setupEvidence(page);
+    localizeItem(page);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

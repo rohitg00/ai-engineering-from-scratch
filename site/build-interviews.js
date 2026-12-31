@@ -22,11 +22,12 @@ const API_FILE = 'interviews.json';
 const FONT_LINK = 'https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap';
 const THEME_SCRIPT = "(function(){var r=document.documentElement,s='';try{s=localStorage.getItem('theme')||'';}catch(_){}r.setAttribute('data-theme',s||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));function i(){var e=document.getElementById('themeIcon');if(e)e.textContent=r.getAttribute('data-theme')==='light'?'N':'D';}document.addEventListener('DOMContentLoaded',function(){i();var b=document.getElementById('themeToggle');if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(_){}i();});});})();";
 const HEAD_ASSETS = '<link rel="stylesheet" href="/style.css">\n<link rel="stylesheet" href="/code.css">\n<link rel="stylesheet" href="/interviews.css">';
-const BODY_ASSETS = '<script src="/header.js" defer></script>\n<script src="/code-copy.js" defer></script>\n<script src="/interviews.js" defer></script>';
+const BODY_ASSETS = '<script src="/header.js" defer></script>\n<script src="/code-copy.js" defer></script>\n<script src="/lesson-markdown.js" defer></script>\n<script src="/content-source.js" defer></script>\n<script src="/interviews.js" defer></script>';
 const FOOTER_LINKS = [['/interviews', 'Interviews'], ['/practice', 'Practice'], ['/compare', 'Compare'], ['/how-to', 'How-To Guides'], ['/cheatsheets', 'Cheat Sheets'], ['/manuals', 'Manuals'], ['/catalog', 'Catalog'], ['/roadmap', 'Roadmap'], ['/glossary', 'Glossary'], ['/about', 'About']];
 const ROUND_LABELS = { screen: 'Screen', coding: 'Coding', 'take-home': 'Take-home', 'system-design': 'System design', 'design-review': 'Design review', debugging: 'Debugging', 'ml-depth': 'ML depth', 'ml-breadth': 'ML breadth', behavioral: 'Behavioral', customer: 'Customer' };
 const { KIND_LABELS, LEVELS, SCENARIO_CARD } = bankLib;
 const LEVEL_KEYS = [1, 2, 3, 4];
+const SAMPLE_LABELS = { scenario: 'Try this scenario', question: 'Try this question' };
 
 function escapeHtml(value) {
   return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -226,7 +227,7 @@ function indexMain(built) {
     ${sample ? `<a class="iv-sample" href="${itemHref(sample)}">
       <span class="iv-kicker">${escapeHtml(built.cardMap.get(sample.card).title)} · L${sample.data.level}</span>
       <strong>${escapeHtml(sample.data.title)}</strong>
-      <span class="iv-start">Try this ${sample.data.kind === 'scenario' ? 'scenario' : 'question'} <span aria-hidden="true">→</span></span>
+      <span class="iv-start">${SAMPLE_LABELS[sample.data.kind === 'scenario' ? 'scenario' : 'question']} <span aria-hidden="true">→</span></span>
     </a>` : ''}
   </header>`;
   const controls = `<form class="iv-controls" role="search" data-filters onsubmit="return false" data-markdown-ignore><label class="iv-search"><span class="iv-visually-hidden">Search the bank</span><input type="search" name="q" autocomplete="off" spellcheck="false" placeholder="Search questions and scenarios"></label>${levelChips()}<details class="iv-roles"><summary>Choose a role</summary>${roleChips(built)}</details><button type="reset" class="iv-reset">Clear filters</button><p class="iv-count" aria-live="polite" data-count>${total} items in ${built.cards.length} cards</p></form>`;
@@ -242,7 +243,7 @@ function indexMain(built) {
 function sourceLinks(card, root) {
   const lessons = card.lessons.map(lesson => `<li><a href="${siteUrl(lesson)}">${escapeHtml(bankLib.lessonTitle(root, lesson).replace(/\s+[\u2013\u2014-]\s+.*$/, '') || lesson)}</a></li>`).join('');
   const manuals = card.manuals.map(id => `<li><a href="/manual-${id}">${escapeHtml(JSON.parse(fs.readFileSync(path.join(root, 'manuals', id, 'manual.json'), 'utf8')).title)}</a></li>`).join('');
-  return `<section class="iv-sources" aria-labelledby="sources"><h2 id="sources">Taught in</h2><p>The answers on this card come from these lessons${manuals ? ' and manuals' : ''}.</p>${manuals ? `<ul class="iv-source-manuals">${manuals}</ul>` : ''}<ul class="iv-source-list">${lessons}</ul></section>`;
+  return `<section class="iv-sources" aria-labelledby="sources"><h2 id="sources">Taught in</h2><p>${manuals ? 'The answers on this card come from these lessons and manuals.' : 'The answers on this card come from these lessons.'}</p>${manuals ? `<ul class="iv-source-manuals">${manuals}</ul>` : ''}<ul class="iv-source-list">${lessons}</ul></section>`;
 }
 
 function cardMain(card, built) {
@@ -275,8 +276,8 @@ function relatedHtml(item, built) {
     const target = built.items.find(entry => entry.card === cardId && entry.id === id);
     if (target) links.push(`<li><a href="${itemHref(target)}">${escapeHtml(target.data.title)}</a></li>`);
   }
-  for (const id of item.data.practice) links.push(`<li><a href="/practice/${id}">Practice task: ${escapeHtml(id.replace(/-/g, ' '))}</a></li>`);
-  for (const id of item.data.cheatsheet) links.push(`<li><a href="/cheatsheets/${id}">Cheat sheet: ${escapeHtml(id.replace(/-/g, ' '))}</a></li>`);
+  for (const id of item.data.practice) links.push(`<li><a href="/practice/${id}">Practice task: <span>${escapeHtml(id.replace(/-/g, ' '))}</span></a></li>`);
+  for (const id of item.data.cheatsheet) links.push(`<li><a href="/cheatsheets/${id}">Cheat sheet: <span>${escapeHtml(id.replace(/-/g, ' '))}</span></a></li>`);
   return links.length ? `<section class="iv-related" aria-labelledby="related"><h2 id="related">Related</h2><ul>${links.join('')}</ul></section>` : '';
 }
 
@@ -286,7 +287,7 @@ function pager(item, built) {
   const previous = list[index - 1];
   const next = list[index + 1];
   const card = built.cardMap.get(item.card);
-  return `<nav class="iv-pager" aria-label="More on this card">${previous ? `<a href="${itemHref(previous)}" rel="prev"><span>Previous</span>${escapeHtml(previous.data.title)}</a>` : '<span></span>'}<a class="iv-pager-up" href="${BASE}/${card.id}"><span>Card</span>${escapeHtml(card.title)}</a>${next ? `<a href="${itemHref(next)}" rel="next"><span>Next</span>${escapeHtml(next.data.title)}</a>` : '<span></span>'}</nav>`;
+  return `<nav class="iv-pager" aria-label="More on this card">${previous ? `<a href="${itemHref(previous)}" rel="prev"><span>Previous</span>${escapeHtml(previous.data.title)}</a>` : '<span></span>'}<a class="iv-pager-up" href="${BASE}/${card.id}"><span>Card overview</span>${escapeHtml(card.title)}</a>${next ? `<a href="${itemHref(next)}" rel="next"><span>Next</span>${escapeHtml(next.data.title)}</a>` : '<span></span>'}</nav>`;
 }
 
 function rolesLine(item, built) {
@@ -315,7 +316,7 @@ function evidenceHtml(item, built) {
     const anchor = header.lines ? `#L${header.lines.replace('-', '-L')}` : '';
     const source = `<a href="${REPO}/blob/main/${header.source}${anchor}">${escapeHtml(header.source)}${header.lines ? `, lines ${escapeHtml(header.lines)}` : ''}</a>`;
     const wrap = evidence.listing.split('\n').some(line => line.length > 160) ? ' iv-ev-wrap' : '';
-    return `<section class="iv-ev${wrap}" data-step="${index + 1}" aria-labelledby="ev-${index + 1}"><div class="iv-ev-head"><span class="iv-ev-n">${index + 1}<span>/${total}</span></span><div><h3 id="ev-${index + 1}">${escapeHtml(entry.label)}</h3><p class="iv-ev-note">${escapeHtml(header.note)}</p></div></div>${renderCode(evidence.listing, header.lang, { label: `evidence/${entry.name}` })}<p class="iv-ev-src">Source: ${source}</p></section>`;
+    return `<section class="iv-ev${wrap}" data-step="${index + 1}" data-evidence="${escapeHtml(entry.name)}" aria-labelledby="ev-${index + 1}"><div class="iv-ev-head"><span class="iv-ev-n">${index + 1}<span>/${total}</span></span><div><h3 id="ev-${index + 1}">${escapeHtml(entry.label)}</h3><p class="iv-ev-note">${escapeHtml(header.note)}</p></div></div>${renderCode(evidence.listing, header.lang, { label: `evidence/${entry.name}` })}<p class="iv-ev-src">Source: ${source}</p></section>`;
   }).join('') + (total > 1 ? `<div class="iv-ev-next" data-ev-controls hidden><button class="iv-btn" type="button" data-ev-next>Show evidence 2 of ${total}</button><button class="iv-btn iv-btn-quiet" type="button" data-ev-all>Show all</button></div>` : '');
 }
 

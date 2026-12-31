@@ -21,6 +21,51 @@
     return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  function contentLang() {
+    try {
+      if (typeof window.AIFS_currentLang === 'function') return window.AIFS_currentLang() || 'en';
+    } catch (_) {}
+    try {
+      var fromQuery = new URLSearchParams(location.search).get('lang');
+      if (fromQuery) return fromQuery;
+    } catch (_) {}
+    try { return localStorage.getItem('lang') || 'en'; } catch (_) { return 'en'; }
+  }
+
+  function translationFile(id, name) {
+    var lang = contentLang();
+    var source = window.AIFSContentSource;
+    if (!lang || lang === 'en' || !source || typeof source.translationFileUrl !== 'function') return '';
+    return source.translationFileUrl(lang, 'practice/' + id + '/' + name);
+  }
+
+  function fetchText(url) {
+    if (!url) return Promise.resolve(null);
+    return fetch(url).then(function (response) {
+      return response.ok ? response.text() : null;
+    }).catch(function () { return null; });
+  }
+
+  function markdownHtml(md) {
+    var api = window.AIFSLessonMarkdown;
+    return api && typeof api.parseMd === 'function' ? api.parseMd(md) : '';
+  }
+
+  function pageHtml(page) {
+    if (!page || !Array.isArray(page.formulas)) return '';
+    var render = window.AIFSLessonMarkdown && window.AIFSLessonMarkdown.renderCodeBlock;
+    var formulas = page.formulas.map(function (item) {
+      var block = render ? render(item.formula, 'text', { label: 'formula' }) : '<pre>' + escapeHtml(item.formula) + '</pre>';
+      return '<p>' + escapeHtml(item.label) + ':</p><div class="pr-formula">' + block + '</div>';
+    }).join('');
+    var rows = (page.symbols || []).map(function (pair) {
+      return '<tr><td><code>' + escapeHtml(pair[0]) + '</code></td><td>' + escapeHtml(pair[1]) + '</td></tr>';
+    }).join('');
+    return '<h2 id="answer">' + escapeHtml(page.heading) + '</h2>' + formulas
+      + (page.words ? '<p>' + escapeHtml(page.words) + '</p>' : '')
+      + (rows ? '<div class="table-wrap pr-symbols"><table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '');
+  }
+
   function statusOf(id) {
     if (!store) return 'new';
     try {
@@ -399,7 +444,7 @@
       };
       worker.onerror = function (event) {
         event.preventDefault();
-        finish({ error: 'The Python runtime stopped: ' + (event.message || 'unknown error') });
+        finish({ error: event.message ? 'The Python runtime stopped: ' + event.message : 'The Python runtime stopped: unknown error' });
         reset();
         onStatus('stopped');
       };
@@ -560,6 +605,69 @@
       return dataPromise;
     }
 
+    var statementBody = $('.pr-statement-body', main);
+    var statementPage = $('.pr-statement-page', main);
+    var hintsPromise = null;
+
+    function translatedData() {
+      if (hintsPromise) return hintsPromise;
+      var url = translationFile(id, 'hints.md');
+      if (!url) {
+        hintsPromise = data();
+        return hintsPromise;
+      }
+      hintsPromise = Promise.all([data(), fetchText(url)]).then(function (result) {
+        var problem = result[0];
+        var md = result[1];
+        if (md) {
+          var parts = md.replace(/\r\n/g, '\n').split(/^## .+$/m);
+          var hints = parts.slice(1).map(function (part) { return markdownHtml(part.trim()); }).filter(Boolean);
+          if (hints.length) problem.hints = hints;
+        }
+        return problem;
+      });
+      return hintsPromise;
+    }
+
+    function localizePage() {
+      if (!statementPage) return;
+      var source = window.AIFSContentSource;
+      var lang = contentLang();
+      if (!source || typeof source.translationFileUrl !== 'function' || !lang || lang === 'en') return;
+      var pageUrl = source.translationFileUrl(lang, 'practice/pages.json');
+      fetchText(pageUrl).then(function (text) {
+        if (!text) return;
+        var page = null;
+        try {
+          var table = JSON.parse(text);
+          page = table && table[id];
+        } catch (_) {}
+        if (!page) return;
+        if (page.answer) {
+          var lede = $('.pr-lede', main);
+          if (lede) lede.textContent = page.answer;
+        }
+        statementPage.innerHTML = pageHtml(page);
+        statementPage.classList.add('pr-translated');
+        renderMath(statementPage);
+      });
+    }
+
+    function localizeStatement() {
+      if (!statementBody) return;
+      var problemUrl = translationFile(id, 'problem.md');
+      if (!problemUrl) return;
+      fetchText(problemUrl).then(function (md) {
+        if (!md) return;
+        var cite = $('.pr-cite', statementBody);
+        var html = markdownHtml(md);
+        if (cite) html += cite.outerHTML;
+        statementBody.innerHTML = html;
+        statementBody.classList.add('pr-translated');
+        renderMath(statementBody);
+      });
+    }
+
     function cancelSave() {
       clearTimeout(saveTimer);
       saveTimer = null;
@@ -658,7 +766,7 @@
     }
 
     function nextHint() {
-      data().then(function (problem) {
+      translatedData().then(function (problem) {
         if (hintsShown >= problem.hints.length) return;
         renderHints(problem, hintsShown + 1);
         if (store) store.revealHint(id, hintsShown);
@@ -672,15 +780,21 @@
 
     function unlock(fresh) {
       var href = main.getAttribute('data-data').replace(/\.json(\?|$)/, '.solution.json$1');
-      fetch(href).then(function (response) {
-        if (!response.ok) throw new Error(String(response.status));
-        return response.json();
-      }).then(function (solution) {
+      var notesUrl = translationFile(id, 'notes.md');
+      Promise.all([
+        fetch(href).then(function (response) {
+          if (!response.ok) throw new Error(String(response.status));
+          return response.json();
+        }),
+        notesUrl ? fetchText(notesUrl) : Promise.resolve(null)
+      ]).then(function (result) {
+        var solution = result[0];
+        var notes = result[1] ? markdownHtml(result[1]) : solution.notes;
         lock.textContent = 'Open';
         lock.setAttribute('data-open', '');
         lockedNote.hidden = true;
         solutionBox.hidden = false;
-        solutionBox.innerHTML = '<h3>Reference solution</h3>' + solutionHtml(solution.solution) + '<div class="pr-notes"><h3>Notes</h3>' + solution.notes + '</div>';
+        solutionBox.innerHTML = '<h3>Reference solution</h3>' + solutionHtml(solution.solution) + '<div class="pr-notes"><h3>Notes</h3>' + notes + '</div>';
         renderMath(solutionBox);
         if (fresh) solutionBox.closest('.pr-solution').classList.add('pr-flash');
       }).catch(function () {});
@@ -716,7 +830,10 @@
     runButton.addEventListener('click', function () { execute('run'); });
     submitButton.addEventListener('click', function () { execute('submit'); });
     resetButton.addEventListener('click', function () {
-      if (editor.value() !== starter && !window.confirm('Replace your code with the starter? Your current code is lost.')) return;
+      var confirmText = 'Replace your code with the starter? Your current code is lost.';
+      var i18n = window.AIFSUiI18n;
+      if (i18n) confirmText = i18n.translateText(confirmText, i18n.dictionaryFor(i18n.currentLang()));
+      if (editor.value() !== starter && !window.confirm(confirmText)) return;
       cancelSave();
       editor.set(starter);
       if (store) store.clearCode(id);
@@ -730,9 +847,11 @@
       if (event.target && event.target.matches && event.target.matches('[data-editor-input]')) return;
       keys(event);
     });
-    data().then(function (problem) {
+    translatedData().then(function (problem) {
       renderHints(problem, store ? store.problem(id).hints : 0);
     }).catch(function () {});
+    localizePage();
+    localizeStatement();
     if (statusOf(id) === 'solved') unlock(false);
     var warm = function () { runner.warm(); };
     runButton.addEventListener('pointerenter', warm, { once: true });

@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const config = require('../vercel.json');
 const SITE = path.join(__dirname, '../site');
+const REPO_ROOT = path.join(__dirname, '..');
 const handlers = {
   '/api/markdown': require('../api/markdown'), '/api/v1/markdown': require('../api/v1/markdown'),
   '/api/v1': require('../api/v1/index'), '/api/v1/catalog': require('../api/v1/catalog'), '/api/v1/search': require('../api/v1/search'), '/api/v1/resource': require('../api/v1/resource'),
@@ -115,9 +116,15 @@ function createServer({ localLinks = false, cdn = false } = {}) {
         if (!matched || !conditionParams(rule, req, url)) continue;
         for (const header of rule.headers) res.setHeader(header.key, fill(header.value, matched.names, matched.match));
       }
-      const isFile = name => {
-        const filename = path.resolve(SITE, '.' + name);
-        return filename.startsWith(SITE + path.sep) && fs.existsSync(filename) && fs.statSync(filename).isFile();
+      const isFile = name => fileFor(name) !== null;
+      // Translated lessons live beside the site (i18n/<lang>/...), so /i18n/
+      // resolves from the repository root instead of site/.
+      const fileFor = name => {
+        const root = name.startsWith('/i18n/') ? REPO_ROOT : SITE;
+        const filename = path.resolve(root, '.' + name);
+        return filename.startsWith(root + path.sep) && fs.existsSync(filename) && fs.statSync(filename).isFile()
+          ? filename
+          : null;
       };
       if (!routed && destination === '/') destination = '/index.html';
       const served = name => {
@@ -145,9 +152,9 @@ function createServer({ localLinks = false, cdn = false } = {}) {
       if (!res.hasHeader('Content-Type')) res.setHeader('Content-Type', TYPES[extension] || 'application/octet-stream');
       if (req.method === 'HEAD') return res.end();
       if (localLinks && ['.txt', '.xml'].includes(extension)) {
-        return res.end(fs.readFileSync(path.join(SITE, target.pathname), 'utf8').replaceAll(ORIGIN, `http://${req.headers.host}`));
+        return res.end(fs.readFileSync(fileFor(target.pathname), 'utf8').replaceAll(ORIGIN, `http://${req.headers.host}`));
       }
-      fs.createReadStream(path.join(SITE, target.pathname)).pipe(res);
+      fs.createReadStream(fileFor(target.pathname)).pipe(res);
     } catch {
       if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'text/plain' });
       res.end('Local preview failed.');

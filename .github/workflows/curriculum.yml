@@ -297,7 +297,7 @@ jobs:
       - name: homepage proof numbers, agent tiles, and sponsor slots come from their sources
         run: node --test site/test_home_proof.js
       - name: site chrome translations cover every CI language and match the pages
-        run: node --test site/test_ui_i18n.js
+        run: node --test site/test_ui_i18n.js site/test_content_source_translation.js
       - name: quiz answer positions are de-biased
         run: python3 scripts/debias_quizzes.py --check
       - name: quiz length checker and rebalance helper tests
