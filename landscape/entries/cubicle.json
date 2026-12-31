@@ -1,0 +1,9 @@
+{
+  "name": "Cubicle",
+  "url": "https://cubicle.sh",
+  "category": "sandboxes",
+  "description": "Runs full Linux virtual machines for AI agents, with pause, live fork, snapshots and a desktop, controlled through an API, a CLI and a TypeScript SDK.",
+  "open_source": false,
+  "x": "cubicle_sh",
+  "logo_url": "https://cubicle.sh/favicon.svg"
+}
