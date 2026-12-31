@@ -1,3 +1,8 @@
+# Model evaluation, phase 02, lesson 09.
+# Lesson: phases/02-ml-fundamentals/09-model-evaluation/docs/en.md
+# ROC thresholds: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_curve.html
+# These tests cover the initial point and the area under the curve with tied scores.
+
 import math
 import sys
 import unittest
