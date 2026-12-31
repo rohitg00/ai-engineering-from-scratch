@@ -136,6 +136,7 @@ Bài học này sẽ mang lại kết quả `outputs/skill-vllm-scheduler-reader
 
 ## Đọc thêm
 
+- [Kubesimplify: Running a big LLM across multiple GPUs with vLLM](https://blog.kubesimplify.com/running-a-big-llm-across-multiple-gpus-with-vllm) kiểm tra liệu mô hình nào phù hợp hay không, chọn chiến lược song song và đánh giá chuẩn triển khai.
 - [vLLM documentation — Speculative Decoding](https://docs.vllm.ai/en/latest/features/spec_decode/) nguồn chính thức về tính tương thích của prefill và decoding đầu cơ.
 - [vLLM Release Notes (NVIDIA)](https://docs.nvidia.com/deeplearning/frameworks/vllm-release-notes/index.html) 2026 phát hành chuỗi và hành vi cụ thể cho phiên bản.
 - [vLLM Blog — PagedAttention](https://blog.vllm.ai/2023/06/20/vllm.html) bản viết ban đầu vẫn xác định cách suy nghĩ về người phân bổ.

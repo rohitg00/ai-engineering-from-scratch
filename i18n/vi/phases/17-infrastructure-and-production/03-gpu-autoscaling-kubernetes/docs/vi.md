@@ -131,6 +131,8 @@ Bài học này sẽ mang lại kết quả `outputs/skill-gpu-autoscaler-plan.m
 
 ## Đọc thêm
 
+- [Kubesimplify: Share GPUs in Kubernetes with HAMi](https://blog.kubesimplify.com/sharing-gpus-in-kubernetes-with-hami) yêu cầu bộ nhớ GPU và tính toán các đoạn trong các thông số kỹ thuật pod.
+- [Kubesimplify: Slice GPUs in Kubernetes with NVIDIA MIG](https://blog.kubesimplify.com/slicing-gpus-in-kubernetes-with-nvidia-mig) cấu hình các phiên bản GPU bị cô lập phần cứng và phơi bày chúng cho Kubernetes.
 - [KAI Scheduler GitHub](https://github.com/kai-scheduler/KAI-Scheduler) các tài liệu thiết kế và ví dụ cấu hình.
 - [Karpenter Disruption Controls](https://karpenter.sh/docs/concepts/disruption/) ngữ nghĩa chính sách hợp nhất và các mặc định an toàn GPU.
 - [NVIDIA — Disaggregated LLM Inference on Kubernetes](https://developer.nvidia.com/blog/deploying-disaggregated-llm-inference-workloads-on-kubernetes/) Dynamo Planner quy mô tín hiệu.

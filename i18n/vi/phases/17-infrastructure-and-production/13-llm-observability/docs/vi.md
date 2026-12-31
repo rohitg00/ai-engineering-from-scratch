@@ -137,6 +137,7 @@ Bài học này sẽ mang lại kết quả `outputs/skill-observability-stack.m
 
 ## Đọc thêm
 
+- [Kubesimplify: LLM costs and observability with agentgateway on Kubernetes](https://blog.kubesimplify.com/llm-costs-and-observability-with-agentgateway-on-kubernetes) phế liệu việc sử dụng token với Prometheus và xây dựng bảng điều khiển Grafana cho chi phí và việc sử dụng công cụ.
 - [SigNoz — Top LLM Observability Tools 2026](https://signoz.io/comparisons/llm-observability-tools/)
 - [Langfuse — Arize AX Alternative analysis](https://langfuse.com/faq/all/best-phoenix-arize-alternatives)
 - [PremAI — Setting Up Langfuse, LangSmith, Helicone, Phoenix](https://blog.premai.io/llm-observability-setting-up-langfuse-langsmith-helicone-phoenix/)
