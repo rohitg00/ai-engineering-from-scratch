@@ -23,6 +23,20 @@ class CaptionExportTests(unittest.TestCase):
                 "data:audio/wav;base64,", (Path(tmp) / "index.html").read_text()
             )
 
+    def test_provider_line_endings_stay_in_one_caption(self):
+        for line_end in ("\n", "\r\n", "\r"):
+            with self.subTest(line_end=line_end), tempfile.TemporaryDirectory() as tmp:
+                text = line_end.join(("first", "", "<second>"))
+                report = export_transcript(
+                    encode_wav([0.1] * 1000, 1000),
+                    [{"start": 0, "end": 1, "text": text}],
+                    Path(tmp),
+                    "test",
+                )
+                payload = (Path(tmp) / "captions.vtt").read_bytes().splitlines()
+                self.assertEqual(payload[4:], [b"first  &lt;second&gt;"])
+                self.assertEqual(report["rows"][0]["text"], text)
+
     def test_cue_text_cannot_inject_html(self):
         with tempfile.TemporaryDirectory() as tmp:
             export_transcript(
