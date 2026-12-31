@@ -776,6 +776,8 @@ Bu ders şunları ortaya çıkarır:
 
 ## Daha Fazla Okumak
 
+- [Token Quest: Inference journey](https://tokenquest.kubesimplify.com/#journey)- ...GPU'nun çalıştırılması ve akış yoluyla istek kuyrukundan bir istek izle.
+- [Kubesimplify: Anatomy of an LLM inference request](https://blog.kubesimplify.com/day-2-anatomy-of-an-llm-inference-request-from-prompt-to-answer-step-by-step)-batch yapımı nasıl değişiyor ve neden prefill ve decode farklı şişek boğazları vardır.
 - Kwon et al., "PageedAttention ile Hizmet Eten Büyük Dil Modelleri için Etkili Hatırlama Yönetimi" (2023) - sayfa KV önbelleği yönetimi tanıtan vLLM makalesi, şimdi sonuçlandırma hizmetleri için endüstri standardı
 - Leviathan et al., "Speculative Decoding via Fast Inference from Transformers" (2023) -- proje doğrulama spekülasyonunun 2-3 kat hızlandırma elde ederken tam hedef model dağıtımları ürettiğini kanıtlayan temel kağıt
 - Li et al., "EAGLE: Speküel Örnekleme Özellik belirsizliği yeniden düşünmeyi gerektirir" (2024) -- ayrı bir taslak modeli kullanmak yerine bir başı hedef modelin kendi özellikleri üzerinde eğiterek daha yüksek kabul oranlarına ulaşır

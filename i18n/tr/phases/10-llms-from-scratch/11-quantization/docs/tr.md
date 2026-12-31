@@ -878,6 +878,8 @@ Bu ders bize çok yararlı .`outputs/skill-quantization.md`, doğru kuantitasyon
 
 ## Daha Fazla Okumak
 
+- [Token Quest: Inference journey](https://tokenquest.kubesimplify.com/#journey)-- model ağırlıklarının ve KV önbelleğinin GPU'dan gelen bir istek için nerede kullanıldığını gör.
+- [Kubesimplify: Anatomy of an LLM inference request](https://blog.kubesimplify.com/day-2-anatomy-of-an-llm-inference-request-from-prompt-to-answer-step-by-step)--KV önbelleğini kuantistikleştirmenin neden uzun bağlamlarda yardımcı olabileceğini görün.
 - [Frantar et al., 2022 -- "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers"](https://arxiv.org/abs/2210.17323)-- Hessian yönlendirilmiş ağırlık yuvarlaması kullanarak INT4 kuantitasyonunu LLM için pratik yapan makale
 - [Lin et al., 2023 -- "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration"](https://arxiv.org/abs/2306.00978)-- önemli ağırlıkları, kuantitasyon öncesi ölçeklendirme, eşleşme veya GPTQ'yi yenme yoluyla korumak
 - [Dettmers et al., 2022 -- "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale"](https://arxiv.org/abs/2208.07339)-- FP16'da daha farklı özellikleri koruyan karışık hassasiyetli INT8, kalite kaybı olmadan INT8 çıkarmasını sağlar
