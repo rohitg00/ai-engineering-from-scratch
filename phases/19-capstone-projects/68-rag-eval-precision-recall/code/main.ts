@@ -12,14 +12,11 @@ export interface Qrel {
 }
 
 export function precisionAtK(retrieved: string[], gold: Set<string>, k: number): number {
-  if (k <= 0) {
+  if (k <= 0 || Number.isNaN(k)) {
     return 0.0;
   }
-  const top = retrieved.slice(0, k);
-  if (top.length === 0) {
-    return 0.0;
-  }
-  return top.filter((r) => gold.has(r)).length / k;
+  const top = new Set(retrieved.slice(0, k));
+  return intersectSize(top, gold) / k;
 }
 
 export function recallAtK(retrieved: string[], gold: Set<string>, k: number): number {
@@ -64,11 +61,13 @@ export function meanReciprocalRank(retrievedPerQuery: string[][], goldPerQuery: 
 
 export function dcgAtK(retrieved: string[], graded: Map<string, number>, k: number): number {
   let s = 0.0;
+  const seen = new Set<string>();
   retrieved.slice(0, k).forEach((docId, i) => {
     const rel = graded.get(docId) ?? 0;
-    if (rel <= 0) {
+    if (rel <= 0 || seen.has(docId)) {
       return;
     }
+    seen.add(docId);
     s += (2 ** rel - 1) / Math.log2(i + 2);
   });
   return s;

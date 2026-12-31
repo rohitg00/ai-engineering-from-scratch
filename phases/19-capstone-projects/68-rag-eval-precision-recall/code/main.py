@@ -39,10 +39,8 @@ class Qrel:
 def precision_at_k(retrieved: list[str], gold: set[str], k: int) -> float:
     if k <= 0:
         return 0.0
-    top = retrieved[:k]
-    if not top:
-        return 0.0
-    return sum(1 for r in top if r in gold) / k
+    top = set(retrieved[:k])
+    return len(top & gold) / k
 
 
 def recall_at_k(retrieved: list[str], gold: set[str], k: int) -> float:
@@ -73,10 +71,12 @@ def mean_reciprocal_rank(retrieved_per_query: list[list[str]],
 
 def dcg_at_k(retrieved: list[str], graded: dict[str, int], k: int) -> float:
     s = 0.0
+    seen = set()
     for i, doc_id in enumerate(retrieved[:k]):
         rel = graded.get(doc_id, 0)
-        if rel <= 0:
+        if rel <= 0 or doc_id in seen:
             continue
+        seen.add(doc_id)
         s += ((2 ** rel) - 1) / math.log2(i + 2)
     return s
 
