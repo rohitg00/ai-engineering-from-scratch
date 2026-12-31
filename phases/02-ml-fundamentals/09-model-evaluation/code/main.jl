@@ -105,7 +105,7 @@ end
 
 
 function roc_curve(y_true::Vector{Int}, y_scores::Vector{Float64})
-    thresholds = sort(unique(y_scores); rev=true)
+    thresholds = [Inf; sort(unique(y_scores); rev=true)]
     tpr_list = Float64[]
     fpr_list = Float64[]
     total_pos = sum(y_true)

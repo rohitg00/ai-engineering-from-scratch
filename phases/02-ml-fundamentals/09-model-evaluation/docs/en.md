@@ -286,7 +286,7 @@ def f1_score(y_true, y_pred):
 
 
 def roc_curve(y_true, y_scores):
-    thresholds = sorted(set(y_scores), reverse=True)
+    thresholds = [float("inf"), *sorted(set(y_scores), reverse=True)]
     tpr_list = []
     fpr_list = []
 
@@ -322,6 +322,8 @@ def auc_roc(y_true, y_scores):
 
     return area
 ```
+
+Why start at infinity? With finite scores, no prediction reaches that threshold, so the ROC curve starts at (0, 0). If all scores tie, the next point is (1, 1). The area under that diagonal is 0.5. Starting at the highest observed score would skip the whole diagonal and give an area of zero. See [scikit-learn's ROC curve documentation](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_curve.html) (checked 2026-12-31).
 
 ### Step 4: Regression metrics
 
