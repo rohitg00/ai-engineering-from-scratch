@@ -81,7 +81,7 @@ flowchart TB
     Fold5 --> R
 ```
 
-1. Split data into $K$ equal-sized folds
+1. Split data into $K$ folds whose sizes differ by at most one sample
 2. For each fold, train on $K-1$ folds and validate on the remaining fold
 3. Average the $K$ validation scores
 
@@ -180,21 +180,24 @@ def train_val_test_split(X, y, train_ratio=0.6, val_ratio=0.2, seed=42):
 
 ### Step 2: K-fold and stratified K-fold cross-validation
 
+Distribute the remainder one sample at a time. In a stratified split, start each class where the previous class stopped handing out extra samples. For example, with three classes of two samples each and three folds, the first class goes to folds 1 and 2, the second to 3 and 1, and the third to 2 and 3. Each fold holds two samples.
+
 ```python
 def kfold_split(n, k=5, seed=42):
     random.seed(seed)
     indices = list(range(n))
     random.shuffle(indices)
 
-    fold_size = n // k
+    fold_size, extra = divmod(n, k)
     folds = []
 
+    start = 0
     for i in range(k):
-        start = i * fold_size
-        end = start + fold_size if i < k - 1 else n
+        end = start + fold_size + (i < extra)
         val_idx = indices[start:end]
         train_idx = indices[:start] + indices[end:]
         folds.append((train_idx, val_idx))
+        start = end
 
     return folds
 
@@ -211,15 +214,19 @@ def stratified_kfold_split(y, k=5, seed=42):
 
     folds = [{"train": [], "val": []} for _ in range(k)]
 
-    for label, indices in class_indices.items():
-        fold_size = len(indices) // k
+    offset = 0
+    for indices in class_indices.values():
+        fold_size, extra = divmod(len(indices), k)
+        start = 0
         for i in range(k):
-            start = i * fold_size
-            end = start + fold_size if i < k - 1 else len(indices)
+            end = start + fold_size + (i < extra)
             val_part = indices[start:end]
             train_part = indices[:start] + indices[end:]
-            folds[i]["val"].extend(val_part)
-            folds[i]["train"].extend(train_part)
+            fold = folds[(offset + i) % k]
+            fold["val"].extend(val_part)
+            fold["train"].extend(train_part)
+            start = end
+        offset = (offset + extra) % k
 
     return [(f["train"], f["val"]) for f in folds]
 

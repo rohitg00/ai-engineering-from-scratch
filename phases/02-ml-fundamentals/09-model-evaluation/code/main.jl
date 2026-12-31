@@ -30,14 +30,15 @@ end
 function kfold_split(n::Int; k::Int=5, seed::Int=42)
     rng = MersenneTwister(seed)
     indices = randperm(rng, n)
-    fold_size = n ÷ k
+    fold_size, extra = divrem(n, k)
     folds = Vector{Tuple{Vector{Int}, Vector{Int}}}()
+    s = 1
     for i in 1:k
-        s = (i - 1) * fold_size + 1
-        e = i < k ? i * fold_size : n
+        e = s + fold_size + (i <= extra) - 1
         val_idx = indices[s:e]
         train_idx = vcat(indices[1:(s - 1)], indices[(e + 1):end])
         push!(folds, (train_idx, val_idx))
+        s = e + 1
     end
     return folds
 end
@@ -54,16 +55,20 @@ function stratified_kfold_split(ys::Vector{Int}; k::Int=5, seed::Int=42)
     end
     train_lists = [Int[] for _ in 1:k]
     val_lists = [Int[] for _ in 1:k]
+    offset = 0
     for indices in values(class_indices)
-        fold_size = length(indices) ÷ k
+        fold_size, extra = divrem(length(indices), k)
+        s = 1
         for i in 1:k
-            s = (i - 1) * fold_size + 1
-            e = i < k ? i * fold_size : length(indices)
+            e = s + fold_size + (i <= extra) - 1
             val_part = indices[s:e]
             train_part = vcat(indices[1:(s - 1)], indices[(e + 1):end])
-            append!(val_lists[i], val_part)
-            append!(train_lists[i], train_part)
+            fold = mod1(offset + i, k)
+            append!(val_lists[fold], val_part)
+            append!(train_lists[fold], train_part)
+            s = e + 1
         end
+        offset = mod(offset + extra, k)
     end
     return [(train_lists[i], val_lists[i]) for i in 1:k]
 end
