@@ -1,7 +1,7 @@
 {
   "phases/00-setup-and-tooling/01-dev-environment/docs/en.md": "85bc7f1f0682cf607f287710b25f2dd3cde1475feaca985a89bf2cefb1e2cf52",
   "phases/00-setup-and-tooling/02-git-and-collaboration/docs/en.md": "5bcc9ca73bdf9f2a3a647d167ed00ff223a81a9a36f996ce148aa1312d545f08",
-  "phases/00-setup-and-tooling/03-gpu-setup-and-cloud/docs/en.md": "913b61e496cff6bba6c95c5121a4fa389793f5ce98ae9b7745c491158428e25a",
+  "phases/00-setup-and-tooling/03-gpu-setup-and-cloud/docs/en.md": "d1752d3c63e08af70e47a8cc3a3818406a8757612dd3acc3048da9a3333ce343",
   "phases/00-setup-and-tooling/04-apis-and-keys/docs/en.md": "1d4748fc1dc1b4ff3313ab9af092b9831221e7f7d96c1107b3938a895ee93346",
   "phases/00-setup-and-tooling/05-jupyter-notebooks/docs/en.md": "543c38dcbca1352c41924f3a5ad4c6fadd715c38aae7e233e3b2be795865889b",
   "phases/00-setup-and-tooling/06-python-environments/docs/en.md": "d83b1b070403cd41624ec9d40c890f74b237a94c922bcd8d2f3758a757bcc719",
