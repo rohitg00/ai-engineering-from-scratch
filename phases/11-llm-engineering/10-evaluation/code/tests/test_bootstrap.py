@@ -1,3 +1,8 @@
+# Tests for the bootstrap confidence interval of the evaluation lesson.
+#
+# Lesson: phases/11-llm-engineering/10-evaluation/docs/en.md
+# Run: python3 -m unittest discover -s phases/11-llm-engineering/10-evaluation/code/tests
+
 import sys
 import unittest
 from pathlib import Path
