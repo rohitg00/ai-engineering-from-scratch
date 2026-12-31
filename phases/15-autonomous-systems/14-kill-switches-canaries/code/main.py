@@ -32,19 +32,19 @@ CANARY_FILES = {
 class CircuitBreaker:
     threshold: int = 5
     state: str = "closed"   # closed | open | half_open
-    tripped: str | None = None
+    tripped: set[str] = field(default_factory=set)
     recent: list[str] = field(default_factory=list)
 
     def record(self, action_key: str) -> bool:
         """Return True if the action may proceed, False if this pattern is blocked."""
-        if self.state == "open" and action_key == self.tripped:
-            return False
         self.recent.append(action_key)
+        if self.state == "open" and action_key in self.tripped:
+            return False
         if len(self.recent) >= self.threshold:
             tail = self.recent[-self.threshold:]
             if all(a == tail[0] for a in tail):
                 self.state = "open"
-                self.tripped = action_key
+                self.tripped.add(action_key)
                 return False
         return True
 
