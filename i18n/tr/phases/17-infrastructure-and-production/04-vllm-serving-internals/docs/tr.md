@@ -136,6 +136,7 @@ Bu ders bize çok yararlı .`outputs/skill-vllm-scheduler-reader.md`. Bir servis
 
 ## Daha Fazla Okumak
 
+- [Kubesimplify: Running a big LLM across multiple GPUs with vLLM](https://blog.kubesimplify.com/running-a-big-llm-across-multiple-gpus-with-vllm) bir modelin uygun olup olmadığını kontrol edin, paralellik stratejisi seçin ve uygulamayı referanslandırın.
 - [vLLM documentation — Speculative Decoding](https://docs.vllm.ai/en/latest/features/spec_decode/) parçalı prefill ve spekülatör dekodlama uyumluluğu hakkında resmi kaynak.
 - [vLLM Release Notes (NVIDIA)](https://docs.nvidia.com/deeplearning/frameworks/vllm-release-notes/index.html) 2026'da yayın cadence ve sürüm spesifik davranış.
 - [vLLM Blog — PagedAttention](https://blog.vllm.ai/2023/06/20/vllm.html) hala tahsisci hakkında nasıl düşünüleceğini belirleyen orijinal yazısı.

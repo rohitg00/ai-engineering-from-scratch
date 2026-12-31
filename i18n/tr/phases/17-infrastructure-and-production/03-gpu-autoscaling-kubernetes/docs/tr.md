@@ -131,6 +131,8 @@ Bu ders bize çok yararlı .`outputs/skill-gpu-autoscaler-plan.md`. Kluster topo
 
 ## Daha Fazla Okumak
 
+- [Kubesimplify: Share GPUs in Kubernetes with HAMi](https://blog.kubesimplify.com/sharing-gpus-in-kubernetes-with-hami) GPU belleğini ve hesaplama parçalarını pod özelliklerinde isteyin.
+- [Kubesimplify: Slice GPUs in Kubernetes with NVIDIA MIG](https://blog.kubesimplify.com/slicing-gpus-in-kubernetes-with-nvidia-mig) donanımlı olarak izole GPU örneklerini yapılandırıp Kubernetes'e açıklandırın.
 - [KAI Scheduler GitHub](https://github.com/kai-scheduler/KAI-Scheduler) tasarım belgeleri ve yapılandırma örnekleri.
 - [Karpenter Disruption Controls](https://karpenter.sh/docs/concepts/disruption/) konsolidasyon politikası semantikası ve GPU güvenli standardlar.
 - [NVIDIA — Disaggregated LLM Inference on Kubernetes](https://developer.nvidia.com/blog/deploying-disaggregated-llm-inference-workloads-on-kubernetes/)Dinamo Planer'ın sinyalleri.
