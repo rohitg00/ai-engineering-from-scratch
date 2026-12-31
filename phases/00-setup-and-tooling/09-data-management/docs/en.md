@@ -240,14 +240,14 @@ This lesson produces:
 
 ## Exercises
 
-1. Load the `glue` dataset with the `mrpc` config and inspect the first 5 examples
+1. Load the `nyu-mll/glue` dataset with the `mrpc` config and inspect the first 5 examples
 2. Stream the `c4` dataset and count how many examples you can process in 10 seconds
 3. Convert a dataset to Parquet and compare the file size to CSV
 4. Create a 70/15/15 train/val/test split with a fixed seed and verify the sizes
 
 ### Hints
 
-**Exercise 1.** Call `load_and_inspect("glue", "mrpc")` from `code/data_utils.py`, or `load_dataset("glue", "mrpc")` directly, and print `ds["train"][:5]`. Each example must have `sentence1`, `sentence2`, and `label` fields.
+**Exercise 1.** Call `load_and_inspect("nyu-mll/glue", "mrpc")` from `code/data_utils.py`, or `load_dataset("nyu-mll/glue", "mrpc")` directly, and print `ds["train"][:5]`. Each example must have `sentence1`, `sentence2`, and `label` fields.
 
 **Exercise 2.** Load the dataset with `streaming=True`, as `stream_dataset` does, and read examples in a loop that stops when `time.time()` passes the start time plus 10 seconds. Print the count; run it twice, because the first run includes the connection start-up.
 
