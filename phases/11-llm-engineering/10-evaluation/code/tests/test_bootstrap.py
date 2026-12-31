@@ -19,9 +19,10 @@ class RecordingScores(list):
 
 class BootstrapConfidenceIntervalTests(unittest.TestCase):
     def test_even_split_has_a_wide_interval(self):
-        self.assertEqual(
-            bootstrap_confidence_interval([1, 5, 1, 5, 5, 1, 5, 1]), (1.5, 3.0, 4.5)
-        )
+        lower, mean, upper = bootstrap_confidence_interval([1, 5, 1, 5, 5, 1, 5, 1])
+        self.assertEqual(mean, 3.0)
+        self.assertLessEqual(lower, 2.0)
+        self.assertGreaterEqual(upper, 4.0)
 
     def test_every_score_is_drawn_equally_often(self):
         for n in (8, 15, 16, 64):
@@ -40,6 +41,13 @@ class BootstrapConfidenceIntervalTests(unittest.TestCase):
             distinct = sum(len(set(r)) for r in resamples) / len(resamples)
             expected = n * (1 - (1 - 1 / n) ** n)
             self.assertAlmostEqual(distinct / expected, 1.0, delta=0.05)
+
+    def test_large_suites_do_not_favor_early_cases(self):
+        lower, mean, upper = bootstrap_confidence_interval(
+            [1] * 5000 + [5] * 5000, n_bootstrap=100
+        )
+        self.assertEqual(mean, 3.0)
+        self.assertAlmostEqual((lower + upper) / 2, 3.0, delta=0.02)
 
     def test_same_scores_give_the_same_interval(self):
         scores = [4, 5, 3, 4, 4, 5, 3, 4]

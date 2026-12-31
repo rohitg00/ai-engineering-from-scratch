@@ -202,7 +202,7 @@ def bootstrap_confidence_interval(scores, n_bootstrap=1000, confidence=0.95):
         sample = []
         for _ in range(n):
             seed = (seed * 1103515245 + 12345) % 2**31
-            sample.append(scores[(seed >> 16) % n])
+            sample.append(scores[seed * n // 2**31])
         means.append(sum(sample) / len(sample))
     means.sort()
     alpha = (1 - confidence) / 2

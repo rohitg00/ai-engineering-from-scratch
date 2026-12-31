@@ -271,7 +271,7 @@ function bootstrapConfidenceInterval(scores: number[], nBootstrap = 1000, confid
     const sample: number[] = [];
     for (let j = 0; j < n; j++) {
       seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff;
-      sample.push(scores[(seed >> 16) % n]);
+      sample.push(scores[Math.floor((seed * n) / 2 ** 31)]);
     }
     means.push(sample.reduce((s, x) => s + x, 0) / sample.length);
   }
