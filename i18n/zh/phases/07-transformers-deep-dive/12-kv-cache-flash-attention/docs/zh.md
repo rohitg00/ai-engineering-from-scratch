@@ -231,6 +231,8 @@ vllm serve meta-llama/Llama-3.1-70B-Instruct \
 
 ## 进一步阅读
 
+- [Token Quest: Inference journey](https://tokenquest.kubesimplify.com/#journey)从排队到GPU追踪一个请求,并查看KV缓存在哪里使用.
+- [Kubesimplify: Anatomy of an LLM inference request](https://blog.kubesimplify.com/day-2-anatomy-of-an-llm-inference-request-from-prompt-to-answer-step-by-step)在一个工作例中遵循标记,预填,KV缓存和解码.
 - [Dao et al. (2022). FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135)闪电1.
 - [Dao (2023). FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](https://arxiv.org/abs/2307.08691)闪光2.
 - [Shah et al. (2024). FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision](https://arxiv.org/abs/2407.08608)闪电3.
