@@ -443,14 +443,12 @@ def bootstrap_confidence_interval(scores, n_bootstrap=1000, confidence=0.95):
         return (0.0, 0.0, 0.0)
     n = len(scores)
     means = []
-    seed_base = int(sum(scores) * 1000) % 2**31
-    for i in range(n_bootstrap):
-        seed = (seed_base + i * 7919) % 2**31
+    seed = int(sum(scores) * 1000) % 2**31
+    for _ in range(n_bootstrap):
         sample = []
-        for j in range(n):
-            idx = (seed + j * 31) % n
-            sample.append(scores[idx])
+        for _ in range(n):
             seed = (seed * 1103515245 + 12345) % 2**31
+            sample.append(scores[(seed >> 16) % n])
         means.append(sum(sample) / len(sample))
     means.sort()
     alpha = (1 - confidence) / 2
