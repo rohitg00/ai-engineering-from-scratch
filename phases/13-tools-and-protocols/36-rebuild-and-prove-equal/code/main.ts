@@ -27,6 +27,8 @@ export const INT_MAX = 2 ** 31 - 1;
 export const TRAP = "trap";
 export const FUNCTIONS = ["percent_change", "grade"];
 export const REA_COMMAND = (process.env.REA_MCP_COMMAND ?? "npx -y rea-agents@6.5.0 mcp").split(/\s+/).filter((part) => part !== "");
+export const LIVE_ENV_KEYS = ["HOME", "LOGNAME", "PATH", "SHELL", "TERM", "USER", "LANG", "TMPDIR", "JAVA_HOME", "NODE_EXTRA_CA_CERTS", "NODE_USE_SYSTEM_CA", "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy"];
+export const LIVE_ENV_PREFIXES = ["REA_", "GHIDRA_", "LC_", "npm_config_", "NPM_CONFIG_"];
 export const MCP_PROTOCOL_VERSION = "2025-11-25";
 
 function asciiEscape(text: string): string {
@@ -842,6 +844,14 @@ export class McpStdioClient {
   }
 }
 
+export function liveEnv(): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = {};
+  for (const [key, value] of Object.entries(process.env)) {
+    if (LIVE_ENV_KEYS.includes(key) || LIVE_ENV_PREFIXES.some((prefix) => key.startsWith(prefix))) env[key] = value;
+  }
+  return env;
+}
+
 export function reaAvailable(): boolean {
   const ghidra = process.env.GHIDRA_INSTALL_DIR ?? "";
   let isDir = false;
@@ -1037,7 +1047,7 @@ export function saveLegOneRun(report: LegOneReport, label: string): string {
 
 export async function runAgent(live: boolean, target: string = ORIGINAL_OBJECT): Promise<[Obj, string]> {
   if (live && reaAvailable()) {
-    const client = await new McpStdioClient(REA_COMMAND, { ...process.env }).enter();
+    const client = await new McpStdioClient(REA_COMMAND, liveEnv()).enter();
     let run: Obj;
     try {
       run = await agentLoop(target, client);

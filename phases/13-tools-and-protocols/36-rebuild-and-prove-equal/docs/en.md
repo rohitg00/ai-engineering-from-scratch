@@ -377,6 +377,8 @@ JAVA_HOME=/opt/homebrew/opt/openjdk@21 \
 npx tsx code/main.ts --live
 ```
 
+`--live` passes the server only the variables in `LIVE_ENV_KEYS` and the ones that start with a prefix in `LIVE_ENV_PREFIXES`, such as `REA_`, `GHIDRA_`, `LC_`, and `npm_config_`. The rest of your shell, such as API keys and tokens, stays out of the server's environment. The filter is not a sandbox: the downloaded package still runs as you and can read your files. If rea needs another variable, add it to `LIVE_ENV_KEYS`.
+
 The first `analyze_function` takes several seconds while Ghidra imports the object. Compare the new evidence ids with the committed run. The same bytes under the same analysis profile give the same ids, because the id is a content hash that excludes the file path.
 
 ## Practice Lab
@@ -432,7 +434,7 @@ npx tsx code/main.ts
 python3 -m unittest discover -s code/tests -v
 ```
 
-The 35 tests prove:
+The 36 tests prove:
 
 - `c_div()` truncates toward zero and `wrap32()` follows two's complement
 - the model gives -133 for `(3, INT_MAX)`, `trap` for the trap cell on x86-64, and -2147483648 on AArch64
@@ -448,6 +450,7 @@ The 35 tests prove:
 - the `read_bytes` record equals the table the ELF reader finds
 - the client drives the fake server and records the same evidence ids as the real run
 - an error result from the server goes into the run record
+- the live run passes the rea server only the listed variables and prefixes, and drops the rest of the shell
 - `aggregate()` is fail-closed and the proof id recomputes from its content
 
 ## Production Failure Modes
