@@ -833,7 +833,7 @@ Les leçons 22 et 24 à 27 constituent le [parcours d’apprentissage Agent Skil
 | 12 | [Modèles de workflow d’Anthropic](../../phases/14-agent-engineering/12-anthropic-workflow-patterns/) | Construire | Python, TypeScript |
 | 13 | [Orchestration par graphes avec état : exécution durable et points de contrôle](../../phases/14-agent-engineering/13-langgraph-stateful-graphs/) | Construire | Python, TypeScript |
 | 14 | [Modèle acteur pour les agents](../../phases/14-agent-engineering/14-autogen-actor-model/) | Construire | Python, TypeScript |
-| 15 | [Équipes d’agents par rôles : rôles, tâches et processus](../../phases/14-agent-engineering/15-crewai-role-based-crews/) | Construire | Python |
+| 15 | [Équipes d’agents par rôles : rôles, tâches et processus](../../phases/14-agent-engineering/15-crewai-role-based-crews/) | Construire | Python, TypeScript |
 | 16 | [OpenAI Agents SDK : transferts, garde-fous et traçage](../../phases/14-agent-engineering/16-openai-agents-sdk/) | Construire | Python, TypeScript |
 | 17 | [Le harness comme bibliothèque : sous-agents et stockage des sessions](../../phases/14-agent-engineering/17-claude-agent-sdk/) | Construire | Python, TypeScript |
 | 18 | [Runtimes d’agents pour la production](../../phases/14-agent-engineering/18-agno-and-mastra-runtimes/) | Apprendre | Python, TypeScript |

@@ -833,7 +833,7 @@ Lecțiile 22 și 24-27 formează [traseul Agent Skills](../../learning-paths/age
 | 12 | [Tiparele de flux de lucru ale Anthropic](../../phases/14-agent-engineering/12-anthropic-workflow-patterns/) | Construiește | Python, TypeScript |
 | 13 | [Orchestrare de grafuri cu stare: execuție durabilă și puncte de control](../../phases/14-agent-engineering/13-langgraph-stateful-graphs/) | Construiește | Python, TypeScript |
 | 14 | [Modelul actorilor pentru agenți](../../phases/14-agent-engineering/14-autogen-actor-model/) | Construiește | Python, TypeScript |
-| 15 | [Echipe de agenți bazate pe roluri: roluri, sarcini și procese](../../phases/14-agent-engineering/15-crewai-role-based-crews/) | Construiește | Python |
+| 15 | [Echipe de agenți bazate pe roluri: roluri, sarcini și procese](../../phases/14-agent-engineering/15-crewai-role-based-crews/) | Construiește | Python, TypeScript |
 | 16 | [OpenAI Agents SDK: transferuri, protecții și urmărire](../../phases/14-agent-engineering/16-openai-agents-sdk/) | Construiește | Python, TypeScript |
 | 17 | [Mediul de execuție ca bibliotecă: subagenți și stocarea sesiunilor](../../phases/14-agent-engineering/17-claude-agent-sdk/) | Construiește | Python, TypeScript |
 | 18 | [Medii de execuție pentru agenți în producție](../../phases/14-agent-engineering/18-agno-and-mastra-runtimes/) | Învață | Python, TypeScript |
