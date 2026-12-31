@@ -131,6 +131,8 @@ autoscaling
 
 ## आगे पढ़ना
 
+- [Kubesimplify: Share GPUs in Kubernetes with HAMi](https://blog.kubesimplify.com/sharing-gpus-in-kubernetes-with-hami) GPU मेमोरी और पॉड स्पेसिफिकेशन में गणना स्लाइस का अनुरोध करें।
+- [Kubesimplify: Slice GPUs in Kubernetes with NVIDIA MIG](https://blog.kubesimplify.com/slicing-gpus-in-kubernetes-with-nvidia-mig) हार्डवेयर-आइसोलेट GPU इंस्टेंस को कॉन्फ़िगर करें और उन्हें कुबेरनेट्स के लिए उजागर करें।
 - [KAI Scheduler GitHub](https://github.com/kai-scheduler/KAI-Scheduler) डिजाइन डॉक्स और कॉन्फ़िगरेशन उदाहरण।
 - [Karpenter Disruption Controls](https://karpenter.sh/docs/concepts/disruption/) समेकन नीति सेमॅटिक और GPU-सुरक्षित डिफ़ॉल्ट।
 - [NVIDIA — Disaggregated LLM Inference on Kubernetes](https://developer.nvidia.com/blog/deploying-disaggregated-llm-inference-workloads-on-kubernetes/) डायनामो प्लानर स्केलिंग सिग्नल।
