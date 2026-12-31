@@ -136,6 +136,7 @@ tensor-parallel
 
 ## المزيد من القراءة
 
+- [Kubesimplify: Running a big LLM across multiple GPUs with vLLM](https://blog.kubesimplify.com/running-a-big-llm-across-multiple-gpus-with-vllm) التحقق من ان كان نموذج ما يناسب، واختيار استراتيجية للموازاة، وتحديد النشاط.
 - [vLLM documentation — Speculative Decoding](https://docs.vllm.ai/en/latest/features/spec_decode/) مصدر رسمي حول توافقية التمليئة المقطوعة والتشفير المضارب.
 - [vLLM Release Notes (NVIDIA)](https://docs.nvidia.com/deeplearning/frameworks/vllm-release-notes/index.html) 2026 إطلاق التسلسل والسلوكية الخاصة بالنسخة.
 - [vLLM Blog — PagedAttention](https://blog.vllm.ai/2023/06/20/vllm.html) الكتابة الأصلية التي لا تزال تحدد كيفية التفكير حول المخصص.
