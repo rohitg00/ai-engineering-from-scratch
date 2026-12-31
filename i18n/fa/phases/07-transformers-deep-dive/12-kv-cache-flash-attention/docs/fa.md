@@ -231,6 +231,8 @@ vllm serve meta-llama/Llama-3.1-70B-Instruct \
 
 ## خواندن بیشتر
 
+- [Token Quest: Inference journey](https://tokenquest.kubesimplify.com/#journey) یک درخواست را از صف به GPU ردیابی کنید و ببینید که کیش KV کجا استفاده می شود.
+- [Kubesimplify: Anatomy of an LLM inference request](https://blog.kubesimplify.com/day-2-anatomy-of-an-llm-inference-request-from-prompt-to-answer-step-by-step) دنبال کردن توکن سازی، پیش پر کردن، KV cache و رمزگذاری در یک مثال کار شده.
 - [Dao et al. (2022). FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135) فلش ۱
 - [Dao (2023). FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](https://arxiv.org/abs/2307.08691) فلش 2
 - [Shah et al. (2024). FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision](https://arxiv.org/abs/2407.08608) فلش ۳
