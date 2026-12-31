@@ -878,6 +878,8 @@ Bài học này sẽ mang lại kết quả `outputs/skill-quantization.md`, m�
 
 ## Đọc thêm
 
+- [Token Quest: Inference journey](https://tokenquest.kubesimplify.com/#journey)-- xem trọng lượng mô hình và bộ nhớ cache KV được sử dụng khi yêu cầu di chuyển qua GPU.
+- [Kubesimplify: Anatomy of an LLM inference request](https://blog.kubesimplify.com/day-2-anatomy-of-an-llm-inference-request-from-prompt-to-answer-step-by-step)-- xem tại sao định lượng cache KV có thể giúp trong các bối cảnh dài.
 - [Frantar et al., 2022 -- "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers"](https://arxiv.org/abs/2210.17323)-- bài báo làm cho việc định lượng INT4 thực tế cho LLM sử dụng vòng tròn trọng lượng hướng dẫn Hessian
 - [Lin et al., 2023 -- "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration"](https://arxiv.org/abs/2306.00978)-- bảo vệ trọng lượng nổi bật bằng cách quy mô trước khi định lượng, phù hợp hoặc đánh bại GPTQ
 - [Dettmers et al., 2022 -- "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale"](https://arxiv.org/abs/2208.07339)-- INT8 chính xác hỗn hợp giữ các tính năng khác biệt trong FP16, cho phép suy luận INT8 mà không mất chất lượng
