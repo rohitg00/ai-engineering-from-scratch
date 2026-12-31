@@ -304,6 +304,8 @@ See `code/knn.py` for the complete implementation with all helper methods and de
 
 KNN requires feature scaling because distances are sensitive to feature magnitudes. A feature ranging from 0 to 1000 will dominate a feature ranging from 0 to 1.
 
+Split the data first. Compute each feature's mean and standard deviation on the training rows and use those same values to scale the test rows. Otherwise, one outlier in the test set can change which training points count as neighbors.
+
 ```python
 def standardize(X):
     n = len(X)
