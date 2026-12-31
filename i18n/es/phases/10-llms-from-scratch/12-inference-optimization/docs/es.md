@@ -776,6 +776,8 @@ Esta lección produce:
 
 ## Leer más
 
+- [Token Quest: Inference journey](https://tokenquest.kubesimplify.com/#journey)-- rastrear una solicitud de la cola de peticiones a través de la ejecución de GPU y transmisión.
+- [Kubesimplify: Anatomy of an LLM inference request](https://blog.kubesimplify.com/day-2-anatomy-of-an-llm-inference-request-from-prompt-to-answer-step-by-step)-- ver cómo el lote cambia el rendimiento y por qué preemplar y decodificar tienen diferentes cuellos de botella.
 - Kwon et al., "Gestión eficiente de la memoria para el modelo de lenguaje grande que sirve con PagedAttention" (2023) -- el documento vLLM que introdujo la gestión de caché KV en páginas, ahora el estándar de la industria para la inferencia de servicio
 - Leviathan et al., "Inferencia rápida de los transformadores a través de la descodificación especulativa" (2023) -- el documento fundacional que demuestra que la especulación de verificación de proyectos produce distribuciones exactas de modelos objetivo al tiempo que logra una velocidad de 2-3 veces
 - Li et al., "EAGLE: El muestreo especulativo requiere una nueva incertidumbre de características" (2024) -- logra mayores tasas de aceptación mediante la formación de un jefe sobre las características propias del modelo objetivo en lugar de utilizar un modelo de borrador separado

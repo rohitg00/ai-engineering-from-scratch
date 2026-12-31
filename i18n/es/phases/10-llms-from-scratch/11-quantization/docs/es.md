@@ -878,6 +878,8 @@ Esta lección produce`outputs/skill-quantization.md`, un marco de decisión para
 
 ## Leer más
 
+- [Token Quest: Inference journey](https://tokenquest.kubesimplify.com/#journey)-- ver dónde se usan los pesos del modelo y la caché KV cuando una solicitud se mueve a través de la GPU.
+- [Kubesimplify: Anatomy of an LLM inference request](https://blog.kubesimplify.com/day-2-anatomy-of-an-llm-inference-request-from-prompt-to-answer-step-by-step)- ver por qué cuantificar el caché KV puede ayudar con contextos largos.
 - [Frantar et al., 2022 -- "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers"](https://arxiv.org/abs/2210.17323)-- el documento que hizo que la cuantización de INT4 sea práctica para LLM utilizando el redondeo de peso guiado por Hessian
 - [Lin et al., 2023 -- "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration"](https://arxiv.org/abs/2306.00978)-- protege los pesos salientes mediante la escalación antes de la cuantificación, la coincidencia o la superada de GPTQ
 - [Dettmers et al., 2022 -- "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale"](https://arxiv.org/abs/2208.07339)-- INT8 de precisión mixta que mantiene características más extrañas en el FP16, permitiendo la inferencia INT8 sin pérdida de calidad
