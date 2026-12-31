@@ -136,6 +136,7 @@ tensor-parallel
 
 ## 进一步阅读
 
+- [Kubesimplify: Running a big LLM across multiple GPUs with vLLM](https://blog.kubesimplify.com/running-a-big-llm-across-multiple-gpus-with-vllm)检查模型是否适合,选择平行性策略,并对部署进行基准.
 - [vLLM documentation — Speculative Decoding](https://docs.vllm.ai/en/latest/features/spec_decode/)关于零碎预填和投机解码兼容性的官方来源.
 - [vLLM Release Notes (NVIDIA)](https://docs.nvidia.com/deeplearning/frameworks/vllm-release-notes/index.html) 2026 发布序列和版本特定行为.
 - [vLLM Blog — PagedAttention](https://blog.vllm.ai/2023/06/20/vllm.html)原始的写作,仍然定义了如何思考分配器.

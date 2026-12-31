@@ -131,6 +131,8 @@ autoscaling
 
 ## 进一步阅读
 
+- [Kubesimplify: Share GPUs in Kubernetes with HAMi](https://blog.kubesimplify.com/sharing-gpus-in-kubernetes-with-hami)要求GPU内存和计算分片在模块规格中.
+- [Kubesimplify: Slice GPUs in Kubernetes with NVIDIA MIG](https://blog.kubesimplify.com/slicing-gpus-in-kubernetes-with-nvidia-mig)配置硬件隔离的GPU实例并将它们暴露于Kubernetes.
 - [KAI Scheduler GitHub](https://github.com/kai-scheduler/KAI-Scheduler)设计文件和配置示例.
 - [Karpenter Disruption Controls](https://karpenter.sh/docs/concepts/disruption/)整合政策语义和GPU安全的默认.
 - [NVIDIA — Disaggregated LLM Inference on Kubernetes](https://developer.nvidia.com/blog/deploying-disaggregated-llm-inference-workloads-on-kubernetes/) 动力计划器扩展信号.
