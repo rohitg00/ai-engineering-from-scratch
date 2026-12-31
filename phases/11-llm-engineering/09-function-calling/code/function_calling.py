@@ -2,8 +2,10 @@
 loop, and guarded tool implementations. See docs/en.md for the walkthrough."""
 
 import ast
+from collections import ChainMap
 import json
 import math
+import operator
 import re
 import time
 
@@ -102,6 +104,712 @@ def read_file(path):
     return {"path": path, "content": content, "size_bytes": len(content), "lines": content.count("\n") + 1}
 
 
+_MAX_STEPS = 10_000
+_MAX_COLLECTION_SIZE = 100_000
+_MAX_INT_POWER_BITS = 1_000
+_MAX_FACTORIAL = 1_000
+_UNSAFE_NAMES = {
+    "exec", "eval", "compile", "__import__", "open",
+    "globals", "locals", "vars", "getattr", "setattr", "delattr",
+}
+
+
+class _SecurityViolation(Exception):
+    pass
+
+
+class _BreakSignal(Exception):
+    pass
+
+
+class _ContinueSignal(Exception):
+    pass
+
+
+def _safe_range(*args):
+    r = range(*args)
+    if len(r) > _MAX_COLLECTION_SIZE:
+        raise ValueError(f"range length exceeds limit ({_MAX_COLLECTION_SIZE})")
+    return r
+
+
+def _safe_factorial(n):
+    if isinstance(n, bool) or not isinstance(n, int):
+        raise TypeError("factorial() only accepts integers")
+    if n < 0 or n > _MAX_FACTORIAL:
+        raise ValueError(f"factorial() argument must be between 0 and {_MAX_FACTORIAL}")
+    return math.factorial(n)
+
+
+def _safe_pow(left, right):
+    if isinstance(left, int) and isinstance(right, int) and right >= 0:
+        if right > 0 and abs(left) > 1 and right * abs(left).bit_length() > _MAX_INT_POWER_BITS:
+            raise ValueError("exponent result exceeds safety limit")
+    elif isinstance(right, (int, float)) and abs(right) > _MAX_INT_POWER_BITS:
+        raise ValueError("exponent exceeds safety limit")
+    return left ** right
+
+
+def _safe_mult(left, right):
+    if isinstance(left, (str, bytes, list, tuple)) and isinstance(right, int):
+        if right > 0 and len(left) * right > _MAX_COLLECTION_SIZE:
+            raise ValueError(f"sequence repetition exceeds limit ({_MAX_COLLECTION_SIZE})")
+    elif isinstance(right, (str, bytes, list, tuple)) and isinstance(left, int):
+        if left > 0 and len(right) * left > _MAX_COLLECTION_SIZE:
+            raise ValueError(f"sequence repetition exceeds limit ({_MAX_COLLECTION_SIZE})")
+    return left * right
+
+
+def _safe_add(left, right):
+    if isinstance(left, (str, bytes, list, tuple)) and isinstance(right, type(left)):
+        if len(left) + len(right) > _MAX_COLLECTION_SIZE:
+            raise ValueError(f"sequence length exceeds limit ({_MAX_COLLECTION_SIZE})")
+    return left + right
+
+
+def _safe_lshift(left, right):
+    if isinstance(left, int) and isinstance(right, int):
+        if right > _MAX_INT_POWER_BITS or (left != 0 and abs(left).bit_length() + right > _MAX_INT_POWER_BITS):
+            raise ValueError("shift result exceeds safety limit")
+    return left << right
+
+
+def _safe_bitor(left, right):
+    if isinstance(left, dict) and isinstance(right, dict):
+        extra = sum(1 for k in right if k not in left)
+        if len(left) + extra > _MAX_COLLECTION_SIZE:
+            raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+    elif isinstance(left, (set, frozenset)) and isinstance(right, (set, frozenset)):
+        extra = sum(1 for item in right if item not in left)
+        if len(left) + extra > _MAX_COLLECTION_SIZE:
+            raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+    return left | right
+
+
+def _safe_bitxor(left, right):
+    if isinstance(left, (set, frozenset)) and isinstance(right, (set, frozenset)):
+        new_count = len(left)
+        for item in right:
+            new_count += -1 if item in left else 1
+        if new_count > _MAX_COLLECTION_SIZE:
+            raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+    return left ^ right
+
+
+_BIN_OPS = {
+    ast.Add: _safe_add,
+    ast.Sub: operator.sub,
+    ast.Mult: _safe_mult,
+    ast.Div: operator.truediv,
+    ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod,
+    ast.Pow: _safe_pow,
+    ast.BitAnd: operator.and_,
+    ast.BitOr: _safe_bitor,
+    ast.BitXor: _safe_bitxor,
+    ast.LShift: _safe_lshift,
+    ast.RShift: operator.rshift,
+}
+_UNARY_OPS = {
+    ast.UAdd: operator.pos,
+    ast.USub: operator.neg,
+    ast.Not: operator.not_,
+    ast.Invert: operator.invert,
+}
+_CMP_OPS = {
+    ast.Eq: operator.eq,
+    ast.NotEq: operator.ne,
+    ast.Lt: operator.lt,
+    ast.LtE: operator.le,
+    ast.Gt: operator.gt,
+    ast.GtE: operator.ge,
+    ast.In: lambda a, b: a in b,
+    ast.NotIn: lambda a, b: a not in b,
+    ast.Is: operator.is_,
+    ast.IsNot: operator.is_not,
+}
+_SAFE_MATH = {
+    "pi": math.pi, "e": math.e, "tau": math.tau, "inf": math.inf, "nan": math.nan,
+    "sqrt": math.sqrt, "ceil": math.ceil, "floor": math.floor, "trunc": math.trunc,
+    "fabs": math.fabs, "sin": math.sin, "cos": math.cos, "tan": math.tan,
+    "asin": math.asin, "acos": math.acos, "atan": math.atan, "atan2": math.atan2,
+    "sinh": math.sinh, "cosh": math.cosh, "tanh": math.tanh, "exp": math.exp,
+    "log": math.log, "log2": math.log2, "log10": math.log10, "pow": math.pow,
+    "hypot": math.hypot, "degrees": math.degrees, "radians": math.radians,
+    "gcd": math.gcd, "lcm": math.lcm, "isnan": math.isnan, "isinf": math.isinf,
+    "isfinite": math.isfinite, "isclose": math.isclose, "factorial": _safe_factorial,
+}
+def _bounded_format(value, limit=_MAX_COLLECTION_SIZE, leaf_fmt=repr, top_level=True):
+    chunks = []
+    size = 0
+    active = set()
+
+    def emit(text):
+        nonlocal size
+        size += len(text)
+        if size > limit:
+            raise ValueError(f"formatted output exceeds limit ({limit})")
+        chunks.append(text)
+
+    def walk(obj, is_top):
+        obj_id = id(obj)
+        if isinstance(obj, list):
+            if obj_id in active:
+                emit("[...]")
+                return
+            active.add(obj_id)
+            emit("[")
+            for idx, item in enumerate(obj):
+                if idx:
+                    emit(", ")
+                walk(item, False)
+            emit("]")
+            active.remove(obj_id)
+            return
+        if isinstance(obj, tuple):
+            if obj_id in active:
+                emit("(...)")
+                return
+            active.add(obj_id)
+            emit("(")
+            for idx, item in enumerate(obj):
+                if idx:
+                    emit(", ")
+                walk(item, False)
+            if len(obj) == 1:
+                emit(",")
+            emit(")")
+            active.remove(obj_id)
+            return
+        if isinstance(obj, dict):
+            if obj_id in active:
+                emit("{...}")
+                return
+            active.add(obj_id)
+            emit("{")
+            for idx, (k, v) in enumerate(obj.items()):
+                if idx:
+                    emit(", ")
+                walk(k, False)
+                emit(": ")
+                walk(v, False)
+            emit("}")
+            active.remove(obj_id)
+            return
+        if isinstance(obj, set):
+            if not obj:
+                emit("set()")
+                return
+            if obj_id in active:
+                emit("{...}")
+                return
+            active.add(obj_id)
+            emit("{")
+            for idx, item in enumerate(obj):
+                if idx:
+                    emit(", ")
+                walk(item, False)
+            emit("}")
+            active.remove(obj_id)
+            return
+        if isinstance(obj, frozenset):
+            if not obj:
+                emit("frozenset()")
+                return
+            if obj_id in active:
+                emit("frozenset({...})")
+                return
+            active.add(obj_id)
+            emit("frozenset({")
+            for idx, item in enumerate(obj):
+                if idx:
+                    emit(", ")
+                walk(item, False)
+            emit("})")
+            active.remove(obj_id)
+            return
+        emit(str(obj) if is_top and leaf_fmt is str else leaf_fmt(obj))
+
+    walk(value, top_level)
+    return "".join(chunks)
+
+
+def _safe_str(value="", *args, **kwargs):
+    if args or kwargs:
+        return str(value, *args, **kwargs)
+    return _bounded_format(value, _MAX_COLLECTION_SIZE, repr, True) if isinstance(value, (list, tuple, dict, set, frozenset)) else str(value)
+
+
+def _preview_str(value):
+    try:
+        if isinstance(value, (list, tuple, dict, set, frozenset)):
+            return _bounded_format(value, _MAX_COLLECTION_SIZE, repr, True)
+        text = str(value)
+        if len(text) > _MAX_COLLECTION_SIZE:
+            return text[:_MAX_COLLECTION_SIZE] + "... (truncated)"
+        return text
+    except ValueError:
+        return f"<truncated: exceeded {_MAX_COLLECTION_SIZE} chars>"
+
+
+def _safe_print(*args, sep=" ", end="\n", file=None, flush=False):
+    if file is not None:
+        raise _SecurityViolation("Forbidden operation: print file argument is not allowed")
+    sep = " " if sep is None else sep
+    end = "\n" if end is None else end
+    if not isinstance(sep, str) or not isinstance(end, str):
+        raise TypeError("sep and end must be strings")
+    parts = [_safe_str(arg) for arg in args]
+    total = sum(len(p) for p in parts) + max(0, len(parts) - 1) * len(sep) + len(end)
+    if total > _MAX_COLLECTION_SIZE:
+        raise ValueError(f"printed output exceeds limit ({_MAX_COLLECTION_SIZE})")
+    print(*parts, sep=sep, end=end, flush=flush)
+
+
+_SAFE_BUILTINS = {
+    "print": _safe_print, "range": _safe_range, "len": len, "str": _safe_str,
+    "int": int, "float": float, "list": list, "dict": dict,
+    "sum": sum, "min": min, "max": max, "abs": abs, "round": round,
+    "sorted": sorted, "enumerate": enumerate, "zip": zip,
+    "map": map, "filter": filter, "math": math,
+}
+_ALLOWED_CALLABLE_IDS = {
+    id(v) for v in (*_SAFE_BUILTINS.values(), *_SAFE_MATH.values()) if callable(v)
+}
+
+
+def _check_identifier(name):
+    if name in _UNSAFE_NAMES:
+        raise _SecurityViolation(f"Forbidden operation: {name} is not allowed")
+    if name.startswith("__") and name.endswith("__"):
+        raise _SecurityViolation("Forbidden operation: dunder name access is not allowed")
+
+
+def _run_restricted_code(tree, max_steps=_MAX_STEPS):
+    env = {}
+    root_scope = ChainMap(env)
+    steps = 0
+
+    def tick():
+        nonlocal steps
+        steps += 1
+        if steps > max_steps:
+            raise ValueError(f"Execution exceeded step limit ({max_steps})")
+
+    def eval_expr(node, scope=root_scope):
+        tick()
+        if isinstance(node, ast.Constant):
+            return node.value
+        if isinstance(node, ast.Name):
+            _check_identifier(node.id)
+            if node.id in scope:
+                return scope[node.id]
+            if node.id in _SAFE_BUILTINS:
+                return _SAFE_BUILTINS[node.id]
+            raise NameError(f"name '{node.id}' is not defined")
+        if isinstance(node, ast.List):
+            if len(node.elts) > _MAX_COLLECTION_SIZE:
+                raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+            return [eval_expr(el, scope) for el in node.elts]
+        if isinstance(node, ast.Tuple):
+            if len(node.elts) > _MAX_COLLECTION_SIZE:
+                raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+            return tuple(eval_expr(el, scope) for el in node.elts)
+        if isinstance(node, ast.Set):
+            if len(node.elts) > _MAX_COLLECTION_SIZE:
+                raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+            return {eval_expr(el, scope) for el in node.elts}
+        if isinstance(node, ast.Dict):
+            out = {}
+            for k, v in zip(node.keys, node.values):
+                if k is None:
+                    mapping = eval_expr(v, scope)
+                    if not isinstance(mapping, dict):
+                        raise TypeError("dict unpacking requires a mapping")
+                    extra = sum(1 for mk in mapping if mk not in out)
+                    if len(out) + extra > _MAX_COLLECTION_SIZE:
+                        raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+                    out.update(mapping)
+                else:
+                    key = eval_expr(k, scope)
+                    out[key] = eval_expr(v, scope)
+                if len(out) > _MAX_COLLECTION_SIZE:
+                    raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+            return out
+        if isinstance(node, ast.BinOp):
+            op = _BIN_OPS.get(type(node.op))
+            if op is None:
+                raise _SecurityViolation(f"Forbidden operation: {type(node.op).__name__} is not allowed")
+            return op(eval_expr(node.left, scope), eval_expr(node.right, scope))
+        if isinstance(node, ast.UnaryOp):
+            op = _UNARY_OPS.get(type(node.op))
+            if op is None:
+                raise _SecurityViolation(f"Forbidden operation: {type(node.op).__name__} is not allowed")
+            return op(eval_expr(node.operand, scope))
+        if isinstance(node, ast.BoolOp):
+            if isinstance(node.op, ast.And):
+                val = True
+                for item in node.values:
+                    val = eval_expr(item, scope)
+                    if not val:
+                        return val
+                return val
+            if isinstance(node.op, ast.Or):
+                val = False
+                for item in node.values:
+                    val = eval_expr(item, scope)
+                    if val:
+                        return val
+                return val
+            raise _SecurityViolation(f"Forbidden operation: {type(node.op).__name__} is not allowed")
+        if isinstance(node, ast.Compare):
+            left = eval_expr(node.left, scope)
+            for op_node, comparator in zip(node.ops, node.comparators):
+                op = _CMP_OPS.get(type(op_node))
+                if op is None:
+                    raise _SecurityViolation(f"Forbidden operation: {type(op_node).__name__} is not allowed")
+                right = eval_expr(comparator, scope)
+                if not op(left, right):
+                    return False
+                left = right
+            return True
+        if isinstance(node, ast.IfExp):
+            return eval_expr(node.body, scope) if eval_expr(node.test, scope) else eval_expr(node.orelse, scope)
+        if isinstance(node, ast.Subscript):
+            container = eval_expr(node.value, scope)
+            index = eval_slice(node.slice, scope)
+            return container[index]
+        if isinstance(node, ast.JoinedStr):
+            parts = []
+            total = 0
+            for val_node in node.values:
+                piece = str(eval_expr(val_node, scope))
+                total += len(piece)
+                if total > _MAX_COLLECTION_SIZE:
+                    raise ValueError(f"formatted string exceeds limit ({_MAX_COLLECTION_SIZE})")
+                parts.append(piece)
+            return "".join(parts)
+        if isinstance(node, ast.FormattedValue):
+            val = eval_expr(node.value, scope)
+            if node.conversion == 115:
+                val = _safe_str(val)
+            elif node.conversion == 114:
+                val = _bounded_format(val, _MAX_COLLECTION_SIZE, repr, False)
+            elif node.conversion == 97:
+                val = _bounded_format(val, _MAX_COLLECTION_SIZE, ascii, False)
+            if node.format_spec is not None:
+                spec = eval_expr(node.format_spec, scope)
+                if not isinstance(spec, str) or len(spec) > 16:
+                    raise ValueError("format specifier exceeds safety limit")
+                digits = "".join(ch for ch in spec if "0" <= ch <= "9")
+                if digits and int(digits) > 1_000:
+                    raise ValueError("format width exceeds safety limit")
+                if spec:
+                    return format(val, spec)
+            return _safe_str(val)
+        if isinstance(node, ast.Attribute):
+            if node.attr.startswith("__") and node.attr.endswith("__"):
+                raise _SecurityViolation("Forbidden operation: dunder attribute access is not allowed")
+            target = eval_expr(node.value, scope)
+            if target is not math or node.attr not in _SAFE_MATH:
+                raise _SecurityViolation(f"Forbidden operation: attribute '{node.attr}' is not allowed")
+            return _SAFE_MATH[node.attr]
+        if isinstance(node, ast.Call):
+            fn = eval_expr(node.func, scope)
+            if id(fn) not in _ALLOWED_CALLABLE_IDS:
+                raise _SecurityViolation("Forbidden operation: callable is not allowed")
+            args = []
+            for arg in node.args:
+                if isinstance(arg, ast.Starred):
+                    for item in eval_expr(arg.value, scope):
+                        if len(args) >= _MAX_COLLECTION_SIZE:
+                            raise ValueError(f"call arguments exceed limit ({_MAX_COLLECTION_SIZE})")
+                        args.append(item)
+                else:
+                    if len(args) >= _MAX_COLLECTION_SIZE:
+                        raise ValueError(f"call arguments exceed limit ({_MAX_COLLECTION_SIZE})")
+                    args.append(eval_expr(arg, scope))
+            kwargs = {}
+            for kw in node.keywords:
+                if kw.arg is None:
+                    mapping = eval_expr(kw.value, scope)
+                    if not isinstance(mapping, dict):
+                        raise TypeError("keyword unpacking requires a mapping")
+                    extra = sum(1 for mk in mapping if mk not in kwargs)
+                    if len(kwargs) + extra > _MAX_COLLECTION_SIZE:
+                        raise ValueError(f"call keyword arguments exceed limit ({_MAX_COLLECTION_SIZE})")
+                    kwargs.update(mapping)
+                else:
+                    if kw.arg not in kwargs and len(kwargs) >= _MAX_COLLECTION_SIZE:
+                        raise ValueError(f"call keyword arguments exceed limit ({_MAX_COLLECTION_SIZE})")
+                    kwargs[kw.arg] = eval_expr(kw.value, scope)
+            return fn(*args, **kwargs)
+        if isinstance(node, ast.ListComp):
+            validate_comp(node.generators)
+            comp_scope = scope.new_child()
+            first_iter = eval_expr(node.generators[0].iter, scope)
+            items = []
+            for _ in iter_comp(node.generators, 0, comp_scope, first_iter):
+                append_bounded(items, eval_expr(node.elt, comp_scope))
+            return items
+        if isinstance(node, ast.GeneratorExp):
+            validate_comp(node.generators)
+            comp_scope = scope.new_child()
+            first_iter = iter(eval_expr(node.generators[0].iter, scope))
+
+            def make_gen():
+                for _ in iter_comp(node.generators, 0, comp_scope, first_iter):
+                    yield eval_expr(node.elt, comp_scope)
+
+            return make_gen()
+        if isinstance(node, ast.SetComp):
+            validate_comp(node.generators)
+            comp_scope = scope.new_child()
+            first_iter = eval_expr(node.generators[0].iter, scope)
+            items = set()
+            for _ in iter_comp(node.generators, 0, comp_scope, first_iter):
+                add_bounded(items, eval_expr(node.elt, comp_scope))
+            return items
+        if isinstance(node, ast.DictComp):
+            validate_comp(node.generators)
+            comp_scope = scope.new_child()
+            first_iter = eval_expr(node.generators[0].iter, scope)
+            items = {}
+            for _ in iter_comp(node.generators, 0, comp_scope, first_iter):
+                key = eval_expr(node.key, comp_scope)
+                val = eval_expr(node.value, comp_scope)
+                set_bounded(items, key, val)
+            return items
+        raise _SecurityViolation(f"Forbidden operation: {type(node).__name__} is not allowed")
+
+    def validate_comp(generators):
+        for gen in generators:
+            if gen.is_async:
+                raise _SecurityViolation("Forbidden operation: async comprehension is not allowed")
+
+    def iter_comp(generators, idx, scope, pre_evaluated=None):
+        if idx == len(generators):
+            yield None
+            return
+        gen = generators[idx]
+        iterable = pre_evaluated if idx == 0 else eval_expr(gen.iter, scope)
+        for item in iterable:
+            tick()
+            assign_target(gen.target, item, scope)
+            if all(eval_expr(cond, scope) for cond in gen.ifs):
+                yield from iter_comp(generators, idx + 1, scope)
+
+    def append_bounded(items, value):
+        if len(items) >= _MAX_COLLECTION_SIZE:
+            raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+        items.append(value)
+
+    def add_bounded(items, value):
+        if len(items) >= _MAX_COLLECTION_SIZE:
+            raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+        items.add(value)
+
+    def set_bounded(items, key, value):
+        if key not in items and len(items) >= _MAX_COLLECTION_SIZE:
+            raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+        items[key] = value
+
+    def apply_aug_op(op_type, current, delta):
+        if isinstance(current, list):
+            if op_type is ast.Add:
+                additions = []
+                for item in delta:
+                    tick()
+                    if len(current) + len(additions) >= _MAX_COLLECTION_SIZE:
+                        raise ValueError(f"sequence length exceeds limit ({_MAX_COLLECTION_SIZE})")
+                    additions.append(item)
+                current.extend(additions)
+                return current
+            if op_type is ast.Mult and isinstance(delta, int):
+                if delta > 0 and len(current) * delta > _MAX_COLLECTION_SIZE:
+                    raise ValueError(f"sequence repetition exceeds limit ({_MAX_COLLECTION_SIZE})")
+                current *= delta
+                return current
+        if isinstance(current, set):
+            if op_type is ast.BitOr:
+                if not isinstance(delta, (set, frozenset)):
+                    raise TypeError("unsupported operand type(s) for |=: 'set' and non-set")
+                extra = 0
+                for item in delta:
+                    if item not in current:
+                        extra += 1
+                        if len(current) + extra > _MAX_COLLECTION_SIZE:
+                            raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+                current |= delta
+                return current
+            if op_type is ast.BitAnd:
+                current &= delta
+                return current
+            if op_type is ast.Sub:
+                current -= delta
+                return current
+            if op_type is ast.BitXor:
+                if isinstance(delta, (set, frozenset)):
+                    new_count = len(current)
+                    for item in delta:
+                        new_count += -1 if item in current else 1
+                    if new_count > _MAX_COLLECTION_SIZE:
+                        raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+                current ^= delta
+                return current
+        if isinstance(current, dict) and op_type is ast.BitOr:
+            if isinstance(delta, dict):
+                extra = sum(1 for k in delta if k not in current)
+                if len(current) + extra > _MAX_COLLECTION_SIZE:
+                    raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+                current |= delta
+                return current
+            for pair in delta:
+                tick()
+                key, val = pair
+                if key not in current and len(current) >= _MAX_COLLECTION_SIZE:
+                    raise ValueError(f"collection size exceeds limit ({_MAX_COLLECTION_SIZE})")
+                current[key] = val
+            return current
+        op = _BIN_OPS.get(op_type)
+        if op is None:
+            raise _SecurityViolation(f"Forbidden operation: {op_type.__name__} is not allowed")
+        return op(current, delta)
+
+    def eval_slice(node, scope=root_scope):
+        if isinstance(node, ast.Slice):
+            lower = eval_expr(node.lower, scope) if node.lower is not None else None
+            upper = eval_expr(node.upper, scope) if node.upper is not None else None
+            step = eval_expr(node.step, scope) if node.step is not None else None
+            return slice(lower, upper, step)
+        return eval_expr(node, scope)
+
+    def assign_target(target, value, scope=root_scope):
+        if isinstance(target, ast.Name):
+            _check_identifier(target.id)
+            scope[target.id] = value
+            return
+        if isinstance(target, (ast.Tuple, ast.List)):
+            expected = len(target.elts)
+            it = iter(value)
+            values = []
+            for _ in range(expected):
+                try:
+                    values.append(next(it))
+                except StopIteration:
+                    raise ValueError(f"not enough values to unpack (expected {expected}, got {len(values)})") from None
+            try:
+                next(it)
+            except StopIteration:
+                pass
+            else:
+                raise ValueError(f"too many values to unpack (expected {expected})")
+            for sub_target, sub_value in zip(target.elts, values):
+                assign_target(sub_target, sub_value, scope)
+            return
+        if isinstance(target, ast.Subscript):
+            container = eval_expr(target.value, scope)
+            if not isinstance(container, (list, dict)):
+                raise _SecurityViolation("Forbidden operation: subscript assignment on this type is not allowed")
+            index = eval_slice(target.slice, scope)
+            if isinstance(container, list) and isinstance(index, slice):
+                replaced = len(range(*index.indices(len(container))))
+                items = []
+                limit = _MAX_COLLECTION_SIZE if index.step not in (None, 1) else _MAX_COLLECTION_SIZE - (len(container) - replaced)
+                for item in value:
+                    tick()
+                    if len(items) >= limit:
+                        raise ValueError(f"sequence length exceeds limit ({_MAX_COLLECTION_SIZE})")
+                    items.append(item)
+                container[index] = items
+                return
+            container[index] = value
+            return
+        raise _SecurityViolation(f"Forbidden operation: assignment to {type(target).__name__} is not allowed")
+
+    def exec_stmt(node):
+        tick()
+        if isinstance(node, ast.Assign):
+            value = eval_expr(node.value, root_scope)
+            for target in node.targets:
+                assign_target(target, value, root_scope)
+            return
+        if isinstance(node, ast.AugAssign):
+            op_type = type(node.op)
+            if op_type not in _BIN_OPS:
+                raise _SecurityViolation(f"Forbidden operation: {op_type.__name__} is not allowed")
+            if isinstance(node.target, ast.Name):
+                _check_identifier(node.target.id)
+                if node.target.id not in env:
+                    raise NameError(f"name '{node.target.id}' is not defined")
+                current = env[node.target.id]
+                delta = eval_expr(node.value, root_scope)
+                env[node.target.id] = apply_aug_op(op_type, current, delta)
+                return
+            if isinstance(node.target, ast.Subscript):
+                container = eval_expr(node.target.value, root_scope)
+                if not isinstance(container, (list, dict)):
+                    raise _SecurityViolation("Forbidden operation: subscript assignment on this type is not allowed")
+                index = eval_slice(node.target.slice, root_scope)
+                current = container[index]
+                delta = eval_expr(node.value, root_scope)
+                container[index] = apply_aug_op(op_type, current, delta)
+                return
+            raise _SecurityViolation(f"Forbidden operation: augmented assignment to {type(node.target).__name__} is not allowed")
+        if isinstance(node, ast.Expr):
+            eval_expr(node.value, root_scope)
+            return
+        if isinstance(node, ast.If):
+            branch = node.body if eval_expr(node.test, root_scope) else node.orelse
+            for stmt in branch:
+                exec_stmt(stmt)
+            return
+        if isinstance(node, ast.For):
+            iterable = eval_expr(node.iter, root_scope)
+            broke = False
+            for item in iterable:
+                tick()
+                assign_target(node.target, item, root_scope)
+                try:
+                    for stmt in node.body:
+                        exec_stmt(stmt)
+                except _ContinueSignal:
+                    continue
+                except _BreakSignal:
+                    broke = True
+                    break
+            if not broke:
+                for stmt in node.orelse:
+                    exec_stmt(stmt)
+            return
+        if isinstance(node, ast.While):
+            broke = False
+            while eval_expr(node.test, root_scope):
+                tick()
+                try:
+                    for stmt in node.body:
+                        exec_stmt(stmt)
+                except _ContinueSignal:
+                    continue
+                except _BreakSignal:
+                    broke = True
+                    break
+            if not broke:
+                for stmt in node.orelse:
+                    exec_stmt(stmt)
+            return
+        if isinstance(node, ast.Break):
+            raise _BreakSignal()
+        if isinstance(node, ast.Continue):
+            raise _ContinueSignal()
+        if isinstance(node, ast.Pass):
+            return
+        raise _SecurityViolation(f"Forbidden operation: {type(node).__name__} is not allowed")
+
+    for stmt in tree.body:
+        exec_stmt(stmt)
+    return env
+
 def run_code(code, language="python"):
     if language != "python":
         return {"error": True, "message": f"Language '{language}' not supported. Only 'python' is available."}
@@ -109,35 +817,23 @@ def run_code(code, language="python"):
         tree = ast.parse(code)
     except SyntaxError as e:
         return {"error": True, "message": f"SyntaxError: {e}", "code": "SYNTAX_ERROR"}
-    unsafe_names = {"exec", "eval", "compile", "__import__", "open", "globals", "locals", "vars", "getattr", "setattr", "delattr"}
     for node in ast.walk(tree):
         if isinstance(node, (ast.Import, ast.ImportFrom)):
             return {"error": True, "message": "Forbidden operation: import is not allowed", "code": "SECURITY_VIOLATION"}
         if isinstance(node, ast.Attribute) and node.attr.startswith("__") and node.attr.endswith("__"):
             return {"error": True, "message": "Forbidden operation: dunder attribute access is not allowed", "code": "SECURITY_VIOLATION"}
-        if isinstance(node, ast.Name) and node.id in unsafe_names:
+        if isinstance(node, ast.Name) and node.id in _UNSAFE_NAMES:
             return {"error": True, "message": f"Forbidden operation: {node.id} is not allowed", "code": "SECURITY_VIOLATION"}
     try:
-        local_vars = {}
-        exec(
-            code,
-            {
-                "__builtins__": {
-                    "print": print, "range": range, "len": len, "str": str,
-                    "int": int, "float": float, "list": list, "dict": dict,
-                    "sum": sum, "min": min, "max": max, "abs": abs, "round": round,
-                    "sorted": sorted, "enumerate": enumerate, "zip": zip,
-                    "map": map, "filter": filter, "math": math,
-                }
-            },
-            local_vars,
-        )
+        local_vars = _run_restricted_code(tree)
         result = local_vars.get("result", None)
         return {
             "success": True,
             "result": result,
-            "variables": {k: str(v) for k, v in local_vars.items() if not k.startswith("_")},
+            "variables": {k: _preview_str(v) for k, v in local_vars.items() if not k.startswith("_")},
         }
+    except _SecurityViolation as e:
+        return {"error": True, "message": str(e), "code": "SECURITY_VIOLATION"}
     except Exception as e:
         return {"error": True, "message": f"{type(e).__name__}: {e}"}
 
