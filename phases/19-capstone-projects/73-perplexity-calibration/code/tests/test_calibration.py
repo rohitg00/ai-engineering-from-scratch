@@ -56,6 +56,21 @@ class TestPerplexity(unittest.TestCase):
         self.assertAlmostEqual(perplexity(nlls, counts), expected, places=6)
 
 
+class TestConfidenceBounds(unittest.TestCase):
+    def test_nonfinite_confidences_rejected(self) -> None:
+        for metric in (
+            expected_calibration_error, brier_score, brier_decomposition,
+            reliability_diagram, CalibrationReport.from_predictions,
+        ):
+            for value in (math.nan, math.inf, -math.inf):
+                with self.subTest(metric=metric.__name__, value=value):
+                    with self.assertRaisesRegex(ValueError, "confidences"):
+                        metric([0.0, value, 1.0], [0, 1, 1])
+
+    def test_endpoints_are_valid(self) -> None:
+        self.assertEqual(expected_calibration_error([0.0, 1.0], [0, 1]), (0.0, 2))
+
+
 class TestECE(unittest.TestCase):
     def test_perfect_calibration_yields_zero(self) -> None:
         conf = np.array([0.05, 0.05, 0.05, 0.05, 0.95, 0.95, 0.95, 0.95])

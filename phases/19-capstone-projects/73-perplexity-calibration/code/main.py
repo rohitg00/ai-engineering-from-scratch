@@ -59,9 +59,7 @@ def _validate_probs(confidences: np.ndarray, correct: np.ndarray) -> None:
         raise ValueError("confidences and correct must have the same shape")
     if confidences.ndim != 1:
         raise ValueError("confidences must be 1-D")
-    if confidences.size == 0:
-        return
-    if float(confidences.min()) < 0.0 or float(confidences.max()) > 1.0:
+    if not np.all((confidences >= 0.0) & (confidences <= 1.0)):
         raise ValueError("confidences must lie in [0, 1]")
     uniq = set(np.unique(correct).tolist())
     if not uniq.issubset({0, 1, 0.0, 1.0, True, False}):
