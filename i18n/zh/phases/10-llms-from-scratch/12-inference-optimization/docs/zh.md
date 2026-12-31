@@ -776,6 +776,8 @@ outputs = runner.generate(
 
 ## 进一步阅读
 
+- [Token Quest: Inference journey](https://tokenquest.kubesimplify.com/#journey)通过GPU执行和流媒体来追踪请求队列中的一个提示.
+- [Kubesimplify: Anatomy of an LLM inference request](https://blog.kubesimplify.com/day-2-anatomy-of-an-llm-inference-request-from-prompt-to-answer-step-by-step)查看批量如何改变产量,以及为什么预填和解码有不同的瓶.
 - 昆等人",用页面注意力服务的大语言模型的有效内存管理" (2023) - 引入页面 KV缓存管理的vLLM论文,现在是推断服务的行业标准
 - 利维亚坦等, "通过推测解码从变压器快速推理" (2023) -- 证明了草案验证推测产生了精确的目标模型分布,同时实现了2-3倍的速度
 - 利等人",EAGLE:投机性样本采集需要重新思考特征不确定性" (2024) --通过培训一个头脑对目标模型的特征而不是使用单独的草案模型来实现更高的接受率
