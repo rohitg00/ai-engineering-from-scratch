@@ -878,6 +878,8 @@ This lesson produces `outputs/skill-quantization.md`, a decision framework for c
 
 ## Further Reading
 
+- [Token Quest: Inference journey](https://tokenquest.kubesimplify.com/#journey) -- see where model weights and the KV cache are used as a request moves through the GPU.
+- [Kubesimplify: Anatomy of an LLM inference request](https://blog.kubesimplify.com/day-2-anatomy-of-an-llm-inference-request-from-prompt-to-answer-step-by-step) -- see why quantizing the KV cache can help with long contexts.
 - [Frantar et al., 2022 -- "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers"](https://arxiv.org/abs/2210.17323) -- the paper that made INT4 quantization practical for LLMs using Hessian-guided weight rounding
 - [Lin et al., 2023 -- "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration"](https://arxiv.org/abs/2306.00978) -- protecting salient weights by scaling before quantization, matching or beating GPTQ
 - [Dettmers et al., 2022 -- "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale"](https://arxiv.org/abs/2208.07339) -- mixed-precision INT8 that keeps outlier features in FP16, enabling INT8 inference without quality loss

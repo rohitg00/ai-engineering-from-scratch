@@ -22,6 +22,13 @@ one lesson at a time, runs the labs, and saves your progress in the repository.
 For planned tracks, the tutor helps you choose an exam and find official study
 materials.
 
+## Further Reading
+
+For NVIDIA AI Infrastructure and Operations (NCA-AIIO), Token Quest offers
+independent prep materials: a [quick handbook](https://tokenquest.kubesimplify.com/tokenquest-handbook.pdf),
+a [study guide](https://tokenquest.kubesimplify.com/tokenquest-study-guide.pdf), and
+[two online practice exams](https://tokenquest.kubesimplify.com/#infra/practice).
+
 ## Rules
 
 - Public exam guides define coverage and weighting.

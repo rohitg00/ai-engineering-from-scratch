@@ -152,3 +152,9 @@ if torch.cuda.is_available():
 | VRAM | "GPU memory" | Video RAM on the GPU, separate from system RAM. Limits model size. |
 | fp16 | "Half precision" | 16-bit floating point, uses half the memory of fp32 with minimal accuracy loss |
 | Tensor Core | "Fast matrix hardware" | Specialized GPU cores for matrix multiplication, 4-8x faster than regular cores |
+
+## Further Reading
+
+- [Why use a GPU?](https://tokenquest.kubesimplify.com/learn/gpu-vs-cpu) — Token Quest's visual introduction to work that can run in parallel.
+- [Where the numbers are kept](https://tokenquest.kubesimplify.com/learn/memory-types) — see how memory capacity and bandwidth affect GPU workloads.
+- [Will it fit on a 24 GB GPU?](https://tokenquest.kubesimplify.com/) — on the Token Quest home page, vary the number of requests to see how model weights, runtime overhead, and the KV cache add up.
