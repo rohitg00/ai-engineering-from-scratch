@@ -878,6 +878,8 @@ vLLM नेटिव रूप से AWQ और GPTQ मॉडल का सम
 
 ## आगे पढ़ना
 
+- [Token Quest: Inference journey](https://tokenquest.kubesimplify.com/#journey)-- देखें कि मॉडल वजन और KV कैश का उपयोग किया जाता है जब एक अनुरोध GPU के माध्यम से चला जाता है।
+- [Kubesimplify: Anatomy of an LLM inference request](https://blog.kubesimplify.com/day-2-anatomy-of-an-llm-inference-request-from-prompt-to-answer-step-by-step)-- देखें कि KV कैश को मात्राबद्ध करने से लंबे संदर्भों में मदद मिल सकती है।
 - [Frantar et al., 2022 -- "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers"](https://arxiv.org/abs/2210.17323)-- पेपर जो हेसन-निर्देशित वजन गोल करने का उपयोग करके LLM के लिए INT4 क्वांटिज़ेशन को व्यावहारिक बनाता है
 - [Lin et al., 2023 -- "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration"](https://arxiv.org/abs/2306.00978)-- क्वांटिज़ेशन से पहले स्केल करके, GPTQ से मेल खाकर या उससे आगे बढ़कर महत्वपूर्ण वजन की रक्षा करना
 - [Dettmers et al., 2022 -- "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale"](https://arxiv.org/abs/2208.07339)-- मिश्रित परिशुद्धता INT8 जो FP16 में असाधारण विशेषताएं रखता है, गुणवत्ता हानि के बिना INT8 निष्कर्ष सक्षम
