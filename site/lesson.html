@@ -5647,7 +5647,9 @@
         for (var qid in lp.answers) {
           var q = document.getElementById(qid);
           if (q && !q.classList.contains('answered')) {
-            applyQuizAnswer(q, lp.answers[qid].picked, false);
+            var saved = lp.answers[qid];
+            var stale = saved.correct !== (saved.picked === lessonQuizCorrectAnswers[qid]);
+            applyQuizAnswer(q, saved.picked, stale);
           }
         }
       }

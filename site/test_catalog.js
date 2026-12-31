@@ -128,3 +128,29 @@ test('catalog page offers language and where-it-runs filters kept in the URL', (
   assert.match(html, /searchParams\.set\('language'/);
   assert.match(html, /searchParams\.set\('runs'/);
 });
+
+test('lessons with a wrong saved answer need review until the answer is correct', () => {
+  const { api } = loadProgress();
+  api.recordAnswer(LESSON_PATH, 'pre-q0', 1, false);
+  assert.deepEqual(Array.from(api.reviewLessonPaths()), [LESSON_PATH]);
+  api.recordAnswer(LESSON_PATH, 'pre-q0', 2, true);
+  assert.deepEqual(Array.from(api.reviewLessonPaths()), []);
+});
+
+test('restoring a quiz saves the new grade when the answer key has changed', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
+  const source = html.match(/function restoreQuizAnswers\(\) \{[\s\S]*?\n      \}/)[0];
+  const persisted = [];
+  vm.runInNewContext(source + '\nrestoreQuizAnswers();', {
+    window: { AIFSProgress: { getLessonProgress: () => ({ answers: {
+      changed: { picked: 0, correct: true },
+      same: { picked: 1, correct: true },
+    } }) } },
+    lessonPath: LESSON_PATH,
+    certificationLesson: false,
+    lessonQuizCorrectAnswers: { changed: 2, same: 1 },
+    document: { getElementById: (id) => ({ id, classList: { contains: () => false } }) },
+    applyQuizAnswer: (question, picked, persist) => persisted.push([question.id, persist]),
+  });
+  assert.deepEqual(persisted, [['changed', true], ['same', false]]);
+});

@@ -331,6 +331,14 @@
     return paths;
   }
 
+  function reviewLessonPaths() {
+    var state = read();
+    return Object.keys(state.lessons).filter(function (path) {
+      var answers = state.lessons[path].answers;
+      return Object.keys(answers).some(function (qid) { return answers[qid] && answers[qid].correct === false; });
+    });
+  }
+
   function lastVisited(prefix, accept) {
     var state = read();
     var last = null;
@@ -396,6 +404,7 @@
     extractPath: extractPath,
     totalCompleted: totalCompleted,
     completedLessonPaths: completedLessonPaths,
+    reviewLessonPaths: reviewLessonPaths,
     lastVisited: lastVisited,
     reset: reset,
     onChange: onChange
