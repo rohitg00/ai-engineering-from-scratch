@@ -4,7 +4,7 @@
 
 **Type:** Build
 **Languages:** Python (stdlib)
-**Prerequisites:** Phase 14 · 01 (Agent Loop), Phase 13 · 01 (Function Calling Deep Dive)
+**Prerequisites:** Phase 14 · 01 (Agent Loop), Phase 13 · 02 (Function Calling Deep Dive)
 **Time:** ~60 minutes
 
 ## Learning Objectives

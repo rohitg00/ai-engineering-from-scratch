@@ -4,7 +4,7 @@
 
 **Type:** Build
 **Languages:** Python, TypeScript
-**Prerequisites:** Phase 3 · 02 (Backprop), Phase 3 · 08 (Optimizers), Phase 8 · 02 (VAE)
+**Prerequisites:** Phase 3 · 03 (Backprop), Phase 3 · 06 (Optimizers), Phase 8 · 02 (VAE)
 **Time:** ~75 minutes
 
 ## The Problem

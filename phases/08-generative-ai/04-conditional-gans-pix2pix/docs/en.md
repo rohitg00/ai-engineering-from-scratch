@@ -4,7 +4,7 @@
 
 **Type:** Build
 **Languages:** Python, TypeScript
-**Prerequisites:** Phase 8 · 03 (GANs), Phase 4 · 06 (U-Net), Phase 3 · 07 (CNNs)
+**Prerequisites:** Phase 8 · 03 (GANs), Phase 4 · 07 (U-Net), Phase 4 · 03 (CNNs)
 **Time:** ~75 minutes
 
 ## The Problem

@@ -4,7 +4,7 @@
 
 **Type:** Build
 **Languages:** Python
-**Prerequisites:** Phase 3 (Deep Learning Core), Phase 5 Lesson 10 (Sequence-to-Sequence)
+**Prerequisites:** Phase 3 (Deep Learning Core), Phase 5 Lesson 09 (Sequence-to-Sequence)
 **Time:** ~90 minutes
 
 ## Learning Objectives
