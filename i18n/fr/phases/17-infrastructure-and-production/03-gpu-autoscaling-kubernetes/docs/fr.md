@@ -131,6 +131,8 @@ Cette leçon produit `outputs/skill-gpu-autoscaler-plan.md`. Compte tenu de la t
 
 ## Pour en savoir plus
 
+- [Kubesimplify: Share GPUs in Kubernetes with HAMi](https://blog.kubesimplify.com/sharing-gpus-in-kubernetes-with-hami) demander la mémoire GPU et des tranches de calcul dans les spécifications de la capsule.
+- [Kubesimplify: Slice GPUs in Kubernetes with NVIDIA MIG](https://blog.kubesimplify.com/slicing-gpus-in-kubernetes-with-nvidia-mig) configurer des instances de GPU isolées par le matériel et les exposer à Kubernetes.
 - [KAI Scheduler GitHub](https://github.com/kai-scheduler/KAI-Scheduler) documents de conception et exemples de configuration.
 - [Karpenter Disruption Controls](https://karpenter.sh/docs/concepts/disruption/) la sémantique de la politique de consolidation et les défauts sécurisés par les GPU.
 - [NVIDIA — Disaggregated LLM Inference on Kubernetes](https://developer.nvidia.com/blog/deploying-disaggregated-llm-inference-workloads-on-kubernetes/) Dynamo Planner étalant les signaux.
