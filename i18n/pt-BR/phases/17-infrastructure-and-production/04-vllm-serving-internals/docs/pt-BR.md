@@ -136,6 +136,7 @@ Esta lição produz`outputs/skill-vllm-scheduler-reader.md`. Dada uma configura�
 
 ## Mais leitura
 
+- [Kubesimplify: Running a big LLM across multiple GPUs with vLLM](https://blog.kubesimplify.com/running-a-big-llm-across-multiple-gpus-with-vllm) verificar se um modelo se encaixa, escolher uma estratégia de paralelismo e comparar a implantação.
 - [vLLM documentation — Speculative Decoding](https://docs.vllm.ai/en/latest/features/spec_decode/) fonte oficial sobre compatibilidade com preenchimento em pedaços e decodificação especulativa.
 - [vLLM Release Notes (NVIDIA)](https://docs.nvidia.com/deeplearning/frameworks/vllm-release-notes/index.html) 2026 liberação de cadência e comportamento específico de versão.
 - [vLLM Blog — PagedAttention](https://blog.vllm.ai/2023/06/20/vllm.html) o texto original que ainda define como pensar sobre o alocador.

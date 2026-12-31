@@ -137,6 +137,7 @@ Esta lição produz`outputs/skill-observability-stack.md`. Dada a pilha, a escal
 
 ## Mais leitura
 
+- [Kubesimplify: LLM costs and observability with agentgateway on Kubernetes](https://blog.kubesimplify.com/llm-costs-and-observability-with-agentgateway-on-kubernetes) raspar o uso de tokens com Prometheus e construir um painel de controle Grafana para uso de custos e ferramentas.
 - [SigNoz — Top LLM Observability Tools 2026](https://signoz.io/comparisons/llm-observability-tools/)
 - [Langfuse — Arize AX Alternative analysis](https://langfuse.com/faq/all/best-phoenix-arize-alternatives)
 - [PremAI — Setting Up Langfuse, LangSmith, Helicone, Phoenix](https://blog.premai.io/llm-observability-setting-up-langfuse-langsmith-helicone-phoenix/)
