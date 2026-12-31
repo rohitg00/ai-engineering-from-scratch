@@ -1,0 +1,20 @@
+[project]
+name = "ai-engineering-from-scratch"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Gayan De Silva", email = "gayandesilva975@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "groq>=1.7.0",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+ai-engineering-from-scratch = "ai_engineering_from_scratch:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
