@@ -266,14 +266,12 @@ function bootstrapConfidenceInterval(scores: number[], nBootstrap = 1000, confid
   const n = scores.length;
   const means: number[] = [];
   const total = scores.reduce((s, x) => s + x, 0);
-  const seedBase = Math.trunc(total * 1000) % 2 ** 31;
+  let seed = Math.trunc(total * 1000) % 2 ** 31;
   for (let i = 0; i < nBootstrap; i++) {
-    let seed = (seedBase + i * 7919) % 2 ** 31;
     const sample: number[] = [];
     for (let j = 0; j < n; j++) {
-      const idx = (seed + j * 31) % n;
-      sample.push(scores[idx]);
       seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff;
+      sample.push(scores[Math.floor((seed * n) / 2 ** 31)]);
     }
     means.push(sample.reduce((s, x) => s + x, 0) / sample.length);
   }
