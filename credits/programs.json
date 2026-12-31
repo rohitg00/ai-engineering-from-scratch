@@ -6850,6 +6850,196 @@
       "logo": { "file": "exa.svg", "source": "https://exa.ai/icon.svg" }
     },
     {
+      "slug": "github-copilot-for-open-source",
+      "name": "GitHub Copilot Pro for Open Source Maintainers",
+      "provider": "GitHub",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "Free GitHub Copilot Pro access for eligible open-source maintainers. GitHub reevaluates eligibility every month.",
+      "summary": "Free GitHub Copilot Pro for eligible open-source maintainers",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Maintain a popular open-source repository; GitHub does not publish a numeric threshold"
+      ],
+      "apply": "Sign in and open your GitHub Copilot settings. If GitHub shows that you qualify for free Copilot Pro, select Get access to GitHub Copilot.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://github.com/open-source",
+      "checked_on": "2026-12-31",
+      "logo": { "file": "github.svg", "source": "https://github.githubassets.com/favicons/favicon.svg" }
+    },
+    {
+      "slug": "github-secure-open-source-fund",
+      "name": "GitHub Secure Open Source Fund",
+      "provider": "GitHub",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "$10,000 in funding per selected project, paid in three installments, plus $10,000 in Azure credits, a three-week security education program and ongoing expert support. Eligible projects may also qualify separately for up to $150,000 in Azure infrastructure credits through Microsoft for Startups.",
+      "summary": "$10,000 in funding and $10,000 in Azure credits, plus security education",
+      "max_usd": 10000,
+      "access": "direct",
+      "eligibility": [
+        "Apply as a current maintainer or a team of at most two. Applicants must be 18 or older, have an active GitHub profile and live in a region supported by GitHub Sponsors",
+        "The project needs an open-source license, demonstrated community adoption and clear governance",
+        "Core leaders must commit to participating in the security program. GitHub and related company employees and contractors are not eligible"
+      ],
+      "apply": "Use Apply now on the program page. Applications are accepted year-round and considered for future sessions; selected applicants are invited to a virtual interview.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://github.com/open-source/github-secure-open-source-fund",
+      "checked_on": "2026-12-31",
+      "logo": { "file": "github.svg", "source": "https://github.githubassets.com/favicons/favicon.svg" }
+    },
+    {
+      "slug": "coderabbit-for-open-source",
+      "name": "CodeRabbit for Open Source",
+      "provider": "CodeRabbit",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "Free AI pull request reviews, low-quality contribution detection, issue triage, Change Stack and security reviews for public repositories. Cash sponsorship is separate and is not part of the free review offer.",
+      "summary": "Free AI code review, issue triage and security reviews for public repositories",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Use a public repository on GitHub or GitLab"
+      ],
+      "apply": "Install CodeRabbit from the GitHub or GitLab marketplace and enable it for the public repository. No application is needed; some repositories must trigger reviews manually.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.coderabbit.ai/oss",
+      "checked_on": "2026-12-31",
+      "logo": { "file": "coderabbit.png", "source": "https://www.coderabbit.ai/apple-touch-icon.png?v=4" }
+    },
+    {
+      "slug": "greptile-for-open-source",
+      "name": "Greptile Open Source Program",
+      "provider": "Greptile",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "Free access to all Greptile features for qualifying repositories, including AI code reviews, Plus and Apex reviews, and TREX runtime testing.",
+      "summary": "Free Greptile code reviews and runtime testing for qualifying repositories",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "A public GitHub or GitLab repository with at least 50 stars and an OSI-approved license",
+        "The repository must be a community project, not part of a commercial product"
+      ],
+      "apply": "A repository owner or administrator who can install apps must submit the repository URL through the open-source application and complete setup.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.greptile.com/open-source",
+      "checked_on": "2026-12-31",
+      "logo": { "file": "greptile.png", "source": "https://www.greptile.com/greptile-brand-mark.png" }
+    },
+    {
+      "slug": "hoplite-for-open-source",
+      "name": "Hoplite for Open Source",
+      "provider": "Hoplite",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "Five Hoplite Team seats and $200 in credits per month for approved projects, with a 10% match on extra credits. The page does not state a sponsorship duration.",
+      "summary": "Five Hoplite Team seats, $200 per month in credits and a 10% match on extra credits",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Maintain a public repository with an OSI-approved license",
+        "The project must be under active maintenance"
+      ],
+      "apply": "Submit the form on the program page with your repository and maintainer details.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://hoplite.com/oss",
+      "checked_on": "2026-12-31",
+      "logo": { "file": "hoplite.png", "source": "https://hoplite.com/apple-touch-icon.png" }
+    },
+    {
+      "slug": "codex-for-open-source",
+      "name": "Codex for Open Source",
+      "provider": "OpenAI",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "Six months of ChatGPT Pro with Codex for selected maintainers. OpenAI may also award API credits for work such as pull request reviews, maintainer automation and releases, and grant qualified repositories access to Codex Security. The page does not state an API credit amount per project.",
+      "summary": "Six months of ChatGPT Pro with Codex, with conditional API credits and Codex Security access",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Maintain an active open-source project with meaningful usage, adoption or importance to the software ecosystem",
+        "Applicants need a valid ChatGPT account. OpenAI may verify repository activity, maintainer role and permissions",
+        "Codex Security may require write access to the repository and separate approval"
+      ],
+      "apply": "Use the application linked from the program page. You can apply for your own project or nominate another maintainer.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://developers.openai.com/community/codex-for-oss",
+      "checked_on": "2026-12-31",
+      "logo": { "file": "openai.svg", "source": "https://openai.com/favicon.svg" }
+    },
+    {
+      "slug": "devin-open-source-initiative",
+      "name": "Devin Open Source Initiative",
+      "provider": "Cognition",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "$500 in Devin credits (agent compute units) for qualifying open-source projects.",
+      "summary": "$500 in Devin credits for qualifying open-source projects",
+      "max_usd": 500,
+      "access": "direct",
+      "eligibility": [
+        "Maintain an active GitHub project with an OSI-approved license",
+        "The offer targets projects with more than 100 forks, but Cognition still considers projects below the threshold"
+      ],
+      "apply": "Submit the open-source grant form linked from the program announcement.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://cognition.com/blog/open-source-initiative-is-back",
+      "checked_on": "2026-12-31",
+      "logo": { "file": "devin.svg", "source": "https://devin.ai/favicon.svg" }
+    },
+    {
+      "slug": "neon-open-source-program",
+      "name": "Neon Open Source Program",
+      "provider": "Neon",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "Cash sponsorship through GitHub Sponsors, paid once or monthly over six months, plus Neon credits, an extended Free plan, AI Gateway credits and access to a private maintainer Discord channel. The program page does not state a payment or credit amount per project.",
+      "summary": "GitHub Sponsors payments, Neon and AI Gateway credits, and an extended Free plan",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Maintain an active public project under an OSI-approved license; commercial open-source projects can qualify",
+        "The organization or a maintainer must have an active GitHub Sponsors profile",
+        "Selected projects must display a Neon badge in the README or docs throughout the sponsorship"
+      ],
+      "apply": "Use the application on the program page. Neon reviews project popularity, uniqueness and repository activity when deciding whether and how much to sponsor.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://neon.com/programs/open-source",
+      "checked_on": "2026-12-31",
+      "logo": { "file": "neon.svg", "source": "https://neon.com/favicon/favicon.svg" }
+    },
+    {
+      "slug": "cloudflare-project-alexandria",
+      "name": "Cloudflare Project Alexandria",
+      "provider": "Cloudflare",
+      "category": "oss",
+      "audience": ["open-source"],
+      "offer": "Recurring annual credits tailored to the project. Benefits can include a Cloudflare Pro, Business or Enterprise upgrade, higher Workers and Pages request limits, more R2 storage and enhanced Zero Trust access. Cloudflare does not state a dollar amount.",
+      "summary": "Recurring annual Cloudflare credits and upgrades tailored to the project",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Maintain a project with a recognized open-source license",
+        "Operate solely on a nonprofit basis and align with Project Alexandria's mission"
+      ],
+      "apply": "Submit the application on the Project Alexandria page and describe your project's needs.",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.cloudflare.com/lp/project-alexandria/",
+      "checked_on": "2026-12-31",
+      "logo": { "file": "cloudflare.svg", "source": "https://www.cloudflare.com/logo.svg" }
+    },
+    {
       "slug": "browserstack-for-open-source",
       "name": "BrowserStack Open Source Program",
       "provider": "BrowserStack",
