@@ -1,0 +1,9 @@
+{
+  "name": "Meshive",
+  "url": "https://meshive.ai",
+  "category": "gpu-clouds",
+  "description": "GPU cloud for renting RTX 5090, RTX PRO 5000, and RTX PRO 6000 pods by the minute, with serverless model serving and batch tasks.",
+  "open_source": false,
+  "x": "meshive_ai",
+  "logo_url": "https://meshive.ai/favicon.svg"
+}
