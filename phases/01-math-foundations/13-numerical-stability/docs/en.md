@@ -572,7 +572,7 @@ These stable implementations reappear in Phase 3 when building the training loop
 
 1. **Catastrophic cancellation.** Compute the variance of [1000000.0, 1000001.0, 1000002.0] using the naive formula $\mathbb{E}[x^2] - \mathbb{E}[x]^2$ in float32. Then compute it using Welford's online algorithm. Compare the errors against the true variance (0.6667).
 
-2. **Precision hunt.** Find the smallest positive float32 value `x` such that `1.0 + x == 1.0` in Python. This is the machine epsilon. Verify it matches `numpy.finfo(numpy.float32).eps`.
+2. **Precision hunt.** Starting with `x = np.float32(1.0)`, halve `x` until `np.float32(1.0) + x` rounds back to `1.0`. Keep the operands in float32. The previous value of `x` is machine epsilon. Verify that it equals `numpy.finfo(numpy.float32).eps`.
 
 3. **Log-sum-exp edge cases.** Test your `logsumexp_stable` function with: (a) all values equal, (b) one value much larger than the rest, (c) all values very negative (-1000). Verify it gives correct results where the naive version fails.
 
@@ -597,7 +597,7 @@ These stable implementations reappear in Phase 3 when building the training loop
 | Term | What people say | What it actually means |
 |------|----------------|----------------------|
 | IEEE 754 | "The float standard" | International standard defining binary floating point formats, rounding rules, and special values (inf, nan). Every modern CPU and GPU implements it. |
-| Machine epsilon | "The precision limit" | The smallest value $e$ such that $1.0 + e \ne 1.0$ in a given float format. For float32, it is about 1.19e-7. |
+| Machine epsilon | "The precision limit" | The gap from $1.0$ to the next larger representable number. For float32, it is $2^{-23}$ (about 1.19e-7). |
 | Catastrophic cancellation | "Precision loss from subtraction" | When subtracting nearly equal floating point numbers, significant digits cancel and rounding noise dominates the result. |
 | Overflow | "Number too big" | A result exceeds the maximum representable value and becomes inf. exp(89) overflows float32. |
 | Underflow | "Number too small" | A result is closer to zero than the smallest representable positive number and becomes 0.0. exp(-104) underflows float32. |
