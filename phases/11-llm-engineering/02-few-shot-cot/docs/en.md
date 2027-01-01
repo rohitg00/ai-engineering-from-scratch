@@ -549,7 +549,7 @@ This lesson produces two artifacts.
 
 3. **Self-consistency cost curve**: Run self-consistency with N=1, 3, 5, 7, 10 on 20 GSM8K problems. Plot accuracy vs cost (total tokens). Where is the knee of the curve for your model?
 
-4. **Build a ReAct loop**: Extend the pipeline with a calculator tool. When the model generates a math expression, execute it with Python's `eval()` (in a sandbox) and feed the result back. Measure if tool-grounded reasoning outperforms pure CoT.
+4. **Build a ReAct loop**: Extend the pipeline with a calculator tool. When the model generates a math expression, evaluate it with a small arithmetic parser built on Python's `ast` module that accepts only numbers and operators (never `eval()`, even with empty `__builtins__`; see `safe_arithmetic()` in `code/advanced_prompting.py`) and feed the result back. Measure if tool-grounded reasoning outperforms pure CoT.
 
 5. **ToT for creative tasks**: Adapt the Tree-of-Thought solver for a creative writing task: "Write a 6-word story that is both funny and sad." Use the LLM as evaluator. Does branching exploration produce better creative outputs than single-shot generation?
 

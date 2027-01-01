@@ -209,14 +209,60 @@ The revise function is a stand-in. With a real LLM it would be a second prompt: 
 
 ### Step 3: Rule-Based Rewards
 
-For verifiable tasks, replace the critic entirely. This checker grades arithmetic answers.
+For verifiable tasks, replace the critic entirely. This checker grades arithmetic answers. The prompt is input, so it is never passed to `eval()`: `safe_arithmetic()` in `code/main.py` walks the expression's syntax tree and accepts only numbers and arithmetic operators.
 
 ```python
+import ast
+import operator
 import re
+
+_ARITHMETIC_OPS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod,
+    ast.Pow: operator.pow,
+    ast.UAdd: operator.pos,
+    ast.USub: operator.neg,
+}
+MAX_INT_POWER_BITS = 400
+MAX_MAGNITUDE = 1e100
+
+
+def safe_arithmetic(expression):
+    """Evaluate numbers, + - * / // % ** and parentheses without running code."""
+
+    def walk(node):
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            value = node.value
+        elif isinstance(node, ast.BinOp) and type(node.op) in _ARITHMETIC_OPS:
+            left, right = walk(node.left), walk(node.right)
+            if (
+                isinstance(node.op, ast.Pow)
+                and isinstance(left, int)
+                and isinstance(right, int)
+                and right * abs(left).bit_length() > MAX_INT_POWER_BITS
+            ):
+                raise ValueError("result is out of range")
+            op = _ARITHMETIC_OPS[type(node.op)]
+            value = op(left, right)
+        elif isinstance(node, ast.UnaryOp) and type(node.op) in _ARITHMETIC_OPS:
+            op = _ARITHMETIC_OPS[type(node.op)]
+            value = op(walk(node.operand))
+        else:
+            raise ValueError(f"not allowed in arithmetic: {type(node).__name__}")
+        if isinstance(value, complex) or abs(value) > MAX_MAGNITUDE:
+            raise ValueError("result is out of range")
+        return value
+
+    return walk(ast.parse(expression.strip(), mode="eval").body)
+
 
 def reward_math(prompt: str, response: str) -> float:
     try:
-        expected = eval(prompt.replace("What is ", "").replace("?", "").strip())
+        expected = safe_arithmetic(prompt.replace("What is ", "").replace("?", "").strip())
     except Exception:
         return 0.0
     numbers = re.findall(r"-?\d+", response)
