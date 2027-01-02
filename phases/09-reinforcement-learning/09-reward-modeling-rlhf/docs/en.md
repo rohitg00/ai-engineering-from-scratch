@@ -42,7 +42,7 @@ In 2026 the PPO step is mostly replaced by DPO (Phase 10 · 08) because it is ch
 
   $r_{\text{total}}(x, y) = R_\phi(x, y) - \beta \cdot \mathrm{KL}(\pi_\theta(\cdot \mid x) \Vert \pi_{\text{ref}}(\cdot \mid x))$
 
-  The KL penalty prevents $\pi_\theta$ from drifting arbitrarily from $\pi_{\text{SFT}}$ — it is a *regularizer*, not a hard trust region. $\beta$ typically 0.01-0.05.
+  The KL penalty prevents $\pi_\theta$ from drifting arbitrarily from $\pi_{\text{SFT}}$ — it is a *regularizer*, not a hard trust region. $\beta$ typically 0.01-0.05. In code, each sampled response pays its own log-ratio, $\beta (\log \pi_\theta(y \mid x) - \log \pi_{\text{ref}}(y \mid x))$, which averages to the KL. Subtracting the KL number itself would cost every sample of a prompt the same, and the advantage baseline would cancel most of it.
 - Run PPO (Lesson 08) with this reward. Advantages are computed on the token-level trajectory, but the RM scores only the full response.
 
 **Why the KL?** Without it, PPO will happily find reward-hacking strategies — the RM was only trained on in-distribution completions. An out-of-distribution response might score higher than any human-written one. The KL keeps $\pi_\theta$ near the manifold where the RM was trained. It is the single most important knob in RLHF.
@@ -97,7 +97,7 @@ After a few hundred updates, `w` assigns positive weights to good-word tokens an
 
 ### Step 3: PPO-like policy on top of RM
 
-Our toy policy produces a single token from a vocabulary. We score the token under the RM, compute $\log \pi_\theta(\text{token} \mid \text{prompt})$, add a KL-to-reference penalty, and apply the clipped PPO surrogate.
+Our toy policy produces a single token from a vocabulary. We score the token under the RM, compute $\log \pi_\theta(\text{token} \mid \text{prompt})$, subtract $\beta$ times its log-ratio to the reference (a one-sample estimate of the KL), and apply the clipped PPO surrogate.
 
 ```python
 def rlhf_step(theta, ref, w, prompt, rng, eps=0.2, beta=0.1, lr=0.05):
@@ -106,7 +106,8 @@ def rlhf_step(theta, ref, w, prompt, rng, eps=0.2, beta=0.1, lr=0.05):
     token = sample(probs, rng)
     logits_ref = policy_logits(ref, prompt)
     probs_ref = softmax(logits_ref)
-    reward = dot(w, bag([token])) - beta * kl(probs, probs_ref)
+    log_ratio = math.log(probs[token]) - math.log(probs_ref[token])
+    reward = dot(w, bag([token])) - beta * log_ratio
     # ppo-style update on theta, treating reward as the return
     ...
 ```

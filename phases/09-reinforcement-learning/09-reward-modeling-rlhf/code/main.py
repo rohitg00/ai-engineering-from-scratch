@@ -102,8 +102,9 @@ def rlhf_loop(w, updates=300, beta=0.1, lr=0.05, eps=0.2, rng=None):
             probs_ref = policy_probs(reference, p_idx)
             rm_score = w.get(VOCAB[token], 0.0)
             kl_term = kl(probs_new, probs_ref)
-            reward = rm_score - beta * kl_term
             log_pi_old = math.log(max(probs_new[token], 1e-12))
+            log_pi_ref = math.log(max(probs_ref[token], 1e-12))
+            reward = rm_score - beta * (log_pi_old - log_pi_ref)
             rollouts.append((p_idx, token, probs_new, reward, log_pi_old, kl_term))
 
         rewards = [rec[3] for rec in rollouts]
@@ -124,7 +125,7 @@ def rlhf_loop(w, updates=300, beta=0.1, lr=0.05, eps=0.2, rng=None):
                 theta[p_idx][i] += lr * ratio * adv * grad
 
         mean_kl = sum(rec[5] for rec in rollouts) / len(rollouts)
-        mean_rm = sum(rec[3] + beta * rec[5] for rec in rollouts) / len(rollouts)
+        mean_rm = sum(w.get(VOCAB[rec[1]], 0.0) for rec in rollouts) / len(rollouts)
         history.append((it + 1, mean_rm, mean_kl))
     return theta, history
 

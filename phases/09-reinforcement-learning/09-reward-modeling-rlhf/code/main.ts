@@ -144,8 +144,9 @@ function rlhfLoop(
       const probsRef = policyProbs(reference, pIdx);
       const rmScore = w.get(VOCAB[token]) ?? 0.0;
       const klTerm = kl(probsNew, probsRef);
-      const reward = rmScore - beta * klTerm;
       const logPiOld = Math.log(Math.max(probsNew[token], 1e-12));
+      const logPiRef = Math.log(Math.max(probsRef[token], 1e-12));
+      const reward = rmScore - beta * (logPiOld - logPiRef);
       rollouts.push([pIdx, token, probsNew, reward, logPiOld, klTerm]);
     }
 
@@ -174,7 +175,7 @@ function rlhfLoop(
     let sk = 0;
     let sm = 0;
     for (const rec of rollouts) sk += rec[5];
-    for (const rec of rollouts) sm += rec[3] + beta * rec[5];
+    for (const rec of rollouts) sm += w.get(VOCAB[rec[1]]) ?? 0.0;
     history.push([it + 1, sm / rollouts.length, sk / rollouts.length]);
   }
   return [theta, history];
