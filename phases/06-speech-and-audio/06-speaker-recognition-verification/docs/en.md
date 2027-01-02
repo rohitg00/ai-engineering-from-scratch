@@ -88,13 +88,16 @@ def verify(enroll, test, threshold=0.75):
 ```python
 def eer(same_scores, diff_scores):
     thresholds = sorted(set(same_scores + diff_scores))
-    best = (1.0, 1.0, 0.0)  # (fa, fr, threshold)
+    best_gap = float("inf")
+    best_fa, best_fr, best_t = 1.0, 0.0, 0.0
     for t in thresholds:
         fr = sum(1 for s in same_scores if s < t) / len(same_scores)
         fa = sum(1 for s in diff_scores if s >= t) / len(diff_scores)
-        if abs(fa - fr) < abs(best[0] - best[1]):
-            best = (fa, fr, t)
-    return (best[0] + best[1]) / 2, best[2]
+        gap = abs(fa - fr)
+        if gap < best_gap:
+            best_gap = gap
+            best_fa, best_fr, best_t = fa, fr, t
+    return (best_fa + best_fr) / 2, best_t
 ```
 
 Returns (eer, threshold_at_eer). Report both.
