@@ -42,7 +42,7 @@ def cer(ref, hyp):
 
 def eer_from_scores(same, diff):
     thresholds = sorted(set(same + diff))
-    best = (1.0, 0.0, 0.0, 0.0)
+    best = (math.inf, 0.0, 0.0, 0.0)
     for t in thresholds:
         far = sum(1 for s in diff if s >= t) / max(1, len(diff))
         frr = sum(1 for s in same if s < t) / max(1, len(same))

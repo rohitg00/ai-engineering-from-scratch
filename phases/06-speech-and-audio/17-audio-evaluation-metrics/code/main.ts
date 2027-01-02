@@ -106,9 +106,9 @@ function cer(ref: string, hyp: string): number {
   return editDistance([...ref], [...hyp]) / Math.max(1, [...ref].length);
 }
 
-function eerFromScores(same: number[], diff: number[]): [number, number] {
+export function eerFromScores(same: number[], diff: number[]): [number, number] {
   const thresholds = [...new Set([...same, ...diff])].sort((a, b) => a - b);
-  let best: [number, number, number, number] = [1.0, 0.0, 0.0, 0.0];
+  let best: [number, number, number, number] = [Infinity, 0.0, 0.0, 0.0];
   for (const t of thresholds) {
     const far = diff.filter((s) => s >= t).length / Math.max(1, diff.length);
     const frr = same.filter((s) => s < t).length / Math.max(1, same.length);
@@ -259,4 +259,6 @@ function main(): void {
   console.log("  - public benchmark + your own held-out domain set = both, always");
 }
 
-main();
+if (require.main === module) {
+  main();
+}

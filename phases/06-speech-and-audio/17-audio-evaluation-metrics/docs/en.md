@@ -168,7 +168,7 @@ score = fad.get_fad_score("generated_folder/", "reference_folder/")
 ```python
 def eer(same_scores, diff_scores):
     thresholds = sorted(set(same_scores + diff_scores))
-    best = (1.0, 0.0)
+    best = (float("inf"), 0.0)
     for t in thresholds:
         far = sum(1 for s in diff_scores if s >= t) / len(diff_scores)
         frr = sum(1 for s in same_scores if s < t) / len(same_scores)
